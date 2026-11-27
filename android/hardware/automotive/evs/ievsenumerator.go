@@ -99,14 +99,19 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	_compiledDescs := []string{
 		"Landroid/hardware/automotive/evs/IEvsCamera;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(carCamera), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(carCamera), p.Remote.Transport()); _err != nil {
 					return _err
@@ -171,14 +176,19 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	_compiledDescs := []string{
 		"Landroid/hardware/automotive/evs/IEvsDisplay;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
 					return _err
@@ -243,14 +253,19 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	_compiledDescs := []string{
 		"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(evsUltrasonicsArray), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(evsUltrasonicsArray), p.Remote.Transport()); _err != nil {
 					return _err
@@ -461,15 +476,20 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	_compiledDescs := []string{
 		"Landroid/hardware/automotive/evs/CameraDesc;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := description.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := description.MarshalParcel(ctx, _data); _err != nil {
@@ -658,6 +678,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		"Ljava/lang/String;",
 		"Landroid/hardware/automotive/evs/Stream;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
@@ -665,9 +686,13 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
@@ -743,12 +768,17 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -819,12 +849,17 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(ultrasonicsArrayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(ultrasonicsArrayId)
 			}
@@ -895,14 +930,19 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -962,12 +1002,17 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}

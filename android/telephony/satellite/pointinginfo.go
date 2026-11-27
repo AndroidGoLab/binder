@@ -14,6 +14,11 @@ type PointingInfo struct {
 
 var _ parcel.Parcelable = (*PointingInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.satellite.PointingInfo decode into PointingInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PointingInfo]("android.telephony.satellite.PointingInfo") }
+
 func (s *PointingInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

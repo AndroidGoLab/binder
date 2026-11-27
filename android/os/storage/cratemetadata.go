@@ -15,6 +15,11 @@ type CrateMetadata struct {
 
 var _ parcel.Parcelable = (*CrateMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.storage.CrateMetadata decode into CrateMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CrateMetadata]("android.os.storage.CrateMetadata") }
+
 func (s *CrateMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

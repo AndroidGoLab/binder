@@ -72,6 +72,7 @@ func (p *ConfigurableProxy) Config(
 		"Landroid/hardware/media/c2/Params;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
@@ -79,9 +80,13 @@ func (p *ConfigurableProxy) Config(
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
@@ -236,6 +241,7 @@ func (p *ConfigurableProxy) Query(
 		"[I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(indices)))
@@ -245,9 +251,13 @@ func (p *ConfigurableProxy) Query(
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(indices)))
@@ -316,13 +326,18 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(start)
 		_data.WriteInt32(count)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(start)
 			case 1:
@@ -399,6 +414,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(inFields)))
@@ -411,9 +427,13 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(inFields)))

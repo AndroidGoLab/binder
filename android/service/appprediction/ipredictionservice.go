@@ -84,6 +84,7 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 		"Landroid/app/prediction/AppPredictionContext;",
 		"Landroid/app/prediction/AppPredictionSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -94,9 +95,13 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -145,6 +150,7 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 		"Landroid/app/prediction/AppPredictionSessionId;",
 		"Landroid/app/prediction/AppTargetEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -155,9 +161,13 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -208,6 +218,7 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 		"Ljava/lang/String;",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -219,9 +230,13 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -279,6 +294,7 @@ func (p *PredictionServiceProxy) SortAppTargets(
 		"Landroid/content/pm/ParceledListSlice;",
 		"Landroid/app/prediction/IPredictionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -292,9 +308,13 @@ func (p *PredictionServiceProxy) SortAppTargets(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -352,6 +372,7 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 		"Landroid/app/prediction/AppPredictionSessionId;",
 		"Landroid/app/prediction/IPredictionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -361,9 +382,13 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -416,6 +441,7 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 		"Landroid/app/prediction/AppPredictionSessionId;",
 		"Landroid/app/prediction/IPredictionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -425,9 +451,13 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -473,15 +503,20 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	_compiledDescs := []string{
 		"Landroid/app/prediction/AppPredictionSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -523,15 +558,20 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	_compiledDescs := []string{
 		"Landroid/app/prediction/AppPredictionSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -580,6 +620,7 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 		"Landroid/app/prediction/AppPredictionSessionId;",
 		"Landroid/os/IRemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -589,9 +630,13 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {

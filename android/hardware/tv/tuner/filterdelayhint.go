@@ -14,6 +14,13 @@ type FilterDelayHint struct {
 
 var _ parcel.Parcelable = (*FilterDelayHint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FilterDelayHint decode into FilterDelayHint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FilterDelayHint]("android.hardware.tv.tuner.FilterDelayHint")
+}
+
 func (s *FilterDelayHint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

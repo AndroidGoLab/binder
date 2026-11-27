@@ -123,15 +123,20 @@ func (p *UiAutomationConnectionProxy) Connect(
 		"Landroid/accessibilityservice/IAccessibilityServiceClient;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -236,6 +241,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -244,9 +250,13 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		_data.WriteBool(sync)
 		_data.WriteBool(waitForAnimations)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -308,15 +318,20 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	_compiledDescs := []string{
 		"Landroid/view/InputEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -369,12 +384,17 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(waitForAnimations)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(waitForAnimations)
 			}
@@ -424,12 +444,17 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rotation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(rotation)
 			}
@@ -486,6 +511,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 		"Landroid/graphics/Rect;",
 		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := crop.MarshalParcel(ctx, _data); _err != nil {
@@ -496,9 +522,13 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := crop.MarshalParcel(ctx, _data); _err != nil {
@@ -563,6 +593,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 		"Landroid/view/SurfaceControl;",
 		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := surfaceControl.MarshalParcel(ctx, _data); _err != nil {
@@ -573,9 +604,13 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surfaceControl.MarshalParcel(ctx, _data); _err != nil {
@@ -638,12 +673,17 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(windowId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(windowId)
 			}
@@ -698,12 +738,17 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(windowId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(windowId)
 			}
@@ -855,14 +900,19 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(command)
 		_data.WriteParcelFileDescriptor(sink)
 		_data.WriteParcelFileDescriptor(source)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(command)
 			case 1:
@@ -920,14 +970,19 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permission)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -985,14 +1040,19 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permission)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1048,6 +1108,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 		"I",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		if permissions == nil {
@@ -1059,9 +1120,13 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1193,15 +1258,20 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(command)
 		_data.WriteParcelFileDescriptor(sink)
 		_data.WriteParcelFileDescriptor(source)
 		_data.WriteParcelFileDescriptor(stderrSink)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(command)
 			case 1:

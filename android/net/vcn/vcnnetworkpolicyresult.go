@@ -16,6 +16,13 @@ type VcnNetworkPolicyResult struct {
 
 var _ parcel.Parcelable = (*VcnNetworkPolicyResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.vcn.VcnNetworkPolicyResult decode into VcnNetworkPolicyResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VcnNetworkPolicyResult]("android.net.vcn.VcnNetworkPolicyResult")
+}
+
 func (s *VcnNetworkPolicyResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type OMXFenceParcelable struct {
 
 var _ parcel.Parcelable = (*OMXFenceParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class android.OMXFenceParcelable decode into OMXFenceParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OMXFenceParcelable]("android.OMXFenceParcelable") }
+
 func (s *OMXFenceParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type MediaBrowserMediaItem struct {
 
 var _ parcel.Parcelable = (*MediaBrowserMediaItem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.browse.MediaBrowser$MediaItem decode into MediaBrowserMediaItem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaBrowserMediaItem]("android.media.browse.MediaBrowser$MediaItem")
+}
+
 func (s *MediaBrowserMediaItem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

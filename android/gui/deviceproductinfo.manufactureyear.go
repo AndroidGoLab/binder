@@ -13,6 +13,13 @@ type DeviceProductInfoManufactureYear struct {
 
 var _ parcel.Parcelable = (*DeviceProductInfoManufactureYear)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DeviceProductInfo$ManufactureYear decode into DeviceProductInfoManufactureYear.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DeviceProductInfoManufactureYear]("android.gui.DeviceProductInfo$ManufactureYear")
+}
+
 func (s *DeviceProductInfoManufactureYear) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

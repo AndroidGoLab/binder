@@ -69,13 +69,18 @@ func (p *FileProxy) Read(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(size)
 		_data.WriteInt64(offset)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRead, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(size)
 			case 1:
@@ -134,6 +139,7 @@ func (p *FileProxy) Write(
 		"J",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(offset)
 		if buffer == nil {
@@ -142,9 +148,13 @@ func (p *FileProxy) Write(
 			_data.WriteByteArray(buffer)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileWrite, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(offset)
 			case 1:
@@ -249,12 +259,17 @@ func (p *FileProxy) SetSize(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(newSize)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileSetSize, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(newSize)
 			}
@@ -306,13 +321,18 @@ func (p *FileProxy) Rename(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(destPath)
 		_data.WriteInt32(int32(destCreateMode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRename, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(destPath)
 			case 1:

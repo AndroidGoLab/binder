@@ -21,6 +21,13 @@ type OperationContext struct {
 
 var _ parcel.Parcelable = (*OperationContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.common.OperationContext decode into OperationContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OperationContext]("android.hardware.biometrics.common.OperationContext")
+}
+
 func (s *OperationContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

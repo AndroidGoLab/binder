@@ -18,6 +18,11 @@ type WaitResult struct {
 
 var _ parcel.Parcelable = (*WaitResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.WaitResult decode into WaitResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WaitResult]("android.app.WaitResult") }
+
 func (s *WaitResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

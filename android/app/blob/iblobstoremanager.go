@@ -94,6 +94,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 		"Landroid/app/blob/BlobHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -101,9 +102,13 @@ func (p *BlobStoreManagerProxy) CreateSession(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -170,13 +175,18 @@ func (p *BlobStoreManagerProxy) OpenSession(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(sessionId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(sessionId)
 			case 1:
@@ -246,6 +256,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		"Landroid/app/blob/BlobHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -253,9 +264,13 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -317,13 +332,18 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(sessionId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(sessionId)
 			case 1:
@@ -388,6 +408,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -398,9 +419,13 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		_data.WriteInt64(leaseTimeoutMillis)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -471,6 +496,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 		"Landroid/app/blob/BlobHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -478,9 +504,13 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -535,12 +565,17 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -590,12 +625,17 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -655,15 +695,20 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
@@ -724,12 +769,17 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -802,12 +852,17 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(blobId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(blobId)
 			}
@@ -857,12 +912,17 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -937,6 +997,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		"Landroid/app/blob/BlobHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
@@ -944,9 +1005,13 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {

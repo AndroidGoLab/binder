@@ -128,12 +128,17 @@ func (p *TvAdManagerProxy) GetTvAdServiceList(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerGetTvAdServiceList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -223,6 +228,7 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(serviceId)
 		_data.WriteInt32(1)
@@ -231,9 +237,13 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendAppLinkCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(serviceId)
 			case 1:
@@ -311,6 +321,7 @@ func (p *TvAdManagerProxy) CreateSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -320,9 +331,13 @@ func (p *TvAdManagerProxy) CreateSession(
 		_data.WriteInt32(seq)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -397,15 +412,20 @@ func (p *TvAdManagerProxy) ReleaseSession(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerReleaseSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -474,15 +494,20 @@ func (p *TvAdManagerProxy) StartAdService(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStartAdService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -551,15 +576,20 @@ func (p *TvAdManagerProxy) StopAdService(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStopAdService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -628,15 +658,20 @@ func (p *TvAdManagerProxy) ResetAdService(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerResetAdService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -707,6 +742,7 @@ func (p *TvAdManagerProxy) SetSurface(
 		"Landroid/view/Surface;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -717,9 +753,13 @@ func (p *TvAdManagerProxy) SetSurface(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSetSurface, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -799,6 +839,7 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -808,9 +849,13 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 		_data.WriteInt32(height)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerDispatchSurfaceChanged, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -887,6 +932,7 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 		"Landroid/graphics/Rect;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -897,9 +943,13 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentVideoBounds, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -975,6 +1025,7 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 		"Landroid/net/Uri;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -985,9 +1036,13 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentChannelUri, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1063,6 +1118,7 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1080,9 +1136,13 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendTrackInfoList, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1165,6 +1225,7 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1172,9 +1233,13 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 		_data.WriteString16(inputId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentTvInputId, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1249,6 +1314,7 @@ func (p *TvAdManagerProxy) SendSigningResult(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1257,9 +1323,13 @@ func (p *TvAdManagerProxy) SendSigningResult(
 		_data.WriteByteArray(result)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendSigningResult, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1336,6 +1406,7 @@ func (p *TvAdManagerProxy) NotifyError(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1347,9 +1418,13 @@ func (p *TvAdManagerProxy) NotifyError(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyError, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1429,6 +1504,7 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1440,9 +1516,13 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvMessage, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1518,15 +1598,20 @@ func (p *TvAdManagerProxy) RegisterCallback(
 		"Landroid/media/tv/ad/ITvAdManagerCallback;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRegisterCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1595,15 +1680,20 @@ func (p *TvAdManagerProxy) UnregisterCallback(
 		"Landroid/media/tv/ad/ITvAdManagerCallback;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerUnregisterCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1676,6 +1766,7 @@ func (p *TvAdManagerProxy) CreateMediaView(
 		"Landroid/graphics/Rect;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1689,9 +1780,13 @@ func (p *TvAdManagerProxy) CreateMediaView(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateMediaView, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1771,6 +1866,7 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 		"Landroid/graphics/Rect;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1781,9 +1877,13 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRelayoutMediaView, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1857,15 +1957,20 @@ func (p *TvAdManagerProxy) RemoveMediaView(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRemoveMediaView, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1938,6 +2043,7 @@ func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1949,9 +2055,13 @@ func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvInputSessionData, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 					return _err

@@ -18,6 +18,11 @@ type BaseFrame struct {
 
 var _ parcel.Parcelable = (*BaseFrame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.face.BaseFrame decode into BaseFrame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BaseFrame]("android.hardware.biometrics.face.BaseFrame") }
+
 func (s *BaseFrame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

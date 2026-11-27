@@ -167,6 +167,7 @@ func (p *InputMethodManagerProxy) AddClient(
 		"Lcom/android/internal/inputmethod/IRemoteInputConnection;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -176,9 +177,13 @@ func (p *InputMethodManagerProxy) AddClient(
 		}
 		_data.WriteInt32(untrustedDisplayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -249,12 +254,17 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -329,13 +339,18 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(directBootAwareness)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -423,12 +438,17 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -518,14 +538,19 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imiId)
 		_data.WriteBool(allowsImplicitlyEnabledSubtypes)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(imiId)
 			case 1:
@@ -615,12 +640,17 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetLastInputMethodSubtype, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -705,6 +735,7 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		"Landroid/os/ResultReceiver;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -728,9 +759,13 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowSoftInput, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -834,6 +869,7 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		"Landroid/os/ResultReceiver;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -856,9 +892,13 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerHideSoftInput, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1011,6 +1051,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		"I",
 		"Landroid/window/ImeOnBackInvokedDispatcher;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(startInputReason)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
@@ -1043,9 +1084,13 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(startInputReason)
 			case 1:
@@ -1182,6 +1227,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 		"Landroid/window/ImeOnBackInvokedDispatcher;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(startInputReason)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
@@ -1215,9 +1261,13 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 		}
 		_data.WriteInt32(startInputSeq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(startInputReason)
 			case 1:
@@ -1324,15 +1374,20 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(auxiliarySubtypeMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1396,13 +1451,18 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(auxiliarySubtypeMode)
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerShowInputMethodPickerFromSystem, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(auxiliarySubtypeMode)
 			case 1:
@@ -1503,12 +1563,17 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetCurrentInputMethodSubtype, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -1585,6 +1650,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 		"[Landroid/view/inputmethod/InputMethodSubtype;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		if subtypes == nil {
@@ -1600,9 +1666,13 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -1678,6 +1748,7 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 		"[I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imeId)
 		if subtypeHashCodes == nil {
@@ -1690,9 +1761,13 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(imeId)
 			case 1:
@@ -1758,14 +1833,19 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1837,15 +1917,20 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(perceptible)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerReportPerceptibleAsync, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1932,14 +2017,19 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1984,14 +2074,19 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(protoDump)
 		_data.WriteInt32(source)
 		_data.WriteString16(where)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartProtoDump, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(protoDump)
 			case 1:
@@ -2172,14 +2267,19 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartStylusHandwriting, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2254,6 +2354,7 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/inputmethod/IConnectionlessHandwritingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -2269,9 +2370,13 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerStartConnectionlessStylusHandwriting, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2338,6 +2443,7 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -2346,9 +2452,13 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		_data.WriteString16(delegatePackageName)
 		_data.WriteString16(delegatorPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerPrepareStylusHandwritingDelegation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2427,6 +2537,7 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -2436,9 +2547,13 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		_data.WriteString16(delegatorPackageName)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2526,6 +2641,7 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 		"I",
 		"Lcom/android/internal/inputmethod/IBooleanListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -2538,9 +2654,13 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2595,13 +2715,18 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(connectionless)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -2663,14 +2788,19 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerAddVirtualStylusIdForTestSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2737,15 +2867,20 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timeout)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodManager+"."+MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err

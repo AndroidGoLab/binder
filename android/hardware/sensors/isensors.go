@@ -104,13 +104,18 @@ func (p *SensorsProxy) Activate(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsActivate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			case 1:
@@ -166,14 +171,19 @@ func (p *SensorsProxy) Batch(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 		_data.WriteInt64(samplingPeriodNs)
 		_data.WriteInt64(maxReportLatencyNs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsBatch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			case 1:
@@ -231,14 +241,19 @@ func (p *SensorsProxy) ConfigDirectReport(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(int32(rate))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsConfigDirectReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			case 1:
@@ -297,12 +312,17 @@ func (p *SensorsProxy) Flush(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsFlush, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			}
@@ -423,6 +443,7 @@ func (p *SensorsProxy) Initialize(
 		"Landroid/hardware/common/fmq/MQDescriptor;",
 		"Landroid/hardware/sensors/ISensorsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := eventQueueDescriptor.MarshalParcel(ctx, _data); _err != nil {
@@ -436,9 +457,13 @@ func (p *SensorsProxy) Initialize(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsInitialize, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := eventQueueDescriptor.MarshalParcel(ctx, _data); _err != nil {
@@ -508,15 +533,20 @@ func (p *SensorsProxy) InjectSensorData(
 	_compiledDescs := []string{
 		"Landroid/hardware/sensors/Event;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsInjectSensorData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -569,15 +599,20 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	_compiledDescs := []string{
 		"Landroid/hardware/sensors/ISensors$SharedMemInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
@@ -635,12 +670,17 @@ func (p *SensorsProxy) SetOperationMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsSetOperationMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(mode))
 			}
@@ -690,12 +730,17 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(channelHandle)
 			}

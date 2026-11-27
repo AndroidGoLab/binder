@@ -16,6 +16,11 @@ type VolumePolicy struct {
 
 var _ parcel.Parcelable = (*VolumePolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.VolumePolicy decode into VolumePolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VolumePolicy]("android.media.VolumePolicy") }
+
 func (s *VolumePolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type DriverMonitoringDetection struct {
 
 var _ parcel.Parcelable = (*DriverMonitoringDetection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.occupant_awareness.DriverMonitoringDetection decode into DriverMonitoringDetection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DriverMonitoringDetection]("android.hardware.automotive.occupant_awareness.DriverMonitoringDetection")
+}
+
 func (s *DriverMonitoringDetection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

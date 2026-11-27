@@ -81,15 +81,20 @@ func (p *NfcAdapterExtrasProxy) Open(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasOpen, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -168,15 +173,20 @@ func (p *NfcAdapterExtrasProxy) Close(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasClose, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -255,13 +265,18 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteByteArray(data_in)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasTransceive, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -331,12 +346,17 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetCardEmulationRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -393,13 +413,18 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(route)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasSetCardEmulationRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -453,13 +478,18 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteByteArray(token)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasAuthenticate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -511,12 +541,17 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcAdapterExtras+"."+MethodINfcAdapterExtrasGetDriverName, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}

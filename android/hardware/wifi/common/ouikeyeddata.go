@@ -15,6 +15,13 @@ type OuiKeyedData struct {
 
 var _ parcel.Parcelable = (*OuiKeyedData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.common.OuiKeyedData decode into OuiKeyedData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OuiKeyedData]("android.hardware.wifi.common.OuiKeyedData")
+}
+
 func (s *OuiKeyedData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

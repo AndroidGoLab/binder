@@ -17,6 +17,13 @@ type RecordSettings struct {
 
 var _ parcel.Parcelable = (*RecordSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.RecordSettings decode into RecordSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecordSettings]("android.hardware.tv.tuner.RecordSettings")
+}
+
 func (s *RecordSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

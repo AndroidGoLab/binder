@@ -13,6 +13,13 @@ type AuthenticateReasonVendor struct {
 
 var _ parcel.Parcelable = (*AuthenticateReasonVendor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.common.AuthenticateReason$Vendor decode into AuthenticateReasonVendor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AuthenticateReasonVendor]("android.hardware.biometrics.common.AuthenticateReason$Vendor")
+}
+
 func (s *AuthenticateReasonVendor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

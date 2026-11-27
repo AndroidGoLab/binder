@@ -15,6 +15,13 @@ type NatTimeoutUpdate struct {
 
 var _ parcel.Parcelable = (*NatTimeoutUpdate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tetheroffload.NatTimeoutUpdate decode into NatTimeoutUpdate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NatTimeoutUpdate]("android.hardware.tetheroffload.NatTimeoutUpdate")
+}
+
 func (s *NatTimeoutUpdate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

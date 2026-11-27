@@ -23,6 +23,13 @@ const (
 
 var _ parcel.Parcelable = (*ScheduleInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.remoteaccess.ScheduleInfo decode into ScheduleInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ScheduleInfo]("android.hardware.automotive.remoteaccess.ScheduleInfo")
+}
+
 func (s *ScheduleInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

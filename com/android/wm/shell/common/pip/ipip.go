@@ -89,6 +89,7 @@ func (p *PipProxy) StartSwipePipToHome(
 		"I",
 		"Landroid/graphics/Rect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
@@ -108,9 +109,13 @@ func (p *PipProxy) StartSwipePipToHome(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
@@ -200,6 +205,7 @@ func (p *PipProxy) StopSwipePipToHome(
 		"Landroid/graphics/Rect;",
 		"Landroid/graphics/Rect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
@@ -223,9 +229,13 @@ func (p *PipProxy) StopSwipePipToHome(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -291,6 +301,7 @@ func (p *PipProxy) AbortSwipePipToHome(
 		"I",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
@@ -298,9 +309,13 @@ func (p *PipProxy) AbortSwipePipToHome(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -349,14 +364,19 @@ func (p *PipProxy) SetPipAnimationListener(
 	_compiledDescs := []string{
 		"Lcom/android/wm/shell/common/pip/IPipAnimationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -399,13 +419,18 @@ func (p *PipProxy) SetShelfHeight(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(visible)
 		_data.WriteInt32(shelfHeight)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(visible)
 			case 1:
@@ -476,13 +501,18 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(visible)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(visible)
 			case 1:
@@ -523,12 +553,17 @@ func (p *PipProxy) SetLauncherAppIconSize(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(iconSizePx)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(iconSizePx)
 			}

@@ -165,12 +165,17 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -226,13 +231,18 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -292,14 +302,19 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -361,14 +376,19 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -430,14 +450,19 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -497,13 +522,18 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -563,14 +593,19 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -629,12 +664,17 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -691,13 +731,18 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(callingComponenId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -757,14 +802,19 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -826,14 +876,19 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -892,12 +947,17 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -953,13 +1013,18 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1019,14 +1084,19 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1086,13 +1156,18 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1152,14 +1227,19 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1219,13 +1299,18 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1285,14 +1370,19 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1352,13 +1442,18 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1418,14 +1513,19 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1485,13 +1585,18 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1551,14 +1656,19 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1621,14 +1731,19 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(keyType)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1696,6 +1811,7 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 		"Ljava/lang/String;",
 		"Landroid/telephony/ImsiEncryptionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
@@ -1704,9 +1820,13 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1765,13 +1885,18 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1824,13 +1949,18 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1890,14 +2020,19 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1956,12 +2091,17 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2019,14 +2159,19 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2085,12 +2230,17 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2145,12 +2295,17 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2226,14 +2381,19 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2318,12 +2478,17 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2378,12 +2543,17 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2460,6 +2630,7 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(appType)
@@ -2468,9 +2639,13 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2542,13 +2717,18 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(appType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2620,13 +2800,18 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(appType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:

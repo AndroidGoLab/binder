@@ -77,13 +77,18 @@ func (p *MediaHTTPConnectionProxy) Connect(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteString16(headers)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -190,13 +195,18 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(offset)
 		_data.WriteInt32(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(offset)
 			case 1:

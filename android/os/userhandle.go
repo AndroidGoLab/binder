@@ -13,6 +13,11 @@ type UserHandle struct {
 
 var _ parcel.Parcelable = (*UserHandle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.UserHandle decode into UserHandle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UserHandle]("android.os.UserHandle") }
+
 func (s *UserHandle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

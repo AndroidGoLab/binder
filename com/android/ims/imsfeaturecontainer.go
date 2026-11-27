@@ -14,6 +14,13 @@ type ImsFeatureContainer struct {
 
 var _ parcel.Parcelable = (*ImsFeatureContainer)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.ImsFeatureContainer decode into ImsFeatureContainer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsFeatureContainer]("com.android.ims.ImsFeatureContainer")
+}
+
 func (s *ImsFeatureContainer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

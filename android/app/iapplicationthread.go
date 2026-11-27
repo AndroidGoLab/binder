@@ -277,6 +277,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -303,9 +304,13 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 		_data.WriteInt32(sentFromUid)
 		_data.WriteString16(sentFromPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiver, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -383,6 +388,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if info == nil {
 			_data.WriteInt32(-1)
@@ -396,9 +402,13 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleReceiverList, _di, _err)
+				}
 			case 0:
 				if info == nil {
 					_data.WriteInt32(-1)
@@ -458,6 +468,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		"Landroid/content/res/CompatibilityInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -472,9 +483,13 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		}
 		_data.WriteInt32(processState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -532,14 +547,19 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleStopService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -637,6 +657,7 @@ func (p *ApplicationThreadProxy) BindApplication(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -718,9 +739,13 @@ func (p *ApplicationThreadProxy) BindApplication(
 		_data.WriteInt64(startRequestedElapsedTime)
 		_data.WriteInt64(startRequestedUptime)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadBindApplication, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -865,6 +890,7 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(entryPoint)
 		if entryPointArgs == nil {
@@ -876,9 +902,13 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadRunIsolatedEntryPoint, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(entryPoint)
 			case 1:
@@ -961,6 +991,7 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 		"Landroid/os/IBinder;",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -970,9 +1001,13 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleServiceArgs, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1087,6 +1122,7 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1099,9 +1135,13 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		_data.WriteInt32(processState)
 		_data.WriteInt64(bindSeq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleBindService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1160,6 +1200,7 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 		"Landroid/os/IBinder;",
 		"Landroid/content/Intent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1169,9 +1210,13 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleUnbindService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1226,6 +1271,7 @@ func (p *ApplicationThreadProxy) DumpService(
 		"Landroid/os/IBinder;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
@@ -1240,9 +1286,13 @@ func (p *ApplicationThreadProxy) DumpService(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpService, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -1321,6 +1371,7 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1343,9 +1394,13 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		_data.WriteInt32(sentFromUid)
 		_data.WriteString16(sentFromPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleRegisteredReceiver, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1446,6 +1501,7 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 		"Landroid/app/ProfilerInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(start)
 		_data.WriteInt32(1)
@@ -1454,9 +1510,13 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 		}
 		_data.WriteInt32(profileType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadProfilerControl, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(start)
 			case 1:
@@ -1502,12 +1562,17 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(group)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadSetSchedulingGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(group)
 			}
@@ -1552,6 +1617,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := app.MarshalParcel(ctx, _data); _err != nil {
@@ -1561,9 +1627,13 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(operationType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCreateBackupAgent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := app.MarshalParcel(ctx, _data); _err != nil {
@@ -1613,6 +1683,7 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 		"Landroid/content/pm/ApplicationInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := app.MarshalParcel(ctx, _data); _err != nil {
@@ -1620,9 +1691,13 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleDestroyBackupAgent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := app.MarshalParcel(ctx, _data); _err != nil {
@@ -1673,6 +1748,7 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 		"Landroid/os/IBinder;",
 		"Landroid/app/ActivityOptions$SceneTransitionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1682,9 +1758,13 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleOnNewSceneTransitionInfo, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1760,6 +1840,7 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 		"I",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmd)
 		if packages == nil {
@@ -1771,9 +1852,13 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDispatchPackageBroadcast, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmd)
 			case 1:
@@ -1830,6 +1915,7 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 		"I",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(msg)
 		_data.WriteInt32(typeId)
@@ -1838,9 +1924,13 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleCrash, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(msg)
 			case 1:
@@ -1901,6 +1991,7 @@ func (p *ApplicationThreadProxy) DumpHeap(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(managed)
 		_data.WriteBool(mallocInfo)
@@ -1912,9 +2003,13 @@ func (p *ApplicationThreadProxy) DumpHeap(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpHeap, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(managed)
 			case 1:
@@ -1977,6 +2072,7 @@ func (p *ApplicationThreadProxy) DumpActivity(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
@@ -1992,9 +2088,13 @@ func (p *ApplicationThreadProxy) DumpActivity(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2055,6 +2155,7 @@ func (p *ApplicationThreadProxy) DumpResources(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
@@ -2062,9 +2163,13 @@ func (p *ApplicationThreadProxy) DumpResources(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpResources, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2169,15 +2274,20 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 	_compiledDescs := []string{
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadSetCoreSettings, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
@@ -2221,6 +2331,7 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 		"Ljava/lang/String;",
 		"Landroid/content/res/CompatibilityInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -2228,9 +2339,13 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdatePackageCompatibilityInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2274,12 +2389,17 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(level)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTrimMemory, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(level)
 			}
@@ -2334,6 +2454,7 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 		"Z",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
@@ -2355,9 +2476,13 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2434,6 +2559,7 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 		"Z",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
@@ -2453,9 +2579,13 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpMemInfoProto, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2518,6 +2648,7 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 		"Landroid/os/ParcelFileDescriptor;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if args == nil {
@@ -2529,9 +2660,13 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpGfxInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2581,6 +2716,7 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 		"Landroid/os/ParcelFileDescriptor;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if args == nil {
@@ -2592,9 +2728,13 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpCacheInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2651,6 +2791,7 @@ func (p *ApplicationThreadProxy) DumpProvider(
 		"Landroid/os/IBinder;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
@@ -2665,9 +2806,13 @@ func (p *ApplicationThreadProxy) DumpProvider(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2721,6 +2866,7 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 		"Landroid/os/ParcelFileDescriptor;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		if args == nil {
@@ -2732,9 +2878,13 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadDumpDbInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -2787,14 +2937,19 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadUnstableProviderDied, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2848,6 +3003,7 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2859,9 +3015,13 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestAssistContextExtras, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2919,15 +3079,20 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(timeout)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTranslucentConversionComplete, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2970,12 +3135,17 @@ func (p *ApplicationThreadProxy) SetProcessState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadSetProcessState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			}
@@ -3014,15 +3184,20 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	_compiledDescs := []string{
 		"Landroid/content/pm/ProviderInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleInstallProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := provider.MarshalParcel(ctx, _data); _err != nil {
@@ -3064,12 +3239,17 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(timeFormatPreference)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateTimePrefs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(timeFormatPreference)
 			}
@@ -3113,14 +3293,19 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleEnterAnimationComplete, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3161,12 +3346,17 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(firstPacket)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyCleartextNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(firstPacket)
 			}
@@ -3233,12 +3423,17 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadStopBinderTrackingAndDump, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			}
@@ -3284,6 +3479,7 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 		"Landroid/os/IBinder;",
 		"Lcom/android/internal/app/IVoiceInteractor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3292,9 +3488,13 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleLocalVoiceInteractionStarted, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3367,12 +3567,17 @@ func (p *ApplicationThreadProxy) AttachAgent(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachAgent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -3411,12 +3616,17 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(dataDir)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadAttachStartupAgents, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(dataDir)
 			}
@@ -3455,15 +3665,20 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	_compiledDescs := []string{
 		"Landroid/content/pm/ApplicationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ai.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleApplicationInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ai.MarshalParcel(ctx, _data); _err != nil {
@@ -3505,12 +3720,17 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(procStateSeq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadSetNetworkBlockSeq, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(procStateSeq)
 			}
@@ -3549,15 +3769,20 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 	_compiledDescs := []string{
 		"Landroid/app/servertransaction/ClientTransaction;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTransaction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
@@ -3606,6 +3831,7 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 		"Landroid/window/ITaskFragmentOrganizer;",
 		"Landroid/window/TaskFragmentTransaction;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3615,9 +3841,13 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTaskFragmentTransaction, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3674,6 +3904,7 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 		"Landroid/os/RemoteCallback;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3690,9 +3921,13 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadRequestDirectActions, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3760,6 +3995,7 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 		"Landroid/os/RemoteCallback;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3778,9 +4014,13 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadPerformDirectAction, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3849,6 +4089,7 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := holder.MarshalParcel(ctx, _data); _err != nil {
@@ -3858,9 +4099,13 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(published)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadNotifyContentProviderPublishStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := holder.MarshalParcel(ctx, _data); _err != nil {
@@ -3921,6 +4166,7 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 		"Landroid/app/IUiAutomationConnection;",
 		"Landroid/content/pm/ApplicationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := instrumentationName.MarshalParcel(ctx, _data); _err != nil {
@@ -3941,9 +4187,13 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadInstrumentWithoutRestart, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := instrumentationName.MarshalParcel(ctx, _data); _err != nil {
@@ -4018,6 +4268,7 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		"Ljava/util/List;",
 		"Landroid/view/translation/UiTranslationSpec;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -4047,9 +4298,13 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadUpdateUiTranslationState, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -4126,15 +4381,20 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(startId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -4186,6 +4446,7 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -4193,9 +4454,13 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		_data.WriteInt32(startId)
 		_data.WriteInt32(fgsType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadScheduleTimeoutServiceForType, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -4245,15 +4510,20 @@ func (p *ApplicationThreadProxy) SchedulePing(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pong.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationThread+"."+MethodIApplicationThreadSchedulePing, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pong.MarshalParcel(ctx, _data); _err != nil {

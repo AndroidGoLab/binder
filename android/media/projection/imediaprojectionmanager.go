@@ -114,13 +114,18 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(processUid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(processUid)
 			case 1:
@@ -188,15 +193,20 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(processUid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(type_)
 		_data.WriteBool(permanentGrant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(processUid)
 			case 1:
@@ -275,13 +285,18 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(processUid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(processUid)
 			case 1:
@@ -354,14 +369,19 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	_compiledDescs := []string{
 		"Landroid/media/projection/IMediaProjection;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -431,14 +451,19 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	_compiledDescs := []string{
 		"Landroid/media/projection/IMediaProjection;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
 					return _err
@@ -588,13 +613,18 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(width)
 			case 1:
@@ -646,12 +676,17 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isVisible)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isVisible)
 			}
@@ -706,14 +741,19 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	_compiledDescs := []string{
 		"Landroid/media/projection/IMediaProjectionWatcherCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -788,14 +828,19 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	_compiledDescs := []string{
 		"Landroid/media/projection/IMediaProjectionWatcherCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -862,6 +907,7 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 		"Landroid/view/ContentRecordingSession;",
 		"Landroid/media/projection/IMediaProjection;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := incomingSession.MarshalParcel(ctx, _data); _err != nil {
@@ -871,9 +917,13 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := incomingSession.MarshalParcel(ctx, _data); _err != nil {
@@ -950,15 +1000,20 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 		"I",
 		"Landroid/media/projection/IMediaProjection;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(consentResult))
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(consentResult))
 			case 1:
@@ -1022,13 +1077,18 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(hostProcessUid)
 		_data.WriteInt32(sessionCreationSource)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(hostProcessUid)
 			case 1:
@@ -1069,12 +1129,17 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(hostProcessUid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(hostProcessUid)
 			}
@@ -1113,12 +1178,17 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(hostProcessUid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(hostProcessUid)
 			}
@@ -1157,12 +1227,17 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(hostProcessUid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(hostProcessUid)
 			}
@@ -1205,14 +1280,19 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contentToRecord)
 		_data.WriteInt32(targetProcessUid)
 		_data.WriteInt32(windowingMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(contentToRecord)
 			case 1:

@@ -13,6 +13,13 @@ type InterfaceConfiguration struct {
 
 var _ parcel.Parcelable = (*InterfaceConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.InterfaceConfiguration decode into InterfaceConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InterfaceConfiguration]("android.net.InterfaceConfiguration")
+}
+
 func (s *InterfaceConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

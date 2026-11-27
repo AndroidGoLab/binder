@@ -15,6 +15,13 @@ type ActivityEvent struct {
 
 var _ parcel.Parcelable = (*ActivityEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.contentcapture.ActivityEvent decode into ActivityEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityEvent]("android.service.contentcapture.ActivityEvent")
+}
+
 func (s *ActivityEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

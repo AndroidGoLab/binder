@@ -15,13 +15,18 @@ type TextLinks struct {
 
 var _ parcel.Parcelable = (*TextLinks)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextLinks decode into TextLinks.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TextLinks]("android.view.textclassifier.TextLinks") }
+
 func (s *TextLinks) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.FullText)
 	p.WriteInt32(-1) // null Links
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil

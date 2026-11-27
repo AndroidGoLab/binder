@@ -14,6 +14,11 @@ type AnnotationSet struct {
 
 var _ parcel.Parcelable = (*AnnotationSet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.stats.AnnotationSet decode into AnnotationSet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AnnotationSet]("android.frameworks.stats.AnnotationSet") }
+
 func (s *AnnotationSet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

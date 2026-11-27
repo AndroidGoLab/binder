@@ -162,13 +162,18 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetAllMessagesFromIccEfForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -251,6 +256,7 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -258,9 +264,13 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 		_data.WriteInt32(newStatus)
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsUpdateMessageOnIccEfForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -331,6 +341,7 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -338,9 +349,13 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 		_data.WriteByteArray(pdu)
 		_data.WriteByteArray(smsc)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsCopyMessageToIccEfForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -424,6 +439,7 @@ func (p *SmsProxy) SendDataForSubscriber(
 		"Landroid/app/PendingIntent;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -441,9 +457,13 @@ func (p *SmsProxy) SendDataForSubscriber(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendDataForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -546,6 +566,7 @@ func (p *SmsProxy) SendTextForSubscriber(
 		"Z",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -564,9 +585,13 @@ func (p *SmsProxy) SendTextForSubscriber(
 		_data.WriteBool(persistMessageForNonDefaultSmsApp)
 		_data.WriteInt64(messageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -675,6 +700,7 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -695,9 +721,13 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 		_data.WriteBool(expectMore)
 		_data.WriteInt32(validityPeriod)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriberWithOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -794,6 +824,7 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteByteArray(pdu)
@@ -803,9 +834,13 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsInjectSmsPduForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -895,6 +930,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 		"Z",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -934,9 +970,13 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 		_data.WriteBool(persistMessageForNonDefaultSmsApp)
 		_data.WriteInt64(messageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1066,6 +1106,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -1107,9 +1148,13 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 		_data.WriteBool(expectMore)
 		_data.WriteInt32(validityPeriod)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriberWithOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1220,14 +1265,19 @@ func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(messageIdentifier)
 		_data.WriteInt32(ranType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1290,14 +1340,19 @@ func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(messageIdentifier)
 		_data.WriteInt32(ranType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1362,15 +1417,20 @@ func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(startMessageId)
 		_data.WriteInt32(endMessageId)
 		_data.WriteInt32(ranType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastRangeForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1437,15 +1497,20 @@ func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(startMessageId)
 		_data.WriteInt32(endMessageId)
 		_data.WriteInt32(ranType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastRangeForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1506,12 +1571,17 @@ func (p *SmsProxy) GetPremiumSmsPermission(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -1568,13 +1638,18 @@ func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermissionForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1633,13 +1708,18 @@ func (p *SmsProxy) SetPremiumSmsPermission(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(permission)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1695,14 +1775,19 @@ func (p *SmsProxy) SetPremiumSmsPermissionForSubscriber(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(permission)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermissionForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1756,12 +1841,17 @@ func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsIsImsSmsSupportedForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -1816,12 +1906,17 @@ func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsIsSmsSimPickActivityNeeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -1920,12 +2015,17 @@ func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetImsSmsFormatForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2041,6 +2141,7 @@ func (p *SmsProxy) SendStoredText(
 		"Landroid/app/PendingIntent;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -2059,9 +2160,13 @@ func (p *SmsProxy) SendStoredText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendStoredText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2157,6 +2262,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 		"Ljava/util/List;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -2189,9 +2295,13 @@ func (p *SmsProxy) SendStoredMultipartText(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSendStoredMultipartText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2289,12 +2399,17 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetCarrierConfigValuesForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2371,6 +2486,7 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -2379,9 +2495,13 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2462,6 +2582,7 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
@@ -2471,9 +2592,13 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsTokenWithPackageInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2547,13 +2672,18 @@ func (p *SmsProxy) SetStorageMonitorMemoryStatusOverride(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(isStorageAvailable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSetStorageMonitorMemoryStatusOverride, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2605,12 +2735,17 @@ func (p *SmsProxy) ClearStorageMonitorMemoryStatusOverride(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsClearStorageMonitorMemoryStatusOverride, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2668,6 +2803,7 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingApk)
@@ -2675,9 +2811,13 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 		_data.WriteString16(destAddress)
 		_data.WriteString16(countryIso)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsCheckSmsShortCodeDestination, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2742,13 +2882,18 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetSmscAddressFromIccEfForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2809,14 +2954,19 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(smsc)
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsSetSmscAddressOnIccEfForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(smsc)
 			case 1:
@@ -2875,12 +3025,17 @@ func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetSmsCapacityOnIccForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2935,12 +3090,17 @@ func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsResetAllCellBroadcastRanges, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			}
@@ -2995,12 +3155,17 @@ func (p *SmsProxy) GetWapMessageSize(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(locationUrl)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISms+"."+MethodISmsGetWapMessageSize, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(locationUrl)
 			}

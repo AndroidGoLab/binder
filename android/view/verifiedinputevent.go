@@ -17,6 +17,11 @@ type VerifiedInputEvent struct {
 
 var _ parcel.Parcelable = (*VerifiedInputEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.VerifiedInputEvent decode into VerifiedInputEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VerifiedInputEvent]("android.view.VerifiedInputEvent") }
+
 func (s *VerifiedInputEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

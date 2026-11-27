@@ -12,6 +12,13 @@ type FileServiceInfo struct {
 
 var _ parcel.Parcelable = (*FileServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.mbms.FileServiceInfo decode into FileServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FileServiceInfo]("android.telephony.mbms.FileServiceInfo")
+}
+
 func (s *FileServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

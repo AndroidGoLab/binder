@@ -17,6 +17,13 @@ type RecognitionEventSys struct {
 
 var _ parcel.Parcelable = (*RecognitionEventSys)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.soundtrigger_middleware.RecognitionEventSys decode into RecognitionEventSys.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecognitionEventSys]("android.media.soundtrigger_middleware.RecognitionEventSys")
+}
+
 func (s *RecognitionEventSys) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

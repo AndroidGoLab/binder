@@ -17,6 +17,13 @@ type OptionsSipResponse struct {
 
 var _ parcel.Parcelable = (*OptionsSipResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.options.OptionsSipResponse decode into OptionsSipResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OptionsSipResponse]("com.android.ims.internal.uce.options.OptionsSipResponse")
+}
+
 func (s *OptionsSipResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

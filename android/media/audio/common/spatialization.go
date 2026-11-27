@@ -12,6 +12,13 @@ type Spatialization struct {
 
 var _ parcel.Parcelable = (*Spatialization)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Spatialization decode into Spatialization.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[Spatialization]("android.media.audio.common.Spatialization")
+}
+
 func (s *Spatialization) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,11 @@ type MQDescriptor struct {
 
 var _ parcel.Parcelable = (*MQDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.common.fmq.MQDescriptor decode into MQDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MQDescriptor]("android.hardware.common.fmq.MQDescriptor") }
+
 func (s *MQDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

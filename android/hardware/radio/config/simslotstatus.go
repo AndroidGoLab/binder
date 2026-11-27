@@ -17,6 +17,13 @@ type SimSlotStatus struct {
 
 var _ parcel.Parcelable = (*SimSlotStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.config.SimSlotStatus decode into SimSlotStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SimSlotStatus]("android.hardware.radio.config.SimSlotStatus")
+}
+
 func (s *SimSlotStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type BluetoothSinkAudioPolicy struct {
 
 var _ parcel.Parcelable = (*BluetoothSinkAudioPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothSinkAudioPolicy decode into BluetoothSinkAudioPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothSinkAudioPolicy]("android.bluetooth.BluetoothSinkAudioPolicy")
+}
+
 func (s *BluetoothSinkAudioPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

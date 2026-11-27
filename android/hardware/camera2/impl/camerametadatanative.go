@@ -12,6 +12,13 @@ type CameraMetadataNative struct {
 
 var _ parcel.Parcelable = (*CameraMetadataNative)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.impl.CameraMetadataNative decode into CameraMetadataNative.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CameraMetadataNative]("android.hardware.camera2.impl.CameraMetadataNative")
+}
+
 func (s *CameraMetadataNative) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type AutofillValue struct {
 
 var _ parcel.Parcelable = (*AutofillValue)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.autofill.AutofillValue decode into AutofillValue.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AutofillValue]("android.view.autofill.AutofillValue") }
+
 func (s *AutofillValue) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

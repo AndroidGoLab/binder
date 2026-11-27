@@ -13,6 +13,11 @@ type CursorWindow struct {
 
 var _ parcel.Parcelable = (*CursorWindow)(nil)
 
+// init makes Parcel.writeValue values of Java class android.database.CursorWindow decode into CursorWindow.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CursorWindow]("android.database.CursorWindow") }
+
 func (s *CursorWindow) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

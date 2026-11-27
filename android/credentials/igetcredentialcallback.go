@@ -67,15 +67,20 @@ func (p *GetCredentialCallbackProxy) OnPendingIntent(
 	_compiledDescs := []string{
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnPendingIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -117,15 +122,20 @@ func (p *GetCredentialCallbackProxy) OnResponse(
 	_compiledDescs := []string{
 		"Landroid/credentials/GetCredentialResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := response.MarshalParcel(ctx, _data); _err != nil {
@@ -169,13 +179,18 @@ func (p *GetCredentialCallbackProxy) OnError(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(errorType)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetCredentialCallback+"."+MethodIGetCredentialCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(errorType)
 			case 1:

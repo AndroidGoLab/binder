@@ -83,6 +83,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 		"I",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -90,9 +91,13 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -156,6 +161,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -164,9 +170,13 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 		}
 		_data.WriteString16(systemCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -230,6 +240,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 		"I",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -237,9 +248,13 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -301,6 +316,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 		"I",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -308,9 +324,13 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -374,6 +394,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -382,9 +403,13 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 		}
 		_data.WriteString16(nfcid2)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -446,15 +471,20 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := service.MarshalParcel(ctx, _data); _err != nil {
@@ -561,12 +591,17 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}

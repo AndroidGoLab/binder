@@ -16,6 +16,11 @@ type Block struct {
 
 var _ parcel.Parcelable = (*Block)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.Block decode into Block.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Block]("android.hardware.media.c2.Block") }
+
 func (s *Block) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

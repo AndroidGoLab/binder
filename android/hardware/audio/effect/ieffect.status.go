@@ -15,6 +15,13 @@ type IEffectStatus struct {
 
 var _ parcel.Parcelable = (*IEffectStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.IEffect$Status decode into IEffectStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IEffectStatus]("android.hardware.audio.effect.IEffect$Status")
+}
+
 func (s *IEffectStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type CompatibilityOverridesToRemoveConfig struct {
 
 var _ parcel.Parcelable = (*CompatibilityOverridesToRemoveConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.compat.CompatibilityOverridesToRemoveConfig decode into CompatibilityOverridesToRemoveConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompatibilityOverridesToRemoveConfig]("com.android.internal.compat.CompatibilityOverridesToRemoveConfig")
+}
+
 func (s *CompatibilityOverridesToRemoveConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

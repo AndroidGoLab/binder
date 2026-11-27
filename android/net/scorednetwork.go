@@ -15,6 +15,11 @@ type ScoredNetwork struct {
 
 var _ parcel.Parcelable = (*ScoredNetwork)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.ScoredNetwork decode into ScoredNetwork.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ScoredNetwork]("android.net.ScoredNetwork") }
+
 func (s *ScoredNetwork) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -25,7 +30,7 @@ func (s *ScoredNetwork) MarshalParcel(
 	p.WriteInt32(0)  // placeholder (byte)1
 	p.WriteInt32(-1) // null RssiCurve
 	p.WriteInt32(0)  // placeholder (byte)(meteredHint?1:0)
-	if _err := types.WriteBundle(ctx, p, s.Attributes); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Attributes); _err != nil {
 		return _err
 	}
 	return nil

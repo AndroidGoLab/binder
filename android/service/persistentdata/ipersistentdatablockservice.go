@@ -91,12 +91,17 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(data)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(data)
 			}
@@ -322,12 +327,17 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -597,12 +607,17 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(secret)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(secret)
 			}
@@ -657,12 +672,17 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(secret)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(secret)
 			}

@@ -61,12 +61,17 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(FoldState))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(FoldState))
 			}
@@ -105,12 +110,17 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayState)
 			}
@@ -149,12 +159,17 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(shouldIgnore)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(shouldIgnore)
 			}

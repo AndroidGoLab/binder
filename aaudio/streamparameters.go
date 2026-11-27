@@ -31,6 +31,11 @@ type StreamParameters struct {
 
 var _ parcel.Parcelable = (*StreamParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class aaudio.StreamParameters decode into StreamParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StreamParameters]("aaudio.StreamParameters") }
+
 func (s *StreamParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

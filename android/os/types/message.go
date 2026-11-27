@@ -28,7 +28,7 @@ func (s *Message) MarshalParcel(
 	p.WriteInt32(s.Arg2)
 	p.WriteInt32(0) // null p
 	p.WriteInt64(s.When)
-	if _err := WriteBundle(ctx, p, s.Data); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Data); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null ReplyTo
@@ -67,7 +67,7 @@ func (s *Message) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

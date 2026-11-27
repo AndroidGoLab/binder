@@ -70,12 +70,17 @@ func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(description)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnDescriptionChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(description)
 			}
@@ -114,12 +119,17 @@ func (p *AudioInputCallbackProxy) OnStatusChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			}
@@ -162,14 +172,19 @@ func (p *AudioInputCallbackProxy) OnStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gainSetting)
 		_data.WriteInt32(mute)
 		_data.WriteInt32(gainMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioInputCallback+"."+MethodIAudioInputCallbackOnStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(gainSetting)
 			case 1:

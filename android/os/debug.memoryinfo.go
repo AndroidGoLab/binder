@@ -12,6 +12,11 @@ type DebugMemoryInfo struct {
 
 var _ parcel.Parcelable = (*DebugMemoryInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.Debug$MemoryInfo decode into DebugMemoryInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DebugMemoryInfo]("android.os.Debug$MemoryInfo") }
+
 func (s *DebugMemoryInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -19,6 +19,11 @@ const (
 
 var _ parcel.Parcelable = (*RadioConst)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.RadioConst decode into RadioConst.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RadioConst]("android.hardware.radio.RadioConst") }
+
 func (s *RadioConst) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,13 +16,20 @@ type PlaybackStateEvent struct {
 
 var _ parcel.Parcelable = (*PlaybackStateEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.PlaybackStateEvent decode into PlaybackStateEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlaybackStateEvent]("android.media.metrics.PlaybackStateEvent")
+}
+
 func (s *PlaybackStateEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.State)
 	p.WriteInt64(s.TimeSinceCreatedMillis)
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -41,7 +48,7 @@ func (s *PlaybackStateEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

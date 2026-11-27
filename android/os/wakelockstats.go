@@ -14,6 +14,11 @@ type WakeLockStats struct {
 
 var _ parcel.Parcelable = (*WakeLockStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.WakeLockStats decode into WakeLockStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WakeLockStats]("android.os.WakeLockStats") }
+
 func (s *WakeLockStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type ApduList struct {
 
 var _ parcel.Parcelable = (*ApduList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.ApduList decode into ApduList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApduList]("android.nfc.ApduList") }
+
 func (s *ApduList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

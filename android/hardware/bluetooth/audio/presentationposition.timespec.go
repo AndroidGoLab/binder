@@ -14,6 +14,13 @@ type PresentationPositionTimeSpec struct {
 
 var _ parcel.Parcelable = (*PresentationPositionTimeSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.PresentationPosition$TimeSpec decode into PresentationPositionTimeSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresentationPositionTimeSpec]("android.hardware.bluetooth.audio.PresentationPosition$TimeSpec")
+}
+
 func (s *PresentationPositionTimeSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

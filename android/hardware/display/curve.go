@@ -12,6 +12,11 @@ type Curve struct {
 
 var _ parcel.Parcelable = (*Curve)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.display.Curve decode into Curve.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Curve]("android.hardware.display.Curve") }
+
 func (s *Curve) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

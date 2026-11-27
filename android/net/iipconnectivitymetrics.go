@@ -67,15 +67,20 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	_compiledDescs := []string{
 		"Landroid/net/ConnectivityMetricsEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -133,12 +138,17 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(valid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(valid)
 			}
@@ -216,6 +226,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		"Landroid/net/LinkProperties;",
 		"Landroid/net/NetworkCapabilities;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := defaultNetwork.MarshalParcel(ctx, _data); _err != nil {
@@ -233,9 +244,13 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := defaultNetwork.MarshalParcel(ctx, _data); _err != nil {
@@ -314,15 +329,20 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 		"I",
 		"Landroid/net/INetdEventCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callerType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(callerType)
 			case 1:
@@ -389,12 +409,17 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callerType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(callerType)
 			}

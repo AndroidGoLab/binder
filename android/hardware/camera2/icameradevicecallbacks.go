@@ -87,6 +87,7 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 		"I",
 		"Landroid/hardware/camera2/impl/CaptureResultExtras;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		_data.WriteInt32(1)
@@ -94,9 +95,13 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnDeviceError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			case 1:
@@ -170,6 +175,7 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 		"Landroid/hardware/camera2/impl/CaptureResultExtras;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
@@ -177,9 +183,13 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 		}
 		_data.WriteInt64(timestamp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnCaptureStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
@@ -227,6 +237,7 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 		"Landroid/hardware/camera2/impl/CaptureResultExtras;",
 		"[Landroid/hardware/camera2/impl/PhysicalCaptureResultInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -248,9 +259,13 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnResultReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -309,12 +324,17 @@ func (p *CameraDeviceCallbacksProxy) OnPrepared(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnPrepared, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(streamId)
 			}
@@ -355,13 +375,18 @@ func (p *CameraDeviceCallbacksProxy) OnRepeatingRequestError(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(lastFrameNumber)
 		_data.WriteInt32(repeatingRequestId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallbacks+"."+MethodICameraDeviceCallbacksOnRepeatingRequestError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(lastFrameNumber)
 			case 1:

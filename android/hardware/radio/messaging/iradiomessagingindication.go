@@ -76,6 +76,7 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 		"I",
 		"Landroid/hardware/radio/messaging/CdmaSmsMessage;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
@@ -83,9 +84,13 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationCdmaNewSms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -129,12 +134,17 @@ func (p *RadioMessagingIndicationProxy) CdmaRuimSmsStorageFull(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationCdmaRuimSmsStorageFull, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			}
@@ -175,6 +185,7 @@ func (p *RadioMessagingIndicationProxy) NewBroadcastSms(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		if data == nil {
@@ -183,9 +194,13 @@ func (p *RadioMessagingIndicationProxy) NewBroadcastSms(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationNewBroadcastSms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -232,6 +247,7 @@ func (p *RadioMessagingIndicationProxy) NewSms(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		if pdu == nil {
@@ -240,9 +256,13 @@ func (p *RadioMessagingIndicationProxy) NewSms(
 			_data.WriteByteArray(pdu)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationNewSms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -289,13 +309,18 @@ func (p *RadioMessagingIndicationProxy) NewSmsOnSim(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(recordNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationNewSmsOnSim, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -338,6 +363,7 @@ func (p *RadioMessagingIndicationProxy) NewSmsStatusReport(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		if pdu == nil {
@@ -346,9 +372,13 @@ func (p *RadioMessagingIndicationProxy) NewSmsStatusReport(
 			_data.WriteByteArray(pdu)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationNewSmsStatusReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -393,12 +423,17 @@ func (p *RadioMessagingIndicationProxy) SimSmsStorageFull(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingIndication+"."+MethodIRadioMessagingIndicationSimSmsStorageFull, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			}

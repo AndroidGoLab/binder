@@ -16,6 +16,13 @@ type EndpointInfo struct {
 
 var _ parcel.Parcelable = (*EndpointInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.ivn.EndpointInfo decode into EndpointInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EndpointInfo]("android.hardware.automotive.ivn.EndpointInfo")
+}
+
 func (s *EndpointInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type TvContentRatingSystemInfo struct {
 
 var _ parcel.Parcelable = (*TvContentRatingSystemInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.TvContentRatingSystemInfo decode into TvContentRatingSystemInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TvContentRatingSystemInfo]("android.media.tv.TvContentRatingSystemInfo")
+}
+
 func (s *TvContentRatingSystemInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

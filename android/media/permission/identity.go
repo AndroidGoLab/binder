@@ -16,6 +16,11 @@ type Identity struct {
 
 var _ parcel.Parcelable = (*Identity)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.permission.Identity decode into Identity.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Identity]("android.media.permission.Identity") }
+
 func (s *Identity) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

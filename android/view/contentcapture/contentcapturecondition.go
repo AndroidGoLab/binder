@@ -15,6 +15,13 @@ type ContentCaptureCondition struct {
 
 var _ parcel.Parcelable = (*ContentCaptureCondition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.contentcapture.ContentCaptureCondition decode into ContentCaptureCondition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentCaptureCondition]("android.view.contentcapture.ContentCaptureCondition")
+}
+
 func (s *ContentCaptureCondition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

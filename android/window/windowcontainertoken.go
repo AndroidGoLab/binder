@@ -12,6 +12,13 @@ type WindowContainerToken struct {
 
 var _ parcel.Parcelable = (*WindowContainerToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.WindowContainerToken decode into WindowContainerToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowContainerToken]("android.window.WindowContainerToken")
+}
+
 func (s *WindowContainerToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

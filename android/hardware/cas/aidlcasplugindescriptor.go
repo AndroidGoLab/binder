@@ -14,6 +14,13 @@ type AidlCasPluginDescriptor struct {
 
 var _ parcel.Parcelable = (*AidlCasPluginDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.cas.AidlCasPluginDescriptor decode into AidlCasPluginDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AidlCasPluginDescriptor]("android.hardware.cas.AidlCasPluginDescriptor")
+}
+
 func (s *AidlCasPluginDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

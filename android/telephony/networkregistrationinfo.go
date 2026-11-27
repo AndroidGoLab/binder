@@ -25,6 +25,13 @@ type NetworkRegistrationInfo struct {
 
 var _ parcel.Parcelable = (*NetworkRegistrationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.NetworkRegistrationInfo decode into NetworkRegistrationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkRegistrationInfo]("android.telephony.NetworkRegistrationInfo")
+}
+
 func (s *NetworkRegistrationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

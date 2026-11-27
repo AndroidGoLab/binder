@@ -16,6 +16,11 @@ type GameState struct {
 
 var _ parcel.Parcelable = (*GameState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.GameState decode into GameState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GameState]("android.app.GameState") }
+
 func (s *GameState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

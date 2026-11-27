@@ -24,6 +24,13 @@ type DisplayCommand struct {
 
 var _ parcel.Parcelable = (*DisplayCommand)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayCommand decode into DisplayCommand.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayCommand]("android.hardware.graphics.composer3.DisplayCommand")
+}
+
 func (s *DisplayCommand) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

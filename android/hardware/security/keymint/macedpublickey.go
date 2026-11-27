@@ -13,6 +13,13 @@ type MacedPublicKey struct {
 
 var _ parcel.Parcelable = (*MacedPublicKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.MacedPublicKey decode into MacedPublicKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MacedPublicKey]("android.hardware.security.keymint.MacedPublicKey")
+}
+
 func (s *MacedPublicKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

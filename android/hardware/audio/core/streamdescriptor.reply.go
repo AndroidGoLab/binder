@@ -19,6 +19,13 @@ type StreamDescriptorReply struct {
 
 var _ parcel.Parcelable = (*StreamDescriptorReply)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.StreamDescriptor$Reply decode into StreamDescriptorReply.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StreamDescriptorReply]("android.hardware.audio.core.StreamDescriptor$Reply")
+}
+
 func (s *StreamDescriptorReply) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

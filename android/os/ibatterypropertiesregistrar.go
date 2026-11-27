@@ -63,18 +63,20 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		"I",
 		"Landroid/os/BatteryProperty;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
-				_sent1 = true
 			}
 		}
 	}
@@ -108,7 +110,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -117,6 +119,23 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			if _nullInd != 0 {
 				if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}

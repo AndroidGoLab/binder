@@ -63,6 +63,13 @@ const (
 
 var _ parcel.Parcelable = (*BarringInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.BarringInfo decode into BarringInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BarringInfo]("android.hardware.radio.network.BarringInfo")
+}
+
 func (s *BarringInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

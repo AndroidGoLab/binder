@@ -84,6 +84,7 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(eventType)
@@ -101,9 +102,13 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -169,15 +174,20 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteBool(added)
 		_data.WriteString16(prefixString)
 		_data.WriteInt32(prefixLength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -228,15 +238,20 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteString16(ipAddress)
 		_data.WriteString16(hostname)
 		_data.WriteBool(validated)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -287,15 +302,20 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(ipAddr)
 		_data.WriteInt32(port)
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(ipAddr)
 			case 1:

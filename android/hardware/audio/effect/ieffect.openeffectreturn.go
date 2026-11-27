@@ -16,6 +16,13 @@ type IEffectOpenEffectReturn struct {
 
 var _ parcel.Parcelable = (*IEffectOpenEffectReturn)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.IEffect$OpenEffectReturn decode into IEffectOpenEffectReturn.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IEffectOpenEffectReturn]("android.hardware.audio.effect.IEffect$OpenEffectReturn")
+}
+
 func (s *IEffectOpenEffectReturn) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

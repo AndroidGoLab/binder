@@ -19,6 +19,11 @@ type NetworkPolicy struct {
 
 var _ parcel.Parcelable = (*NetworkPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.NetworkPolicy decode into NetworkPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkPolicy]("android.net.NetworkPolicy") }
+
 func (s *NetworkPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

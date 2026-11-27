@@ -16,6 +16,13 @@ type GatekeeperEnrollResponse struct {
 
 var _ parcel.Parcelable = (*GatekeeperEnrollResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gatekeeper.GatekeeperEnrollResponse decode into GatekeeperEnrollResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GatekeeperEnrollResponse]("android.hardware.gatekeeper.GatekeeperEnrollResponse")
+}
+
 func (s *GatekeeperEnrollResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

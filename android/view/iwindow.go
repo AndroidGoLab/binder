@@ -109,14 +109,19 @@ func (p *WindowProxy) ExecuteCommand(
 		"Ljava/lang/String;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(command)
 		_data.WriteString16(parameters)
 		_data.WriteParcelFileDescriptor(descriptor)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowExecuteCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(command)
 			case 1:
@@ -175,6 +180,7 @@ func (p *WindowProxy) Resized(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := frames.MarshalParcel(ctx, _data); _err != nil {
@@ -195,9 +201,13 @@ func (p *WindowProxy) Resized(
 		_data.WriteInt32(syncSeqId)
 		_data.WriteBool(dragResizing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowResized, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := frames.MarshalParcel(ctx, _data); _err != nil {
@@ -263,6 +273,7 @@ func (p *WindowProxy) InsetsControlChanged(
 		"Landroid/view/InsetsState;",
 		"[Landroid/view/InsetsSourceControl;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
@@ -280,9 +291,13 @@ func (p *WindowProxy) InsetsControlChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
@@ -340,6 +355,7 @@ func (p *WindowProxy) ShowInsets(
 		"Z",
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
@@ -352,9 +368,13 @@ func (p *WindowProxy) ShowInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowShowInsets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(types)
 			case 1:
@@ -408,6 +428,7 @@ func (p *WindowProxy) HideInsets(
 		"Z",
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
@@ -420,9 +441,13 @@ func (p *WindowProxy) HideInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowHideInsets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(types)
 			case 1:
@@ -474,13 +499,18 @@ func (p *WindowProxy) Moved(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newX)
 		_data.WriteInt32(newY)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowMoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newX)
 			case 1:
@@ -521,12 +551,17 @@ func (p *WindowProxy) DispatchAppVisibility(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(visible)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(visible)
 			}
@@ -593,12 +628,17 @@ func (p *WindowProxy) CloseSystemDialogs(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(reason)
 			}
@@ -647,6 +687,7 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 		"F",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
@@ -655,9 +696,13 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 		_data.WriteFloat32(zoom)
 		_data.WriteBool(sync)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(x)
 			case 1:
@@ -721,6 +766,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 		"Landroid/os/Bundle;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(action)
 		_data.WriteInt32(x)
@@ -732,9 +778,13 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 		}
 		_data.WriteBool(sync)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(action)
 			case 1:
@@ -786,15 +836,20 @@ func (p *WindowProxy) DispatchDragEvent(
 	_compiledDescs := []string{
 		"Landroid/view/DragEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -838,13 +893,18 @@ func (p *WindowProxy) UpdatePointerIcon(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(x)
 			case 1:
@@ -920,15 +980,20 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 		"Lcom/android/internal/os/IResultReceiver;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 					return _err
@@ -976,14 +1041,19 @@ func (p *WindowProxy) RequestScrollCapture(
 	_compiledDescs := []string{
 		"Landroid/view/IScrollCaptureResponseListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 					return _err

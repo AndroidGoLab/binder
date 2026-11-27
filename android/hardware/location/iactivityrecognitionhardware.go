@@ -130,12 +130,17 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activityType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareIsActivitySupported, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activityType)
 			}
@@ -195,14 +200,19 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	_compiledDescs := []string{
 		"Landroid/hardware/location/IActivityRecognitionHardwareSink;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareRegisterSink, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -272,14 +282,19 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	_compiledDescs := []string{
 		"Landroid/hardware/location/IActivityRecognitionHardwareSink;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareUnregisterSink, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sink), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -348,14 +363,19 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activityType)
 		_data.WriteInt32(eventType)
 		_data.WriteInt64(reportLatencyNs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareEnableActivityEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activityType)
 			case 1:
@@ -416,13 +436,18 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activityType)
 		_data.WriteInt32(eventType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardware+"."+MethodIActivityRecognitionHardwareDisableActivityEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activityType)
 			case 1:

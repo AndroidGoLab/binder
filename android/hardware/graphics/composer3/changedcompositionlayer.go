@@ -14,6 +14,13 @@ type ChangedCompositionLayer struct {
 
 var _ parcel.Parcelable = (*ChangedCompositionLayer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ChangedCompositionLayer decode into ChangedCompositionLayer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ChangedCompositionLayer]("android.hardware.graphics.composer3.ChangedCompositionLayer")
+}
+
 func (s *ChangedCompositionLayer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

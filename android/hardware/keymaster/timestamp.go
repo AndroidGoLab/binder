@@ -13,6 +13,11 @@ type Timestamp struct {
 
 var _ parcel.Parcelable = (*Timestamp)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.keymaster.Timestamp decode into Timestamp.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Timestamp]("android.hardware.keymaster.Timestamp") }
+
 func (s *Timestamp) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

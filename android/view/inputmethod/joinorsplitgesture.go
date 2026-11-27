@@ -13,6 +13,13 @@ type JoinOrSplitGesture struct {
 
 var _ parcel.Parcelable = (*JoinOrSplitGesture)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.JoinOrSplitGesture decode into JoinOrSplitGesture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[JoinOrSplitGesture]("android.view.inputmethod.JoinOrSplitGesture")
+}
+
 func (s *JoinOrSplitGesture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

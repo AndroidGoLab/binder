@@ -13,6 +13,13 @@ type ManagedSubscriptionsPolicy struct {
 
 var _ parcel.Parcelable = (*ManagedSubscriptionsPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.ManagedSubscriptionsPolicy decode into ManagedSubscriptionsPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ManagedSubscriptionsPolicy]("android.app.admin.ManagedSubscriptionsPolicy")
+}
+
 func (s *ManagedSubscriptionsPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

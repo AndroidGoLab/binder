@@ -14,6 +14,13 @@ type MicrophoneDynamicInfo struct {
 
 var _ parcel.Parcelable = (*MicrophoneDynamicInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.MicrophoneDynamicInfo decode into MicrophoneDynamicInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MicrophoneDynamicInfo]("android.media.audio.common.MicrophoneDynamicInfo")
+}
+
 func (s *MicrophoneDynamicInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

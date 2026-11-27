@@ -13,6 +13,11 @@ type Long struct {
 
 var _ parcel.Parcelable = (*Long)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Long decode into Long.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Long]("android.media.audio.common.Long") }
+
 func (s *Long) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

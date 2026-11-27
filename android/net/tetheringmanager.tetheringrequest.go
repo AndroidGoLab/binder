@@ -12,6 +12,13 @@ type TetheringManagerTetheringRequest struct {
 
 var _ parcel.Parcelable = (*TetheringManagerTetheringRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.TetheringManager$TetheringRequest decode into TetheringManagerTetheringRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TetheringManagerTetheringRequest]("android.net.TetheringManager$TetheringRequest")
+}
+
 func (s *TetheringManagerTetheringRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type WindowAnimationFrameStats struct {
 
 var _ parcel.Parcelable = (*WindowAnimationFrameStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.WindowAnimationFrameStats decode into WindowAnimationFrameStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowAnimationFrameStats]("android.view.WindowAnimationFrameStats")
+}
+
 func (s *WindowAnimationFrameStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

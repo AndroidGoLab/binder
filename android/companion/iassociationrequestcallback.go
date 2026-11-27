@@ -67,15 +67,20 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	_compiledDescs := []string{
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -117,15 +122,20 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	_compiledDescs := []string{
 		"Landroid/companion/AssociationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -172,12 +182,17 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 	_compiledDescs := []string{
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(error_)
 			}

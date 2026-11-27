@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*MmapBufferDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.MmapBufferDescriptor decode into MmapBufferDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MmapBufferDescriptor]("android.hardware.audio.core.MmapBufferDescriptor")
+}
+
 func (s *MmapBufferDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

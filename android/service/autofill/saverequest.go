@@ -15,12 +15,17 @@ type SaveRequest struct {
 
 var _ parcel.Parcelable = (*SaveRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.SaveRequest decode into SaveRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SaveRequest]("android.service.autofill.SaveRequest") }
+
 func (s *SaveRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null FillContexts
-	if _err := types.WriteBundle(ctx, p, s.ClientState); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.ClientState); _err != nil {
 		return _err
 	}
 	p.WriteStringList(s.DatasetIds)

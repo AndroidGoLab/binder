@@ -14,6 +14,11 @@ type UidRange struct {
 
 var _ parcel.Parcelable = (*UidRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.UidRange decode into UidRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UidRange]("android.net.UidRange") }
+
 func (s *UidRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

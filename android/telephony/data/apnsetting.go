@@ -45,6 +45,11 @@ type ApnSetting struct {
 
 var _ parcel.Parcelable = (*ApnSetting)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.ApnSetting decode into ApnSetting.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApnSetting]("android.telephony.data.ApnSetting") }
+
 func (s *ApnSetting) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

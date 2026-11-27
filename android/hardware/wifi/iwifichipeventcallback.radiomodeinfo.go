@@ -15,6 +15,13 @@ type IWifiChipEventCallbackRadioModeInfo struct {
 
 var _ parcel.Parcelable = (*IWifiChipEventCallbackRadioModeInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.IWifiChipEventCallback$RadioModeInfo decode into IWifiChipEventCallbackRadioModeInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IWifiChipEventCallbackRadioModeInfo]("android.hardware.wifi.IWifiChipEventCallback$RadioModeInfo")
+}
+
 func (s *IWifiChipEventCallbackRadioModeInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

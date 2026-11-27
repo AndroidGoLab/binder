@@ -18,6 +18,13 @@ type EventEventPayloadUncal struct {
 
 var _ parcel.Parcelable = (*EventEventPayloadUncal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.Event$EventPayload$Uncal decode into EventEventPayloadUncal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EventEventPayloadUncal]("android.hardware.sensors.Event$EventPayload$Uncal")
+}
+
 func (s *EventEventPayloadUncal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

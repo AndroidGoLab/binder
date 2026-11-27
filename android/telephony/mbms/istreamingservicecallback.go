@@ -69,13 +69,18 @@ func (p *StreamingServiceCallbackProxy) OnError(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			case 1:
@@ -118,13 +123,18 @@ func (p *StreamingServiceCallbackProxy) OnStreamStateUpdated(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			case 1:
@@ -193,12 +203,17 @@ func (p *StreamingServiceCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(signalStrength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(signalStrength)
 			}
@@ -237,12 +252,17 @@ func (p *StreamingServiceCallbackProxy) OnStreamMethodUpdated(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(methodType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(methodType)
 			}

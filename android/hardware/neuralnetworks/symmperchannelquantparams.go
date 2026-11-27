@@ -14,6 +14,13 @@ type SymmPerChannelQuantParams struct {
 
 var _ parcel.Parcelable = (*SymmPerChannelQuantParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.SymmPerChannelQuantParams decode into SymmPerChannelQuantParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SymmPerChannelQuantParams]("android.hardware.neuralnetworks.SymmPerChannelQuantParams")
+}
+
 func (s *SymmPerChannelQuantParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

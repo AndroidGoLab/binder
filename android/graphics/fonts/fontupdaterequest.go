@@ -13,6 +13,13 @@ type FontUpdateRequest struct {
 
 var _ parcel.Parcelable = (*FontUpdateRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.fonts.FontUpdateRequest decode into FontUpdateRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FontUpdateRequest]("android.graphics.fonts.FontUpdateRequest")
+}
+
 func (s *FontUpdateRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

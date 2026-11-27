@@ -130,6 +130,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		"Landroid/content/pm/ParceledListSlice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -138,9 +139,13 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -206,6 +211,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		"Landroid/content/pm/ParceledListSlice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -214,9 +220,13 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -282,6 +292,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -294,9 +305,13 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -359,13 +374,18 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -421,6 +441,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		"Landroid/content/pm/ParceledListSlice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -429,9 +450,13 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -506,6 +531,7 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -522,9 +548,13 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -610,6 +640,7 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -622,9 +653,13 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -707,6 +742,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -721,9 +757,13 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		_data.WriteInt32(disabledMessageResId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -800,6 +840,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -812,9 +853,13 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -877,13 +922,18 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -942,13 +992,18 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1007,13 +1062,18 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1072,13 +1132,18 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1139,14 +1204,19 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1241,13 +1311,18 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1288,12 +1363,17 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(user)
 			}
@@ -1350,13 +1430,18 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(payload)
 			case 1:
@@ -1410,13 +1495,18 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(user)
 		_data.WriteInt32(requestType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(user)
 			case 1:
@@ -1477,6 +1567,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		"Landroid/content/IntentFilter;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1485,9 +1576,13 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1558,14 +1653,19 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(packageToCheck)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1628,6 +1728,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -1640,9 +1741,13 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1707,14 +1812,19 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(matchFlags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1782,6 +1892,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		"Landroid/content/pm/ShortcutInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1790,9 +1901,13 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

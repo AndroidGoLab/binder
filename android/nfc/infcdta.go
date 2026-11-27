@@ -159,6 +159,7 @@ func (p *NfcDtaProxy) EnableServer(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(serviceName)
 		_data.WriteInt32(serviceSap)
@@ -166,9 +167,13 @@ func (p *NfcDtaProxy) EnableServer(
 		_data.WriteInt32(rwSize)
 		_data.WriteInt32(testCaseId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcDta+"."+MethodINfcDtaEnableServer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(serviceName)
 			case 1:
@@ -276,15 +281,20 @@ func (p *NfcDtaProxy) EnableClient(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(serviceName)
 		_data.WriteInt32(miu)
 		_data.WriteInt32(rwSize)
 		_data.WriteInt32(testCaseId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcDta+"."+MethodINfcDtaEnableClient, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(serviceName)
 			case 1:
@@ -384,12 +394,17 @@ func (p *NfcDtaProxy) RegisterMessageService(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(msgServiceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcDta+"."+MethodINfcDtaRegisterMessageService, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(msgServiceName)
 			}

@@ -17,6 +17,13 @@ type NpkSecurityAssociation struct {
 
 var _ parcel.Parcelable = (*NpkSecurityAssociation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NpkSecurityAssociation decode into NpkSecurityAssociation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NpkSecurityAssociation]("android.hardware.wifi.NpkSecurityAssociation")
+}
+
 func (s *NpkSecurityAssociation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

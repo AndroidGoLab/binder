@@ -15,6 +15,13 @@ type GetValueResult struct {
 
 var _ parcel.Parcelable = (*GetValueResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.GetValueResult decode into GetValueResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetValueResult]("android.hardware.automotive.vehicle.GetValueResult")
+}
+
 func (s *GetValueResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

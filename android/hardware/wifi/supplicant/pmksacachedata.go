@@ -15,6 +15,13 @@ type PmkSaCacheData struct {
 
 var _ parcel.Parcelable = (*PmkSaCacheData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.PmkSaCacheData decode into PmkSaCacheData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PmkSaCacheData]("android.hardware.wifi.supplicant.PmkSaCacheData")
+}
+
 func (s *PmkSaCacheData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

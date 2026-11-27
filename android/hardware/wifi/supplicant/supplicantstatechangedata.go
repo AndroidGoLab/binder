@@ -19,6 +19,13 @@ type SupplicantStateChangeData struct {
 
 var _ parcel.Parcelable = (*SupplicantStateChangeData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.SupplicantStateChangeData decode into SupplicantStateChangeData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SupplicantStateChangeData]("android.hardware.wifi.supplicant.SupplicantStateChangeData")
+}
+
 func (s *SupplicantStateChangeData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

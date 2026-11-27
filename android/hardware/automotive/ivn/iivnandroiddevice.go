@@ -171,12 +171,17 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(zoneId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(zoneId)
 			}
@@ -231,12 +236,17 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(androidDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(androidDeviceId)
 			}
@@ -358,12 +368,17 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(androidDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(androidDeviceId)
 			}

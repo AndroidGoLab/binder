@@ -58,12 +58,17 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(statusCode)
 			}
@@ -108,15 +113,20 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(gatewayConnectionName)
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(exceptionClass)
 		_data.WriteString16(exceptionMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(gatewayConnectionName)
 			case 1:

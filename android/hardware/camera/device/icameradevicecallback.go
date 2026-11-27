@@ -64,6 +64,7 @@ func (p *CameraDeviceCallbackProxy) Notify(
 	_compiledDescs := []string{
 		"[Landroid/hardware/camera/device/NotifyMsg;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(msgs)))
@@ -75,9 +76,13 @@ func (p *CameraDeviceCallbackProxy) Notify(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackNotify, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(msgs)))
@@ -135,6 +140,7 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	_compiledDescs := []string{
 		"[Landroid/hardware/camera/device/CaptureResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(results)))
@@ -146,9 +152,13 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackProcessCaptureResult, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(results)))
@@ -211,7 +221,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		"[Landroid/hardware/camera/device/BufferRequest;",
 		"[Landroid/hardware/camera/device/StreamBufferRet;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(bufReqs)))
@@ -224,10 +234,13 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		}
 		_data.WriteInt32(int32(len((*buffers))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(bufReqs)))
@@ -239,7 +252,6 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 					}
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*buffers))))
 			}
 		}
@@ -275,7 +287,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		return _result, _err
 	}
 	_result = BufferRequestStatus(_raw)
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -295,6 +307,32 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 			}
 		} else {
 			(*buffers) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*buffers) = make([]StreamBufferRet, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						if _, _err = _reply.ReadInt32(); _err != nil {
+							return _result, _err
+						}
+						if _err = (*buffers)[_i].UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*buffers) = nil
+				}
+			}
 		}
 	}
 
@@ -316,6 +354,7 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 	_compiledDescs := []string{
 		"[Landroid/hardware/camera/device/StreamBuffer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(buffers)))
@@ -327,9 +366,13 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackReturnStreamBuffers, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(buffers)))

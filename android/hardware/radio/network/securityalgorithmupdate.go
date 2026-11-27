@@ -16,6 +16,13 @@ type SecurityAlgorithmUpdate struct {
 
 var _ parcel.Parcelable = (*SecurityAlgorithmUpdate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.SecurityAlgorithmUpdate decode into SecurityAlgorithmUpdate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SecurityAlgorithmUpdate]("android.hardware.radio.network.SecurityAlgorithmUpdate")
+}
+
 func (s *SecurityAlgorithmUpdate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

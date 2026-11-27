@@ -18,6 +18,11 @@ type TwtSessionStats struct {
 
 var _ parcel.Parcelable = (*TwtSessionStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.TwtSessionStats decode into TwtSessionStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TwtSessionStats]("android.hardware.wifi.TwtSessionStats") }
+
 func (s *TwtSessionStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

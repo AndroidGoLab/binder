@@ -65,6 +65,7 @@ func (p *CarrierServiceProxy) GetCarrierConfig(
 		"Landroid/service/carrier/CarrierIdentifier;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(1)
@@ -76,9 +77,13 @@ func (p *CarrierServiceProxy) GetCarrierConfig(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierService+"."+MethodICarrierServiceGetCarrierConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:

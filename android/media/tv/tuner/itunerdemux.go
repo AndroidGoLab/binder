@@ -88,14 +88,19 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 	_compiledDescs := []string{
 		"Landroid/media/tv/tuner/ITunerFrontend;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(frontend), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSource, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(frontend), p.Remote.Transport()); _err != nil {
 					return _err
@@ -155,12 +160,17 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSourceById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendId)
 			}
@@ -219,6 +229,7 @@ func (p *TunerDemuxProxy) OpenFilter(
 		"I",
 		"Landroid/media/tv/tuner/ITunerFilterCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
@@ -229,9 +240,13 @@ func (p *TunerDemuxProxy) OpenFilter(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := type_.MarshalParcel(ctx, _data); _err != nil {
@@ -371,14 +386,19 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 	_compiledDescs := []string{
 		"Landroid/media/tv/tuner/ITunerFilter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerFilter), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncHwId, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerFilter), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -443,12 +463,17 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(avSyncHwId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(avSyncHwId)
 			}
@@ -512,6 +537,7 @@ func (p *TunerDemuxProxy) OpenDvr(
 		"I",
 		"Landroid/media/tv/tuner/ITunerDvrCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(dvbType))
 		_data.WriteInt32(bufferSize)
@@ -519,9 +545,13 @@ func (p *TunerDemuxProxy) OpenDvr(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenDvr, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(dvbType))
 			case 1:
@@ -593,12 +623,17 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ciCamId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxConnectCiCam, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(ciCamId)
 			}

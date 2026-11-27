@@ -14,6 +14,11 @@ type CallAudioState struct {
 
 var _ parcel.Parcelable = (*CallAudioState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.CallAudioState decode into CallAudioState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CallAudioState]("android.telecom.CallAudioState") }
+
 func (s *CallAudioState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

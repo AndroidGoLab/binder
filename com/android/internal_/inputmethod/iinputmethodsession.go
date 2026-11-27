@@ -95,6 +95,7 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 		"I",
 		"Landroid/view/inputmethod/ExtractedText;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
 		_data.WriteInt32(1)
@@ -102,9 +103,13 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateExtractedText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(token)
 			case 1:
@@ -158,6 +163,7 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(oldSelStart)
 		_data.WriteInt32(oldSelEnd)
@@ -166,9 +172,13 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 		_data.WriteInt32(candidatesStart)
 		_data.WriteInt32(candidatesEnd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(oldSelStart)
 			case 1:
@@ -217,12 +227,17 @@ func (p *InputMethodSessionProxy) ViewClicked(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(focusChanged)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionViewClicked, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(focusChanged)
 			}
@@ -261,15 +276,20 @@ func (p *InputMethodSessionProxy) UpdateCursor(
 	_compiledDescs := []string{
 		"Landroid/graphics/Rect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := newCursor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := newCursor.MarshalParcel(ctx, _data); _err != nil {
@@ -316,6 +336,7 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 	_compiledDescs := []string{
 		"[Landroid/view/inputmethod/CompletionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if completions == nil {
 			_data.WriteInt32(-1)
@@ -329,9 +350,13 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionDisplayCompletions, _di, _err)
+				}
 			case 0:
 				if completions == nil {
 					_data.WriteInt32(-1)
@@ -387,6 +412,7 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(action)
 		_data.WriteInt32(1)
@@ -394,9 +420,13 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionAppPrivateCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(action)
 			case 1:
@@ -473,15 +503,20 @@ func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 	_compiledDescs := []string{
 		"Landroid/view/inputmethod/CursorAnchorInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionUpdateCursorAnchorInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -588,6 +623,7 @@ func (p *InputMethodSessionProxy) InvalidateInput(
 		"Lcom/android/internal/inputmethod/IRemoteInputConnection;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -598,9 +634,13 @@ func (p *InputMethodSessionProxy) InvalidateInput(
 		}
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMethodSession+"."+MethodIInputMethodSessionInvalidateInput, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {

@@ -15,6 +15,13 @@ type BarringTypeSpecificInfo struct {
 
 var _ parcel.Parcelable = (*BarringTypeSpecificInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.BarringTypeSpecificInfo decode into BarringTypeSpecificInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BarringTypeSpecificInfo]("android.hardware.radio.network.BarringTypeSpecificInfo")
+}
+
 func (s *BarringTypeSpecificInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type AppUriAuthenticationPolicy struct {
 
 var _ parcel.Parcelable = (*AppUriAuthenticationPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.AppUriAuthenticationPolicy decode into AppUriAuthenticationPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppUriAuthenticationPolicy]("android.security.AppUriAuthenticationPolicy")
+}
+
 func (s *AppUriAuthenticationPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

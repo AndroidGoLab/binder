@@ -15,6 +15,13 @@ type HardwareBuffer struct {
 
 var _ parcel.Parcelable = (*HardwareBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.HardwareBuffer decode into HardwareBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HardwareBuffer]("android.hardware.graphics.common.HardwareBuffer")
+}
+
 func (s *HardwareBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

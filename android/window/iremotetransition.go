@@ -73,6 +73,7 @@ func (p *RemoteTransitionProxy) StartAnimation(
 		"Landroid/view/SurfaceControl$Transaction;",
 		"Landroid/window/IRemoteTransitionFinishedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -89,9 +90,13 @@ func (p *RemoteTransitionProxy) StartAnimation(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionStartAnimation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -159,6 +164,7 @@ func (p *RemoteTransitionProxy) MergeAnimation(
 		"Landroid/os/IBinder;",
 		"Landroid/window/IRemoteTransitionFinishedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, transition, p.Remote.Transport()); _err != nil {
 			return _err
@@ -178,9 +184,13 @@ func (p *RemoteTransitionProxy) MergeAnimation(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionMergeAnimation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, transition, p.Remote.Transport()); _err != nil {
 					return _err
@@ -246,15 +256,20 @@ func (p *RemoteTransitionProxy) OnTransitionConsumed(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, transition, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(aborted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionOnTransitionConsumed, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, transition, p.Remote.Transport()); _err != nil {
 					return _err

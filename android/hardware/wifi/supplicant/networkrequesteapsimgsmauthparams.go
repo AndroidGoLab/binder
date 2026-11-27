@@ -13,6 +13,13 @@ type NetworkRequestEapSimGsmAuthParams struct {
 
 var _ parcel.Parcelable = (*NetworkRequestEapSimGsmAuthParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.NetworkRequestEapSimGsmAuthParams decode into NetworkRequestEapSimGsmAuthParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkRequestEapSimGsmAuthParams]("android.hardware.wifi.supplicant.NetworkRequestEapSimGsmAuthParams")
+}
+
 func (s *NetworkRequestEapSimGsmAuthParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

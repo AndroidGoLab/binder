@@ -15,6 +15,13 @@ type VsyncPeriodChangeTimeline struct {
 
 var _ parcel.Parcelable = (*VsyncPeriodChangeTimeline)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.VsyncPeriodChangeTimeline decode into VsyncPeriodChangeTimeline.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VsyncPeriodChangeTimeline]("android.hardware.graphics.composer3.VsyncPeriodChangeTimeline")
+}
+
 func (s *VsyncPeriodChangeTimeline) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

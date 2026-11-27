@@ -86,14 +86,19 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	_compiledDescs := []string{
 		"Lcom/android/internal/telecom/ICallDiagnosticServiceAdapter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceSetAdapter, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 					return _err
@@ -139,15 +144,20 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	_compiledDescs := []string{
 		"Landroid/telecom/ParcelableCall;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceInitializeDiagnosticCall, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := call.MarshalParcel(ctx, _data); _err != nil {
@@ -194,15 +204,20 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	_compiledDescs := []string{
 		"Landroid/telecom/ParcelableCall;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCall, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := call.MarshalParcel(ctx, _data); _err != nil {
@@ -244,15 +259,20 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	_compiledDescs := []string{
 		"Landroid/telecom/CallAudioState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
@@ -294,12 +314,17 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			}
@@ -342,14 +367,19 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(message)
 		_data.WriteInt32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -394,6 +424,7 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 		"Ljava/lang/String;",
 		"Landroid/telephony/CallQuality;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -401,9 +432,13 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -447,15 +482,20 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	_compiledDescs := []string{
 		"Landroid/telecom/BluetoothCallQualityReport;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := qualityReport.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := qualityReport.MarshalParcel(ctx, _data); _err != nil {
@@ -504,6 +544,7 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 		"Ljava/lang/String;",
 		"Landroid/telecom/DisconnectCause;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -511,9 +552,13 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceNotifyCallDisconnected, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:

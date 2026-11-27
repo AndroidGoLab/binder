@@ -21,6 +21,13 @@ type PointerContext struct {
 
 var _ parcel.Parcelable = (*PointerContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.fingerprint.PointerContext decode into PointerContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PointerContext]("android.hardware.biometrics.fingerprint.PointerContext")
+}
+
 func (s *PointerContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

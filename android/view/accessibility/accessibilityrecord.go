@@ -12,6 +12,13 @@ type AccessibilityRecord struct {
 
 var _ parcel.Parcelable = (*AccessibilityRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.AccessibilityRecord decode into AccessibilityRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityRecord]("android.view.accessibility.AccessibilityRecord")
+}
+
 func (s *AccessibilityRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type ProviderIdAndVendorTagSections struct {
 
 var _ parcel.Parcelable = (*ProviderIdAndVendorTagSections)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.cameraservice.common.ProviderIdAndVendorTagSections decode into ProviderIdAndVendorTagSections.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProviderIdAndVendorTagSections]("android.frameworks.cameraservice.common.ProviderIdAndVendorTagSections")
+}
+
 func (s *ProviderIdAndVendorTagSections) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

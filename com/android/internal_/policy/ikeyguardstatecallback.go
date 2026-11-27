@@ -66,13 +66,18 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(showing)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(showing)
 			case 1:
@@ -124,12 +129,17 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(simSecure)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(simSecure)
 			}
@@ -179,12 +189,17 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(inputRestricted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(inputRestricted)
 			}
@@ -234,12 +249,17 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(trusted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(trusted)
 			}

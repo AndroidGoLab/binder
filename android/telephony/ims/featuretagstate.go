@@ -14,6 +14,11 @@ type FeatureTagState struct {
 
 var _ parcel.Parcelable = (*FeatureTagState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.FeatureTagState decode into FeatureTagState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FeatureTagState]("android.telephony.ims.FeatureTagState") }
+
 func (s *FeatureTagState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -68,14 +68,19 @@ func (p *InterceptorProxy) CreateSocket(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nlFamily)
 		_data.WriteInt32(clientNlPid)
 		_data.WriteString16(clientName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(nlFamily)
 			case 1:
@@ -139,15 +144,20 @@ func (p *InterceptorProxy) CloseSocket(
 	_compiledDescs := []string{
 		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -202,6 +212,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -209,9 +220,13 @@ func (p *InterceptorProxy) SubscribeGroup(
 		}
 		_data.WriteInt32(nlGroup)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -268,6 +283,7 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
@@ -275,9 +291,13 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		}
 		_data.WriteInt32(nlGroup)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := handle.MarshalParcel(ctx, _data); _err != nil {

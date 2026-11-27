@@ -12,6 +12,13 @@ type PackageManagerComponentEnabledSetting struct {
 
 var _ parcel.Parcelable = (*PackageManagerComponentEnabledSetting)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageManager$ComponentEnabledSetting decode into PackageManagerComponentEnabledSetting.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageManagerComponentEnabledSetting]("android.content.pm.PackageManager$ComponentEnabledSetting")
+}
+
 func (s *PackageManagerComponentEnabledSetting) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,11 @@ type WallpaperColors struct {
 
 var _ parcel.Parcelable = (*WallpaperColors)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.WallpaperColors decode into WallpaperColors.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WallpaperColors]("android.app.WallpaperColors") }
+
 func (s *WallpaperColors) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

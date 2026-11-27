@@ -12,6 +12,13 @@ type PermissionSyncRequest struct {
 
 var _ parcel.Parcelable = (*PermissionSyncRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.datatransfer.PermissionSyncRequest decode into PermissionSyncRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PermissionSyncRequest]("android.companion.datatransfer.PermissionSyncRequest")
+}
+
 func (s *PermissionSyncRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

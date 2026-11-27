@@ -14,6 +14,11 @@ type TransitionFilter struct {
 
 var _ parcel.Parcelable = (*TransitionFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TransitionFilter decode into TransitionFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TransitionFilter]("android.window.TransitionFilter") }
+
 func (s *TransitionFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

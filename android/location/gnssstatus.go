@@ -13,6 +13,11 @@ type GnssStatus struct {
 
 var _ parcel.Parcelable = (*GnssStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.GnssStatus decode into GnssStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GnssStatus]("android.location.GnssStatus") }
+
 func (s *GnssStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

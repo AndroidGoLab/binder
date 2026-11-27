@@ -12,6 +12,11 @@ type FontVariationAxis struct {
 
 var _ parcel.Parcelable = (*FontVariationAxis)(nil)
 
+// init makes Parcel.writeValue values of Java class android.text.FontVariationAxis decode into FontVariationAxis.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FontVariationAxis]("android.text.FontVariationAxis") }
+
 func (s *FontVariationAxis) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

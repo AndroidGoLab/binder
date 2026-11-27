@@ -17,6 +17,13 @@ type RecognitionRequest struct {
 
 var _ parcel.Parcelable = (*RecognitionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.musicrecognition.RecognitionRequest decode into RecognitionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecognitionRequest]("android.media.musicrecognition.RecognitionRequest")
+}
+
 func (s *RecognitionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

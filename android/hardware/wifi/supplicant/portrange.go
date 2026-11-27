@@ -14,6 +14,11 @@ type PortRange struct {
 
 var _ parcel.Parcelable = (*PortRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.PortRange decode into PortRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PortRange]("android.hardware.wifi.supplicant.PortRange") }
+
 func (s *PortRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

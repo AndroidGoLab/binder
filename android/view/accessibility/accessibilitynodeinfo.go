@@ -12,6 +12,13 @@ type AccessibilityNodeInfo struct {
 
 var _ parcel.Parcelable = (*AccessibilityNodeInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.AccessibilityNodeInfo decode into AccessibilityNodeInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityNodeInfo]("android.view.accessibility.AccessibilityNodeInfo")
+}
+
 func (s *AccessibilityNodeInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

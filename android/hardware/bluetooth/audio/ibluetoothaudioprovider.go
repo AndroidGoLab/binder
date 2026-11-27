@@ -154,6 +154,7 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 		"Landroid/hardware/bluetooth/audio/AudioConfiguration;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hostIf), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -169,9 +170,13 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStartSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hostIf), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -253,12 +258,17 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(status))
 			}
@@ -308,12 +318,17 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderStreamSuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(status))
 			}
@@ -363,15 +378,20 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 	_compiledDescs := []string{
 		"Landroid/hardware/bluetooth/audio/AudioConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := audioConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderUpdateAudioConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := audioConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -424,12 +444,17 @@ func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(allowed)
 			}
@@ -486,7 +511,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		"[B",
 		"Landroid/hardware/bluetooth/audio/CodecParameters;",
 	}
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
@@ -498,10 +523,13 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 			_data.WriteByteArray(configuration)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderParseA2dpConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
@@ -514,7 +542,6 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 					_data.WriteByteArray(configuration)
 				}
 			case 2:
-				_sent2 = true
 			}
 		}
 	}
@@ -549,7 +576,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		return _result, _err
 	}
 	_result = A2dpStatus(_raw)
-	if _sent2 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -558,6 +585,23 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 			if _nullInd != 0 {
 				if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 2:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -583,6 +627,7 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		"[Landroid/hardware/bluetooth/audio/A2dpRemoteCapabilities;",
 		"Landroid/hardware/bluetooth/audio/A2dpConfigurationHint;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(remoteA2dpCapabilities)))
@@ -598,9 +643,13 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetA2dpConfiguration, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(remoteA2dpCapabilities)))
@@ -675,6 +724,7 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 		"Landroid/hardware/bluetooth/audio/CodecId;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
@@ -682,9 +732,13 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 		}
 		_data.WriteInt32(priority)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderSetCodecPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
@@ -743,6 +797,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 		"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;",
 		"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioConfigurationRequirement;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if remoteSinkAudioCapabilities == nil {
 			_data.WriteInt32(-1)
@@ -776,9 +831,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _di, _err)
+				}
 			case 0:
 				if remoteSinkAudioCapabilities == nil {
 					_data.WriteInt32(-1)
@@ -883,15 +942,20 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 	_compiledDescs := []string{
 		"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioAseQosConfigurationRequirement;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := qosRequirement.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := qosRequirement.MarshalParcel(ctx, _data); _err != nil {
@@ -956,6 +1020,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;",
 		"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$StreamConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sinkConfig != nil {
 			_data.WriteInt32(1)
@@ -974,9 +1039,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _di, _err)
+				}
 			case 0:
 				if sinkConfig != nil {
 					_data.WriteInt32(1)
@@ -1058,6 +1127,7 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 		"I",
 		"[Landroid/hardware/bluetooth/audio/MetadataLtv;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(state))
 		_data.WriteInt32(cigId)
@@ -1074,9 +1144,13 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(state))
 			case 1:
@@ -1148,6 +1222,7 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 		"I",
 		"[Landroid/hardware/bluetooth/audio/MetadataLtv;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(state))
 		_data.WriteInt32(cigId)
@@ -1164,9 +1239,13 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(state))
 			case 1:
@@ -1234,6 +1313,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 		"[Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioDeviceCapabilities;",
 		"Landroid/hardware/bluetooth/audio/IBluetoothAudioProvider$LeAudioBroadcastConfigurationRequirement;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if remoteSinkAudioCapabilities == nil {
 			_data.WriteInt32(-1)
@@ -1251,9 +1331,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _di, _err)
+				}
 			case 0:
 				if remoteSinkAudioCapabilities == nil {
 					_data.WriteInt32(-1)
@@ -1330,6 +1414,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 		"Landroid/hardware/bluetooth/audio/AudioContext;",
 		"[Landroid/hardware/bluetooth/audio/LeAudioBroadcastConfiguration$BroadcastStreamMap;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := audioContext.MarshalParcel(ctx, _data); _err != nil {
@@ -1345,9 +1430,13 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProvider+"."+MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := audioContext.MarshalParcel(ctx, _data); _err != nil {

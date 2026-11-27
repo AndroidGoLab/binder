@@ -18,6 +18,11 @@ type UsbInterface struct {
 
 var _ parcel.Parcelable = (*UsbInterface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.usb.UsbInterface decode into UsbInterface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UsbInterface]("android.hardware.usb.UsbInterface") }
+
 func (s *UsbInterface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

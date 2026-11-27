@@ -21,6 +21,11 @@ type DisconnectCause struct {
 
 var _ parcel.Parcelable = (*DisconnectCause)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.DisconnectCause decode into DisconnectCause.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisconnectCause]("android.telecom.DisconnectCause") }
+
 func (s *DisconnectCause) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

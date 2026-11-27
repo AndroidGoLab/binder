@@ -15,6 +15,13 @@ type TelephonyTimeSuggestion struct {
 
 var _ parcel.Parcelable = (*TelephonyTimeSuggestion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.timedetector.TelephonyTimeSuggestion decode into TelephonyTimeSuggestion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TelephonyTimeSuggestion]("android.app.timedetector.TelephonyTimeSuggestion")
+}
+
 func (s *TelephonyTimeSuggestion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

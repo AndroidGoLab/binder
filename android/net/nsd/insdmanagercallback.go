@@ -111,13 +111,18 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 		"I",
 		"Landroid/net/nsd/DiscoveryRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -160,13 +165,18 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -212,13 +222,18 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 		"I",
 		"Landroid/net/nsd/NsdServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -264,13 +279,18 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 		"I",
 		"Landroid/net/nsd/NsdServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -313,13 +333,18 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -360,12 +385,17 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			}
@@ -406,13 +436,18 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -458,13 +493,18 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 		"I",
 		"Landroid/net/nsd/NsdServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -507,13 +547,18 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -554,12 +599,17 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			}
@@ -600,13 +650,18 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -652,13 +707,18 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 		"I",
 		"Landroid/net/nsd/NsdServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -701,13 +761,18 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -748,12 +813,17 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			}
@@ -794,13 +864,18 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -846,13 +921,18 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 		"I",
 		"Landroid/net/nsd/NsdServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			case 1:
@@ -893,12 +973,17 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			}
@@ -937,12 +1022,17 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(listenerKey)
 			}

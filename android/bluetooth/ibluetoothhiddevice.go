@@ -105,6 +105,7 @@ func (p *BluetoothHidDeviceProxy) RegisterApp(
 		"Landroid/bluetooth/IBluetoothHidDeviceCallback;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sdp.MarshalParcel(ctx, _data); _err != nil {
@@ -126,9 +127,13 @@ func (p *BluetoothHidDeviceProxy) RegisterApp(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceRegisterApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sdp.MarshalParcel(ctx, _data); _err != nil {
@@ -218,15 +223,20 @@ func (p *BluetoothHidDeviceProxy) UnregisterApp(
 	_compiledDescs := []string{
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnregisterApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -303,6 +313,7 @@ func (p *BluetoothHidDeviceProxy) SendReport(
 		"[B",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -315,9 +326,13 @@ func (p *BluetoothHidDeviceProxy) SendReport(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSendReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -405,6 +420,7 @@ func (p *BluetoothHidDeviceProxy) ReplyReport(
 		"[B",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -418,9 +434,13 @@ func (p *BluetoothHidDeviceProxy) ReplyReport(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReplyReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -506,6 +526,7 @@ func (p *BluetoothHidDeviceProxy) ReportError(
 		"B",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -517,9 +538,13 @@ func (p *BluetoothHidDeviceProxy) ReportError(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReportError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -599,6 +624,7 @@ func (p *BluetoothHidDeviceProxy) Unplug(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -609,9 +635,13 @@ func (p *BluetoothHidDeviceProxy) Unplug(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnplug, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -689,6 +719,7 @@ func (p *BluetoothHidDeviceProxy) Connect(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -699,9 +730,13 @@ func (p *BluetoothHidDeviceProxy) Connect(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceConnect, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -779,6 +814,7 @@ func (p *BluetoothHidDeviceProxy) Disconnect(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -789,9 +825,13 @@ func (p *BluetoothHidDeviceProxy) Disconnect(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceDisconnect, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -867,15 +907,20 @@ func (p *BluetoothHidDeviceProxy) GetConnectedDevices(
 	_compiledDescs := []string{
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectedDevices, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -966,6 +1011,7 @@ func (p *BluetoothHidDeviceProxy) GetDevicesMatchingConnectionStates(
 		"[I",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if states == nil {
 			_data.WriteInt32(-1)
@@ -980,9 +1026,13 @@ func (p *BluetoothHidDeviceProxy) GetDevicesMatchingConnectionStates(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetDevicesMatchingConnectionStates, _di, _err)
+				}
 			case 0:
 				if states == nil {
 					_data.WriteInt32(-1)
@@ -1082,6 +1132,7 @@ func (p *BluetoothHidDeviceProxy) GetConnectionState(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -1092,9 +1143,13 @@ func (p *BluetoothHidDeviceProxy) GetConnectionState(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectionState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -1170,15 +1225,20 @@ func (p *BluetoothHidDeviceProxy) GetUserAppName(
 	_compiledDescs := []string{
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetUserAppName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -1253,6 +1313,7 @@ func (p *BluetoothHidDeviceProxy) SetConnectionPolicy(
 		"I",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -1264,9 +1325,13 @@ func (p *BluetoothHidDeviceProxy) SetConnectionPolicy(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSetConnectionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {

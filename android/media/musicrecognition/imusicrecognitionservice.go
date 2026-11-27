@@ -68,6 +68,7 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 		"Landroid/media/AudioFormat;",
 		"Landroid/media/musicrecognition/IMusicRecognitionServiceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
@@ -78,9 +79,13 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -133,14 +138,19 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	_compiledDescs := []string{
 		"Landroid/media/musicrecognition/IMusicRecognitionAttributionTagCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err

@@ -14,6 +14,13 @@ type ParcelableDataspace struct {
 
 var _ parcel.Parcelable = (*ParcelableDataspace)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ParcelableDataspace decode into ParcelableDataspace.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableDataspace]("android.hardware.graphics.composer3.ParcelableDataspace")
+}
+
 func (s *ParcelableDataspace) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

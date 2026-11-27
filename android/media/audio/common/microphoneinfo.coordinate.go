@@ -15,6 +15,13 @@ type MicrophoneInfoCoordinate struct {
 
 var _ parcel.Parcelable = (*MicrophoneInfoCoordinate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.MicrophoneInfo$Coordinate decode into MicrophoneInfoCoordinate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MicrophoneInfoCoordinate]("android.media.audio.common.MicrophoneInfo$Coordinate")
+}
+
 func (s *MicrophoneInfoCoordinate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

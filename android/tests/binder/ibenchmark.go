@@ -55,6 +55,7 @@ func (p *BenchmarkProxy) SendVec(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if data == nil {
 			_data.WriteInt32(0)
@@ -62,9 +63,13 @@ func (p *BenchmarkProxy) SendVec(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBenchmark+"."+MethodIBenchmarkSendVec, _di, _err)
+				}
 			case 0:
 				if data == nil {
 					_data.WriteInt32(0)

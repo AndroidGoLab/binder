@@ -14,6 +14,13 @@ type SubmitInfo struct {
 
 var _ parcel.Parcelable = (*SubmitInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.cameraservice.device.SubmitInfo decode into SubmitInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SubmitInfo]("android.frameworks.cameraservice.device.SubmitInfo")
+}
+
 func (s *SubmitInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

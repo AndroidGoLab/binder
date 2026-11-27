@@ -14,6 +14,13 @@ type EventEventPayloadHeading struct {
 
 var _ parcel.Parcelable = (*EventEventPayloadHeading)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.Event$EventPayload$Heading decode into EventEventPayloadHeading.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EventEventPayloadHeading]("android.hardware.sensors.Event$EventPayload$Heading")
+}
+
 func (s *EventEventPayloadHeading) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type DynamicsProcessingChannelConfig struct {
 
 var _ parcel.Parcelable = (*DynamicsProcessingChannelConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.DynamicsProcessing$ChannelConfig decode into DynamicsProcessingChannelConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DynamicsProcessingChannelConfig]("android.hardware.audio.effect.DynamicsProcessing$ChannelConfig")
+}
+
 func (s *DynamicsProcessingChannelConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

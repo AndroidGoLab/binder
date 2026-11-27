@@ -14,6 +14,11 @@ type PullAtomData struct {
 
 var _ parcel.Parcelable = (*PullAtomData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.PullAtomData decode into PullAtomData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PullAtomData]("android.gui.PullAtomData") }
+
 func (s *PullAtomData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

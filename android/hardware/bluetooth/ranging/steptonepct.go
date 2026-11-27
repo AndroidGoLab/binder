@@ -31,6 +31,13 @@ const (
 
 var _ parcel.Parcelable = (*StepTonePct)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.StepTonePct decode into StepTonePct.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StepTonePct]("android.hardware.bluetooth.ranging.StepTonePct")
+}
+
 func (s *StepTonePct) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

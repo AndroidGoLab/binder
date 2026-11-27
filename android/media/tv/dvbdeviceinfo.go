@@ -14,6 +14,11 @@ type DvbDeviceInfo struct {
 
 var _ parcel.Parcelable = (*DvbDeviceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.DvbDeviceInfo decode into DvbDeviceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DvbDeviceInfo]("android.media.tv.DvbDeviceInfo") }
+
 func (s *DvbDeviceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

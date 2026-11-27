@@ -13,6 +13,11 @@ type Certificate struct {
 
 var _ parcel.Parcelable = (*Certificate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.identity.Certificate decode into Certificate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Certificate]("android.hardware.identity.Certificate") }
+
 func (s *Certificate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

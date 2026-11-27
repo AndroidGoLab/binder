@@ -16,6 +16,13 @@ type FadeManagerConfiguration struct {
 
 var _ parcel.Parcelable = (*FadeManagerConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.FadeManagerConfiguration decode into FadeManagerConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FadeManagerConfiguration]("android.media.FadeManagerConfiguration")
+}
+
 func (s *FadeManagerConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type ResolverTarget struct {
 
 var _ parcel.Parcelable = (*ResolverTarget)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.resolver.ResolverTarget decode into ResolverTarget.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ResolverTarget]("android.service.resolver.ResolverTarget")
+}
+
 func (s *ResolverTarget) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

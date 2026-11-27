@@ -12,6 +12,11 @@ type Face struct {
 
 var _ parcel.Parcelable = (*Face)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.face.Face decode into Face.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Face]("android.hardware.face.Face") }
+
 func (s *Face) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

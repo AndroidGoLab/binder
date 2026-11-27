@@ -23,6 +23,11 @@ type WindowInfo struct {
 
 var _ parcel.Parcelable = (*WindowInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.WindowInfo decode into WindowInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WindowInfo]("android.view.WindowInfo") }
+
 func (s *WindowInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

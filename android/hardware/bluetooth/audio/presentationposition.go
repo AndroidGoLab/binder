@@ -15,6 +15,13 @@ type PresentationPosition struct {
 
 var _ parcel.Parcelable = (*PresentationPosition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.PresentationPosition decode into PresentationPosition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresentationPosition]("android.hardware.bluetooth.audio.PresentationPosition")
+}
+
 func (s *PresentationPosition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -18,6 +18,13 @@ type ScreenshotRequest struct {
 
 var _ parcel.Parcelable = (*ScreenshotRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.util.ScreenshotRequest decode into ScreenshotRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ScreenshotRequest]("com.android.internal.util.ScreenshotRequest")
+}
+
 func (s *ScreenshotRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

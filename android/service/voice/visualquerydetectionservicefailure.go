@@ -14,6 +14,13 @@ type VisualQueryDetectionServiceFailure struct {
 
 var _ parcel.Parcelable = (*VisualQueryDetectionServiceFailure)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.VisualQueryDetectionServiceFailure decode into VisualQueryDetectionServiceFailure.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisualQueryDetectionServiceFailure]("android.service.voice.VisualQueryDetectionServiceFailure")
+}
+
 func (s *VisualQueryDetectionServiceFailure) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

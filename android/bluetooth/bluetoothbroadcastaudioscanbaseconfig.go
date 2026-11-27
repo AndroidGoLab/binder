@@ -12,6 +12,13 @@ type BluetoothBroadcastAudioScanBaseConfig struct {
 
 var _ parcel.Parcelable = (*BluetoothBroadcastAudioScanBaseConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothBroadcastAudioScanBaseConfig decode into BluetoothBroadcastAudioScanBaseConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothBroadcastAudioScanBaseConfig]("android.bluetooth.BluetoothBroadcastAudioScanBaseConfig")
+}
+
 func (s *BluetoothBroadcastAudioScanBaseConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

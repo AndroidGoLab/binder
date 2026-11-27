@@ -33,6 +33,11 @@ type ReceiverInfo struct {
 
 var _ parcel.Parcelable = (*ReceiverInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ReceiverInfo decode into ReceiverInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ReceiverInfo]("android.app.ReceiverInfo") }
+
 func (s *ReceiverInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

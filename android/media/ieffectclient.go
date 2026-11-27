@@ -64,12 +64,17 @@ func (p *EffectClientProxy) ControlStatusChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(controlGranted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(controlGranted)
 			}
@@ -108,12 +113,17 @@ func (p *EffectClientProxy) EnableStatusChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -156,6 +166,7 @@ func (p *EffectClientProxy) CommandExecuted(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
 		if cmdData == nil {
@@ -169,9 +180,13 @@ func (p *EffectClientProxy) CommandExecuted(
 			_data.WriteByteArray(replyData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
@@ -222,12 +237,17 @@ func (p *EffectClientProxy) FramesProcessed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frames)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frames)
 			}

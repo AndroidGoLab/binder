@@ -15,6 +15,13 @@ type VerifyCredentialResponse struct {
 
 var _ parcel.Parcelable = (*VerifyCredentialResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.widget.VerifyCredentialResponse decode into VerifyCredentialResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VerifyCredentialResponse]("com.android.internal.widget.VerifyCredentialResponse")
+}
+
 func (s *VerifyCredentialResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

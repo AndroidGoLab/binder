@@ -119,6 +119,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
@@ -135,9 +136,13 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		}
 		_data.WriteInt32(peerVersion)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
@@ -223,6 +228,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		"I",
 		"Landroid/hardware/security/authgraph/Key;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
@@ -247,9 +253,13 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
@@ -337,6 +347,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		"Landroid/hardware/security/authgraph/SessionIdSignature;",
 		"[Landroid/hardware/security/authgraph/Arc;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
@@ -352,9 +363,13 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {

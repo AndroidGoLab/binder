@@ -17,6 +17,11 @@ type AsyncNotedAppOp struct {
 
 var _ parcel.Parcelable = (*AsyncNotedAppOp)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AsyncNotedAppOp decode into AsyncNotedAppOp.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AsyncNotedAppOp]("android.app.AsyncNotedAppOp") }
+
 func (s *AsyncNotedAppOp) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

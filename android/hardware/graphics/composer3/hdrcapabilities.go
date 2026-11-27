@@ -17,6 +17,13 @@ type HdrCapabilities struct {
 
 var _ parcel.Parcelable = (*HdrCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.HdrCapabilities decode into HdrCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HdrCapabilities]("android.hardware.graphics.composer3.HdrCapabilities")
+}
+
 func (s *HdrCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

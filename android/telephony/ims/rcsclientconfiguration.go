@@ -17,6 +17,13 @@ type RcsClientConfiguration struct {
 
 var _ parcel.Parcelable = (*RcsClientConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.RcsClientConfiguration decode into RcsClientConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RcsClientConfiguration]("android.telephony.ims.RcsClientConfiguration")
+}
+
 func (s *RcsClientConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -20,6 +20,11 @@ type UiccSlotInfo struct {
 
 var _ parcel.Parcelable = (*UiccSlotInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.UiccSlotInfo decode into UiccSlotInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UiccSlotInfo]("android.telephony.UiccSlotInfo") }
+
 func (s *UiccSlotInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

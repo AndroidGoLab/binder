@@ -13,6 +13,13 @@ type ObservingDevicePresenceRequest struct {
 
 var _ parcel.Parcelable = (*ObservingDevicePresenceRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.ObservingDevicePresenceRequest decode into ObservingDevicePresenceRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ObservingDevicePresenceRequest]("android.companion.ObservingDevicePresenceRequest")
+}
+
 func (s *ObservingDevicePresenceRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

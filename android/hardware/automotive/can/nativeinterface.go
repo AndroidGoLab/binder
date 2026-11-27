@@ -13,6 +13,13 @@ type NativeInterface struct {
 
 var _ parcel.Parcelable = (*NativeInterface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.can.NativeInterface decode into NativeInterface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NativeInterface]("android.hardware.automotive.can.NativeInterface")
+}
+
 func (s *NativeInterface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

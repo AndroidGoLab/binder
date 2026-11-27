@@ -15,6 +15,13 @@ type RequestArgument struct {
 
 var _ parcel.Parcelable = (*RequestArgument)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.RequestArgument decode into RequestArgument.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RequestArgument]("android.hardware.neuralnetworks.RequestArgument")
+}
+
 func (s *RequestArgument) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

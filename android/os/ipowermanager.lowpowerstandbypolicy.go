@@ -16,6 +16,13 @@ type IPowerManagerLowPowerStandbyPolicy struct {
 
 var _ parcel.Parcelable = (*IPowerManagerLowPowerStandbyPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.IPowerManager$LowPowerStandbyPolicy decode into IPowerManagerLowPowerStandbyPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IPowerManagerLowPowerStandbyPolicy]("android.os.IPowerManager$LowPowerStandbyPolicy")
+}
+
 func (s *IPowerManagerLowPowerStandbyPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

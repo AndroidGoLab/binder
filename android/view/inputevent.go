@@ -12,6 +12,11 @@ type InputEvent struct {
 
 var _ parcel.Parcelable = (*InputEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.InputEvent decode into InputEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputEvent]("android.view.InputEvent") }
+
 func (s *InputEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

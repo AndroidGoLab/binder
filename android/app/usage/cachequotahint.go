@@ -15,6 +15,11 @@ type CacheQuotaHint struct {
 
 var _ parcel.Parcelable = (*CacheQuotaHint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.usage.CacheQuotaHint decode into CacheQuotaHint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CacheQuotaHint]("android.app.usage.CacheQuotaHint") }
+
 func (s *CacheQuotaHint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

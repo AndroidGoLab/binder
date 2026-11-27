@@ -18,6 +18,13 @@ type AudioExtraMetaData struct {
 
 var _ parcel.Parcelable = (*AudioExtraMetaData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.AudioExtraMetaData decode into AudioExtraMetaData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioExtraMetaData]("android.hardware.tv.tuner.AudioExtraMetaData")
+}
+
 func (s *AudioExtraMetaData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

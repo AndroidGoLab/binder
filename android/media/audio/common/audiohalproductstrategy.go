@@ -18,6 +18,13 @@ const (
 
 var _ parcel.Parcelable = (*AudioHalProductStrategy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioHalProductStrategy decode into AudioHalProductStrategy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioHalProductStrategy]("android.media.audio.common.AudioHalProductStrategy")
+}
+
 func (s *AudioHalProductStrategy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

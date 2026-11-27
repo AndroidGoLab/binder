@@ -16,6 +16,11 @@ type InputApplicationInfo struct {
 
 var _ parcel.Parcelable = (*InputApplicationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.InputApplicationInfo decode into InputApplicationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputApplicationInfo]("android.gui.InputApplicationInfo") }
+
 func (s *InputApplicationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

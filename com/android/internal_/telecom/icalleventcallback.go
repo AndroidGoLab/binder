@@ -104,6 +104,7 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 		"Lcom/android/internal/telecom/ICallControl;",
 		"Landroid/telecom/CallException;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(resultCode)
@@ -115,9 +116,13 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAddCallControl, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -174,6 +179,7 @@ func (p *CallEventCallbackProxy) OnSetActive(
 		"Ljava/lang/String;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -181,9 +187,13 @@ func (p *CallEventCallbackProxy) OnSetActive(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetActive, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -234,6 +244,7 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 		"Ljava/lang/String;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -241,9 +252,13 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetInactive, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -296,6 +311,7 @@ func (p *CallEventCallbackProxy) OnAnswer(
 		"I",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
@@ -304,9 +320,13 @@ func (p *CallEventCallbackProxy) OnAnswer(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAnswer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -361,6 +381,7 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 		"Landroid/telecom/DisconnectCause;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -372,9 +393,13 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnDisconnect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -430,6 +455,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 		"Ljava/lang/String;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -437,9 +463,13 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -485,13 +515,18 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -534,6 +569,7 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 		"Ljava/lang/String;",
 		"Landroid/telecom/CallEndpoint;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -541,9 +577,13 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallEndpointChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -589,6 +629,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		if endpoint == nil {
@@ -603,9 +644,13 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAvailableCallEndpointsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -658,13 +703,18 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(isMuted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnMuteStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -707,13 +757,18 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnVideoStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -763,6 +818,7 @@ func (p *CallEventCallbackProxy) OnEvent(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
@@ -771,9 +827,13 @@ func (p *CallEventCallbackProxy) OnEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -819,12 +879,17 @@ func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			}

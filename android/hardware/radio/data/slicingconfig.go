@@ -14,6 +14,13 @@ type SlicingConfig struct {
 
 var _ parcel.Parcelable = (*SlicingConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.SlicingConfig decode into SlicingConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SlicingConfig]("android.hardware.radio.data.SlicingConfig")
+}
+
 func (s *SlicingConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

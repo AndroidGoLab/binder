@@ -13,6 +13,13 @@ type SystemServiceMessageGetSnoopLogReply struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageGetSnoopLogReply)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$GetSnoopLog$Reply decode into SystemServiceMessageGetSnoopLogReply.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageGetSnoopLogReply]("com.android.server.bluetooth.SystemServiceMessage$GetSnoopLog$Reply")
+}
+
 func (s *SystemServiceMessageGetSnoopLogReply) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

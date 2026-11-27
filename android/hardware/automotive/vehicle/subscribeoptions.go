@@ -17,6 +17,13 @@ type SubscribeOptions struct {
 
 var _ parcel.Parcelable = (*SubscribeOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.SubscribeOptions decode into SubscribeOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SubscribeOptions]("android.hardware.automotive.vehicle.SubscribeOptions")
+}
+
 func (s *SubscribeOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

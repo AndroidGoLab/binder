@@ -77,12 +77,17 @@ func (p *OptionsServiceProxy) GetVersion(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			}
@@ -154,7 +159,7 @@ func (p *OptionsServiceProxy) AddListener(
 		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
@@ -165,10 +170,13 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -176,7 +184,6 @@ func (p *OptionsServiceProxy) AddListener(
 					return _result, _err
 				}
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -227,7 +234,7 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _err
 		}
 	}
-	if _sent2 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -236,6 +243,23 @@ func (p *OptionsServiceProxy) AddListener(
 			if _nullInd != 0 {
 				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 2:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -261,6 +285,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 		"I",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
@@ -268,9 +293,13 @@ func (p *OptionsServiceProxy) RemoveListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -339,6 +368,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		"Lcom/android/ims/internal/uce/common/CapInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
@@ -347,9 +377,13 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -418,13 +452,18 @@ func (p *OptionsServiceProxy) GetMyInfo(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(reqUserdata)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -490,14 +529,19 @@ func (p *OptionsServiceProxy) GetContactCap(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteString16(remoteURI)
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -565,6 +609,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		"[Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		if remoteURIList == nil {
@@ -577,9 +622,13 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
@@ -660,6 +709,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		"Lcom/android/ims/internal/uce/options/OptionsCapInfo;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(tId)
@@ -671,9 +721,13 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}
 		_data.WriteBool(bContactInBL)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:

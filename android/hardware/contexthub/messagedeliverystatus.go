@@ -14,6 +14,13 @@ type MessageDeliveryStatus struct {
 
 var _ parcel.Parcelable = (*MessageDeliveryStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.contexthub.MessageDeliveryStatus decode into MessageDeliveryStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MessageDeliveryStatus]("android.hardware.contexthub.MessageDeliveryStatus")
+}
+
 func (s *MessageDeliveryStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

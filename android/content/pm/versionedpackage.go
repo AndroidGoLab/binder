@@ -14,6 +14,11 @@ type VersionedPackage struct {
 
 var _ parcel.Parcelable = (*VersionedPackage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.VersionedPackage decode into VersionedPackage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VersionedPackage]("android.content.pm.VersionedPackage") }
+
 func (s *VersionedPackage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

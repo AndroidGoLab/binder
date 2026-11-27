@@ -14,6 +14,13 @@ type ParcelableBlendMode struct {
 
 var _ parcel.Parcelable = (*ParcelableBlendMode)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ParcelableBlendMode decode into ParcelableBlendMode.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableBlendMode]("android.hardware.graphics.composer3.ParcelableBlendMode")
+}
+
 func (s *ParcelableBlendMode) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

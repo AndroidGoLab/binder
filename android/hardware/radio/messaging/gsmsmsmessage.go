@@ -14,6 +14,13 @@ type GsmSmsMessage struct {
 
 var _ parcel.Parcelable = (*GsmSmsMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.messaging.GsmSmsMessage decode into GsmSmsMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GsmSmsMessage]("android.hardware.radio.messaging.GsmSmsMessage")
+}
+
 func (s *GsmSmsMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

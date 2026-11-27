@@ -12,6 +12,13 @@ type ConnectivityDiagnosticsManagerDataStallReport struct {
 
 var _ parcel.Parcelable = (*ConnectivityDiagnosticsManagerDataStallReport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.ConnectivityDiagnosticsManager$DataStallReport decode into ConnectivityDiagnosticsManagerDataStallReport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConnectivityDiagnosticsManagerDataStallReport]("android.net.ConnectivityDiagnosticsManager$DataStallReport")
+}
+
 func (s *ConnectivityDiagnosticsManagerDataStallReport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

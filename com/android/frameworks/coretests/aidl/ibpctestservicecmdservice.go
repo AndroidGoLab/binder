@@ -106,12 +106,17 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -168,13 +173,18 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(high)
 		_data.WriteInt32(low)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(high)
 			case 1:
@@ -226,12 +236,17 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -286,14 +301,19 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	_compiledDescs := []string{
 		"Lcom/android/frameworks/coretests/aidl/IBpcCallbackObserver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 					return _err

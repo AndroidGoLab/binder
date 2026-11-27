@@ -12,6 +12,13 @@ type FieldClassificationResponse struct {
 
 var _ parcel.Parcelable = (*FieldClassificationResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.assist.classification.FieldClassificationResponse decode into FieldClassificationResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FieldClassificationResponse]("android.service.assist.classification.FieldClassificationResponse")
+}
+
 func (s *FieldClassificationResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

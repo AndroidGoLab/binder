@@ -15,6 +15,13 @@ type SupportedContentType struct {
 
 var _ parcel.Parcelable = (*SupportedContentType)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.SupportedContentType decode into SupportedContentType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SupportedContentType]("android.hardware.drm.SupportedContentType")
+}
+
 func (s *SupportedContentType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

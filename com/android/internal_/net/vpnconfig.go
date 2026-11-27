@@ -32,6 +32,11 @@ type VpnConfig struct {
 
 var _ parcel.Parcelable = (*VpnConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.net.VpnConfig decode into VpnConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VpnConfig]("com.android.internal.net.VpnConfig") }
+
 func (s *VpnConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

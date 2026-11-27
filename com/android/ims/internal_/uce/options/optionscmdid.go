@@ -13,6 +13,13 @@ type OptionsCmdId struct {
 
 var _ parcel.Parcelable = (*OptionsCmdId)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.options.OptionsCmdId decode into OptionsCmdId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OptionsCmdId]("com.android.ims.internal.uce.options.OptionsCmdId")
+}
+
 func (s *OptionsCmdId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

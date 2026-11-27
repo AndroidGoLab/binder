@@ -65,15 +65,20 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 	_compiledDescs := []string{
 		"Landroid/service/quickaccesswallet/GetWalletCardsResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := response.MarshalParcel(ctx, _data); _err != nil {
@@ -120,15 +125,20 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 	_compiledDescs := []string{
 		"Landroid/service/quickaccesswallet/GetWalletCardsError;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := error_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := error_.MarshalParcel(ctx, _data); _err != nil {
@@ -170,15 +180,20 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 	_compiledDescs := []string{
 		"Landroid/service/quickaccesswallet/WalletServiceEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -225,15 +240,20 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnTargetActivityPendingIntentRe
 	_compiledDescs := []string{
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {

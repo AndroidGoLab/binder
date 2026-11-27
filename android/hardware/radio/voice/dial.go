@@ -21,6 +21,11 @@ const (
 
 var _ parcel.Parcelable = (*Dial)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.Dial decode into Dial.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Dial]("android.hardware.radio.voice.Dial") }
+
 func (s *Dial) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

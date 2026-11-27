@@ -18,6 +18,13 @@ type BluetoothActivityEnergyInfo struct {
 
 var _ parcel.Parcelable = (*BluetoothActivityEnergyInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothActivityEnergyInfo decode into BluetoothActivityEnergyInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothActivityEnergyInfo]("android.bluetooth.BluetoothActivityEnergyInfo")
+}
+
 func (s *BluetoothActivityEnergyInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

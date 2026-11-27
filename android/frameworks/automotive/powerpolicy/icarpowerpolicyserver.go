@@ -119,12 +119,17 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(componentId))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerGetPowerComponentState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(componentId))
 			}
@@ -186,6 +191,7 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		"Landroid/frameworks/automotive/powerpolicy/ICarPowerPolicyChangeCallback;",
 		"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicyFilter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -195,9 +201,13 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -267,14 +277,19 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	_compiledDescs := []string{
 		"Landroid/frameworks/automotive/powerpolicy/ICarPowerPolicyChangeCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -334,12 +349,17 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(policyId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerApplyPowerPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(policyId)
 			}
@@ -389,12 +409,17 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(policyGroupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyServer+"."+MethodICarPowerPolicyServerSetPowerPolicyGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(policyGroupId)
 			}

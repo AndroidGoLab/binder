@@ -77,12 +77,17 @@ func (p *PresenceServiceProxy) GetVersion(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			}
@@ -154,7 +159,7 @@ func (p *PresenceServiceProxy) AddListener(
 		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
@@ -165,10 +170,13 @@ func (p *PresenceServiceProxy) AddListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -176,7 +184,6 @@ func (p *PresenceServiceProxy) AddListener(
 					return _result, _err
 				}
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -227,7 +234,7 @@ func (p *PresenceServiceProxy) AddListener(
 			return _result, _err
 		}
 	}
-	if _sent2 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -236,6 +243,23 @@ func (p *PresenceServiceProxy) AddListener(
 			if _nullInd != 0 {
 				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 2:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -261,6 +285,7 @@ func (p *PresenceServiceProxy) RemoveListener(
 		"I",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		_data.WriteInt32(1)
@@ -268,9 +293,13 @@ func (p *PresenceServiceProxy) RemoveListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -337,13 +366,18 @@ func (p *PresenceServiceProxy) ReenableService(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		_data.WriteInt32(userData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -409,6 +443,7 @@ func (p *PresenceServiceProxy) PublishMyCap(
 		"Lcom/android/ims/internal/uce/presence/PresCapInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		_data.WriteInt32(1)
@@ -417,9 +452,13 @@ func (p *PresenceServiceProxy) PublishMyCap(
 		}
 		_data.WriteInt32(userData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -490,14 +529,19 @@ func (p *PresenceServiceProxy) GetContactCap(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		_data.WriteString16(remoteUri)
 		_data.WriteInt32(userData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -565,6 +609,7 @@ func (p *PresenceServiceProxy) GetContactListCap(
 		"[Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		if remoteUriList == nil {
@@ -577,9 +622,13 @@ func (p *PresenceServiceProxy) GetContactListCap(
 		}
 		_data.WriteInt32(userData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
@@ -656,6 +705,7 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 		"Lcom/android/ims/internal/uce/presence/PresServiceInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		_data.WriteString16(featureTag)
@@ -665,9 +715,13 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 		}
 		_data.WriteInt32(userData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:

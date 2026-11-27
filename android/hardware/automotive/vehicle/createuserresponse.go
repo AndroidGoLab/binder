@@ -15,6 +15,13 @@ type CreateUserResponse struct {
 
 var _ parcel.Parcelable = (*CreateUserResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.CreateUserResponse decode into CreateUserResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CreateUserResponse]("android.hardware.automotive.vehicle.CreateUserResponse")
+}
+
 func (s *CreateUserResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type ClosedSubscriberGroupInfo struct {
 
 var _ parcel.Parcelable = (*ClosedSubscriberGroupInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.ClosedSubscriberGroupInfo decode into ClosedSubscriberGroupInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClosedSubscriberGroupInfo]("android.hardware.radio.network.ClosedSubscriberGroupInfo")
+}
+
 func (s *ClosedSubscriberGroupInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

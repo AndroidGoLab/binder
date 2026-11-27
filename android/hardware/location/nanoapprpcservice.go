@@ -14,6 +14,13 @@ type NanoAppRpcService struct {
 
 var _ parcel.Parcelable = (*NanoAppRpcService)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.NanoAppRpcService decode into NanoAppRpcService.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanoAppRpcService]("android.hardware.location.NanoAppRpcService")
+}
+
 func (s *NanoAppRpcService) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

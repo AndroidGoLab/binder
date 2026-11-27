@@ -14,6 +14,13 @@ type QosPolicyStatus struct {
 
 var _ parcel.Parcelable = (*QosPolicyStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.QosPolicyStatus decode into QosPolicyStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[QosPolicyStatus]("android.hardware.wifi.supplicant.QosPolicyStatus")
+}
+
 func (s *QosPolicyStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

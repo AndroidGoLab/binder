@@ -15,6 +15,13 @@ type BluetoothHapPresetInfo struct {
 
 var _ parcel.Parcelable = (*BluetoothHapPresetInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothHapPresetInfo decode into BluetoothHapPresetInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothHapPresetInfo]("android.bluetooth.BluetoothHapPresetInfo")
+}
+
 func (s *BluetoothHapPresetInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

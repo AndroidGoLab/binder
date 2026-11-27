@@ -13,6 +13,13 @@ type AdditionalInfoAdditionalInfoPayloadFloatValues struct {
 
 var _ parcel.Parcelable = (*AdditionalInfoAdditionalInfoPayloadFloatValues)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.AdditionalInfo$AdditionalInfoPayload$FloatValues decode into AdditionalInfoAdditionalInfoPayloadFloatValues.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AdditionalInfoAdditionalInfoPayloadFloatValues]("android.hardware.sensors.AdditionalInfo$AdditionalInfoPayload$FloatValues")
+}
+
 func (s *AdditionalInfoAdditionalInfoPayloadFloatValues) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

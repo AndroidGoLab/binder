@@ -16,6 +16,11 @@ type DataProfile struct {
 
 var _ parcel.Parcelable = (*DataProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.DataProfile decode into DataProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DataProfile]("android.telephony.data.DataProfile") }
+
 func (s *DataProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

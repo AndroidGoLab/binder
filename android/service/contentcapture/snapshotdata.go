@@ -17,11 +17,18 @@ type SnapshotData struct {
 
 var _ parcel.Parcelable = (*SnapshotData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.contentcapture.SnapshotData decode into SnapshotData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SnapshotData]("android.service.contentcapture.SnapshotData")
+}
+
 func (s *SnapshotData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := os.WriteBundle(ctx, p, s.AssistData); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.AssistData); _err != nil {
 		return _err
 	}
 	if s.AssistStructure != nil {
@@ -47,7 +54,7 @@ func (s *SnapshotData) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

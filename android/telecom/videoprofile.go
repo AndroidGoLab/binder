@@ -14,6 +14,11 @@ type VideoProfile struct {
 
 var _ parcel.Parcelable = (*VideoProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.VideoProfile decode into VideoProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VideoProfile]("android.telecom.VideoProfile") }
+
 func (s *VideoProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

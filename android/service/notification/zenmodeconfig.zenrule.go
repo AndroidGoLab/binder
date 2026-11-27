@@ -12,6 +12,13 @@ type ZenModeConfigZenRule struct {
 
 var _ parcel.Parcelable = (*ZenModeConfigZenRule)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.ZenModeConfig$ZenRule decode into ZenModeConfigZenRule.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ZenModeConfigZenRule]("android.service.notification.ZenModeConfig$ZenRule")
+}
+
 func (s *ZenModeConfigZenRule) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

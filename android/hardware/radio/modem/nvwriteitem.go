@@ -14,6 +14,11 @@ type NvWriteItem struct {
 
 var _ parcel.Parcelable = (*NvWriteItem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.modem.NvWriteItem decode into NvWriteItem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NvWriteItem]("android.hardware.radio.modem.NvWriteItem") }
+
 func (s *NvWriteItem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

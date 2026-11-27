@@ -27,6 +27,11 @@ type ApplicationExitInfo struct {
 
 var _ parcel.Parcelable = (*ApplicationExitInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ApplicationExitInfo decode into ApplicationExitInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApplicationExitInfo]("android.app.ApplicationExitInfo") }
+
 func (s *ApplicationExitInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

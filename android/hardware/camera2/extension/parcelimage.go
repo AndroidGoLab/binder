@@ -24,6 +24,13 @@ type ParcelImage struct {
 
 var _ parcel.Parcelable = (*ParcelImage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.ParcelImage decode into ParcelImage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelImage]("android.hardware.camera2.extension.ParcelImage")
+}
+
 func (s *ParcelImage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

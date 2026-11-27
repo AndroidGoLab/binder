@@ -61,6 +61,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 		"F",
 		"Landroid/media/audio/common/AudioDevice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentDbA)
 		_data.WriteInt32(1)
@@ -68,9 +69,13 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(currentDbA)
 			case 1:
@@ -116,6 +121,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 		"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;",
 		"Landroid/media/audio/common/AudioDevice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := melRecord.MarshalParcel(ctx, _data); _err != nil {
@@ -126,9 +132,13 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := melRecord.MarshalParcel(ctx, _data); _err != nil {

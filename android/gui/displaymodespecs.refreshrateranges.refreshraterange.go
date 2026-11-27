@@ -14,6 +14,13 @@ type DisplayModeSpecsRefreshRateRangesRefreshRateRange struct {
 
 var _ parcel.Parcelable = (*DisplayModeSpecsRefreshRateRangesRefreshRateRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayModeSpecs$RefreshRateRanges$RefreshRateRange decode into DisplayModeSpecsRefreshRateRangesRefreshRateRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayModeSpecsRefreshRateRangesRefreshRateRange]("android.gui.DisplayModeSpecs$RefreshRateRanges$RefreshRateRange")
+}
+
 func (s *DisplayModeSpecsRefreshRateRangesRefreshRateRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

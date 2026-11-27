@@ -12,6 +12,11 @@ type DisplayCaptureArgs struct {
 
 var _ parcel.Parcelable = (*DisplayCaptureArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayCaptureArgs decode into DisplayCaptureArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayCaptureArgs]("android.gui.DisplayCaptureArgs") }
+
 func (s *DisplayCaptureArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

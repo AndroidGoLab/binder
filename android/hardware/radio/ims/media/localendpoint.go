@@ -15,6 +15,13 @@ type LocalEndPoint struct {
 
 var _ parcel.Parcelable = (*LocalEndPoint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.LocalEndPoint decode into LocalEndPoint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LocalEndPoint]("android.hardware.radio.ims.media.LocalEndPoint")
+}
+
 func (s *LocalEndPoint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

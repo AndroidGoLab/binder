@@ -108,6 +108,7 @@ func (p *AlarmManagerProxy) Set(
 		"Landroid/os/WorkSource;",
 		"Landroid/app/AlarmManager$AlarmClockInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(type_)
@@ -132,9 +133,13 @@ func (p *AlarmManagerProxy) Set(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -223,12 +228,17 @@ func (p *AlarmManagerProxy) SetTime(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(millis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(millis)
 			}
@@ -283,12 +293,17 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(zone)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(zone)
 			}
@@ -345,6 +360,7 @@ func (p *AlarmManagerProxy) Remove(
 		"Landroid/app/PendingIntent;",
 		"Landroid/app/IAlarmListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
@@ -354,9 +370,13 @@ func (p *AlarmManagerProxy) Remove(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := operation.MarshalParcel(ctx, _data); _err != nil {
@@ -421,12 +441,17 @@ func (p *AlarmManagerProxy) RemoveAll(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -520,12 +545,17 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -585,12 +615,17 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -647,13 +682,18 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

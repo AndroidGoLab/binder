@@ -76,13 +76,18 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(group)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnAudioVolumeGroupChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(group)
 			case 1:
@@ -181,13 +186,18 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(regId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnDynamicPolicyMixStateUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(regId)
 			case 1:
@@ -242,6 +252,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(1)
@@ -277,9 +288,13 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 		_data.WriteInt32(patchHandle)
 		_data.WriteInt32(int32(source))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyServiceClient+"."+MethodIAudioPolicyServiceClientOnRecordingConfigurationUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(event)
 			case 1:

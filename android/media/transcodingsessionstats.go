@@ -16,6 +16,13 @@ type TranscodingSessionStats struct {
 
 var _ parcel.Parcelable = (*TranscodingSessionStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.TranscodingSessionStats decode into TranscodingSessionStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranscodingSessionStats]("android.media.TranscodingSessionStats")
+}
+
 func (s *TranscodingSessionStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

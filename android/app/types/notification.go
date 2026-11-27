@@ -2,10 +2,8 @@ package types
 
 import (
 	"context"
-	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
+	"fmt"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
-	netTypes "github.com/AndroidGoLab/binder/android/net/types"
-	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	widgetTypes "github.com/AndroidGoLab/binder/android/widget/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -43,13 +41,10 @@ type Notification struct {
 	TickerView                            *widgetTypes.RemoteViews
 	ContentView                           *widgetTypes.RemoteViews
 	LargeIcon                             *drawable.Icon
-	Sound                                 *netTypes.Uri
 	FullScreenIntent                      *PendingIntent
-	Extras                                *osTypes.Bundle
 	BigContentView                        *widgetTypes.RemoteViews
 	HeadsUpContentView                    *widgetTypes.RemoteViews
 	PublicVersion                         *Notification
-	LocusId                               *contentTypes.LocusId
 	SettingsText                          *string
 }
 
@@ -117,13 +112,8 @@ func (s *Notification) MarshalParcel(
 	}
 	p.WriteInt32(s.Defaults)
 	p.WriteInt32(s.Flags)
-	if s.Sound != nil {
-		p.WriteInt32(1)
-		if _err := s.Sound.MarshalParcel(ctx, p); _err != nil {
-			return _err
-		}
-	} else {
-		p.WriteInt32(0)
+	if _err := fmt.Errorf("android.net.Uri Notification.Sound: %w", parcel.ErrIncompleteCodec); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.AudioStreamType)
 	p.WriteInt32(0)  // null AudioAttributes
@@ -144,9 +134,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteString(s.Category)
 	p.WriteString(s.GroupKey)
 	p.WriteString(s.SortKey)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
-		return _err
-	}
+	p.WriteInt32(-1) // null Extras
 	p.WriteInt32(-1) // null Actions
 	if s.BigContentView != nil {
 		p.WriteInt32(1)
@@ -187,13 +175,8 @@ func (s *Notification) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if s.LocusId != nil {
-		p.WriteInt32(1)
-		if _err := s.LocusId.MarshalParcel(ctx, p); _err != nil {
-			return _err
-		}
-	} else {
-		p.WriteInt32(0)
+	if _err := fmt.Errorf("android.content.LocusId Notification.LocusId: %w", parcel.ErrIncompleteCodec); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.BadgeIcon)
 	parcel.WritePlainCharSequence(p, s.SettingsText)
@@ -313,17 +296,8 @@ func (s *Notification) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	{
-		_flag, _err := p.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _flag != 0 {
-			s.Sound = &netTypes.Uri{}
-			if _err = s.Sound.UnmarshalParcel(p); _err != nil {
-				return _err
-			}
-		}
+	if _err := fmt.Errorf("android.net.Uri Notification.Sound: %w", parcel.ErrIncompleteCodec); _err != nil {
+		return _err
 	}
 	s.AudioStreamType, _err = p.ReadInt32()
 	if _err != nil {

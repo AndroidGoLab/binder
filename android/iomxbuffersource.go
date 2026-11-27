@@ -184,12 +184,17 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(bufferID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(bufferID)
 			}
@@ -241,6 +246,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 		"I",
 		"Landroid/OMXFenceParcelable;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(bufferID)
 		_data.WriteInt32(1)
@@ -248,9 +254,13 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(bufferID)
 			case 1:

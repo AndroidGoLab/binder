@@ -14,6 +14,11 @@ type AnbrMode struct {
 
 var _ parcel.Parcelable = (*AnbrMode)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.AnbrMode decode into AnbrMode.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AnbrMode]("android.hardware.radio.ims.media.AnbrMode") }
+
 func (s *AnbrMode) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,11 @@ type BssTmData struct {
 
 var _ parcel.Parcelable = (*BssTmData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.BssTmData decode into BssTmData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BssTmData]("android.hardware.wifi.supplicant.BssTmData") }
+
 func (s *BssTmData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

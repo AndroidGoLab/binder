@@ -14,6 +14,13 @@ type AppPredictionSessionId struct {
 
 var _ parcel.Parcelable = (*AppPredictionSessionId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.prediction.AppPredictionSessionId decode into AppPredictionSessionId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppPredictionSessionId]("android.app.prediction.AppPredictionSessionId")
+}
+
 func (s *AppPredictionSessionId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

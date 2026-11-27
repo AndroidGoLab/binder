@@ -12,6 +12,11 @@ type KeySet struct {
 
 var _ parcel.Parcelable = (*KeySet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.KeySet decode into KeySet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeySet]("android.content.pm.KeySet") }
+
 func (s *KeySet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

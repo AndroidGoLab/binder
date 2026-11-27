@@ -93,14 +93,19 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/IImsVideoCallCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -143,13 +148,18 @@ func (p *ImsVideoCallProviderProxy) SetCamera(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetCamera, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
@@ -190,15 +200,20 @@ func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 	_compiledDescs := []string{
 		"Landroid/view/Surface;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPreviewSurface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -240,15 +255,20 @@ func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 	_compiledDescs := []string{
 		"Landroid/view/Surface;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDisplaySurface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -290,12 +310,17 @@ func (p *ImsVideoCallProviderProxy) SetDeviceOrientation(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rotation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetDeviceOrientation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(rotation)
 			}
@@ -334,12 +359,17 @@ func (p *ImsVideoCallProviderProxy) SetZoom(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetZoom, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(value)
 			}
@@ -380,6 +410,7 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 		"Landroid/telecom/VideoProfile;",
 		"Landroid/telecom/VideoProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -390,9 +421,13 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -439,15 +474,20 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 	_compiledDescs := []string{
 		"Landroid/telecom/VideoProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSendSessionModifyResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -550,15 +590,20 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 	_compiledDescs := []string{
 		"Landroid/net/Uri;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsVideoCallProvider+"."+MethodIImsVideoCallProviderSetPauseImage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {

@@ -17,6 +17,13 @@ type P2pPeerClientDisconnectedEventParams struct {
 
 var _ parcel.Parcelable = (*P2pPeerClientDisconnectedEventParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pPeerClientDisconnectedEventParams decode into P2pPeerClientDisconnectedEventParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pPeerClientDisconnectedEventParams]("android.hardware.wifi.supplicant.P2pPeerClientDisconnectedEventParams")
+}
+
 func (s *P2pPeerClientDisconnectedEventParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

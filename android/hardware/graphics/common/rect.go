@@ -16,6 +16,11 @@ type Rect struct {
 
 var _ parcel.Parcelable = (*Rect)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.Rect decode into Rect.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Rect]("android.hardware.graphics.common.Rect") }
+
 func (s *Rect) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

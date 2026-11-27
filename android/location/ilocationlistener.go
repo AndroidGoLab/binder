@@ -69,6 +69,7 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		"Ljava/util/List;",
 		"Landroid/os/IRemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if locations == nil {
 			_data.WriteInt32(-1)
@@ -85,9 +86,13 @@ func (p *LocationListenerProxy) OnLocationChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationListener+"."+MethodILocationListenerOnLocationChanged, _di, _err)
+				}
 			case 0:
 				if locations == nil {
 					_data.WriteInt32(-1)
@@ -142,13 +147,18 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(provider)
 			case 1:
@@ -189,12 +199,17 @@ func (p *LocationListenerProxy) OnFlushComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(requestCode)
 			}

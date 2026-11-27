@@ -16,6 +16,11 @@ type NanoAppFilter struct {
 
 var _ parcel.Parcelable = (*NanoAppFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.NanoAppFilter decode into NanoAppFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NanoAppFilter]("android.hardware.location.NanoAppFilter") }
+
 func (s *NanoAppFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

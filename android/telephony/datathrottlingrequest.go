@@ -14,6 +14,13 @@ type DataThrottlingRequest struct {
 
 var _ parcel.Parcelable = (*DataThrottlingRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.DataThrottlingRequest decode into DataThrottlingRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataThrottlingRequest]("android.telephony.DataThrottlingRequest")
+}
+
 func (s *DataThrottlingRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

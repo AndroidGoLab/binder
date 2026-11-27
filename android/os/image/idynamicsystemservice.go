@@ -101,12 +101,17 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(dsuSlot)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(dsuSlot)
 			}
@@ -165,14 +170,19 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt64(size)
 		_data.WriteBool(readOnly)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -590,13 +600,18 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 		_data.WriteBool(oneShot)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			case 1:
@@ -655,13 +670,18 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 		"Landroid/os/ParcelFileDescriptor;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -718,12 +738,17 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(bytes)
 			}
@@ -781,15 +806,17 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	_compiledDescs := []string{
 		"Landroid/gsi/AvbPublicKey;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 			}
 		}
 	}
@@ -823,7 +850,7 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -832,6 +859,23 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 			if _nullInd != 0 {
 				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}

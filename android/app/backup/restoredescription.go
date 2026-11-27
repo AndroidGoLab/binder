@@ -14,6 +14,13 @@ type RestoreDescription struct {
 
 var _ parcel.Parcelable = (*RestoreDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.backup.RestoreDescription decode into RestoreDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RestoreDescription]("android.app.backup.RestoreDescription")
+}
+
 func (s *RestoreDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

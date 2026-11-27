@@ -21,6 +21,13 @@ type IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirection
 
 var _ parcel.Parcelable = (*IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirectionRequirement)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.IBluetoothAudioProvider$LeAudioAseQosConfigurationRequirement$AseQosDirectionRequirement decode into IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirectionRequirement.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirectionRequirement]("android.hardware.bluetooth.audio.IBluetoothAudioProvider$LeAudioAseQosConfigurationRequirement$AseQosDirectionRequirement")
+}
+
 func (s *IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirectionRequirement) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

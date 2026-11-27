@@ -16,6 +16,11 @@ type FeatureInfo struct {
 
 var _ parcel.Parcelable = (*FeatureInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.FeatureInfo decode into FeatureInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FeatureInfo]("android.content.pm.FeatureInfo") }
+
 func (s *FeatureInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

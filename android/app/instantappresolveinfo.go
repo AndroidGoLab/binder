@@ -12,6 +12,13 @@ type InstantAppResolveInfo struct {
 
 var _ parcel.Parcelable = (*InstantAppResolveInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.InstantAppResolveInfo decode into InstantAppResolveInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InstantAppResolveInfo]("android.app.InstantAppResolveInfo")
+}
+
 func (s *InstantAppResolveInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

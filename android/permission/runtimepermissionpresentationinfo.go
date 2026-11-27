@@ -13,6 +13,13 @@ type RuntimePermissionPresentationInfo struct {
 
 var _ parcel.Parcelable = (*RuntimePermissionPresentationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.permission.RuntimePermissionPresentationInfo decode into RuntimePermissionPresentationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RuntimePermissionPresentationInfo]("android.permission.RuntimePermissionPresentationInfo")
+}
+
 func (s *RuntimePermissionPresentationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

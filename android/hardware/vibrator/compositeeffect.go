@@ -15,6 +15,13 @@ type CompositeEffect struct {
 
 var _ parcel.Parcelable = (*CompositeEffect)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.vibrator.CompositeEffect decode into CompositeEffect.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompositeEffect]("android.hardware.vibrator.CompositeEffect")
+}
+
 func (s *CompositeEffect) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

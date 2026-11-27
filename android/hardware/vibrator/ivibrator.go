@@ -228,15 +228,20 @@ func (p *VibratorProxy) On(
 		"I",
 		"Landroid/hardware/vibrator/IVibratorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(timeoutMs)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorOn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(timeoutMs)
 			case 1:
@@ -307,6 +312,7 @@ func (p *VibratorProxy) Perform(
 		"B",
 		"Landroid/hardware/vibrator/IVibratorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(effect))
 		_data.WritePaddedByte(byte(strength))
@@ -314,9 +320,13 @@ func (p *VibratorProxy) Perform(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorPerform, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(effect))
 			case 1:
@@ -443,12 +453,17 @@ func (p *VibratorProxy) SetAmplitude(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(amplitude)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorSetAmplitude, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(amplitude)
 			}
@@ -498,12 +513,17 @@ func (p *VibratorProxy) SetExternalControl(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorSetExternalControl, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -699,12 +719,17 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(primitive))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorGetPrimitiveDuration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(primitive))
 			}
@@ -766,6 +791,7 @@ func (p *VibratorProxy) Compose(
 		"[Landroid/hardware/vibrator/CompositeEffect;",
 		"Landroid/hardware/vibrator/IVibratorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(composite)))
@@ -780,9 +806,13 @@ func (p *VibratorProxy) Compose(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorCompose, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(composite)))
@@ -914,14 +944,19 @@ func (p *VibratorProxy) AlwaysOnEnable(
 		"I",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(int32(effect))
 		_data.WritePaddedByte(byte(strength))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorAlwaysOnEnable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
@@ -975,12 +1010,17 @@ func (p *VibratorProxy) AlwaysOnDisable(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorAlwaysOnDisable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -1416,6 +1456,7 @@ func (p *VibratorProxy) ComposePwle(
 		"[Landroid/hardware/vibrator/PrimitivePwle;",
 		"Landroid/hardware/vibrator/IVibratorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(composite)))
@@ -1430,9 +1471,13 @@ func (p *VibratorProxy) ComposePwle(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibrator+"."+MethodIVibratorComposePwle, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(composite)))

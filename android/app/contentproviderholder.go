@@ -16,6 +16,13 @@ type ContentProviderHolder struct {
 
 var _ parcel.Parcelable = (*ContentProviderHolder)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ContentProviderHolder decode into ContentProviderHolder.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentProviderHolder]("android.app.ContentProviderHolder")
+}
+
 func (s *ContentProviderHolder) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

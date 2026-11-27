@@ -58,15 +58,20 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	_compiledDescs := []string{
 		"Landroid/bluetooth/BluetoothDevice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -110,6 +115,7 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -117,9 +123,13 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 		}
 		_data.WriteInt32(hciReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {

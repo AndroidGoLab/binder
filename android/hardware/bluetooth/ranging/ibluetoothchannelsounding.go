@@ -236,6 +236,7 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 		"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;",
 		"Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -245,9 +246,13 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := params.MarshalParcel(ctx, _data); _err != nil {

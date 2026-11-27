@@ -235,15 +235,20 @@ func (p *AccessibilityServiceConnectionProxy) SetServiceInfo(
 	_compiledDescs := []string{
 		"Landroid/accessibilityservice/AccessibilityServiceInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetServiceInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -304,12 +309,17 @@ func (p *AccessibilityServiceConnectionProxy) SetAttributionTag(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetAttributionTag, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.AttributionTag)
 			}
@@ -376,6 +386,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfoByAccessi
 		"J",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -390,9 +401,13 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfoByAccessi
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionFindAccessibilityNodeInfoByAccessibilityId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -500,6 +515,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByText(
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -510,9 +526,13 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByText(
 		}
 		_data.WriteInt64(threadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionFindAccessibilityNodeInfosByText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -615,6 +635,7 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByViewId
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -625,9 +646,13 @@ func (p *AccessibilityServiceConnectionProxy) FindAccessibilityNodeInfosByViewId
 		}
 		_data.WriteInt64(threadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionFindAccessibilityNodeInfosByViewId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -730,6 +755,7 @@ func (p *AccessibilityServiceConnectionProxy) FindFocus(
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -740,9 +766,13 @@ func (p *AccessibilityServiceConnectionProxy) FindFocus(
 		}
 		_data.WriteInt64(threadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionFindFocus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -845,6 +875,7 @@ func (p *AccessibilityServiceConnectionProxy) FocusSearch(
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -855,9 +886,13 @@ func (p *AccessibilityServiceConnectionProxy) FocusSearch(
 		}
 		_data.WriteInt64(threadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionFocusSearch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -962,6 +997,7 @@ func (p *AccessibilityServiceConnectionProxy) PerformAccessibilityAction(
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt64(accessibilityNodeId)
@@ -976,9 +1012,13 @@ func (p *AccessibilityServiceConnectionProxy) PerformAccessibilityAction(
 		}
 		_data.WriteInt64(threadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionPerformAccessibilityAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -1058,12 +1098,17 @@ func (p *AccessibilityServiceConnectionProxy) GetWindow(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(windowId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(windowId)
 			}
@@ -1234,12 +1279,17 @@ func (p *AccessibilityServiceConnectionProxy) PerformGlobalAction(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(action)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionPerformGlobalAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(action)
 			}
@@ -1397,13 +1447,18 @@ func (p *AccessibilityServiceConnectionProxy) SetOnKeyEventResult(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(handled)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetOnKeyEventResult, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(handled)
 			case 1:
@@ -1444,12 +1499,17 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationConfig(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetMagnificationConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1509,12 +1569,17 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationScale(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetMagnificationScale, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1569,12 +1634,17 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationCenterX(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetMagnificationCenterX, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1629,12 +1699,17 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationCenterY(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetMagnificationCenterY, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1689,12 +1764,17 @@ func (p *AccessibilityServiceConnectionProxy) GetMagnificationRegion(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetMagnificationRegion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1754,12 +1834,17 @@ func (p *AccessibilityServiceConnectionProxy) GetCurrentMagnificationRegion(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetCurrentMagnificationRegion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1821,13 +1906,18 @@ func (p *AccessibilityServiceConnectionProxy) ResetMagnification(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(animate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionResetMagnification, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -1886,13 +1976,18 @@ func (p *AccessibilityServiceConnectionProxy) ResetCurrentMagnification(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(animate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionResetCurrentMagnification, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -1953,6 +2048,7 @@ func (p *AccessibilityServiceConnectionProxy) SetMagnificationConfig(
 		"Landroid/accessibilityservice/MagnificationConfig;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -1961,9 +2057,13 @@ func (p *AccessibilityServiceConnectionProxy) SetMagnificationConfig(
 		}
 		_data.WriteBool(animate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetMagnificationConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2027,13 +2127,18 @@ func (p *AccessibilityServiceConnectionProxy) SetMagnificationCallbackEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetMagnificationCallbackEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2085,12 +2190,17 @@ func (p *AccessibilityServiceConnectionProxy) SetSoftKeyboardShowMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(showMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetSoftKeyboardShowMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(showMode)
 			}
@@ -2189,12 +2299,17 @@ func (p *AccessibilityServiceConnectionProxy) SetSoftKeyboardCallbackEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetSoftKeyboardCallbackEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -2244,12 +2359,17 @@ func (p *AccessibilityServiceConnectionProxy) SwitchToInputMethod(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSwitchToInputMethod, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(imeId)
 			}
@@ -2306,13 +2426,18 @@ func (p *AccessibilityServiceConnectionProxy) SetInputMethodEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imeId)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetInputMethodEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(imeId)
 			case 1:
@@ -2415,6 +2540,7 @@ func (p *AccessibilityServiceConnectionProxy) SendGesture(
 		"I",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sequence)
 		_data.WriteInt32(1)
@@ -2422,9 +2548,13 @@ func (p *AccessibilityServiceConnectionProxy) SendGesture(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSendGesture, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sequence)
 			case 1:
@@ -2483,6 +2613,7 @@ func (p *AccessibilityServiceConnectionProxy) DispatchGesture(
 		"Landroid/content/pm/ParceledListSlice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sequence)
 		_data.WriteInt32(1)
@@ -2491,9 +2622,13 @@ func (p *AccessibilityServiceConnectionProxy) DispatchGesture(
 		}
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionDispatchGesture, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sequence)
 			case 1:
@@ -2599,12 +2734,17 @@ func (p *AccessibilityServiceConnectionProxy) GetOverlayWindowToken(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetOverlayWindowToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayid)
 			}
@@ -2673,14 +2813,19 @@ func (p *AccessibilityServiceConnectionProxy) GetWindowIdForLeashToken(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionGetWindowIdForLeashToken, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2752,6 +2897,7 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshot(
 		"I",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -2759,9 +2905,13 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshot(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionTakeScreenshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2835,6 +2985,7 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshotOfWindow(
 		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(accessibilityWindowId)
 		_data.WriteInt32(interactionId)
@@ -2846,9 +2997,13 @@ func (p *AccessibilityServiceConnectionProxy) TakeScreenshotOfWindow(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionTakeScreenshotOfWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(accessibilityWindowId)
 			case 1:
@@ -2919,6 +3074,7 @@ func (p *AccessibilityServiceConnectionProxy) SetGestureDetectionPassthroughRegi
 		"I",
 		"Landroid/graphics/Region;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -2926,9 +3082,13 @@ func (p *AccessibilityServiceConnectionProxy) SetGestureDetectionPassthroughRegi
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetGestureDetectionPassthroughRegion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2985,6 +3145,7 @@ func (p *AccessibilityServiceConnectionProxy) SetTouchExplorationPassthroughRegi
 		"I",
 		"Landroid/graphics/Region;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -2992,9 +3153,13 @@ func (p *AccessibilityServiceConnectionProxy) SetTouchExplorationPassthroughRegi
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetTouchExplorationPassthroughRegion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -3051,13 +3216,18 @@ func (p *AccessibilityServiceConnectionProxy) SetFocusAppearance(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strokeWidth)
 		_data.WriteInt32(color)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetFocusAppearance, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(strokeWidth)
 			case 1:
@@ -3109,12 +3279,17 @@ func (p *AccessibilityServiceConnectionProxy) SetCacheEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetCacheEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -3183,6 +3358,7 @@ func (p *AccessibilityServiceConnectionProxy) LogTrace(
 		"I",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(timestamp)
 		_data.WriteString16(where)
@@ -3196,9 +3372,13 @@ func (p *AccessibilityServiceConnectionProxy) LogTrace(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionLogTrace, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(timestamp)
 			case 1:
@@ -3256,13 +3436,18 @@ func (p *AccessibilityServiceConnectionProxy) SetServiceDetectsGesturesEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(mode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetServiceDetectsGesturesEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -3314,12 +3499,17 @@ func (p *AccessibilityServiceConnectionProxy) RequestTouchExploration(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionRequestTouchExploration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -3371,13 +3561,18 @@ func (p *AccessibilityServiceConnectionProxy) RequestDragging(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(pointerId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionRequestDragging, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -3429,12 +3624,17 @@ func (p *AccessibilityServiceConnectionProxy) RequestDelegating(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionRequestDelegating, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -3484,12 +3684,17 @@ func (p *AccessibilityServiceConnectionProxy) OnDoubleTap(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionOnDoubleTap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -3539,12 +3744,17 @@ func (p *AccessibilityServiceConnectionProxy) OnDoubleTapAndHold(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionOnDoubleTapAndHold, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -3594,12 +3804,17 @@ func (p *AccessibilityServiceConnectionProxy) SetAnimationScale(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(scale)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetAnimationScale, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(scale)
 			}
@@ -3654,6 +3869,7 @@ func (p *AccessibilityServiceConnectionProxy) SetInstalledAndEnabledServices(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if infos == nil {
 			_data.WriteInt32(-1)
@@ -3667,9 +3883,13 @@ func (p *AccessibilityServiceConnectionProxy) SetInstalledAndEnabledServices(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetInstalledAndEnabledServices, _di, _err)
+				}
 			case 0:
 				if infos == nil {
 					_data.WriteInt32(-1)
@@ -3823,6 +4043,7 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToDispla
 		"Landroid/view/SurfaceControl;",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(interactionId)
 		_data.WriteInt32(displayId)
@@ -3834,9 +4055,13 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToDispla
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionAttachAccessibilityOverlayToDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(interactionId)
 			case 1:
@@ -3916,6 +4141,7 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToWindow
 		"Landroid/view/SurfaceControl;",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(interactionId)
 		_data.WriteInt32(accessibilityWindowId)
@@ -3927,9 +4153,13 @@ func (p *AccessibilityServiceConnectionProxy) AttachAccessibilityOverlayToWindow
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionAttachAccessibilityOverlayToWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(interactionId)
 			case 1:
@@ -4005,15 +4235,20 @@ func (p *AccessibilityServiceConnectionProxy) ConnectBluetoothBrailleDisplay(
 		"Ljava/lang/String;",
 		"Landroid/accessibilityservice/IBrailleDisplayController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(bluetoothAddress)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionConnectBluetoothBrailleDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(bluetoothAddress)
 			case 1:
@@ -4082,6 +4317,7 @@ func (p *AccessibilityServiceConnectionProxy) ConnectUsbBrailleDisplay(
 		"Landroid/hardware/usb/UsbDevice;",
 		"Landroid/accessibilityservice/IBrailleDisplayController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := usbDevice.MarshalParcel(ctx, _data); _err != nil {
@@ -4091,9 +4327,13 @@ func (p *AccessibilityServiceConnectionProxy) ConnectUsbBrailleDisplay(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionConnectUsbBrailleDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := usbDevice.MarshalParcel(ctx, _data); _err != nil {
@@ -4163,6 +4403,7 @@ func (p *AccessibilityServiceConnectionProxy) SetTestBrailleDisplayData(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if brailleDisplays == nil {
 			_data.WriteInt32(-1)
@@ -4176,9 +4417,13 @@ func (p *AccessibilityServiceConnectionProxy) SetTestBrailleDisplayData(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceConnection+"."+MethodIAccessibilityServiceConnectionSetTestBrailleDisplayData, _di, _err)
+				}
 			case 0:
 				if brailleDisplays == nil {
 					_data.WriteInt32(-1)

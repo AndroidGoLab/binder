@@ -18,6 +18,13 @@ type BluetoothHidDeviceAppQosSettings struct {
 
 var _ parcel.Parcelable = (*BluetoothHidDeviceAppQosSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothHidDeviceAppQosSettings decode into BluetoothHidDeviceAppQosSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothHidDeviceAppQosSettings]("android.bluetooth.BluetoothHidDeviceAppQosSettings")
+}
+
 func (s *BluetoothHidDeviceAppQosSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

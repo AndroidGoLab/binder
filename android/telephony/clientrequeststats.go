@@ -17,6 +17,13 @@ type ClientRequestStats struct {
 
 var _ parcel.Parcelable = (*ClientRequestStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ClientRequestStats decode into ClientRequestStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClientRequestStats]("android.telephony.ClientRequestStats")
+}
+
 func (s *ClientRequestStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

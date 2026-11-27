@@ -18,6 +18,13 @@ type FullyManagedDeviceProvisioningParams struct {
 
 var _ parcel.Parcelable = (*FullyManagedDeviceProvisioningParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.FullyManagedDeviceProvisioningParams decode into FullyManagedDeviceProvisioningParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FullyManagedDeviceProvisioningParams]("android.app.admin.FullyManagedDeviceProvisioningParams")
+}
+
 func (s *FullyManagedDeviceProvisioningParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type RcsContactPresenceTuple struct {
 
 var _ parcel.Parcelable = (*RcsContactPresenceTuple)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.RcsContactPresenceTuple decode into RcsContactPresenceTuple.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RcsContactPresenceTuple]("android.telephony.ims.RcsContactPresenceTuple")
+}
+
 func (s *RcsContactPresenceTuple) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

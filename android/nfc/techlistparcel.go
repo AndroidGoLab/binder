@@ -13,6 +13,11 @@ type TechListParcel struct {
 
 var _ parcel.Parcelable = (*TechListParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.TechListParcel decode into TechListParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TechListParcel]("android.nfc.TechListParcel") }
+
 func (s *TechListParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type KeyphraseMetadata struct {
 
 var _ parcel.Parcelable = (*KeyphraseMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.soundtrigger.KeyphraseMetadata decode into KeyphraseMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyphraseMetadata]("android.hardware.soundtrigger.KeyphraseMetadata")
+}
+
 func (s *KeyphraseMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

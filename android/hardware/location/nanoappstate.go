@@ -16,6 +16,11 @@ type NanoAppState struct {
 
 var _ parcel.Parcelable = (*NanoAppState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.NanoAppState decode into NanoAppState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NanoAppState]("android.hardware.location.NanoAppState") }
+
 func (s *NanoAppState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

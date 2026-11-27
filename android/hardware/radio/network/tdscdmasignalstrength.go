@@ -15,6 +15,13 @@ type TdscdmaSignalStrength struct {
 
 var _ parcel.Parcelable = (*TdscdmaSignalStrength)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.TdscdmaSignalStrength decode into TdscdmaSignalStrength.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TdscdmaSignalStrength]("android.hardware.radio.network.TdscdmaSignalStrength")
+}
+
 func (s *TdscdmaSignalStrength) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

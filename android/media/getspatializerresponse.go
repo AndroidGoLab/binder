@@ -14,6 +14,13 @@ type GetSpatializerResponse struct {
 
 var _ parcel.Parcelable = (*GetSpatializerResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.GetSpatializerResponse decode into GetSpatializerResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetSpatializerResponse]("android.media.GetSpatializerResponse")
+}
+
 func (s *GetSpatializerResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

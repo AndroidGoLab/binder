@@ -14,6 +14,13 @@ type ConsumerIrFreqRange struct {
 
 var _ parcel.Parcelable = (*ConsumerIrFreqRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.ir.ConsumerIrFreqRange decode into ConsumerIrFreqRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConsumerIrFreqRange]("android.hardware.ir.ConsumerIrFreqRange")
+}
+
 func (s *ConsumerIrFreqRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

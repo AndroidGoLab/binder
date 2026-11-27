@@ -14,6 +14,13 @@ type RangeLoudnessEnhancerRange struct {
 
 var _ parcel.Parcelable = (*RangeLoudnessEnhancerRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$LoudnessEnhancerRange decode into RangeLoudnessEnhancerRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeLoudnessEnhancerRange]("android.hardware.audio.effect.Range$LoudnessEnhancerRange")
+}
+
 func (s *RangeLoudnessEnhancerRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

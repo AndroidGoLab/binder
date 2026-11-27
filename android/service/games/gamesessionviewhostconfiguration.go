@@ -15,6 +15,13 @@ type GameSessionViewHostConfiguration struct {
 
 var _ parcel.Parcelable = (*GameSessionViewHostConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.games.GameSessionViewHostConfiguration decode into GameSessionViewHostConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GameSessionViewHostConfiguration]("android.service.games.GameSessionViewHostConfiguration")
+}
+
 func (s *GameSessionViewHostConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type ProviderInfoList struct {
 
 var _ parcel.Parcelable = (*ProviderInfoList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ProviderInfoList decode into ProviderInfoList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ProviderInfoList]("android.content.pm.ProviderInfoList") }
+
 func (s *ProviderInfoList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

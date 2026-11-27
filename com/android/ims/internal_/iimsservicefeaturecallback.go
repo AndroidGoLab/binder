@@ -72,6 +72,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 		"Lcom/android/ims/ImsFeatureContainer;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -79,9 +80,13 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 		}
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -125,12 +130,17 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureRemoved(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -171,13 +181,18 @@ func (p *ImsServiceFeatureCallbackProxy) ImsStatusChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -218,12 +233,17 @@ func (p *ImsServiceFeatureCallbackProxy) UpdateCapabilities(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(capabilities)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackUpdateCapabilities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(capabilities)
 			}

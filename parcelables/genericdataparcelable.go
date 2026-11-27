@@ -27,6 +27,13 @@ const (
 
 var _ parcel.Parcelable = (*GenericDataParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class parcelables.GenericDataParcelable decode into GenericDataParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GenericDataParcelable]("parcelables.GenericDataParcelable")
+}
+
 func (s *GenericDataParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

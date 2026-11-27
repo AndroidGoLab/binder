@@ -16,6 +16,13 @@ type SurroundingText struct {
 
 var _ parcel.Parcelable = (*SurroundingText)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.SurroundingText decode into SurroundingText.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SurroundingText]("android.view.inputmethod.SurroundingText")
+}
+
 func (s *SurroundingText) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -21,6 +21,11 @@ type EffectDescriptor struct {
 
 var _ parcel.Parcelable = (*EffectDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.EffectDescriptor decode into EffectDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EffectDescriptor]("android.media.EffectDescriptor") }
+
 func (s *EffectDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type HeadTracking struct {
 
 var _ parcel.Parcelable = (*HeadTracking)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.HeadTracking decode into HeadTracking.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[HeadTracking]("android.media.audio.common.HeadTracking") }
+
 func (s *HeadTracking) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

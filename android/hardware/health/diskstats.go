@@ -23,6 +23,11 @@ type DiskStats struct {
 
 var _ parcel.Parcelable = (*DiskStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.health.DiskStats decode into DiskStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DiskStats]("android.hardware.health.DiskStats") }
+
 func (s *DiskStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

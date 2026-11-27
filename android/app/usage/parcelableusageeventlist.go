@@ -13,6 +13,13 @@ type ParcelableUsageEventList struct {
 
 var _ parcel.Parcelable = (*ParcelableUsageEventList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.usage.ParcelableUsageEventList decode into ParcelableUsageEventList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableUsageEventList]("android.app.usage.ParcelableUsageEventList")
+}
+
 func (s *ParcelableUsageEventList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

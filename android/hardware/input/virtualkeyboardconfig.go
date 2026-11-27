@@ -14,6 +14,13 @@ type VirtualKeyboardConfig struct {
 
 var _ parcel.Parcelable = (*VirtualKeyboardConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualKeyboardConfig decode into VirtualKeyboardConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualKeyboardConfig]("android.hardware.input.VirtualKeyboardConfig")
+}
+
 func (s *VirtualKeyboardConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

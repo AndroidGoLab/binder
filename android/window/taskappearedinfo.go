@@ -12,6 +12,11 @@ type TaskAppearedInfo struct {
 
 var _ parcel.Parcelable = (*TaskAppearedInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TaskAppearedInfo decode into TaskAppearedInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TaskAppearedInfo]("android.window.TaskAppearedInfo") }
+
 func (s *TaskAppearedInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

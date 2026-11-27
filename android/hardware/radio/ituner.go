@@ -196,15 +196,20 @@ func (p *TunerProxy) SetConfiguration(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/RadioManager$BandConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -306,12 +311,17 @@ func (p *TunerProxy) SetMuted(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(mute)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetMuted, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(mute)
 			}
@@ -407,13 +417,18 @@ func (p *TunerProxy) Step(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(directionDown)
 		_data.WriteBool(skipSubChannel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerStep, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(directionDown)
 			case 1:
@@ -467,13 +482,18 @@ func (p *TunerProxy) Seek(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(directionDown)
 		_data.WriteBool(skipSubChannel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSeek, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(directionDown)
 			case 1:
@@ -525,15 +545,20 @@ func (p *TunerProxy) Tune(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ProgramSelector;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerTune, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := selector.MarshalParcel(ctx, _data); _err != nil {
@@ -664,12 +689,17 @@ func (p *TunerProxy) GetImage(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerGetImage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -773,15 +803,20 @@ func (p *TunerProxy) StartProgramListUpdates(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ProgramList$Filter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerStartProgramListUpdates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
@@ -873,12 +908,17 @@ func (p *TunerProxy) IsConfigFlagSupported(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerIsConfigFlagSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flag)
 			}
@@ -933,12 +973,17 @@ func (p *TunerProxy) IsConfigFlagSet(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerIsConfigFlagSet, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flag)
 			}
@@ -995,13 +1040,18 @@ func (p *TunerProxy) SetConfigFlag(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flag)
 		_data.WriteBool(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetConfigFlag, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flag)
 			case 1:
@@ -1053,6 +1103,7 @@ func (p *TunerProxy) SetParameters(
 	_compiledDescs := []string{
 		"Ljava/util/Map;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if parameters == nil {
 			_data.WriteInt32(-1)
@@ -1064,9 +1115,13 @@ func (p *TunerProxy) SetParameters(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetParameters, _di, _err)
+				}
 			case 0:
 				if parameters == nil {
 					_data.WriteInt32(-1)
@@ -1145,6 +1200,7 @@ func (p *TunerProxy) GetParameters(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keys == nil {
 			_data.WriteInt32(-1)
@@ -1155,9 +1211,13 @@ func (p *TunerProxy) GetParameters(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerGetParameters, _di, _err)
+				}
 			case 0:
 				if keys == nil {
 					_data.WriteInt32(-1)

@@ -143,6 +143,7 @@ func (p *PrintSpoolerProxy) GetPrintJobInfos(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -155,9 +156,13 @@ func (p *PrintSpoolerProxy) GetPrintJobInfos(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfos, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -220,6 +225,7 @@ func (p *PrintSpoolerProxy) GetPrintJobInfo(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -231,9 +237,13 @@ func (p *PrintSpoolerProxy) GetPrintJobInfo(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -283,15 +293,20 @@ func (p *PrintSpoolerProxy) CreatePrintJob(
 	_compiledDescs := []string{
 		"Landroid/print/PrintJobInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerCreatePrintJob, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
@@ -346,6 +361,7 @@ func (p *PrintSpoolerProxy) SetPrintJobState(
 		"Landroid/print/IPrintSpoolerCallbacks;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -358,9 +374,13 @@ func (p *PrintSpoolerProxy) SetPrintJobState(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -414,6 +434,7 @@ func (p *PrintSpoolerProxy) SetProgress(
 		"Landroid/print/PrintJobId;",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -421,9 +442,13 @@ func (p *PrintSpoolerProxy) SetProgress(
 		}
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetProgress, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -474,6 +499,7 @@ func (p *PrintSpoolerProxy) SetStatus(
 		"Landroid/print/PrintJobId;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -481,9 +507,13 @@ func (p *PrintSpoolerProxy) SetStatus(
 		}
 		_data.WriteString16(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -536,6 +566,7 @@ func (p *PrintSpoolerProxy) SetStatusRes(
 		"I",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -544,9 +575,13 @@ func (p *PrintSpoolerProxy) SetStatusRes(
 		_data.WriteInt32(status)
 		_data.WriteString16(appPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatusRes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -603,6 +638,7 @@ func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 		"Landroid/print/IPrintSpoolerCallbacks;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
@@ -617,9 +653,13 @@ func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerOnCustomPrinterIconLoaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
@@ -681,6 +721,7 @@ func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 		"Landroid/print/IPrintSpoolerCallbacks;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
@@ -691,9 +732,13 @@ func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetCustomPrinterIcon, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
@@ -748,15 +793,20 @@ func (p *PrintSpoolerProxy) ClearCustomPrinterIconCache(
 		"Landroid/print/IPrintSpoolerCallbacks;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerClearCustomPrinterIconCache, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 					return _err
@@ -810,6 +860,7 @@ func (p *PrintSpoolerProxy) SetPrintJobTag(
 		"Landroid/print/IPrintSpoolerCallbacks;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -821,9 +872,13 @@ func (p *PrintSpoolerProxy) SetPrintJobTag(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobTag, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -875,6 +930,7 @@ func (p *PrintSpoolerProxy) WritePrintJobData(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/print/PrintJobId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
@@ -882,9 +938,13 @@ func (p *PrintSpoolerProxy) WritePrintJobData(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerWritePrintJobData, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
@@ -933,14 +993,19 @@ func (p *PrintSpoolerProxy) SetClient(
 	_compiledDescs := []string{
 		"Landroid/print/IPrintSpoolerClient;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -983,6 +1048,7 @@ func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 		"Landroid/print/PrintJobId;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -990,9 +1056,13 @@ func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 		}
 		_data.WriteBool(cancelling)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobCancelling, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
@@ -1036,6 +1106,7 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if servicesToKeep == nil {
 			_data.WriteInt32(-1)
@@ -1049,9 +1120,13 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerPruneApprovedPrintServices, _di, _err)
+				}
 			case 0:
 				if servicesToKeep == nil {
 					_data.WriteInt32(-1)

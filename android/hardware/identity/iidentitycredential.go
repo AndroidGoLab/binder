@@ -186,6 +186,7 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if publicKey == nil {
 			_data.WriteInt32(0)
@@ -193,9 +194,13 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 			_data.WriteByteArray(publicKey)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, _di, _err)
+				}
 			case 0:
 				if publicKey == nil {
 					_data.WriteInt32(0)
@@ -305,6 +310,7 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		"[B",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(accessControlProfiles)))
@@ -346,9 +352,13 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(accessControlProfiles)))
@@ -448,6 +458,7 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(nameSpace)
 		_data.WriteString16(name)
@@ -459,9 +470,13 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(nameSpace)
 			case 1:
@@ -522,6 +537,7 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if encryptedContent == nil {
 			_data.WriteInt32(0)
@@ -529,9 +545,13 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 			_data.WriteByteArray(encryptedContent)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, _di, _err)
+				}
 			case 0:
 				if encryptedContent == nil {
 					_data.WriteInt32(0)
@@ -598,22 +618,21 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 		"[B",
 		"[B",
 	}
-	_sent0 := true
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(len((*mac))))
 		_data.WriteInt32(int32(len((*deviceNameSpaces))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 				_data.WriteInt32(int32(len((*mac))))
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*deviceNameSpaces))))
 			}
 		}
@@ -643,16 +662,29 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		(*mac), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
 		}
-	}
-	if _sent1 {
 		(*deviceNameSpaces), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				(*mac), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			case 1:
+				(*deviceNameSpaces), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			}
 		}
 	}
 
@@ -677,16 +709,18 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	_compiledDescs := []string{
 		"[B",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(len((*signingKeyBlob))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 				_data.WriteInt32(int32(len((*signingKeyBlob))))
 			}
 		}
@@ -726,10 +760,20 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 			return _result, _err
 		}
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		(*signingKeyBlob), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _result, _err
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				(*signingKeyBlob), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _result, _err
+				}
+			}
 		}
 	}
 
@@ -751,6 +795,7 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	_compiledDescs := []string{
 		"[Landroid/hardware/identity/RequestNamespace;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(requestNamespaces)))
@@ -762,9 +807,13 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(requestNamespaces)))
@@ -822,15 +871,20 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 	_compiledDescs := []string{
 		"Landroid/hardware/keymaster/VerificationToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := verificationToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := verificationToken.MarshalParcel(ctx, _data); _err != nil {
@@ -883,6 +937,7 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if challenge == nil {
 			_data.WriteInt32(0)
@@ -890,9 +945,13 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, _di, _err)
+				}
 			case 0:
 				if challenge == nil {
 					_data.WriteInt32(0)
@@ -951,6 +1010,7 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if challenge == nil {
 			_data.WriteInt32(0)
@@ -958,9 +1018,13 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, _di, _err)
+				}
 			case 0:
 				if challenge == nil {
 					_data.WriteInt32(0)
@@ -1092,28 +1156,24 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 		"[B",
 		"[B",
 	}
-	_sent0 := true
-	_sent1 := true
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(len((*mac))))
 		_data.WriteInt32(int32(len((*deviceNameSpaces))))
 		_data.WriteInt32(int32(len((*ecdsaSignature))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		_sent1 = false
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 				_data.WriteInt32(int32(len((*mac))))
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*deviceNameSpaces))))
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(int32(len((*ecdsaSignature))))
 			}
 		}
@@ -1143,22 +1203,38 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		(*mac), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
 		}
-	}
-	if _sent1 {
 		(*deviceNameSpaces), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
 		}
-	}
-	if _sent2 {
 		(*ecdsaSignature), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				(*mac), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			case 1:
+				(*deviceNameSpaces), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			case 2:
+				(*ecdsaSignature), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			}
 		}
 	}
 

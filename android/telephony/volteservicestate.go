@@ -13,6 +13,11 @@ type VoLteServiceState struct {
 
 var _ parcel.Parcelable = (*VoLteServiceState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.VoLteServiceState decode into VoLteServiceState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VoLteServiceState]("android.telephony.VoLteServiceState") }
+
 func (s *VoLteServiceState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

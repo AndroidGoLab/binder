@@ -37,6 +37,13 @@ type LayerCommand struct {
 
 var _ parcel.Parcelable = (*LayerCommand)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.LayerCommand decode into LayerCommand.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LayerCommand]("android.hardware.graphics.composer3.LayerCommand")
+}
+
 func (s *LayerCommand) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type CreateGameSessionRequest struct {
 
 var _ parcel.Parcelable = (*CreateGameSessionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.games.CreateGameSessionRequest decode into CreateGameSessionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CreateGameSessionRequest]("android.service.games.CreateGameSessionRequest")
+}
+
 func (s *CreateGameSessionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

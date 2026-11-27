@@ -14,6 +14,13 @@ type IAGnssRilAGnssRefLocation struct {
 
 var _ parcel.Parcelable = (*IAGnssRilAGnssRefLocation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IAGnssRil$AGnssRefLocation decode into IAGnssRilAGnssRefLocation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IAGnssRilAGnssRefLocation]("android.hardware.gnss.IAGnssRil$AGnssRefLocation")
+}
+
 func (s *IAGnssRilAGnssRefLocation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

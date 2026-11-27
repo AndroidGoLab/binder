@@ -14,6 +14,11 @@ type AvbPublicKey struct {
 
 var _ parcel.Parcelable = (*AvbPublicKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gsi.AvbPublicKey decode into AvbPublicKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AvbPublicKey]("android.gsi.AvbPublicKey") }
+
 func (s *AvbPublicKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

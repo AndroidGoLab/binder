@@ -15,6 +15,13 @@ type AllocationResult struct {
 
 var _ parcel.Parcelable = (*AllocationResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.allocator.AllocationResult decode into AllocationResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AllocationResult]("android.hardware.graphics.allocator.AllocationResult")
+}
+
 func (s *AllocationResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

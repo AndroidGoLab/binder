@@ -16,6 +16,13 @@ type SwitchUserRequest struct {
 
 var _ parcel.Parcelable = (*SwitchUserRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.SwitchUserRequest decode into SwitchUserRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SwitchUserRequest]("android.hardware.automotive.vehicle.SwitchUserRequest")
+}
+
 func (s *SwitchUserRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

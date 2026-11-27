@@ -14,6 +14,11 @@ type OobData struct {
 
 var _ parcel.Parcelable = (*OobData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.OobData decode into OobData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OobData]("android.bluetooth.OobData") }
+
 func (s *OobData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

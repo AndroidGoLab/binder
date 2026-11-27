@@ -20,6 +20,13 @@ type FrontendIsdbs3Settings struct {
 
 var _ parcel.Parcelable = (*FrontendIsdbs3Settings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendIsdbs3Settings decode into FrontendIsdbs3Settings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrontendIsdbs3Settings]("android.hardware.tv.tuner.FrontendIsdbs3Settings")
+}
+
 func (s *FrontendIsdbs3Settings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

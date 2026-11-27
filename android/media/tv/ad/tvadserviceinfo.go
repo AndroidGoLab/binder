@@ -16,6 +16,11 @@ type TvAdServiceInfo struct {
 
 var _ parcel.Parcelable = (*TvAdServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.ad.TvAdServiceInfo decode into TvAdServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvAdServiceInfo]("android.media.tv.ad.TvAdServiceInfo") }
+
 func (s *TvAdServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

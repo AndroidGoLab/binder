@@ -17,6 +17,11 @@ type ServiceStartArgs struct {
 
 var _ parcel.Parcelable = (*ServiceStartArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ServiceStartArgs decode into ServiceStartArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ServiceStartArgs]("android.app.ServiceStartArgs") }
+
 func (s *ServiceStartArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

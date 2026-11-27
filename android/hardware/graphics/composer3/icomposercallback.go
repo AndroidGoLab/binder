@@ -79,13 +79,18 @@ func (p *ComposerCallbackProxy) OnHotplug(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteBool(connected)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			case 1:
@@ -137,12 +142,17 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			}
@@ -181,12 +191,17 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			}
@@ -229,14 +244,19 @@ func (p *ComposerCallbackProxy) OnVsync(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(vsyncPeriodNanos)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			case 1:
@@ -281,6 +301,7 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 		"J",
 		"Landroid/hardware/graphics/composer3/VsyncPeriodChangeTimeline;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt32(1)
@@ -288,9 +309,13 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			case 1:
@@ -334,12 +359,17 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			}
@@ -378,15 +408,20 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	_compiledDescs := []string{
 		"Landroid/hardware/graphics/composer3/RefreshRateChangedDebugData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -430,13 +465,18 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt32(int32(event))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(display)
 			case 1:

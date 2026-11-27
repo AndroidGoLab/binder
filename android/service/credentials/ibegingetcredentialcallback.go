@@ -62,15 +62,20 @@ func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 	_compiledDescs := []string{
 		"Landroid/service/credentials/BeginGetCredentialResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnSuccess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := response.MarshalParcel(ctx, _data); _err != nil {
@@ -119,13 +124,18 @@ func (p *BeginGetCredentialCallbackProxy) OnFailure(
 		"Ljava/lang/String;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(errorType)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(errorType)
 			case 1:
@@ -171,14 +181,19 @@ func (p *BeginGetCredentialCallbackProxy) OnCancellable(
 	_compiledDescs := []string{
 		"Landroid/os/ICancellationSignal;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnCancellable, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
 					return _err

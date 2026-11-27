@@ -16,6 +16,11 @@ type GatewayInfo struct {
 
 var _ parcel.Parcelable = (*GatewayInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.GatewayInfo decode into GatewayInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GatewayInfo]("android.telecom.GatewayInfo") }
+
 func (s *GatewayInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

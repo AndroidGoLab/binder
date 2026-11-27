@@ -15,6 +15,13 @@ type CaptureStageImpl struct {
 
 var _ parcel.Parcelable = (*CaptureStageImpl)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.CaptureStageImpl decode into CaptureStageImpl.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CaptureStageImpl]("android.hardware.camera2.extension.CaptureStageImpl")
+}
+
 func (s *CaptureStageImpl) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

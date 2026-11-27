@@ -14,6 +14,11 @@ type ComponentName struct {
 
 var _ parcel.Parcelable = (*ComponentName)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.ComponentName decode into ComponentName.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ComponentName]("android.content.ComponentName") }
+
 func (s *ComponentName) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

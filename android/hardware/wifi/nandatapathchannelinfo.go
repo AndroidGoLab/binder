@@ -15,6 +15,13 @@ type NanDataPathChannelInfo struct {
 
 var _ parcel.Parcelable = (*NanDataPathChannelInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanDataPathChannelInfo decode into NanDataPathChannelInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanDataPathChannelInfo]("android.hardware.wifi.NanDataPathChannelInfo")
+}
+
 func (s *NanDataPathChannelInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

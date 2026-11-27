@@ -13,6 +13,11 @@ type OsAppId struct {
 
 var _ parcel.Parcelable = (*OsAppId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.OsAppId decode into OsAppId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OsAppId]("android.hardware.radio.data.OsAppId") }
+
 func (s *OsAppId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

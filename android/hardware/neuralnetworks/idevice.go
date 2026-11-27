@@ -102,6 +102,7 @@ func (p *DeviceProxy) Allocate(
 		"[Landroid/hardware/neuralnetworks/BufferRole;",
 		"[Landroid/hardware/neuralnetworks/BufferRole;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
@@ -135,9 +136,13 @@ func (p *DeviceProxy) Allocate(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
@@ -398,15 +403,20 @@ func (p *DeviceProxy) GetSupportedOperations(
 	_compiledDescs := []string{
 		"Landroid/hardware/neuralnetworks/Model;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -585,6 +595,7 @@ func (p *DeviceProxy) PrepareModel(
 		"[B",
 		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -614,9 +625,13 @@ func (p *DeviceProxy) PrepareModel(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -720,6 +735,7 @@ func (p *DeviceProxy) PrepareModelFromCache(
 		"[B",
 		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(deadlineNs)
 		{
@@ -743,9 +759,13 @@ func (p *DeviceProxy) PrepareModelFromCache(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(deadlineNs)
 			case 1:
@@ -836,6 +856,7 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 		"Landroid/hardware/neuralnetworks/PrepareModelConfig;",
 		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -849,9 +870,13 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := model.MarshalParcel(ctx, _data); _err != nil {

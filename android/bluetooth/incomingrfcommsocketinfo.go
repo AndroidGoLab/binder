@@ -15,6 +15,13 @@ type IncomingRfcommSocketInfo struct {
 
 var _ parcel.Parcelable = (*IncomingRfcommSocketInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.IncomingRfcommSocketInfo decode into IncomingRfcommSocketInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IncomingRfcommSocketInfo]("android.bluetooth.IncomingRfcommSocketInfo")
+}
+
 func (s *IncomingRfcommSocketInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

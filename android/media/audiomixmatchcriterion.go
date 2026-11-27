@@ -14,6 +14,13 @@ type AudioMixMatchCriterion struct {
 
 var _ parcel.Parcelable = (*AudioMixMatchCriterion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioMixMatchCriterion decode into AudioMixMatchCriterion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioMixMatchCriterion]("android.media.AudioMixMatchCriterion")
+}
+
 func (s *AudioMixMatchCriterion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

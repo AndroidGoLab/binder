@@ -16,6 +16,13 @@ type DownloadRequest struct {
 
 var _ parcel.Parcelable = (*DownloadRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.mbms.DownloadRequest decode into DownloadRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DownloadRequest]("android.telephony.mbms.DownloadRequest")
+}
+
 func (s *DownloadRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

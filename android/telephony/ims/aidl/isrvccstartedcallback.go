@@ -56,6 +56,7 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if profiles == nil {
 			_data.WriteInt32(-1)
@@ -69,9 +70,13 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISrvccStartedCallback+"."+MethodISrvccStartedCallbackOnSrvccCallNotified, _di, _err)
+				}
 			case 0:
 				if profiles == nil {
 					_data.WriteInt32(-1)

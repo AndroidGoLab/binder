@@ -20,6 +20,11 @@ type AudioMix struct {
 
 var _ parcel.Parcelable = (*AudioMix)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audiopolicy.AudioMix decode into AudioMix.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioMix]("android.media.audiopolicy.AudioMix") }
+
 func (s *AudioMix) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

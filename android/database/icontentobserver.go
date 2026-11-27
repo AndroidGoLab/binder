@@ -68,6 +68,7 @@ func (p *ContentObserverProxy) OnChange(
 		"Landroid/net/Uri;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(selfUpdate)
 		_data.WriteInt32(1)
@@ -76,9 +77,13 @@ func (p *ContentObserverProxy) OnChange(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(selfUpdate)
 			case 1:
@@ -135,6 +140,7 @@ func (p *ContentObserverProxy) OnChangeEtc(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(selfUpdate)
 		if uri == nil {
@@ -151,9 +157,13 @@ func (p *ContentObserverProxy) OnChangeEtc(
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(selfUpdate)
 			case 1:

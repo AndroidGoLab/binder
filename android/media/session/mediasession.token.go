@@ -12,6 +12,13 @@ type MediaSessionToken struct {
 
 var _ parcel.Parcelable = (*MediaSessionToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.session.MediaSession$Token decode into MediaSessionToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaSessionToken]("android.media.session.MediaSession$Token")
+}
+
 func (s *MediaSessionToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

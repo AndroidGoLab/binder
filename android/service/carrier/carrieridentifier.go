@@ -20,6 +20,13 @@ type CarrierIdentifier struct {
 
 var _ parcel.Parcelable = (*CarrierIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.carrier.CarrierIdentifier decode into CarrierIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CarrierIdentifier]("android.service.carrier.CarrierIdentifier")
+}
+
 func (s *CarrierIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

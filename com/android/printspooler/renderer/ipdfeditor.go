@@ -68,12 +68,17 @@ func (p *PdfEditorProxy) OpenDocument(
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(source)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfEditor+"."+MethodIPdfEditorOpenDocument, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(source)
 			}
@@ -128,6 +133,7 @@ func (p *PdfEditorProxy) RemovePages(
 	_compiledDescs := []string{
 		"[Landroid/print/PageRange;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if pages == nil {
 			_data.WriteInt32(-1)
@@ -141,9 +147,13 @@ func (p *PdfEditorProxy) RemovePages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfEditor+"."+MethodIPdfEditorRemovePages, _di, _err)
+				}
 			case 0:
 				if pages == nil {
 					_data.WriteInt32(-1)
@@ -203,15 +213,20 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 	_compiledDescs := []string{
 		"Landroid/print/PrintAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfEditor+"."+MethodIPdfEditorApplyPrintAttributes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
@@ -264,12 +279,17 @@ func (p *PdfEditorProxy) Write(
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(destination)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfEditor+"."+MethodIPdfEditorWrite, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(destination)
 			}

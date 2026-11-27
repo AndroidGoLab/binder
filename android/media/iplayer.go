@@ -157,12 +157,17 @@ func (p *PlayerProxy) SetVolume(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(vol)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(vol)
 			}
@@ -201,12 +206,17 @@ func (p *PlayerProxy) SetPan(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(pan)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(pan)
 			}
@@ -245,12 +255,17 @@ func (p *PlayerProxy) SetStartDelayMs(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(delayMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(delayMs)
 			}
@@ -291,6 +306,7 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 		"Landroid/media/VolumeShaperConfiguration;",
 		"Landroid/media/VolumeShaperOperation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
@@ -301,9 +317,13 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := configuration.MarshalParcel(ctx, _data); _err != nil {

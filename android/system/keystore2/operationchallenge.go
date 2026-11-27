@@ -13,6 +13,13 @@ type OperationChallenge struct {
 
 var _ parcel.Parcelable = (*OperationChallenge)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.OperationChallenge decode into OperationChallenge.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OperationChallenge]("android.system.keystore2.OperationChallenge")
+}
+
 func (s *OperationChallenge) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

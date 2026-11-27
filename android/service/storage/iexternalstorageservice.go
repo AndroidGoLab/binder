@@ -84,6 +84,7 @@ func (p *ExternalStorageServiceProxy) StartSession(
 		"Ljava/lang/String;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(type_)
@@ -95,9 +96,13 @@ func (p *ExternalStorageServiceProxy) StartSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -156,6 +161,7 @@ func (p *ExternalStorageServiceProxy) EndSession(
 		"Ljava/lang/String;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -163,9 +169,13 @@ func (p *ExternalStorageServiceProxy) EndSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -218,6 +228,7 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 		"Landroid/os/storage/StorageVolume;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -229,9 +240,13 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -291,6 +306,7 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 		"J",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteString16(volumeUuid)
@@ -300,9 +316,13 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -356,15 +376,20 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(tid)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

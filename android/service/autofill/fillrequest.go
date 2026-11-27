@@ -20,6 +20,11 @@ type FillRequest struct {
 
 var _ parcel.Parcelable = (*FillRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.FillRequest decode into FillRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FillRequest]("android.service.autofill.FillRequest") }
+
 func (s *FillRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -28,7 +33,7 @@ func (s *FillRequest) MarshalParcel(
 	p.WriteInt32(s.Id)
 	p.WriteInt32(-1) // null FillContexts
 	p.WriteStringList(s.Hints)
-	if _err := types.WriteBundle(ctx, p, s.ClientState); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.ClientState); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Flags)

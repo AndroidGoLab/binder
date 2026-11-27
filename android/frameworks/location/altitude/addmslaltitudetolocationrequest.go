@@ -16,6 +16,13 @@ type AddMslAltitudeToLocationRequest struct {
 
 var _ parcel.Parcelable = (*AddMslAltitudeToLocationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.location.altitude.AddMslAltitudeToLocationRequest decode into AddMslAltitudeToLocationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AddMslAltitudeToLocationRequest]("android.frameworks.location.altitude.AddMslAltitudeToLocationRequest")
+}
+
 func (s *AddMslAltitudeToLocationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type ContentSamplingAttributes struct {
 
 var _ parcel.Parcelable = (*ContentSamplingAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.ContentSamplingAttributes decode into ContentSamplingAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentSamplingAttributes]("android.gui.ContentSamplingAttributes")
+}
+
 func (s *ContentSamplingAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

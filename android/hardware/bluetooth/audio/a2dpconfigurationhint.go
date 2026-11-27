@@ -16,6 +16,13 @@ type A2dpConfigurationHint struct {
 
 var _ parcel.Parcelable = (*A2dpConfigurationHint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.A2dpConfigurationHint decode into A2dpConfigurationHint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[A2dpConfigurationHint]("android.hardware.bluetooth.audio.A2dpConfigurationHint")
+}
+
 func (s *A2dpConfigurationHint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -38,6 +38,11 @@ type PackageInfo struct {
 
 var _ parcel.Parcelable = (*PackageInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageInfo decode into PackageInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PackageInfo]("android.content.pm.PackageInfo") }
+
 func (s *PackageInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type AudioMixerAttributesInternal struct {
 
 var _ parcel.Parcelable = (*AudioMixerAttributesInternal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioMixerAttributesInternal decode into AudioMixerAttributesInternal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioMixerAttributesInternal]("android.media.AudioMixerAttributesInternal")
+}
+
 func (s *AudioMixerAttributesInternal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -21,6 +21,13 @@ type BluetoothLeBroadcastMetadata struct {
 
 var _ parcel.Parcelable = (*BluetoothLeBroadcastMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothLeBroadcastMetadata decode into BluetoothLeBroadcastMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothLeBroadcastMetadata]("android.bluetooth.BluetoothLeBroadcastMetadata")
+}
+
 func (s *BluetoothLeBroadcastMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

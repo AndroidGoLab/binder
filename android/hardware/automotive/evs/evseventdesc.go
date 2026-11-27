@@ -15,6 +15,13 @@ type EvsEventDesc struct {
 
 var _ parcel.Parcelable = (*EvsEventDesc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.EvsEventDesc decode into EvsEventDesc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EvsEventDesc]("android.hardware.automotive.evs.EvsEventDesc")
+}
+
 func (s *EvsEventDesc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

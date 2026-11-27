@@ -12,6 +12,13 @@ type SoundTriggerModuleProperties struct {
 
 var _ parcel.Parcelable = (*SoundTriggerModuleProperties)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.soundtrigger.SoundTrigger$ModuleProperties decode into SoundTriggerModuleProperties.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerModuleProperties]("android.hardware.soundtrigger.SoundTrigger$ModuleProperties")
+}
+
 func (s *SoundTriggerModuleProperties) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

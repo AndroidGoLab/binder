@@ -21,6 +21,13 @@ const (
 
 var _ parcel.Parcelable = (*PhoneCapability)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.config.PhoneCapability decode into PhoneCapability.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhoneCapability]("android.hardware.radio.config.PhoneCapability")
+}
+
 func (s *PhoneCapability) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

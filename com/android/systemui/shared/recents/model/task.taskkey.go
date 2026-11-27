@@ -12,6 +12,13 @@ type TaskTaskKey struct {
 
 var _ parcel.Parcelable = (*TaskTaskKey)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.systemui.shared.recents.model.Task$TaskKey decode into TaskTaskKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TaskTaskKey]("com.android.systemui.shared.recents.model.Task$TaskKey")
+}
+
 func (s *TaskTaskKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type KeyChainProtectionParams struct {
 
 var _ parcel.Parcelable = (*KeyChainProtectionParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.recovery.KeyChainProtectionParams decode into KeyChainProtectionParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyChainProtectionParams]("android.security.keystore.recovery.KeyChainProtectionParams")
+}
+
 func (s *KeyChainProtectionParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

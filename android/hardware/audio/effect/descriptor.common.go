@@ -18,6 +18,13 @@ type DescriptorCommon struct {
 
 var _ parcel.Parcelable = (*DescriptorCommon)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Descriptor$Common decode into DescriptorCommon.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DescriptorCommon]("android.hardware.audio.effect.Descriptor$Common")
+}
+
 func (s *DescriptorCommon) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

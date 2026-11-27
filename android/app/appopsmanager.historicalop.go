@@ -12,6 +12,13 @@ type AppOpsManagerHistoricalOp struct {
 
 var _ parcel.Parcelable = (*AppOpsManagerHistoricalOp)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AppOpsManager$HistoricalOp decode into AppOpsManagerHistoricalOp.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppOpsManagerHistoricalOp]("android.app.AppOpsManager$HistoricalOp")
+}
+
 func (s *AppOpsManagerHistoricalOp) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

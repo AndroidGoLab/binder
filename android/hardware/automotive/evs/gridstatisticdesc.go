@@ -18,6 +18,13 @@ type GridStatisticDesc struct {
 
 var _ parcel.Parcelable = (*GridStatisticDesc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.GridStatisticDesc decode into GridStatisticDesc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GridStatisticDesc]("android.hardware.automotive.evs.GridStatisticDesc")
+}
+
 func (s *GridStatisticDesc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

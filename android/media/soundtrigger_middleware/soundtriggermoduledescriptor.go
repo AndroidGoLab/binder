@@ -15,6 +15,13 @@ type SoundTriggerModuleDescriptor struct {
 
 var _ parcel.Parcelable = (*SoundTriggerModuleDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.soundtrigger_middleware.SoundTriggerModuleDescriptor decode into SoundTriggerModuleDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerModuleDescriptor]("android.media.soundtrigger_middleware.SoundTriggerModuleDescriptor")
+}
+
 func (s *SoundTriggerModuleDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

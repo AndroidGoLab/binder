@@ -14,6 +14,13 @@ type DeviceStatus struct {
 
 var _ parcel.Parcelable = (*DeviceStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.DeviceStatus decode into DeviceStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DeviceStatus]("android.hardware.automotive.evs.DeviceStatus")
+}
+
 func (s *DeviceStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

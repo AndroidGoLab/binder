@@ -14,6 +14,13 @@ type FrequencyRange struct {
 
 var _ parcel.Parcelable = (*FrequencyRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.hostapd.FrequencyRange decode into FrequencyRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrequencyRange]("android.hardware.wifi.hostapd.FrequencyRange")
+}
+
 func (s *FrequencyRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

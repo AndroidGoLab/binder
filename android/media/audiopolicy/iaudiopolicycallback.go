@@ -76,6 +76,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 		"Landroid/media/AudioFocusInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -83,9 +84,13 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 		}
 		_data.WriteInt32(requestResult)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyAudioFocusGrant, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -131,6 +136,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 		"Landroid/media/AudioFocusInfo;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -138,9 +144,13 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 		}
 		_data.WriteBool(wasNotified)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyAudioFocusLoss, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -186,6 +196,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 		"Landroid/media/AudioFocusInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -193,9 +204,13 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 		}
 		_data.WriteInt32(requestResult)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyAudioFocusRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -239,15 +254,20 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 	_compiledDescs := []string{
 		"Landroid/media/AudioFocusInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyAudioFocusAbandon, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
@@ -291,13 +311,18 @@ func (p *AudioPolicyCallbackProxy) NotifyMixStateUpdate(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(regId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyMixStateUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(regId)
 			case 1:
@@ -338,12 +363,17 @@ func (p *AudioPolicyCallbackProxy) NotifyVolumeAdjust(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(adjustment)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioPolicyCallback+"."+MethodIAudioPolicyCallbackNotifyVolumeAdjust, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(adjustment)
 			}

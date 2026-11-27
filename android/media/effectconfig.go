@@ -16,6 +16,11 @@ type EffectConfig struct {
 
 var _ parcel.Parcelable = (*EffectConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.EffectConfig decode into EffectConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EffectConfig]("android.media.EffectConfig") }
+
 func (s *EffectConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,12 +14,19 @@ type ClearCredentialStateRequest struct {
 
 var _ parcel.Parcelable = (*ClearCredentialStateRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.credentials.ClearCredentialStateRequest decode into ClearCredentialStateRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClearCredentialStateRequest]("android.service.credentials.ClearCredentialStateRequest")
+}
+
 func (s *ClearCredentialStateRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null CallingAppInfo
-	if _err := os.WriteBundle(ctx, p, s.Data); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Data); _err != nil {
 		return _err
 	}
 	return nil
@@ -38,7 +45,7 @@ func (s *ClearCredentialStateRequest) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

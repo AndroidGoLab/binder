@@ -16,6 +16,13 @@ type VisualVoicemailSmsFilterSettings struct {
 
 var _ parcel.Parcelable = (*VisualVoicemailSmsFilterSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.VisualVoicemailSmsFilterSettings decode into VisualVoicemailSmsFilterSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisualVoicemailSmsFilterSettings]("android.telephony.VisualVoicemailSmsFilterSettings")
+}
+
 func (s *VisualVoicemailSmsFilterSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

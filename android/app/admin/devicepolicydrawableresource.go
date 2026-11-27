@@ -16,6 +16,13 @@ type DevicePolicyDrawableResource struct {
 
 var _ parcel.Parcelable = (*DevicePolicyDrawableResource)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.DevicePolicyDrawableResource decode into DevicePolicyDrawableResource.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DevicePolicyDrawableResource]("android.app.admin.DevicePolicyDrawableResource")
+}
+
 func (s *DevicePolicyDrawableResource) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -82,6 +82,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		"Landroid/os/UserHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -89,9 +90,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -137,6 +142,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		"Landroid/os/UserHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -144,9 +150,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -192,6 +202,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		"Landroid/os/UserHandle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -199,9 +210,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -249,6 +264,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		"[Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -264,9 +280,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 		_data.WriteBool(replacing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -323,6 +343,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		"[Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -338,9 +359,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 		_data.WriteBool(replacing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -402,6 +427,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		"[Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -420,9 +446,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -480,6 +510,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		"Landroid/os/UserHandle;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -494,9 +525,13 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -551,6 +586,7 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 		"Ljava/lang/String;",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -562,9 +598,13 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -617,6 +657,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		"Ljava/lang/String;",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -625,9 +666,13 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		_data.WriteString16(packageName)
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {

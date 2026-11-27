@@ -18,6 +18,13 @@ type CodecParams struct {
 
 var _ parcel.Parcelable = (*CodecParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.CodecParams decode into CodecParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CodecParams]("android.hardware.radio.ims.media.CodecParams")
+}
+
 func (s *CodecParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

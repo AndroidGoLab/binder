@@ -19,6 +19,13 @@ type GazeDetection struct {
 
 var _ parcel.Parcelable = (*GazeDetection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.occupant_awareness.GazeDetection decode into GazeDetection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GazeDetection]("android.hardware.automotive.occupant_awareness.GazeDetection")
+}
+
 func (s *GazeDetection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -89,6 +89,7 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 		"Landroid/app/VoiceInteractor$Prompt;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -103,9 +104,13 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -198,6 +203,7 @@ func (p *VoiceInteractorProxy) StartPickOption(
 		"[Landroid/app/VoiceInteractor$PickOptionRequest$Option;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -223,9 +229,13 @@ func (p *VoiceInteractorProxy) StartPickOption(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -328,6 +338,7 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 		"Landroid/app/VoiceInteractor$Prompt;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -342,9 +353,13 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -435,6 +450,7 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 		"Landroid/app/VoiceInteractor$Prompt;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -449,9 +465,13 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -542,6 +562,7 @@ func (p *VoiceInteractorProxy) StartCommand(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -553,9 +574,13 @@ func (p *VoiceInteractorProxy) StartCommand(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -634,6 +659,7 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		if commands == nil {
@@ -645,9 +671,13 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -731,15 +761,20 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 		"I",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, assistToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -806,14 +841,19 @@ func (p *VoiceInteractorProxy) SetKillCallback(
 	_compiledDescs := []string{
 		"Landroid/os/ICancellationSignal;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err

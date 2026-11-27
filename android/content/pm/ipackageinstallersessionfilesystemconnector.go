@@ -61,15 +61,20 @@ func (p *PackageInstallerSessionFileSystemConnectorProxy) WriteData(
 		"J",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt64(offsetBytes)
 		_data.WriteInt64(lengthBytes)
 		_data.WriteParcelFileDescriptor(fd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSessionFileSystemConnector+"."+MethodIPackageInstallerSessionFileSystemConnectorWriteData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:

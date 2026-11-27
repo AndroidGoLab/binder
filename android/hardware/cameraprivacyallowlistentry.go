@@ -14,6 +14,13 @@ type CameraPrivacyAllowlistEntry struct {
 
 var _ parcel.Parcelable = (*CameraPrivacyAllowlistEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.CameraPrivacyAllowlistEntry decode into CameraPrivacyAllowlistEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CameraPrivacyAllowlistEntry]("android.hardware.CameraPrivacyAllowlistEntry")
+}
+
 func (s *CameraPrivacyAllowlistEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

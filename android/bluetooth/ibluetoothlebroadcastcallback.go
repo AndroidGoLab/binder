@@ -81,13 +81,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -128,12 +133,17 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -174,13 +184,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -221,12 +236,17 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -267,13 +287,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -316,13 +341,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -365,13 +395,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -414,13 +449,18 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
@@ -463,6 +503,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 		"I",
 		"Landroid/bluetooth/BluetoothLeBroadcastMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(broadcastId)
 		_data.WriteInt32(1)
@@ -470,9 +511,13 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(broadcastId)
 			case 1:

@@ -14,6 +14,13 @@ type DataConnectionRealTimeInfo struct {
 
 var _ parcel.Parcelable = (*DataConnectionRealTimeInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.DataConnectionRealTimeInfo decode into DataConnectionRealTimeInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataConnectionRealTimeInfo]("android.telephony.DataConnectionRealTimeInfo")
+}
+
 func (s *DataConnectionRealTimeInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

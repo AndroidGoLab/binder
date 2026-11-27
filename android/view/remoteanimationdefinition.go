@@ -13,6 +13,13 @@ type RemoteAnimationDefinition struct {
 
 var _ parcel.Parcelable = (*RemoteAnimationDefinition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.RemoteAnimationDefinition decode into RemoteAnimationDefinition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemoteAnimationDefinition]("android.view.RemoteAnimationDefinition")
+}
+
 func (s *RemoteAnimationDefinition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

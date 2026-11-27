@@ -66,13 +66,18 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			case 1:
@@ -115,6 +120,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		"Ljava/util/List;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if currentSai == nil {
 			_data.WriteInt32(-1)
@@ -127,9 +133,13 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 			_data.WriteInt32(int32(len(availableSais)))
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _di, _err)
+				}
 			case 0:
 				if currentSai == nil {
 					_data.WriteInt32(-1)
@@ -180,13 +190,18 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(interfaceName)
 		_data.WriteInt32(index)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(interfaceName)
 			case 1:

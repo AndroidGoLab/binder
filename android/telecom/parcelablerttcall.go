@@ -13,6 +13,11 @@ type ParcelableRttCall struct {
 
 var _ parcel.Parcelable = (*ParcelableRttCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ParcelableRttCall decode into ParcelableRttCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ParcelableRttCall]("android.telecom.ParcelableRttCall") }
+
 func (s *ParcelableRttCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

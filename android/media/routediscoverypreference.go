@@ -18,6 +18,13 @@ type RouteDiscoveryPreference struct {
 
 var _ parcel.Parcelable = (*RouteDiscoveryPreference)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.RouteDiscoveryPreference decode into RouteDiscoveryPreference.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RouteDiscoveryPreference]("android.media.RouteDiscoveryPreference")
+}
+
 func (s *RouteDiscoveryPreference) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -26,7 +33,7 @@ func (s *RouteDiscoveryPreference) MarshalParcel(
 	p.WriteStringList(s.PackageOrder)
 	p.WriteStringList(s.AllowedPackages)
 	p.WriteBool(s.ShouldPerformActiveScan)
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -62,7 +69,7 @@ func (s *RouteDiscoveryPreference) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

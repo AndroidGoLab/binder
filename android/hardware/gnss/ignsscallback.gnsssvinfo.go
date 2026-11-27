@@ -20,6 +20,13 @@ type IGnssCallbackGnssSvInfo struct {
 
 var _ parcel.Parcelable = (*IGnssCallbackGnssSvInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssCallback$GnssSvInfo decode into IGnssCallbackGnssSvInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssCallbackGnssSvInfo]("android.hardware.gnss.IGnssCallback$GnssSvInfo")
+}
+
 func (s *IGnssCallbackGnssSvInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

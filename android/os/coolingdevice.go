@@ -15,6 +15,11 @@ type CoolingDevice struct {
 
 var _ parcel.Parcelable = (*CoolingDevice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.CoolingDevice decode into CoolingDevice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CoolingDevice]("android.os.CoolingDevice") }
+
 func (s *CoolingDevice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

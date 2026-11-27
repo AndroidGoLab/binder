@@ -137,6 +137,7 @@ func (p *AutoFillManagerProxy) AddClient(
 		"I",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -150,9 +151,13 @@ func (p *AutoFillManagerProxy) AddClient(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerAddClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -211,15 +216,20 @@ func (p *AutoFillManagerProxy) RemoveClient(
 		"Landroid/view/autofill/IAutoFillManagerClient;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerRemoveClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -287,6 +297,7 @@ func (p *AutoFillManagerProxy) StartSession(
 		"Z",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -318,9 +329,13 @@ func (p *AutoFillManagerProxy) StartSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerStartSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -402,14 +417,19 @@ func (p *AutoFillManagerProxy) GetFillEventHistory(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetFillEventHistory, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -461,6 +481,7 @@ func (p *AutoFillManagerProxy) RestoreSession(
 		"Landroid/os/IBinder;",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
@@ -473,9 +494,13 @@ func (p *AutoFillManagerProxy) RestoreSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerRestoreSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -538,6 +563,7 @@ func (p *AutoFillManagerProxy) UpdateSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -556,9 +582,13 @@ func (p *AutoFillManagerProxy) UpdateSession(
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerUpdateSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -622,6 +652,7 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		if ids == nil {
@@ -637,9 +668,13 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerSetAutofillFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -696,14 +731,19 @@ func (p *AutoFillManagerProxy) FinishSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(commitReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerFinishSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -748,13 +788,18 @@ func (p *AutoFillManagerProxy) CancelSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerCancelSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -806,6 +851,7 @@ func (p *AutoFillManagerProxy) SetAuthenticationResult(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -815,9 +861,13 @@ func (p *AutoFillManagerProxy) SetAuthenticationResult(
 		_data.WriteInt32(authenticationId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerSetAuthenticationResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -869,14 +919,19 @@ func (p *AutoFillManagerProxy) SetHasCallback(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(hasIt)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerSetHasCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -919,12 +974,17 @@ func (p *AutoFillManagerProxy) DisableOwnedAutofillServices(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerDisableOwnedAutofillServices, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -970,15 +1030,20 @@ func (p *AutoFillManagerProxy) IsServiceSupported(
 		"I",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerIsServiceSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -1030,6 +1095,7 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
@@ -1037,9 +1103,13 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerIsServiceEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -1091,15 +1161,20 @@ func (p *AutoFillManagerProxy) OnPendingSaveUi(
 		"I",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(operation)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerOnPendingSaveUi, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(operation)
 			case 1:
@@ -1147,14 +1222,19 @@ func (p *AutoFillManagerProxy) GetUserData(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetUserData, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1200,14 +1280,19 @@ func (p *AutoFillManagerProxy) GetUserDataId(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetUserDataId, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1248,15 +1333,20 @@ func (p *AutoFillManagerProxy) SetUserData(
 	_compiledDescs := []string{
 		"Landroid/service/autofill/UserData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := userData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerSetUserData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userData.MarshalParcel(ctx, _data); _err != nil {
@@ -1303,14 +1393,19 @@ func (p *AutoFillManagerProxy) IsFieldClassificationEnabled(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerIsFieldClassificationEnabled, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1356,14 +1451,19 @@ func (p *AutoFillManagerProxy) GetAutofillServiceComponentName(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetAutofillServiceComponentName, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1409,14 +1509,19 @@ func (p *AutoFillManagerProxy) GetAvailableFieldClassificationAlgorithms(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetAvailableFieldClassificationAlgorithms, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1462,14 +1567,19 @@ func (p *AutoFillManagerProxy) GetDefaultFieldClassificationAlgorithm(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerGetDefaultFieldClassificationAlgorithm, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1519,6 +1629,7 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 		"Ljava/util/List;",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if packages == nil {
 			_data.WriteInt32(-1)
@@ -1543,9 +1654,13 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManager+"."+MethodIAutoFillManagerSetAugmentedAutofillWhitelist, _di, _err)
+				}
 			case 0:
 				if packages == nil {
 					_data.WriteInt32(-1)

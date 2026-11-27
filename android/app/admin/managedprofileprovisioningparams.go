@@ -17,6 +17,13 @@ type ManagedProfileProvisioningParams struct {
 
 var _ parcel.Parcelable = (*ManagedProfileProvisioningParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.ManagedProfileProvisioningParams decode into ManagedProfileProvisioningParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ManagedProfileProvisioningParams]("android.app.admin.ManagedProfileProvisioningParams")
+}
+
 func (s *ManagedProfileProvisioningParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -118,12 +118,17 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -173,6 +178,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
@@ -183,9 +189,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _di, _err)
+				}
 			case 0:
 				if packageNames == nil {
 					_data.WriteInt32(-1)
@@ -247,12 +257,17 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -302,12 +317,17 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -357,12 +377,17 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -982,12 +1007,17 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -1042,12 +1072,17 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -1110,6 +1145,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt64(duration)
@@ -1117,9 +1153,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1183,15 +1223,20 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1258,15 +1303,20 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1333,15 +1383,20 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1402,12 +1457,17 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(reason)
 			}

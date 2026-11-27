@@ -15,6 +15,13 @@ type AddToSurfaceSyncGroupResult struct {
 
 var _ parcel.Parcelable = (*AddToSurfaceSyncGroupResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.AddToSurfaceSyncGroupResult decode into AddToSurfaceSyncGroupResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AddToSurfaceSyncGroupResult]("android.window.AddToSurfaceSyncGroupResult")
+}
+
 func (s *AddToSurfaceSyncGroupResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

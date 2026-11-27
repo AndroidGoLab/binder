@@ -96,6 +96,7 @@ func (p *ResourceManagerServiceProxy) Config(
 	_compiledDescs := []string{
 		"[Landroid/media/MediaResourcePolicyParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(policies)))
@@ -107,9 +108,13 @@ func (p *ResourceManagerServiceProxy) Config(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(policies)))
@@ -176,6 +181,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		"Landroid/media/IResourceManagerClient;",
 		"[Landroid/media/MediaResourceParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -194,9 +200,13 @@ func (p *ResourceManagerServiceProxy) AddResource(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -273,6 +283,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		"Landroid/media/ClientInfoParcel;",
 		"[Landroid/media/MediaResourceParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -288,9 +299,13 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -353,15 +368,20 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	_compiledDescs := []string{
 		"Landroid/media/ClientInfoParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -416,6 +436,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		"Landroid/media/ClientInfoParcel;",
 		"[Landroid/media/MediaResourceParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -431,9 +452,13 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -503,13 +528,18 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(originalPid)
 		_data.WriteInt32(newPid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(originalPid)
 			case 1:
@@ -572,6 +602,7 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
@@ -580,9 +611,13 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		_data.WriteInt32(procState)
 		_data.WriteInt32(oomScore)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 					return _err
@@ -648,15 +683,20 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	_compiledDescs := []string{
 		"Landroid/media/ClientInfoParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -709,12 +749,17 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(pid)
 			}
@@ -764,15 +809,20 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	_compiledDescs := []string{
 		"Landroid/media/ClientInfoParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -825,15 +875,20 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	_compiledDescs := []string{
 		"Landroid/media/ClientConfigParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -886,15 +941,20 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	_compiledDescs := []string{
 		"Landroid/media/ClientConfigParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -947,15 +1007,20 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	_compiledDescs := []string{
 		"Landroid/media/ClientConfigParcel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {

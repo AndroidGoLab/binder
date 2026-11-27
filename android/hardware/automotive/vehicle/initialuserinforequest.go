@@ -15,6 +15,13 @@ type InitialUserInfoRequest struct {
 
 var _ parcel.Parcelable = (*InitialUserInfoRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.InitialUserInfoRequest decode into InitialUserInfoRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InitialUserInfoRequest]("android.hardware.automotive.vehicle.InitialUserInfoRequest")
+}
+
 func (s *InitialUserInfoRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

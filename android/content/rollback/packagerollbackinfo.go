@@ -17,6 +17,13 @@ type PackageRollbackInfo struct {
 
 var _ parcel.Parcelable = (*PackageRollbackInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.rollback.PackageRollbackInfo decode into PackageRollbackInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageRollbackInfo]("android.content.rollback.PackageRollbackInfo")
+}
+
 func (s *PackageRollbackInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

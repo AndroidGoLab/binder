@@ -20,6 +20,11 @@ type Control struct {
 
 var _ parcel.Parcelable = (*Control)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.controls.Control decode into Control.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Control]("android.service.controls.Control") }
+
 func (s *Control) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

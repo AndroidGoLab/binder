@@ -23,6 +23,11 @@ type AudioIoDescriptor struct {
 
 var _ parcel.Parcelable = (*AudioIoDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioIoDescriptor decode into AudioIoDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioIoDescriptor]("android.media.AudioIoDescriptor") }
+
 func (s *AudioIoDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

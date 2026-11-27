@@ -127,18 +127,20 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		"Z",
 		"Landroid/hardware/security/keymint/MacedPublicKey;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(testMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(testMode)
 			case 1:
-				_sent1 = true
 			}
 		}
 	}
@@ -172,7 +174,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -181,6 +183,23 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 			if _nullInd != 0 {
 				if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -220,8 +239,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		"Landroid/hardware/security/keymint/DeviceInfo;",
 		"Landroid/hardware/security/keymint/ProtectedData;",
 	}
-	_sent4 := true
-	_sent5 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(testMode)
 		{
@@ -244,11 +262,13 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent4 = false
-		_sent5 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(testMode)
 			case 1:
@@ -274,9 +294,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 					_data.WriteByteArray(challenge)
 				}
 			case 4:
-				_sent4 = true
 			case 5:
-				_sent5 = true
 			}
 		}
 	}
@@ -310,7 +328,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent4 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -322,8 +340,6 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 				}
 			}
 		}
-	}
-	if _sent5 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -332,6 +348,35 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			if _nullInd != 0 {
 				if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 4:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*deviceInfo).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 5:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -357,6 +402,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 		"[Landroid/hardware/security/keymint/MacedPublicKey;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(keysToSign)))
@@ -373,9 +419,13 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(keysToSign)))

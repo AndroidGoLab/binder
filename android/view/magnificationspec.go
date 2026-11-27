@@ -15,6 +15,11 @@ type MagnificationSpec struct {
 
 var _ parcel.Parcelable = (*MagnificationSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.MagnificationSpec decode into MagnificationSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MagnificationSpec]("android.view.MagnificationSpec") }
+
 func (s *MagnificationSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

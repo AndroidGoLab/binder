@@ -16,6 +16,13 @@ type PreferentialNetworkServiceConfig struct {
 
 var _ parcel.Parcelable = (*PreferentialNetworkServiceConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.PreferentialNetworkServiceConfig decode into PreferentialNetworkServiceConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PreferentialNetworkServiceConfig]("android.app.admin.PreferentialNetworkServiceConfig")
+}
+
 func (s *PreferentialNetworkServiceConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

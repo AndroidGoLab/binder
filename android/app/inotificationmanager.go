@@ -521,13 +521,18 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -583,14 +588,19 @@ func (p *NotificationManagerProxy) ClearData(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(fromApp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -661,6 +671,7 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 		"I",
 		"Landroid/app/ITransientNotificationCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -674,9 +685,13 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueTextToast, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -765,6 +780,7 @@ func (p *NotificationManagerProxy) EnqueueToast(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -777,9 +793,13 @@ func (p *NotificationManagerProxy) EnqueueToast(
 		_data.WriteBool(isUiContext)
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueToast, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -858,15 +878,20 @@ func (p *NotificationManagerProxy) CancelToast(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelToast, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -935,15 +960,20 @@ func (p *NotificationManagerProxy) FinishToken(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerFinishToken, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1020,6 +1050,7 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 		"Landroid/app/Notification;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(opPkg)
@@ -1031,9 +1062,13 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueNotificationWithTag, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1112,6 +1147,7 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(opPkg)
@@ -1119,9 +1155,13 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 		_data.WriteInt32(id)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1181,13 +1221,18 @@ func (p *NotificationManagerProxy) IsInCall(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1248,14 +1293,19 @@ func (p *NotificationManagerProxy) SetShowBadge(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(showBadge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1311,13 +1361,18 @@ func (p *NotificationManagerProxy) CanShowBadge(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1376,13 +1431,18 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1441,13 +1501,18 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1506,13 +1571,18 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1573,14 +1643,19 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(isDemoted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1636,13 +1711,18 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1703,14 +1783,19 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1768,14 +1853,19 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1831,13 +1921,18 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -1894,12 +1989,17 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -1954,12 +2054,17 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -2016,13 +2121,18 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2079,12 +2189,17 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -2152,12 +2267,17 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			}
@@ -2212,12 +2332,17 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(hide)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(hide)
 			}
@@ -2271,14 +2396,19 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(bubblePreference)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2332,12 +2462,17 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -2392,15 +2527,20 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	_compiledDescs := []string{
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -2460,13 +2600,18 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2525,6 +2670,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 		"Ljava/lang/String;",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -2532,9 +2678,13 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2591,6 +2741,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 		"Ljava/lang/String;",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -2598,9 +2749,13 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2659,6 +2814,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 		"I",
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
@@ -2667,9 +2823,13 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2726,12 +2886,17 @@ func (p *NotificationManagerProxy) GetConversations(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(onlyImportant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(onlyImportant)
 			}
@@ -2793,13 +2958,18 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2865,14 +3035,19 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(includeDeleted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -2940,14 +3115,19 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupId)
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupId)
 			case 1:
@@ -3017,15 +3197,20 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteString16(groupId)
 		_data.WriteBool(includeDeleted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3093,13 +3278,18 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3165,6 +3355,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 		"I",
 		"Landroid/app/NotificationChannelGroup;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
@@ -3173,9 +3364,13 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3241,6 +3436,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 		"I",
 		"Landroid/app/NotificationChannel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
@@ -3249,9 +3445,13 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3320,14 +3520,19 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteString16(channelId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3431,15 +3636,20 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(pkg)
 		_data.WriteString16(channelId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -3528,6 +3738,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 		"Z",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(_identity.UserID)
@@ -3536,9 +3747,13 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 		_data.WriteBool(returnParentIfNoConversationChannel)
 		_data.WriteString16(conversationId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -3627,6 +3842,7 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 		"Landroid/app/NotificationChannel;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
@@ -3636,9 +3852,13 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 		}
 		_data.WriteString16(conversationId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateConversationNotificationChannelForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3718,6 +3938,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
@@ -3725,9 +3946,13 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 		_data.WriteString16(conversationId)
 		_data.WriteBool(includeDeleted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3805,13 +4030,18 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(channelId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -3867,14 +4097,19 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(targetPkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -3942,14 +4177,19 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(includeDeleted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4017,14 +4257,19 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteBool(includeDeleted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4085,13 +4330,18 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4150,13 +4400,18 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4215,13 +4470,18 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(channelGroupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4275,13 +4535,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(channelGroupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4343,12 +4608,17 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -4410,13 +4680,18 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4519,13 +4794,18 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4587,12 +4867,17 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -4651,14 +4936,19 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt64(postedTime)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4714,13 +5004,18 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -4821,12 +5116,17 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			}
@@ -4914,13 +5214,18 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(callingAttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -5012,14 +5317,19 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(count)
 		_data.WriteBool(includeSnoozed)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -5115,15 +5425,20 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(callingAttributionTag)
 		_data.WriteInt32(count)
 		_data.WriteBool(includeSnoozed)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -5212,13 +5527,18 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(callingAttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -5289,6 +5609,7 @@ func (p *NotificationManagerProxy) RegisterListener(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
@@ -5299,9 +5620,13 @@ func (p *NotificationManagerProxy) RegisterListener(
 		}
 		_data.WriteInt32(userid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5375,15 +5700,20 @@ func (p *NotificationManagerProxy) UnregisterListener(
 		"Landroid/service/notification/INotificationListener;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5456,6 +5786,7 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -5464,9 +5795,13 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		_data.WriteString16(tag)
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5539,6 +5874,7 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -5552,9 +5888,13 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationsFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5632,6 +5972,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -5639,9 +5980,13 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		_data.WriteString16(key)
 		_data.WriteString16(snoozeCriterionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilContextFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5714,6 +6059,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -5721,9 +6067,13 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		_data.WriteString16(key)
 		_data.WriteInt64(until)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5787,15 +6137,20 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -5853,14 +6208,19 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	_compiledDescs := []string{
 		"Landroid/service/notification/INotificationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -5920,15 +6280,20 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -5981,15 +6346,20 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -6047,14 +6417,19 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	_compiledDescs := []string{
 		"Landroid/service/notification/IConditionProvider;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindProvider, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6121,6 +6496,7 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -6134,9 +6510,13 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsShownFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6214,6 +6594,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		"[Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -6228,9 +6609,13 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		}
 		_data.WriteInt32(trim)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -6318,15 +6703,20 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(trim)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -6403,14 +6793,19 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	_compiledDescs := []string{
 		"Landroid/service/notification/INotificationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearRequestedListenerHints, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6477,15 +6872,20 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(hints)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestHintsFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6552,14 +6952,19 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	_compiledDescs := []string{
 		"Landroid/service/notification/INotificationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -6675,15 +7080,20 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interruptionFilter)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestInterruptionFilterFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6750,14 +7160,19 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	_compiledDescs := []string{
 		"Landroid/service/notification/INotificationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetInterruptionFilterFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -6829,15 +7244,20 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 		"Landroid/service/notification/INotificationListener;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(trim)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetOnNotificationPostedTrimFromListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -6903,14 +7323,19 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(interruptionFilter)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -6975,6 +7400,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		"Landroid/os/UserHandle;",
 		"Landroid/app/NotificationChannelGroup;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -6989,9 +7415,13 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7074,6 +7504,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		"Landroid/os/UserHandle;",
 		"Landroid/app/NotificationChannel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -7088,9 +7519,13 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7171,6 +7606,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		"Ljava/lang/String;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -7181,9 +7617,13 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -7269,6 +7709,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		"Ljava/lang/String;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -7279,9 +7720,13 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -7365,6 +7810,7 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		"Landroid/service/notification/INotificationListener;",
 		"Landroid/service/notification/Adjustment;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -7374,9 +7820,13 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7448,6 +7898,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		"Landroid/service/notification/INotificationListener;",
 		"Landroid/service/notification/Adjustment;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -7457,9 +7908,13 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentFromAssistant, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7531,6 +7986,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		"Landroid/service/notification/INotificationListener;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -7547,9 +8003,13 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentsFromAssistant, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7628,15 +8088,20 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 		"Landroid/service/notification/INotificationListener;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(key)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromAssistant, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7705,15 +8170,20 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 		"Landroid/service/notification/INotificationListener;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(key)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromSystemListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -7829,15 +8299,20 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	_compiledDescs := []string{
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMatchesCallFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
@@ -7903,12 +8378,17 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(timeThreshold)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(timeThreshold)
 			}
@@ -7958,12 +8438,17 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -8018,15 +8503,20 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8086,6 +8576,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8093,9 +8584,13 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8155,15 +8650,20 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
@@ -8225,6 +8725,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8233,9 +8734,13 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 		_data.WriteBool(enabled)
 		_data.WriteBool(userSet)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8294,6 +8799,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
@@ -8301,9 +8807,13 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
@@ -8364,6 +8874,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8373,9 +8884,13 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 		_data.WriteBool(enabled)
 		_data.WriteBool(userSet)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
@@ -8438,6 +8953,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
@@ -8446,9 +8962,13 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
@@ -8562,12 +9082,17 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -8640,12 +9165,17 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -8805,13 +9335,18 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(loadFromConfig)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -8865,13 +9400,18 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -9081,6 +9621,7 @@ func (p *NotificationManagerProxy) SetZenMode(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 		_data.WriteInt32(1)
@@ -9090,9 +9631,13 @@ func (p *NotificationManagerProxy) SetZenMode(
 		_data.WriteString16(reason)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetZenMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mode)
 			case 1:
@@ -9149,6 +9694,7 @@ func (p *NotificationManagerProxy) NotifyConditions(
 		"Landroid/service/notification/IConditionProvider;",
 		"[Landroid/service/notification/Condition;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
@@ -9166,9 +9712,13 @@ func (p *NotificationManagerProxy) NotifyConditions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerNotifyConditions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -9223,12 +9773,17 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -9283,12 +9838,17 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -9352,6 +9912,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 		"Landroid/app/NotificationManager$Policy;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -9360,9 +9921,13 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 		}
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -9419,12 +9984,17 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -9481,13 +10051,18 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteBool(granted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -9543,14 +10118,19 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(granted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -9653,12 +10233,17 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			}
@@ -9847,6 +10432,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
@@ -9855,9 +10441,13 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 		_data.WriteString16(pkg)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
@@ -9923,6 +10513,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 		"Landroid/app/AutomaticZenRule;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
@@ -9931,9 +10522,13 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 		}
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -9997,13 +10592,18 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -10062,13 +10662,18 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -10125,15 +10730,20 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := owner.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := owner.MarshalParcel(ctx, _data); _err != nil {
@@ -10191,12 +10801,17 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			}
@@ -10253,6 +10868,7 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 		"Ljava/lang/String;",
 		"Landroid/service/notification/Condition;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
@@ -10260,9 +10876,13 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -10317,12 +10937,17 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(user)
 			}
@@ -10379,13 +11004,18 @@ func (p *NotificationManagerProxy) ApplyRestore(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(payload)
 			case 1:
@@ -10439,13 +11069,18 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -10509,13 +11144,18 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(delegate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -10567,12 +11207,17 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			}
@@ -10631,14 +11276,19 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(targetPkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -10702,15 +11352,20 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	_compiledDescs := []string{
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanUseFullScreenIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -10776,12 +11431,17 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allow)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(allow)
 			}
@@ -10884,16 +11544,19 @@ func (p *NotificationManagerProxy) PullStats(
 		"Z",
 		"Ljava/util/List;",
 	}
-	_sent3 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(startNs)
 		_data.WriteInt32(report)
 		_data.WriteBool(doAgg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent3 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(startNs)
 			case 1:
@@ -10901,7 +11564,6 @@ func (p *NotificationManagerProxy) PullStats(
 			case 2:
 				_data.WriteBool(doAgg)
 			case 3:
-				_sent3 = true
 			}
 		}
 	}
@@ -10935,7 +11597,7 @@ func (p *NotificationManagerProxy) PullStats(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent3 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -10953,6 +11615,30 @@ func (p *NotificationManagerProxy) PullStats(
 			}
 		} else {
 			(*stats) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 3:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*stats) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*stats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*stats) = nil
+				}
+			}
 		}
 	}
 
@@ -10976,6 +11662,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cn.MarshalParcel(ctx, _data); _err != nil {
@@ -10983,9 +11670,13 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cn.MarshalParcel(ctx, _data); _err != nil {
@@ -11054,6 +11745,7 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 		"I",
 		"Landroid/service/notification/NotificationListenerFilter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cn.MarshalParcel(ctx, _data); _err != nil {
@@ -11065,9 +11757,13 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cn.MarshalParcel(ctx, _data); _err != nil {
@@ -11136,6 +11832,7 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
@@ -11150,9 +11847,13 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMigrateNotificationFilter, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 					return _err
@@ -11223,12 +11924,17 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -11287,6 +11993,7 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 		"Landroid/os/UserHandle;",
 		"Landroid/app/ICallNotificationEventCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -11297,9 +12004,13 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterCallNotificationEventListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -11375,6 +12086,7 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 		"Landroid/os/UserHandle;",
 		"Landroid/app/ICallNotificationEventCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -11385,9 +12097,13 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterCallNotificationEventListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

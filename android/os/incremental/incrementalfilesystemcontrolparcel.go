@@ -16,6 +16,13 @@ type IncrementalFileSystemControlParcel struct {
 
 var _ parcel.Parcelable = (*IncrementalFileSystemControlParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.incremental.IncrementalFileSystemControlParcel decode into IncrementalFileSystemControlParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IncrementalFileSystemControlParcel]("android.os.incremental.IncrementalFileSystemControlParcel")
+}
+
 func (s *IncrementalFileSystemControlParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

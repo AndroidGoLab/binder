@@ -25,6 +25,13 @@ type TrackChangeEvent struct {
 
 var _ parcel.Parcelable = (*TrackChangeEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.TrackChangeEvent decode into TrackChangeEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TrackChangeEvent]("android.media.metrics.TrackChangeEvent")
+}
+
 func (s *TrackChangeEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -45,7 +52,7 @@ func (s *TrackChangeEvent) MarshalParcel(
 	p.WriteInt32(s.Width)
 	p.WriteInt32(s.Height)
 	p.WriteFloat32(s.VideoFrameRate)
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -145,7 +152,7 @@ func (s *TrackChangeEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

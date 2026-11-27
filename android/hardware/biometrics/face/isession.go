@@ -151,12 +151,17 @@ func (p *SessionProxy) RevokeChallenge(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionRevokeChallenge, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(challenge)
 			}
@@ -206,12 +211,17 @@ func (p *SessionProxy) GetEnrollmentConfig(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(enrollmentType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionGetEnrollmentConfig, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(enrollmentType))
 			}
@@ -295,6 +305,7 @@ func (p *SessionProxy) Enroll(
 		"[B",
 		"Landroid/hardware/common/NativeHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -316,9 +327,13 @@ func (p *SessionProxy) Enroll(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnroll, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -410,12 +425,17 @@ func (p *SessionProxy) Authenticate(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(operationId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(operationId)
 			}
@@ -580,6 +600,7 @@ func (p *SessionProxy) RemoveEnrollments(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(enrollmentIds)))
@@ -588,9 +609,13 @@ func (p *SessionProxy) RemoveEnrollments(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionRemoveEnrollments, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(enrollmentIds)))
@@ -688,6 +713,7 @@ func (p *SessionProxy) SetFeature(
 		"B",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -696,9 +722,13 @@ func (p *SessionProxy) SetFeature(
 		_data.WritePaddedByte(byte(feature))
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionSetFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -833,15 +863,20 @@ func (p *SessionProxy) ResetLockout(
 	_compiledDescs := []string{
 		"Landroid/hardware/keymaster/HardwareAuthToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionResetLockout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -940,6 +975,7 @@ func (p *SessionProxy) AuthenticateWithContext(
 		"J",
 		"Landroid/hardware/biometrics/common/OperationContext;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(operationId)
 		_data.WriteInt32(1)
@@ -947,9 +983,13 @@ func (p *SessionProxy) AuthenticateWithContext(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionAuthenticateWithContext, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(operationId)
 			case 1:
@@ -1033,6 +1073,7 @@ func (p *SessionProxy) EnrollWithContext(
 		"Landroid/hardware/common/NativeHandle;",
 		"Landroid/hardware/biometrics/common/OperationContext;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -1058,9 +1099,13 @@ func (p *SessionProxy) EnrollWithContext(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithContext, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
@@ -1157,15 +1202,20 @@ func (p *SessionProxy) DetectInteractionWithContext(
 	_compiledDescs := []string{
 		"Landroid/hardware/biometrics/common/OperationContext;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionDetectInteractionWithContext, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -1234,15 +1284,20 @@ func (p *SessionProxy) OnContextChanged(
 	_compiledDescs := []string{
 		"Landroid/hardware/biometrics/common/OperationContext;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionOnContextChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -1300,15 +1355,20 @@ func (p *SessionProxy) EnrollWithOptions(
 	_compiledDescs := []string{
 		"Landroid/hardware/biometrics/face/FaceEnrollOptions;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISession+"."+MethodISessionEnrollWithOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := options.MarshalParcel(ctx, _data); _err != nil {

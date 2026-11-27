@@ -21,6 +21,11 @@ type VolumeRecord struct {
 
 var _ parcel.Parcelable = (*VolumeRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.storage.VolumeRecord decode into VolumeRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VolumeRecord]("android.os.storage.VolumeRecord") }
+
 func (s *VolumeRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

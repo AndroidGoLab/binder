@@ -167,7 +167,7 @@ func (p *EffectProxy) Command(
 		"I",
 		"[B",
 	}
-	_sent3 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
 		if cmdData == nil {
@@ -178,10 +178,13 @@ func (p *EffectProxy) Command(
 		_data.WriteInt32(maxResponseSize)
 		_data.WriteInt32(int32(len((*response))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent3 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
@@ -193,7 +196,6 @@ func (p *EffectProxy) Command(
 			case 2:
 				_data.WriteInt32(maxResponseSize)
 			case 3:
-				_sent3 = true
 				_data.WriteInt32(int32(len((*response))))
 			}
 		}
@@ -228,10 +230,20 @@ func (p *EffectProxy) Command(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent3 {
+	if _paramMap == nil {
 		(*response), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _result, _err
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 3:
+				(*response), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _result, _err
+				}
+			}
 		}
 	}
 
@@ -344,15 +356,17 @@ func (p *EffectProxy) GetConfig(
 	_compiledDescs := []string{
 		"Landroid/media/EffectConfig;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffect+"."+MethodIEffectGetConfig, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 			}
 		}
 	}
@@ -386,7 +400,7 @@ func (p *EffectProxy) GetConfig(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -395,6 +409,23 @@ func (p *EffectProxy) GetConfig(
 			if _nullInd != 0 {
 				if _err = (*config).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*config).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}

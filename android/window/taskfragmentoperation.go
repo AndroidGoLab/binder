@@ -19,6 +19,13 @@ type TaskFragmentOperation struct {
 
 var _ parcel.Parcelable = (*TaskFragmentOperation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TaskFragmentOperation decode into TaskFragmentOperation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TaskFragmentOperation]("android.window.TaskFragmentOperation")
+}
+
 func (s *TaskFragmentOperation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -36,7 +43,7 @@ func (s *TaskFragmentOperation) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(0) // null ActivityIntent
-	if _err := types.WriteBundle(ctx, p, s.Bundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Bundle); _err != nil {
 		return _err
 	}
 	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
@@ -82,7 +89,7 @@ func (s *TaskFragmentOperation) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

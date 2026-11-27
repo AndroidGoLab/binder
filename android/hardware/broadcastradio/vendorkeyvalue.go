@@ -14,6 +14,13 @@ type VendorKeyValue struct {
 
 var _ parcel.Parcelable = (*VendorKeyValue)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.VendorKeyValue decode into VendorKeyValue.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VendorKeyValue]("android.hardware.broadcastradio.VendorKeyValue")
+}
+
 func (s *VendorKeyValue) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

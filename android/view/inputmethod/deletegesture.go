@@ -14,6 +14,11 @@ type DeleteGesture struct {
 
 var _ parcel.Parcelable = (*DeleteGesture)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.DeleteGesture decode into DeleteGesture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DeleteGesture]("android.view.inputmethod.DeleteGesture") }
+
 func (s *DeleteGesture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type ConcurrentCameraIdCombination struct {
 
 var _ parcel.Parcelable = (*ConcurrentCameraIdCombination)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.provider.ConcurrentCameraIdCombination decode into ConcurrentCameraIdCombination.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConcurrentCameraIdCombination]("android.hardware.camera.provider.ConcurrentCameraIdCombination")
+}
+
 func (s *ConcurrentCameraIdCombination) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

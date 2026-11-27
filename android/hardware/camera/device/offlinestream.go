@@ -15,6 +15,13 @@ type OfflineStream struct {
 
 var _ parcel.Parcelable = (*OfflineStream)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.OfflineStream decode into OfflineStream.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OfflineStream]("android.hardware.camera.device.OfflineStream")
+}
+
 func (s *OfflineStream) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

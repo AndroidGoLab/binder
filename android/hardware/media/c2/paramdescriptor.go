@@ -26,6 +26,13 @@ const (
 
 var _ parcel.Parcelable = (*ParamDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.ParamDescriptor decode into ParamDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParamDescriptor]("android.hardware.media.c2.ParamDescriptor")
+}
+
 func (s *ParamDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type TrafficDescriptor struct {
 
 var _ parcel.Parcelable = (*TrafficDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.TrafficDescriptor decode into TrafficDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TrafficDescriptor]("android.hardware.radio.data.TrafficDescriptor")
+}
+
 func (s *TrafficDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

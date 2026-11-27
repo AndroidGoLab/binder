@@ -14,6 +14,13 @@ type OnBackInvokedCallbackInfo struct {
 
 var _ parcel.Parcelable = (*OnBackInvokedCallbackInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.OnBackInvokedCallbackInfo decode into OnBackInvokedCallbackInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OnBackInvokedCallbackInfo]("android.window.OnBackInvokedCallbackInfo")
+}
+
 func (s *OnBackInvokedCallbackInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

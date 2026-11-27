@@ -18,6 +18,13 @@ type AptxAdaptiveLeConfiguration struct {
 
 var _ parcel.Parcelable = (*AptxAdaptiveLeConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.AptxAdaptiveLeConfiguration decode into AptxAdaptiveLeConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AptxAdaptiveLeConfiguration]("android.hardware.bluetooth.audio.AptxAdaptiveLeConfiguration")
+}
+
 func (s *AptxAdaptiveLeConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

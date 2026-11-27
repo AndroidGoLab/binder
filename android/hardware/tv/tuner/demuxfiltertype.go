@@ -14,6 +14,13 @@ type DemuxFilterType struct {
 
 var _ parcel.Parcelable = (*DemuxFilterType)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.DemuxFilterType decode into DemuxFilterType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DemuxFilterType]("android.hardware.tv.tuner.DemuxFilterType")
+}
+
 func (s *DemuxFilterType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

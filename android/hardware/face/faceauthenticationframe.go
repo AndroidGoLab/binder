@@ -12,6 +12,13 @@ type FaceAuthenticationFrame struct {
 
 var _ parcel.Parcelable = (*FaceAuthenticationFrame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.face.FaceAuthenticationFrame decode into FaceAuthenticationFrame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FaceAuthenticationFrame]("android.hardware.face.FaceAuthenticationFrame")
+}
+
 func (s *FaceAuthenticationFrame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

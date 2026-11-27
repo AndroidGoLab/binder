@@ -17,6 +17,13 @@ type InlinePresentation struct {
 
 var _ parcel.Parcelable = (*InlinePresentation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.InlinePresentation decode into InlinePresentation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InlinePresentation]("android.service.autofill.InlinePresentation")
+}
+
 func (s *InlinePresentation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

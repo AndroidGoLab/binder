@@ -17,6 +17,11 @@ type ClientInfoParcel struct {
 
 var _ parcel.Parcelable = (*ClientInfoParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.ClientInfoParcel decode into ClientInfoParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ClientInfoParcel]("android.media.ClientInfoParcel") }
+
 func (s *ClientInfoParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

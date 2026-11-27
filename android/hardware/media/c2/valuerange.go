@@ -17,6 +17,11 @@ type ValueRange struct {
 
 var _ parcel.Parcelable = (*ValueRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.ValueRange decode into ValueRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ValueRange]("android.hardware.media.c2.ValueRange") }
+
 func (s *ValueRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

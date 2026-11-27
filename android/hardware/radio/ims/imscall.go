@@ -19,6 +19,11 @@ type ImsCall struct {
 
 var _ parcel.Parcelable = (*ImsCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.ImsCall decode into ImsCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ImsCall]("android.hardware.radio.ims.ImsCall") }
+
 func (s *ImsCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

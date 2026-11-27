@@ -15,6 +15,13 @@ type CinematicEffectRequest struct {
 
 var _ parcel.Parcelable = (*CinematicEffectRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.wallpapereffectsgeneration.CinematicEffectRequest decode into CinematicEffectRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CinematicEffectRequest]("android.app.wallpapereffectsgeneration.CinematicEffectRequest")
+}
+
 func (s *CinematicEffectRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type BufferCacheUpdateCacheBuffers struct {
 
 var _ parcel.Parcelable = (*BufferCacheUpdateCacheBuffers)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.bufferstreams.BufferCacheUpdate$CacheBuffers decode into BufferCacheUpdateCacheBuffers.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferCacheUpdateCacheBuffers]("android.graphics.bufferstreams.BufferCacheUpdate$CacheBuffers")
+}
+
 func (s *BufferCacheUpdateCacheBuffers) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

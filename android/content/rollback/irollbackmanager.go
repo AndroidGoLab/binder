@@ -187,6 +187,7 @@ func (p *RollbackManagerProxy) CommitRollback(
 		"Ljava/lang/String;",
 		"Landroid/content/IntentSender;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rollbackId)
 		_data.WriteInt32(1)
@@ -199,9 +200,13 @@ func (p *RollbackManagerProxy) CommitRollback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(rollbackId)
 			case 1:
@@ -281,6 +286,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if userIds == nil {
@@ -296,9 +302,13 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		_data.WriteString16(seInfo)
 		_data.WriteInt32(token)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -404,12 +414,17 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -459,12 +474,17 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			}
@@ -519,12 +539,17 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(millis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(millis)
 			}

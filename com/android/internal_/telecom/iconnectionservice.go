@@ -201,6 +201,7 @@ func (p *ConnectionServiceProxy) AddConnectionServiceAdapter(
 		"Lcom/android/internal/telecom/IConnectionServiceAdapter;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 			return _err
@@ -210,9 +211,13 @@ func (p *ConnectionServiceProxy) AddConnectionServiceAdapter(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceAddConnectionServiceAdapter, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 					return _err
@@ -265,6 +270,7 @@ func (p *ConnectionServiceProxy) RemoveConnectionServiceAdapter(
 		"Lcom/android/internal/telecom/IConnectionServiceAdapter;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 			return _err
@@ -274,9 +280,13 @@ func (p *ConnectionServiceProxy) RemoveConnectionServiceAdapter(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceRemoveConnectionServiceAdapter, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 					return _err
@@ -332,6 +342,7 @@ func (p *ConnectionServiceProxy) CreateConnection(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -349,9 +360,13 @@ func (p *ConnectionServiceProxy) CreateConnection(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConnection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -411,6 +426,7 @@ func (p *ConnectionServiceProxy) CreateConnectionComplete(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -418,9 +434,13 @@ func (p *ConnectionServiceProxy) CreateConnectionComplete(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConnectionComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -472,6 +492,7 @@ func (p *ConnectionServiceProxy) CreateConnectionFailed(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -488,9 +509,13 @@ func (p *ConnectionServiceProxy) CreateConnectionFailed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConnectionFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -556,6 +581,7 @@ func (p *ConnectionServiceProxy) CreateConference(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -573,9 +599,13 @@ func (p *ConnectionServiceProxy) CreateConference(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConference, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -635,6 +665,7 @@ func (p *ConnectionServiceProxy) CreateConferenceComplete(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -642,9 +673,13 @@ func (p *ConnectionServiceProxy) CreateConferenceComplete(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConferenceComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -696,6 +731,7 @@ func (p *ConnectionServiceProxy) CreateConferenceFailed(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -712,9 +748,13 @@ func (p *ConnectionServiceProxy) CreateConferenceFailed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceCreateConferenceFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := connectionManagerPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
@@ -772,6 +812,7 @@ func (p *ConnectionServiceProxy) Abort(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -779,9 +820,13 @@ func (p *ConnectionServiceProxy) Abort(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceAbort, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -829,6 +874,7 @@ func (p *ConnectionServiceProxy) AnswerVideo(
 		"I",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
@@ -837,9 +883,13 @@ func (p *ConnectionServiceProxy) AnswerVideo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceAnswerVideo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -887,6 +937,7 @@ func (p *ConnectionServiceProxy) Answer(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -894,9 +945,13 @@ func (p *ConnectionServiceProxy) Answer(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceAnswer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -949,6 +1004,7 @@ func (p *ConnectionServiceProxy) Deflect(
 		"Landroid/net/Uri;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -960,9 +1016,13 @@ func (p *ConnectionServiceProxy) Deflect(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceDeflect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1013,6 +1073,7 @@ func (p *ConnectionServiceProxy) Reject(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1020,9 +1081,13 @@ func (p *ConnectionServiceProxy) Reject(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceReject, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1070,6 +1135,7 @@ func (p *ConnectionServiceProxy) RejectWithReason(
 		"I",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(rejectReason)
@@ -1078,9 +1144,13 @@ func (p *ConnectionServiceProxy) RejectWithReason(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceRejectWithReason, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1130,6 +1200,7 @@ func (p *ConnectionServiceProxy) RejectWithMessage(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(message)
@@ -1138,9 +1209,13 @@ func (p *ConnectionServiceProxy) RejectWithMessage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceRejectWithMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1197,6 +1272,7 @@ func (p *ConnectionServiceProxy) Transfer(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1209,9 +1285,13 @@ func (p *ConnectionServiceProxy) Transfer(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceTransfer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1266,6 +1346,7 @@ func (p *ConnectionServiceProxy) ConsultativeTransfer(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(otherCallId)
@@ -1274,9 +1355,13 @@ func (p *ConnectionServiceProxy) ConsultativeTransfer(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceConsultativeTransfer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1324,6 +1409,7 @@ func (p *ConnectionServiceProxy) Disconnect(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1331,9 +1417,13 @@ func (p *ConnectionServiceProxy) Disconnect(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceDisconnect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1379,6 +1469,7 @@ func (p *ConnectionServiceProxy) Silence(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1386,9 +1477,13 @@ func (p *ConnectionServiceProxy) Silence(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceSilence, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1434,6 +1529,7 @@ func (p *ConnectionServiceProxy) Hold(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1441,9 +1537,13 @@ func (p *ConnectionServiceProxy) Hold(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceHold, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1489,6 +1589,7 @@ func (p *ConnectionServiceProxy) Unhold(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1496,9 +1597,13 @@ func (p *ConnectionServiceProxy) Unhold(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceUnhold, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1546,6 +1651,7 @@ func (p *ConnectionServiceProxy) OnCallAudioStateChanged(
 		"Landroid/telecom/CallAudioState;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activeCallId)
 		_data.WriteInt32(1)
@@ -1557,9 +1663,13 @@ func (p *ConnectionServiceProxy) OnCallAudioStateChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnCallAudioStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activeCallId)
 			case 1:
@@ -1612,6 +1722,7 @@ func (p *ConnectionServiceProxy) OnCallEndpointChanged(
 		"Landroid/telecom/CallEndpoint;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activeCallId)
 		_data.WriteInt32(1)
@@ -1623,9 +1734,13 @@ func (p *ConnectionServiceProxy) OnCallEndpointChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnCallEndpointChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activeCallId)
 			case 1:
@@ -1678,6 +1793,7 @@ func (p *ConnectionServiceProxy) OnAvailableCallEndpointsChanged(
 		"Ljava/util/List;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activeCallId)
 		if availableCallEndpoints == nil {
@@ -1696,9 +1812,13 @@ func (p *ConnectionServiceProxy) OnAvailableCallEndpointsChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnAvailableCallEndpointsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activeCallId)
 			case 1:
@@ -1758,6 +1878,7 @@ func (p *ConnectionServiceProxy) OnMuteStateChanged(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activeCallId)
 		_data.WriteBool(isMuted)
@@ -1766,9 +1887,13 @@ func (p *ConnectionServiceProxy) OnMuteStateChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnMuteStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activeCallId)
 			case 1:
@@ -1818,6 +1943,7 @@ func (p *ConnectionServiceProxy) PlayDtmfTone(
 		"C",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(int32(digit))
@@ -1826,9 +1952,13 @@ func (p *ConnectionServiceProxy) PlayDtmfTone(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServicePlayDtmfTone, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1876,6 +2006,7 @@ func (p *ConnectionServiceProxy) StopDtmfTone(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1883,9 +2014,13 @@ func (p *ConnectionServiceProxy) StopDtmfTone(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceStopDtmfTone, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -1933,6 +2068,7 @@ func (p *ConnectionServiceProxy) Conference(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(conferenceCallId)
 		_data.WriteString16(callId)
@@ -1941,9 +2077,13 @@ func (p *ConnectionServiceProxy) Conference(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceConference, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(conferenceCallId)
 			case 1:
@@ -1991,6 +2131,7 @@ func (p *ConnectionServiceProxy) SplitFromConference(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -1998,9 +2139,13 @@ func (p *ConnectionServiceProxy) SplitFromConference(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceSplitFromConference, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2046,6 +2191,7 @@ func (p *ConnectionServiceProxy) MergeConference(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(conferenceCallId)
 		_data.WriteInt32(1)
@@ -2053,9 +2199,13 @@ func (p *ConnectionServiceProxy) MergeConference(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceMergeConference, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(conferenceCallId)
 			case 1:
@@ -2101,6 +2251,7 @@ func (p *ConnectionServiceProxy) SwapConference(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(conferenceCallId)
 		_data.WriteInt32(1)
@@ -2108,9 +2259,13 @@ func (p *ConnectionServiceProxy) SwapConference(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceSwapConference, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(conferenceCallId)
 			case 1:
@@ -2163,6 +2318,7 @@ func (p *ConnectionServiceProxy) AddConferenceParticipants(
 		"Ljava/util/List;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(CallId)
 		if participants == nil {
@@ -2181,9 +2337,13 @@ func (p *ConnectionServiceProxy) AddConferenceParticipants(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceAddConferenceParticipants, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(CallId)
 			case 1:
@@ -2243,6 +2403,7 @@ func (p *ConnectionServiceProxy) OnPostDialContinue(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(proceed)
@@ -2251,9 +2412,13 @@ func (p *ConnectionServiceProxy) OnPostDialContinue(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnPostDialContinue, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2301,6 +2466,7 @@ func (p *ConnectionServiceProxy) PullExternalCall(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2308,9 +2474,13 @@ func (p *ConnectionServiceProxy) PullExternalCall(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServicePullExternalCall, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2365,6 +2535,7 @@ func (p *ConnectionServiceProxy) SendCallEvent(
 		"Landroid/os/Bundle;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
@@ -2377,9 +2548,13 @@ func (p *ConnectionServiceProxy) SendCallEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceSendCallEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2434,6 +2609,7 @@ func (p *ConnectionServiceProxy) OnCallFilteringCompleted(
 		"Landroid/telecom/Connection$CallFilteringCompletionInfo;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2445,9 +2621,13 @@ func (p *ConnectionServiceProxy) OnCallFilteringCompleted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnCallFilteringCompleted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2505,6 +2685,7 @@ func (p *ConnectionServiceProxy) OnExtrasChanged(
 		"Landroid/os/Bundle;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2516,9 +2697,13 @@ func (p *ConnectionServiceProxy) OnExtrasChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnExtrasChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2573,6 +2758,7 @@ func (p *ConnectionServiceProxy) StartRtt(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteParcelFileDescriptor(fromInCall)
@@ -2582,9 +2768,13 @@ func (p *ConnectionServiceProxy) StartRtt(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceStartRtt, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2634,6 +2824,7 @@ func (p *ConnectionServiceProxy) StopRtt(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2641,9 +2832,13 @@ func (p *ConnectionServiceProxy) StopRtt(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceStopRtt, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2693,6 +2888,7 @@ func (p *ConnectionServiceProxy) RespondToRttUpgradeRequest(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteParcelFileDescriptor(fromInCall)
@@ -2702,9 +2898,13 @@ func (p *ConnectionServiceProxy) RespondToRttUpgradeRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceRespondToRttUpgradeRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2752,15 +2952,20 @@ func (p *ConnectionServiceProxy) ConnectionServiceFocusLost(
 	_compiledDescs := []string{
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceConnectionServiceFocusLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -2802,15 +3007,20 @@ func (p *ConnectionServiceProxy) ConnectionServiceFocusGained(
 	_compiledDescs := []string{
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceConnectionServiceFocusGained, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -2858,6 +3068,7 @@ func (p *ConnectionServiceProxy) HandoverFailed(
 		"I",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2870,9 +3081,13 @@ func (p *ConnectionServiceProxy) HandoverFailed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceHandoverFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2925,6 +3140,7 @@ func (p *ConnectionServiceProxy) HandoverComplete(
 		"Ljava/lang/String;",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
@@ -2932,9 +3148,13 @@ func (p *ConnectionServiceProxy) HandoverComplete(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceHandoverComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -2982,6 +3202,7 @@ func (p *ConnectionServiceProxy) OnUsingAlternativeUi(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(isUsingAlternativeUi)
@@ -2990,9 +3211,13 @@ func (p *ConnectionServiceProxy) OnUsingAlternativeUi(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnUsingAlternativeUi, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
@@ -3042,6 +3267,7 @@ func (p *ConnectionServiceProxy) OnTrackedByNonUiService(
 		"Z",
 		"Landroid/telecom/Logging/Session$Info;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(isTracked)
@@ -3050,9 +3276,13 @@ func (p *ConnectionServiceProxy) OnTrackedByNonUiService(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnectionService+"."+MethodIConnectionServiceOnTrackedByNonUiService, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callId)
 			case 1:

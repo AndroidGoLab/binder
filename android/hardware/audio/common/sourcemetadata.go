@@ -13,6 +13,13 @@ type SourceMetadata struct {
 
 var _ parcel.Parcelable = (*SourceMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.common.SourceMetadata decode into SourceMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SourceMetadata]("android.hardware.audio.common.SourceMetadata")
+}
+
 func (s *SourceMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

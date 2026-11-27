@@ -12,6 +12,13 @@ type KeymasterCertificateChain struct {
 
 var _ parcel.Parcelable = (*KeymasterCertificateChain)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keymaster.KeymasterCertificateChain decode into KeymasterCertificateChain.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeymasterCertificateChain]("android.security.keymaster.KeymasterCertificateChain")
+}
+
 func (s *KeymasterCertificateChain) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

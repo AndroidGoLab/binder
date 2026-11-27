@@ -14,6 +14,13 @@ type TokenValuePair struct {
 
 var _ parcel.Parcelable = (*TokenValuePair)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.TokenValuePair decode into TokenValuePair.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TokenValuePair]("android.hardware.neuralnetworks.TokenValuePair")
+}
+
 func (s *TokenValuePair) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

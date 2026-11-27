@@ -210,12 +210,17 @@ func (p *SpatializerProxy) SetLevel(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(level))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(level))
 			}
@@ -412,12 +417,17 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(mode))
 			}
@@ -551,6 +561,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	_compiledDescs := []string{
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(screenToStage)))
@@ -559,9 +570,13 @@ func (p *SpatializerProxy) SetGlobalTransform(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(screenToStage)))
@@ -616,12 +631,17 @@ func (p *SpatializerProxy) SetHeadSensor(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			}
@@ -671,12 +691,17 @@ func (p *SpatializerProxy) SetScreenSensor(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			}
@@ -726,12 +751,17 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(physicalToLogicalAngle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(physicalToLogicalAngle)
 			}
@@ -781,12 +811,17 @@ func (p *SpatializerProxy) SetHingeAngle(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(hingeAngle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(hingeAngle)
 			}
@@ -836,12 +871,17 @@ func (p *SpatializerProxy) SetFoldState(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(folded)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(folded)
 			}
@@ -954,14 +994,19 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	_compiledDescs := []string{
 		"Landroid/media/ISpatializerHeadTrackingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1023,6 +1068,7 @@ func (p *SpatializerProxy) SetParameter(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
 		if value == nil {
@@ -1031,9 +1077,13 @@ func (p *SpatializerProxy) SetParameter(
 			_data.WriteByteArray(value)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
@@ -1094,7 +1144,7 @@ func (p *SpatializerProxy) GetParameter(
 		"I",
 		"[B",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(key)
 		if (*value) == nil {
@@ -1103,14 +1153,16 @@ func (p *SpatializerProxy) GetParameter(
 			_data.WriteByteArray((*value))
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(key)
 			case 1:
-				_sent1 = true
 				if (*value) == nil {
 					_data.WriteInt32(0)
 				} else {
@@ -1144,10 +1196,20 @@ func (p *SpatializerProxy) GetParameter(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		(*value), _err = _reply.ReadByteArray()
 		if _err != nil {
 			return _err
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				(*value), _err = _reply.ReadByteArray()
+				if _err != nil {
+					return _err
+				}
+			}
 		}
 	}
 

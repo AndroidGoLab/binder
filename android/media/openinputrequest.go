@@ -19,6 +19,11 @@ type OpenInputRequest struct {
 
 var _ parcel.Parcelable = (*OpenInputRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.OpenInputRequest decode into OpenInputRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OpenInputRequest]("android.media.OpenInputRequest") }
+
 func (s *OpenInputRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

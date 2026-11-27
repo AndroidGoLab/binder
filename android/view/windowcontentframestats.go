@@ -13,6 +13,13 @@ type WindowContentFrameStats struct {
 
 var _ parcel.Parcelable = (*WindowContentFrameStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.WindowContentFrameStats decode into WindowContentFrameStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowContentFrameStats]("android.view.WindowContentFrameStats")
+}
+
 func (s *WindowContentFrameStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

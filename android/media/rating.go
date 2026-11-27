@@ -14,6 +14,11 @@ type Rating struct {
 
 var _ parcel.Parcelable = (*Rating)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.Rating decode into Rating.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Rating]("android.media.Rating") }
+
 func (s *Rating) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

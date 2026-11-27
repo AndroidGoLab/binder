@@ -14,11 +14,18 @@ type FillEventHistory struct {
 
 var _ parcel.Parcelable = (*FillEventHistory)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.FillEventHistory decode into FillEventHistory.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FillEventHistory]("android.service.autofill.FillEventHistory")
+}
+
 func (s *FillEventHistory) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := types.WriteBundle(ctx, p, s.ClientState); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.ClientState); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0)
@@ -30,7 +37,7 @@ func (s *FillEventHistory) UnmarshalParcel(
 ) error {
 	var _err error
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

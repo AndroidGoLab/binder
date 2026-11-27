@@ -19,6 +19,11 @@ const (
 
 var _ parcel.Parcelable = (*PortRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.PortRange decode into PortRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PortRange]("android.hardware.radio.data.PortRange") }
+
 func (s *PortRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

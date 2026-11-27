@@ -57,6 +57,7 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 		"Ljava/util/List;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if configs == nil {
 			_data.WriteInt32(-1)
@@ -71,9 +72,13 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 		}
 		_data.WriteBool(flush)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlaybackConfigDispatcher+"."+MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange, _di, _err)
+				}
 			case 0:
 				if configs == nil {
 					_data.WriteInt32(-1)

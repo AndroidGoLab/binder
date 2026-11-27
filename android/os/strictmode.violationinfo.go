@@ -12,6 +12,13 @@ type StrictModeViolationInfo struct {
 
 var _ parcel.Parcelable = (*StrictModeViolationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.StrictMode$ViolationInfo decode into StrictModeViolationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StrictModeViolationInfo]("android.os.StrictMode$ViolationInfo")
+}
+
 func (s *StrictModeViolationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type VirtualKeyEvent struct {
 
 var _ parcel.Parcelable = (*VirtualKeyEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualKeyEvent decode into VirtualKeyEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualKeyEvent]("android.hardware.input.VirtualKeyEvent")
+}
+
 func (s *VirtualKeyEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

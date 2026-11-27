@@ -12,6 +12,13 @@ type BluetoothLEDeviceFilter struct {
 
 var _ parcel.Parcelable = (*BluetoothLEDeviceFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.BluetoothLEDeviceFilter decode into BluetoothLEDeviceFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothLEDeviceFilter]("android.companion.BluetoothLEDeviceFilter")
+}
+
 func (s *BluetoothLEDeviceFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

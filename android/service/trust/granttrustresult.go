@@ -13,6 +13,13 @@ type GrantTrustResult struct {
 
 var _ parcel.Parcelable = (*GrantTrustResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.trust.GrantTrustResult decode into GrantTrustResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GrantTrustResult]("android.service.trust.GrantTrustResult")
+}
+
 func (s *GrantTrustResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

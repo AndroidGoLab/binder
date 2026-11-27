@@ -27,6 +27,13 @@ type TranscodingRequestParcel struct {
 
 var _ parcel.Parcelable = (*TranscodingRequestParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.TranscodingRequestParcel decode into TranscodingRequestParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranscodingRequestParcel]("android.media.TranscodingRequestParcel")
+}
+
 func (s *TranscodingRequestParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

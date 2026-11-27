@@ -21,6 +21,11 @@ type AudioGain struct {
 
 var _ parcel.Parcelable = (*AudioGain)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioGain decode into AudioGain.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioGain]("android.media.audio.common.AudioGain") }
+
 func (s *AudioGain) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

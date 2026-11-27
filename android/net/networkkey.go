@@ -13,6 +13,11 @@ type NetworkKey struct {
 
 var _ parcel.Parcelable = (*NetworkKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.NetworkKey decode into NetworkKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkKey]("android.net.NetworkKey") }
+
 func (s *NetworkKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -88,14 +88,19 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	_compiledDescs := []string{
 		"Landroid/location/IGpsGeofenceHardware;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 					return _err
@@ -160,14 +165,19 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	_compiledDescs := []string{
 		"Landroid/location/IFusedGeofenceHardware;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 					return _err
@@ -284,12 +294,17 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(monitoringType)
 			}
@@ -353,6 +368,7 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 		"Landroid/hardware/location/GeofenceHardwareRequestParcelable;",
 		"Landroid/hardware/location/IGeofenceHardwareCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
 		_data.WriteInt32(1)
@@ -363,9 +379,13 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(monitoringType)
 			case 1:
@@ -439,13 +459,18 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
@@ -504,13 +529,18 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
@@ -571,14 +601,19 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 		_data.WriteInt32(monitorTransitions)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
@@ -644,15 +679,20 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 		"I",
 		"Landroid/hardware/location/IGeofenceHardwareMonitorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(monitoringType)
 			case 1:
@@ -726,15 +766,20 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 		"I",
 		"Landroid/hardware/location/IGeofenceHardwareMonitorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(monitoringType)
 			case 1:

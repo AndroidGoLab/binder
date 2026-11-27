@@ -14,6 +14,11 @@ type Annotation struct {
 
 var _ parcel.Parcelable = (*Annotation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.stats.Annotation decode into Annotation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Annotation]("android.frameworks.stats.Annotation") }
+
 func (s *Annotation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

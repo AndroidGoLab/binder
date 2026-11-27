@@ -13,6 +13,11 @@ type Eid struct {
 
 var _ parcel.Parcelable = (*Eid)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.finder.Eid decode into Eid.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Eid]("android.hardware.bluetooth.finder.Eid") }
+
 func (s *Eid) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

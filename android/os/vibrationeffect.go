@@ -12,6 +12,11 @@ type VibrationEffect struct {
 
 var _ parcel.Parcelable = (*VibrationEffect)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.VibrationEffect decode into VibrationEffect.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VibrationEffect]("android.os.VibrationEffect") }
+
 func (s *VibrationEffect) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

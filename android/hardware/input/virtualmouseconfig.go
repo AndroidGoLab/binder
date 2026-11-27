@@ -12,6 +12,13 @@ type VirtualMouseConfig struct {
 
 var _ parcel.Parcelable = (*VirtualMouseConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualMouseConfig decode into VirtualMouseConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualMouseConfig]("android.hardware.input.VirtualMouseConfig")
+}
+
 func (s *VirtualMouseConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

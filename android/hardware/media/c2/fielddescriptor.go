@@ -18,6 +18,13 @@ type FieldDescriptor struct {
 
 var _ parcel.Parcelable = (*FieldDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.FieldDescriptor decode into FieldDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FieldDescriptor]("android.hardware.media.c2.FieldDescriptor")
+}
+
 func (s *FieldDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

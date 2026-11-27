@@ -15,6 +15,13 @@ type IncrementalStatesInfo struct {
 
 var _ parcel.Parcelable = (*IncrementalStatesInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.IncrementalStatesInfo decode into IncrementalStatesInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IncrementalStatesInfo]("android.content.pm.IncrementalStatesInfo")
+}
+
 func (s *IncrementalStatesInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

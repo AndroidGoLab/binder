@@ -17,6 +17,11 @@ type WorkDuration struct {
 
 var _ parcel.Parcelable = (*WorkDuration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.WorkDuration decode into WorkDuration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WorkDuration]("android.hardware.power.WorkDuration") }
+
 func (s *WorkDuration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

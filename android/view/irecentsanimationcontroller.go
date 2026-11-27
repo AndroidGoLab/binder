@@ -87,12 +87,17 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -156,6 +161,7 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 		"Landroid/window/PictureInPictureSurfaceTransaction;",
 		"Landroid/view/SurfaceControl;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
@@ -167,9 +173,13 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -238,6 +248,7 @@ func (p *RecentsAnimationControllerProxy) Finish(
 		"Z",
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(moveHomeToTop)
 		_data.WriteBool(sendUserLeaveHint)
@@ -245,9 +256,13 @@ func (p *RecentsAnimationControllerProxy) Finish(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(moveHomeToTop)
 			case 1:
@@ -311,12 +326,17 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -366,12 +386,17 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(behindSystemBars)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(behindSystemBars)
 			}
@@ -462,13 +487,18 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(defer_)
 		_data.WriteBool(screenshot)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(defer_)
 			case 1:
@@ -520,12 +550,17 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(willFinishToHome)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(willFinishToHome)
 			}
@@ -575,12 +610,17 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -635,12 +675,17 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(moveHomeToTop)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(moveHomeToTop)
 			}
@@ -690,12 +735,17 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(duration)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(duration)
 			}

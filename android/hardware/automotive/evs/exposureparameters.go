@@ -17,6 +17,13 @@ type ExposureParameters struct {
 
 var _ parcel.Parcelable = (*ExposureParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.ExposureParameters decode into ExposureParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExposureParameters]("android.hardware.automotive.evs.ExposureParameters")
+}
+
 func (s *ExposureParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

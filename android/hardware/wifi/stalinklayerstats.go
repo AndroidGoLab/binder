@@ -15,6 +15,13 @@ type StaLinkLayerStats struct {
 
 var _ parcel.Parcelable = (*StaLinkLayerStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.StaLinkLayerStats decode into StaLinkLayerStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StaLinkLayerStats]("android.hardware.wifi.StaLinkLayerStats")
+}
+
 func (s *StaLinkLayerStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

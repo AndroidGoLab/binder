@@ -16,6 +16,13 @@ type RotationQuaternion struct {
 
 var _ parcel.Parcelable = (*RotationQuaternion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.RotationQuaternion decode into RotationQuaternion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RotationQuaternion]("android.hardware.automotive.evs.RotationQuaternion")
+}
+
 func (s *RotationQuaternion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

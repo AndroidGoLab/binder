@@ -15,6 +15,13 @@ type FileProperties struct {
 
 var _ parcel.Parcelable = (*FileProperties)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.see.storage.FileProperties decode into FileProperties.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FileProperties]("android.hardware.security.see.storage.FileProperties")
+}
+
 func (s *FileProperties) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

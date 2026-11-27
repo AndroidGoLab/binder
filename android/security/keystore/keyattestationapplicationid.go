@@ -13,6 +13,13 @@ type KeyAttestationApplicationId struct {
 
 var _ parcel.Parcelable = (*KeyAttestationApplicationId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.KeyAttestationApplicationId decode into KeyAttestationApplicationId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyAttestationApplicationId]("android.security.keystore.KeyAttestationApplicationId")
+}
+
 func (s *KeyAttestationApplicationId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

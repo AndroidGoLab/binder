@@ -15,6 +15,13 @@ type KeyEntryResponse struct {
 
 var _ parcel.Parcelable = (*KeyEntryResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.KeyEntryResponse decode into KeyEntryResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyEntryResponse]("android.system.keystore2.KeyEntryResponse")
+}
+
 func (s *KeyEntryResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

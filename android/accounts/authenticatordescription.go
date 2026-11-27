@@ -18,6 +18,13 @@ type AuthenticatorDescription struct {
 
 var _ parcel.Parcelable = (*AuthenticatorDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.accounts.AuthenticatorDescription decode into AuthenticatorDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AuthenticatorDescription]("android.accounts.AuthenticatorDescription")
+}
+
 func (s *AuthenticatorDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

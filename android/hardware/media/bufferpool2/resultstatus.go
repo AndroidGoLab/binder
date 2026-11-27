@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*ResultStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.bufferpool2.ResultStatus decode into ResultStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ResultStatus]("android.hardware.media.bufferpool2.ResultStatus")
+}
+
 func (s *ResultStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

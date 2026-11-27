@@ -14,6 +14,13 @@ type NumberOfCacheFiles struct {
 
 var _ parcel.Parcelable = (*NumberOfCacheFiles)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.NumberOfCacheFiles decode into NumberOfCacheFiles.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NumberOfCacheFiles]("android.hardware.neuralnetworks.NumberOfCacheFiles")
+}
+
 func (s *NumberOfCacheFiles) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

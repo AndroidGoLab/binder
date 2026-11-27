@@ -18,6 +18,13 @@ type GnssNavigationMessage struct {
 
 var _ parcel.Parcelable = (*GnssNavigationMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.GnssNavigationMessage decode into GnssNavigationMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GnssNavigationMessage]("android.location.GnssNavigationMessage")
+}
+
 func (s *GnssNavigationMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

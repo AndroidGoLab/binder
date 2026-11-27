@@ -300,6 +300,7 @@ func (p *StatusBarProxy) SetIcon(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/statusbar/StatusBarIcon;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(slot)
 		_data.WriteInt32(1)
@@ -307,9 +308,13 @@ func (p *StatusBarProxy) SetIcon(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetIcon, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(slot)
 			case 1:
@@ -353,12 +358,17 @@ func (p *StatusBarProxy) RemoveIcon(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(slot)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRemoveIcon, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(slot)
 			}
@@ -401,14 +411,19 @@ func (p *StatusBarProxy) Disable(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(state1)
 		_data.WriteInt32(state2)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarDisable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -479,12 +494,17 @@ func (p *StatusBarProxy) AnimateExpandSettingsPanel(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(subPanel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAnimateExpandSettingsPanel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(subPanel)
 			}
@@ -579,12 +599,17 @@ func (p *StatusBarProxy) ShowWirelessChargingAnimation(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(batteryLevel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowWirelessChargingAnimation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(batteryLevel)
 			}
@@ -636,6 +661,7 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -645,9 +671,13 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 		_data.WriteInt32(backDisposition)
 		_data.WriteBool(showImeSwitcher)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetImeWindowStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -700,14 +730,19 @@ func (p *StatusBarProxy) SetWindowState(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(display)
 		_data.WriteInt32(window)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetWindowState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(display)
 			case 1:
@@ -750,12 +785,17 @@ func (p *StatusBarProxy) ShowRecentApps(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(triggeredFromAltTab)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowRecentApps, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(triggeredFromAltTab)
 			}
@@ -796,13 +836,18 @@ func (p *StatusBarProxy) HideRecentApps(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(triggeredFromAltTab)
 		_data.WriteBool(triggeredFromHomeKey)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarHideRecentApps, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(triggeredFromAltTab)
 			case 1:
@@ -983,12 +1028,17 @@ func (p *StatusBarProxy) ShowScreenPinningRequest(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowScreenPinningRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -1057,13 +1107,18 @@ func (p *StatusBarProxy) ImmersiveModeChanged(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rootDisplayAreaId)
 		_data.WriteBool(isImmersiveMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarImmersiveModeChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(rootDisplayAreaId)
 			case 1:
@@ -1132,12 +1187,17 @@ func (p *StatusBarProxy) ToggleKeyboardShortcutsMenu(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarToggleKeyboardShortcutsMenu, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(deviceId)
 			}
@@ -1176,12 +1236,17 @@ func (p *StatusBarProxy) AppTransitionPending(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionPending, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1220,12 +1285,17 @@ func (p *StatusBarProxy) AppTransitionCancelled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionCancelled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1268,14 +1338,19 @@ func (p *StatusBarProxy) AppTransitionStarting(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt64(statusBarAnimationsStartTime)
 		_data.WriteInt64(statusBarAnimationsDuration)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionStarting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -1318,12 +1393,17 @@ func (p *StatusBarProxy) AppTransitionFinished(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAppTransitionFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -1395,15 +1475,20 @@ func (p *StatusBarProxy) StartAssist(
 	_compiledDescs := []string{
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarStartAssist, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -1445,12 +1530,17 @@ func (p *StatusBarProxy) OnCameraLaunchGestureDetected(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(source)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnCameraLaunchGestureDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(source)
 			}
@@ -1575,13 +1665,18 @@ func (p *StatusBarProxy) OnProposedRotationChanged(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rotation)
 		_data.WriteBool(isValid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnProposedRotationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(rotation)
 			case 1:
@@ -1622,12 +1717,17 @@ func (p *StatusBarProxy) SetTopAppHidesStatusBar(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(hidesStatusBar)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetTopAppHidesStatusBar, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(hidesStatusBar)
 			}
@@ -1666,15 +1766,20 @@ func (p *StatusBarProxy) AddQsTile(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAddQsTile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
@@ -1718,6 +1823,7 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
@@ -1725,9 +1831,13 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 		}
 		_data.WriteBool(end)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAddQsTileToFrontOrEnd, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
@@ -1771,15 +1881,20 @@ func (p *StatusBarProxy) RemQsTile(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRemQsTile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
@@ -1821,6 +1936,7 @@ func (p *StatusBarProxy) SetQsTiles(
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if tiles == nil {
 			_data.WriteInt32(-1)
@@ -1831,9 +1947,13 @@ func (p *StatusBarProxy) SetQsTiles(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetQsTiles, _di, _err)
+				}
 			case 0:
 				if tiles == nil {
 					_data.WriteInt32(-1)
@@ -1879,15 +1999,20 @@ func (p *StatusBarProxy) ClickQsTile(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarClickQsTile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
@@ -1929,15 +2054,20 @@ func (p *StatusBarProxy) HandleSystemKey(
 	_compiledDescs := []string{
 		"Landroid/view/KeyEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarHandleSystemKey, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
@@ -1979,12 +2109,17 @@ func (p *StatusBarProxy) ShowPinningEnterExitToast(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(entering)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowPinningEnterExitToast, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(entering)
 			}
@@ -2053,13 +2188,18 @@ func (p *StatusBarProxy) ShowShutdownUi(
 		"Z",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isReboot)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowShutdownUi, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isReboot)
 			case 1:
@@ -2120,6 +2260,7 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := promptInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -2143,9 +2284,13 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowAuthenticationDialog, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := promptInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -2212,12 +2357,17 @@ func (p *StatusBarProxy) OnBiometricAuthenticated(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modality)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricAuthenticated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modality)
 			}
@@ -2258,13 +2408,18 @@ func (p *StatusBarProxy) OnBiometricHelp(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modality)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricHelp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modality)
 			case 1:
@@ -2309,14 +2464,19 @@ func (p *StatusBarProxy) OnBiometricError(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modality)
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnBiometricError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modality)
 			case 1:
@@ -2359,12 +2519,17 @@ func (p *StatusBarProxy) HideAuthenticationDialog(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarHideAuthenticationDialog, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			}
@@ -2408,14 +2573,19 @@ func (p *StatusBarProxy) SetBiometicContextListener(
 	_compiledDescs := []string{
 		"Landroid/hardware/biometrics/IBiometricContextListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetBiometicContextListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2461,14 +2631,19 @@ func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/fingerprint/IUdfpsRefreshRateRequestCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetUdfpsRefreshRateCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2509,12 +2684,17 @@ func (p *StatusBarProxy) OnDisplayReady(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnDisplayReady, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -2553,12 +2733,17 @@ func (p *StatusBarProxy) OnRecentsAnimationStateChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(running)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnRecentsAnimationStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(running)
 			}
@@ -2611,6 +2796,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 		"Ljava/lang/String;",
 		"[Lcom/android/internal/statusbar/LetterboxDetails;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(appearance)
@@ -2641,9 +2827,13 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarOnSystemBarAttributesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2720,14 +2910,19 @@ func (p *StatusBarProxy) ShowTransient(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(types)
 		_data.WriteBool(isGestureOnSystemBar)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowTransient, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2772,13 +2967,18 @@ func (p *StatusBarProxy) AbortTransient(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(types)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarAbortTransient, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -2847,12 +3047,17 @@ func (p *StatusBarProxy) DismissInattentiveSleepWarning(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(animated)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarDismissInattentiveSleepWarning, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(animated)
 			}
@@ -2910,6 +3115,7 @@ func (p *StatusBarProxy) ShowToast(
 		"Landroid/app/ITransientNotificationCallback;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
@@ -2926,9 +3132,13 @@ func (p *StatusBarProxy) ShowToast(
 		}
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowToast, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2994,15 +3204,20 @@ func (p *StatusBarProxy) HideToast(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarHideToast, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3101,12 +3316,17 @@ func (p *StatusBarProxy) SuppressAmbientDisplay(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(suppress)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSuppressAmbientDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(suppress)
 			}
@@ -3145,12 +3365,17 @@ func (p *StatusBarProxy) RequestMagnificationConnection(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(connect)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRequestMagnificationConnection, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(connect)
 			}
@@ -3191,6 +3416,7 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 		"[Ljava/lang/String;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if args == nil {
 			_data.WriteInt32(-1)
@@ -3202,9 +3428,13 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 		}
 		_data.WriteParcelFileDescriptor(pfd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarPassThroughShellCommand, _di, _err)
+				}
 			case 0:
 				if args == nil {
 					_data.WriteInt32(-1)
@@ -3254,13 +3484,18 @@ func (p *StatusBarProxy) SetNavigationBarLumaSamplingEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarSetNavigationBarLumaSamplingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -3329,15 +3564,20 @@ func (p *StatusBarProxy) RequestTileServiceListeningState(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRequestTileServiceListeningState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
@@ -3394,6 +3634,7 @@ func (p *StatusBarProxy) RequestAddTile(
 		"Landroid/graphics/drawable/Icon;",
 		"Lcom/android/internal/statusbar/IAddTileResultCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 		_data.WriteInt32(1)
@@ -3410,9 +3651,13 @@ func (p *StatusBarProxy) RequestAddTile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRequestAddTile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UID)
 			case 1:
@@ -3469,12 +3714,17 @@ func (p *StatusBarProxy) CancelRequestAddTile(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarCancelRequestAddTile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -3522,6 +3772,7 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 		"Landroid/media/MediaRoute2Info;",
 		"Lcom/android/internal/statusbar/IUndoMediaTransferCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayState)
 		_data.WriteInt32(1)
@@ -3532,9 +3783,13 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferSenderDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayState)
 			case 1:
@@ -3593,6 +3848,7 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 		"Landroid/graphics/drawable/Icon;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayState)
 		_data.WriteInt32(1)
@@ -3605,9 +3861,13 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 		}
 		_data.WriteString16(appName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayState)
 			case 1:
@@ -3663,14 +3923,19 @@ func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 	_compiledDescs := []string{
 		"Landroid/media/INearbyMediaDevicesProvider;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarRegisterNearbyMediaDevicesProvider, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3716,14 +3981,19 @@ func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 	_compiledDescs := []string{
 		"Landroid/media/INearbyMediaDevicesProvider;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarUnregisterNearbyMediaDevicesProvider, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3766,6 +4036,7 @@ func (p *StatusBarProxy) DumpProto(
 		"[Ljava/lang/String;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if args == nil {
 			_data.WriteInt32(-1)
@@ -3777,9 +4048,13 @@ func (p *StatusBarProxy) DumpProto(
 		}
 		_data.WriteParcelFileDescriptor(pfd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarDumpProto, _di, _err)
+				}
 			case 0:
 				if args == nil {
 					_data.WriteInt32(-1)
@@ -3827,12 +4102,17 @@ func (p *StatusBarProxy) ShowRearDisplayDialog(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(currentBaseState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowRearDisplayDialog, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(currentBaseState)
 			}
@@ -3871,12 +4151,17 @@ func (p *StatusBarProxy) MoveFocusedTaskToFullscreen(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarMoveFocusedTaskToFullscreen, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}
@@ -3915,12 +4200,17 @@ func (p *StatusBarProxy) EnterStageSplitFromRunningApp(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(leftOrTop)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarEnterStageSplitFromRunningApp, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(leftOrTop)
 			}
@@ -3959,12 +4249,17 @@ func (p *StatusBarProxy) ShowMediaOutputSwitcher(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarShowMediaOutputSwitcher, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -4003,12 +4298,17 @@ func (p *StatusBarProxy) EnterDesktop(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBar+"."+MethodIStatusBarEnterDesktop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			}

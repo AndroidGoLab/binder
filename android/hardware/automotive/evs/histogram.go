@@ -18,6 +18,11 @@ type Histogram struct {
 
 var _ parcel.Parcelable = (*Histogram)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.Histogram decode into Histogram.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Histogram]("android.hardware.automotive.evs.Histogram") }
+
 func (s *Histogram) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

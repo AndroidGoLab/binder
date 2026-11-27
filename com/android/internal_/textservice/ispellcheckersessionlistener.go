@@ -59,6 +59,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	_compiledDescs := []string{
 		"[Landroid/view/textservice/SuggestionsInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if results == nil {
 			_data.WriteInt32(-1)
@@ -72,9 +73,13 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, _di, _err)
+				}
 			case 0:
 				if results == nil {
 					_data.WriteInt32(-1)
@@ -123,6 +128,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	_compiledDescs := []string{
 		"[Landroid/view/textservice/SentenceSuggestionsInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if result == nil {
 			_data.WriteInt32(-1)
@@ -136,9 +142,13 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _di, _err)
+				}
 			case 0:
 				if result == nil {
 					_data.WriteInt32(-1)

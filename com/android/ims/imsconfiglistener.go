@@ -70,15 +70,20 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(feature)
 		_data.WriteInt32(network)
 		_data.WriteInt32(value)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(feature)
 			case 1:
@@ -129,15 +134,20 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(feature)
 		_data.WriteInt32(network)
 		_data.WriteInt32(value)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(feature)
 			case 1:
@@ -184,13 +194,18 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(quality)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -231,12 +246,17 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			}

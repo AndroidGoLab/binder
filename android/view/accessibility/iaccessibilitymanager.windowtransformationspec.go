@@ -15,6 +15,13 @@ type IAccessibilityManagerWindowTransformationSpec struct {
 
 var _ parcel.Parcelable = (*IAccessibilityManagerWindowTransformationSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.IAccessibilityManager$WindowTransformationSpec decode into IAccessibilityManagerWindowTransformationSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IAccessibilityManagerWindowTransformationSpec]("android.view.accessibility.IAccessibilityManager$WindowTransformationSpec")
+}
+
 func (s *IAccessibilityManagerWindowTransformationSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type RtpHeaderExtension struct {
 
 var _ parcel.Parcelable = (*RtpHeaderExtension)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.RtpHeaderExtension decode into RtpHeaderExtension.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RtpHeaderExtension]("android.hardware.radio.ims.media.RtpHeaderExtension")
+}
+
 func (s *RtpHeaderExtension) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

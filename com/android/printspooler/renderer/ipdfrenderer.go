@@ -62,12 +62,17 @@ func (p *PdfRendererProxy) OpenDocument(
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(source)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(source)
 			}
@@ -130,6 +135,7 @@ func (p *PdfRendererProxy) RenderPage(
 		"Landroid/print/PrintAttributes;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(pageIndex)
 		_data.WriteInt32(bitmapWidth)
@@ -140,9 +146,13 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 		_data.WriteParcelFileDescriptor(destination)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(pageIndex)
 			case 1:

@@ -13,6 +13,13 @@ type IndexedInterface struct {
 
 var _ parcel.Parcelable = (*IndexedInterface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.can.IndexedInterface decode into IndexedInterface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IndexedInterface]("android.hardware.automotive.can.IndexedInterface")
+}
+
 func (s *IndexedInterface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

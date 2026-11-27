@@ -353,13 +353,18 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -413,13 +418,18 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -471,12 +481,17 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -526,12 +541,17 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -581,12 +601,17 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -625,12 +650,17 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -736,12 +766,17 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -791,12 +826,17 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -846,12 +886,17 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -901,12 +946,17 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -1038,14 +1088,19 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(elapsedNanos)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(elapsedNanos)
 			case 1:
@@ -1099,6 +1154,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if queries == nil {
 			_data.WriteInt32(-1)
@@ -1112,9 +1168,13 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _di, _err)
+				}
 			case 0:
 				if queries == nil {
 					_data.WriteInt32(-1)
@@ -1421,14 +1481,19 @@ func (p *BatteryStatsProxy) NoteEvent(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -1484,13 +1549,18 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1544,13 +1614,18 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1604,13 +1679,18 @@ func (p *BatteryStatsProxy) NoteJobStart(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1666,14 +1746,19 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(stopReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1737,6 +1822,7 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
@@ -1745,9 +1831,13 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		_data.WriteInt32(type_)
 		_data.WriteBool(unimportantForLogging)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1815,6 +1905,7 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
@@ -1822,9 +1913,13 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		_data.WriteString16(historyName)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1892,6 +1987,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -1903,9 +1999,13 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		_data.WriteInt32(type_)
 		_data.WriteBool(unimportantForLogging)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -1988,6 +2088,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -2007,9 +2108,13 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		_data.WriteInt32(newType)
 		_data.WriteBool(newUnimportantForLogging)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -2093,6 +2198,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -2103,9 +2209,13 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		_data.WriteString16(historyName)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -2170,14 +2280,19 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -2235,6 +2350,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		"Ljava/lang/String;",
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
@@ -2243,9 +2359,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -2306,14 +2426,19 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -2371,6 +2496,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		"Ljava/lang/String;",
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
@@ -2379,9 +2505,13 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -2440,13 +2570,18 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt64(durationMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2498,12 +2633,17 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -2555,6 +2695,7 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 		"Landroid/os/WorkSource;",
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := oldSource.MarshalParcel(ctx, _data); _err != nil {
@@ -2565,9 +2706,13 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := oldSource.MarshalParcel(ctx, _data); _err != nil {
@@ -2625,12 +2770,17 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(signalLevel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(signalLevel)
 			}
@@ -2680,12 +2830,17 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			}
@@ -2735,12 +2890,17 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(brightness)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(brightness)
 			}
@@ -2792,13 +2952,18 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(event)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2852,13 +3017,18 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(reason)
 		_data.WriteInt32(reasonUid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(reason)
 			case 1:
@@ -2910,12 +3080,17 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(interactive)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(interactive)
 			}
@@ -2967,13 +3142,18 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(type_)
 		_data.WriteString16(extra)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(type_)
 			case 1:
@@ -3029,14 +3209,19 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(powerState)
 		_data.WriteInt64(timestampNs)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(powerState)
 			case 1:
@@ -3168,15 +3353,20 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	_compiledDescs := []string{
 		"Landroid/telephony/SignalStrength;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
@@ -3237,6 +3427,7 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(dataType)
 		_data.WriteBool(hasData)
@@ -3244,9 +3435,13 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		_data.WriteInt32(nrState)
 		_data.WriteInt32(nrFrequency)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(dataType)
 			case 1:
@@ -3304,12 +3499,17 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneState)
 			}
@@ -3437,15 +3637,20 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -3500,6 +3705,7 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 		"Landroid/os/WorkSource;",
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := oldWs.MarshalParcel(ctx, _data); _err != nil {
@@ -3510,9 +3716,13 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := oldWs.MarshalParcel(ctx, _data); _err != nil {
@@ -3570,15 +3780,20 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -3633,13 +3848,18 @@ func (p *BatteryStatsProxy) NoteWifiState(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(wifiState)
 		_data.WriteString16(accessPoint)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(wifiState)
 			case 1:
@@ -3693,13 +3913,18 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(supplState)
 		_data.WriteBool(failedAuth)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(supplState)
 			case 1:
@@ -3751,12 +3976,17 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newRssi)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newRssi)
 			}
@@ -3806,12 +4036,17 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -3861,12 +4096,17 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -3916,12 +4156,17 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -3971,12 +4216,17 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -4026,12 +4276,17 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -4081,12 +4336,17 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -4136,15 +4396,20 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4197,15 +4462,20 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4258,15 +4528,20 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4319,15 +4594,20 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4382,6 +4662,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		"Landroid/os/WorkSource;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4389,9 +4670,13 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		}
 		_data.WriteInt32(csph)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4446,15 +4731,20 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	_compiledDescs := []string{
 		"Landroid/os/WorkSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4511,14 +4801,19 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(powerState)
 		_data.WriteInt64(timestampNs)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(powerState)
 			case 1:
@@ -4574,6 +4869,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 		"Ljava/lang/String;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		if transportTypes == nil {
@@ -4585,9 +4881,13 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -4689,14 +4989,19 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 		_data.WriteString16(activeReason)
 		_data.WriteInt32(activeUid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mode)
 			case 1:
@@ -4766,6 +5071,7 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(health)
@@ -4777,9 +5083,13 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		_data.WriteInt32(chargeFullUAh)
 		_data.WriteInt64(chargeTimeToFullSeconds)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -4935,6 +5245,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		"Landroid/os/WorkSource;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -4942,9 +5253,13 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		}
 		_data.WriteBool(isUnoptimized)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -5001,6 +5316,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		"Landroid/os/WorkSource;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -5008,9 +5324,13 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		}
 		_data.WriteBool(isUnoptimized)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -5106,6 +5426,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		"Landroid/os/WorkSource;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -5113,9 +5434,13 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		}
 		_data.WriteInt32(numNewResults)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
@@ -5415,12 +5740,17 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			}
@@ -5480,6 +5810,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if uid == nil {
 			_data.WriteInt32(-1)
@@ -5490,9 +5821,13 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _di, _err)
+				}
 			case 0:
 				if uid == nil {
 					_data.WriteInt32(-1)
@@ -5572,15 +5907,20 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	_compiledDescs := []string{
 		"Landroid/bluetooth/BluetoothActivityEnergyInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -5622,15 +5962,20 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	_compiledDescs := []string{
 		"Landroid/telephony/ModemActivityInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -5672,15 +6017,20 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	_compiledDescs := []string{
 		"Landroid/os/connectivity/WifiActivityEnergyInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -5722,12 +6072,17 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(delay)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(delay)
 			}
@@ -5784,13 +6139,18 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(online)
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(online)
 			case 1:
@@ -5844,13 +6204,18 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(level)
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(level)
 			case 1:
@@ -5902,12 +6267,17 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(forceUpdate)
 			}
@@ -5957,12 +6327,17 @@ func (p *BatteryStatsProxy) ResetBattery(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(forceUpdate)
 			}

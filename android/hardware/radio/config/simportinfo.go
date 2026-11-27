@@ -15,6 +15,11 @@ type SimPortInfo struct {
 
 var _ parcel.Parcelable = (*SimPortInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.config.SimPortInfo decode into SimPortInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SimPortInfo]("android.hardware.radio.config.SimPortInfo") }
+
 func (s *SimPortInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

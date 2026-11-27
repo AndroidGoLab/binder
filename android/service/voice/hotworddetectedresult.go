@@ -22,6 +22,13 @@ type HotwordDetectedResult struct {
 
 var _ parcel.Parcelable = (*HotwordDetectedResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.HotwordDetectedResult decode into HotwordDetectedResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HotwordDetectedResult]("android.service.voice.HotwordDetectedResult")
+}
+
 func (s *HotwordDetectedResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

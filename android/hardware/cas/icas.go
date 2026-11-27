@@ -88,6 +88,7 @@ func (p *CasProxy) CloseSession(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -95,9 +96,13 @@ func (p *CasProxy) CloseSession(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasCloseSession, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -197,13 +202,18 @@ func (p *CasProxy) OpenSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(intent))
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasOpenSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(intent))
 			case 1:
@@ -262,6 +272,7 @@ func (p *CasProxy) ProcessEcm(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -274,9 +285,13 @@ func (p *CasProxy) ProcessEcm(
 			_data.WriteByteArray(ecm)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProcessEcm, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -336,6 +351,7 @@ func (p *CasProxy) ProcessEmm(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if emm == nil {
 			_data.WriteInt32(0)
@@ -343,9 +359,13 @@ func (p *CasProxy) ProcessEmm(
 			_data.WriteByteArray(emm)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProcessEmm, _di, _err)
+				}
 			case 0:
 				if emm == nil {
 					_data.WriteInt32(0)
@@ -399,12 +419,17 @@ func (p *CasProxy) Provision(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provisionString)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProvision, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(provisionString)
 			}
@@ -456,6 +481,7 @@ func (p *CasProxy) RefreshEntitlements(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(refreshType)
 		if refreshData == nil {
@@ -464,9 +490,13 @@ func (p *CasProxy) RefreshEntitlements(
 			_data.WriteByteArray(refreshData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasRefreshEntitlements, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(refreshType)
 			case 1:
@@ -565,6 +595,7 @@ func (p *CasProxy) SendEvent(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
@@ -574,9 +605,13 @@ func (p *CasProxy) SendEvent(
 			_data.WriteByteArray(eventData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSendEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(event)
 			case 1:
@@ -640,6 +675,7 @@ func (p *CasProxy) SendSessionEvent(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -654,9 +690,13 @@ func (p *CasProxy) SendSessionEvent(
 			_data.WriteByteArray(eventData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSendSessionEvent, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -720,6 +760,7 @@ func (p *CasProxy) SetPrivateData(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if pvtData == nil {
 			_data.WriteInt32(0)
@@ -727,9 +768,13 @@ func (p *CasProxy) SetPrivateData(
 			_data.WriteByteArray(pvtData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSetPrivateData, _di, _err)
+				}
 			case 0:
 				if pvtData == nil {
 					_data.WriteInt32(0)
@@ -785,6 +830,7 @@ func (p *CasProxy) SetSessionPrivateData(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -797,9 +843,13 @@ func (p *CasProxy) SetSessionPrivateData(
 			_data.WriteByteArray(pvtData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSetSessionPrivateData, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)

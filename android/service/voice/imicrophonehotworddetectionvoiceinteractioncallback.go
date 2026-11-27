@@ -66,6 +66,7 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 		"Landroid/media/AudioFormat;",
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hotwordDetectedResult.MarshalParcel(ctx, _data); _err != nil {
@@ -77,9 +78,13 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 		}
 		_data.WriteParcelFileDescriptor(audioStream)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hotwordDetectedResult.MarshalParcel(ctx, _data); _err != nil {
@@ -128,15 +133,20 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 	_compiledDescs := []string{
 		"Landroid/service/voice/HotwordDetectionServiceFailure;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnHotwordDetectionServiceFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
@@ -178,15 +188,20 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	_compiledDescs := []string{
 		"Landroid/service/voice/HotwordRejectedResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hotwordRejectedResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMicrophoneHotwordDetectionVoiceInteractionCallback+"."+MethodIMicrophoneHotwordDetectionVoiceInteractionCallbackOnRejected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hotwordRejectedResult.MarshalParcel(ctx, _data); _err != nil {

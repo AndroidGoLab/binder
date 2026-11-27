@@ -59,14 +59,19 @@ func (p *VoldMountCallbackProxy) OnVolumeChecking(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFileDescriptor(fuseFd)
 		_data.WriteString16(path)
 		_data.WriteString16(internalPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldMountCallback+"."+MethodIVoldMountCallbackOnVolumeChecking, _di, _err)
+				}
 			case 0:
 				_data.WriteFileDescriptor(fuseFd)
 			case 1:

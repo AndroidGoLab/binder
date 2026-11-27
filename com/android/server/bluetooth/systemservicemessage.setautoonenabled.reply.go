@@ -12,6 +12,13 @@ type SystemServiceMessageSetAutoOnEnabledReply struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageSetAutoOnEnabledReply)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$SetAutoOnEnabled$Reply decode into SystemServiceMessageSetAutoOnEnabledReply.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageSetAutoOnEnabledReply]("com.android.server.bluetooth.SystemServiceMessage$SetAutoOnEnabled$Reply")
+}
+
 func (s *SystemServiceMessageSetAutoOnEnabledReply) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

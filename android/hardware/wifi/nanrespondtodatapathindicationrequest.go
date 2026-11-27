@@ -19,6 +19,13 @@ type NanRespondToDataPathIndicationRequest struct {
 
 var _ parcel.Parcelable = (*NanRespondToDataPathIndicationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanRespondToDataPathIndicationRequest decode into NanRespondToDataPathIndicationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanRespondToDataPathIndicationRequest]("android.hardware.wifi.NanRespondToDataPathIndicationRequest")
+}
+
 func (s *NanRespondToDataPathIndicationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

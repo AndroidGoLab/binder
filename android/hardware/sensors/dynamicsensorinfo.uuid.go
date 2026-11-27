@@ -13,6 +13,13 @@ type DynamicSensorInfoUuid struct {
 
 var _ parcel.Parcelable = (*DynamicSensorInfoUuid)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.DynamicSensorInfo$Uuid decode into DynamicSensorInfoUuid.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DynamicSensorInfoUuid]("android.hardware.sensors.DynamicSensorInfo$Uuid")
+}
+
 func (s *DynamicSensorInfoUuid) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

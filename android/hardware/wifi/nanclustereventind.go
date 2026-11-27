@@ -14,6 +14,13 @@ type NanClusterEventInd struct {
 
 var _ parcel.Parcelable = (*NanClusterEventInd)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanClusterEventInd decode into NanClusterEventInd.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanClusterEventInd]("android.hardware.wifi.NanClusterEventInd")
+}
+
 func (s *NanClusterEventInd) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

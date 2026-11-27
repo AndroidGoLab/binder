@@ -12,6 +12,13 @@ type PackageManagerProperty struct {
 
 var _ parcel.Parcelable = (*PackageManagerProperty)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageManager$Property decode into PackageManagerProperty.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageManagerProperty]("android.content.pm.PackageManager$Property")
+}
+
 func (s *PackageManagerProperty) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

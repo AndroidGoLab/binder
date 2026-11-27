@@ -22,6 +22,11 @@ type PasswordMetrics struct {
 
 var _ parcel.Parcelable = (*PasswordMetrics)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.PasswordMetrics decode into PasswordMetrics.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PasswordMetrics]("android.app.admin.PasswordMetrics") }
+
 func (s *PasswordMetrics) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

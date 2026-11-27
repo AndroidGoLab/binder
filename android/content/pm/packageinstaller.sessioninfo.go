@@ -12,6 +12,13 @@ type PackageInstallerSessionInfo struct {
 
 var _ parcel.Parcelable = (*PackageInstallerSessionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageInstaller$SessionInfo decode into PackageInstallerSessionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageInstallerSessionInfo]("android.content.pm.PackageInstaller$SessionInfo")
+}
+
 func (s *PackageInstallerSessionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

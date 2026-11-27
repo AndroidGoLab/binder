@@ -71,15 +71,20 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 		"I",
 		"Landroid/telephony/data/IQualifiedNetworksServiceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
@@ -122,12 +127,17 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			}
@@ -168,6 +178,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		if statuses == nil {
@@ -182,9 +193,13 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
@@ -237,13 +252,18 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(transportType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:

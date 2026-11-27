@@ -22,6 +22,13 @@ const (
 
 var _ parcel.Parcelable = (*AmFmRegionConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.AmFmRegionConfig decode into AmFmRegionConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmFmRegionConfig]("android.hardware.broadcastradio.AmFmRegionConfig")
+}
+
 func (s *AmFmRegionConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -18,6 +18,13 @@ type RuntimeAppOpAccessMessage struct {
 
 var _ parcel.Parcelable = (*RuntimeAppOpAccessMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.RuntimeAppOpAccessMessage decode into RuntimeAppOpAccessMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RuntimeAppOpAccessMessage]("android.app.RuntimeAppOpAccessMessage")
+}
+
 func (s *RuntimeAppOpAccessMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

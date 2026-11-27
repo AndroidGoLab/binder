@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*DisplayRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayRequest decode into DisplayRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayRequest]("android.hardware.graphics.composer3.DisplayRequest")
+}
+
 func (s *DisplayRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

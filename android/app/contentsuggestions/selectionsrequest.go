@@ -15,13 +15,20 @@ type SelectionsRequest struct {
 
 var _ parcel.Parcelable = (*SelectionsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.contentsuggestions.SelectionsRequest decode into SelectionsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SelectionsRequest]("android.app.contentsuggestions.SelectionsRequest")
+}
+
 func (s *SelectionsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)
 	p.WriteInt32(0) // null InterestPoint
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -45,7 +52,7 @@ func (s *SelectionsRequest) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

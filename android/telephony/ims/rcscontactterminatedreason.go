@@ -13,6 +13,13 @@ type RcsContactTerminatedReason struct {
 
 var _ parcel.Parcelable = (*RcsContactTerminatedReason)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.RcsContactTerminatedReason decode into RcsContactTerminatedReason.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RcsContactTerminatedReason]("android.telephony.ims.RcsContactTerminatedReason")
+}
+
 func (s *RcsContactTerminatedReason) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

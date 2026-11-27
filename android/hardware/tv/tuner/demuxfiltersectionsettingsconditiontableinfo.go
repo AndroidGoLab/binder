@@ -14,6 +14,13 @@ type DemuxFilterSectionSettingsConditionTableInfo struct {
 
 var _ parcel.Parcelable = (*DemuxFilterSectionSettingsConditionTableInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.DemuxFilterSectionSettingsConditionTableInfo decode into DemuxFilterSectionSettingsConditionTableInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DemuxFilterSectionSettingsConditionTableInfo]("android.hardware.tv.tuner.DemuxFilterSectionSettingsConditionTableInfo")
+}
+
 func (s *DemuxFilterSectionSettingsConditionTableInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

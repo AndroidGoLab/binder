@@ -66,12 +66,17 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(publishTriggerType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(publishTriggerType)
 			}
@@ -138,15 +143,20 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/SipDetails;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := details.MarshalParcel(ctx, _data); _err != nil {
@@ -197,6 +207,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		"Ljava/util/List;",
 		"Landroid/telephony/ims/aidl/IOptionsRequestCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
@@ -214,9 +225,13 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {

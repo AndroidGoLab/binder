@@ -16,6 +16,13 @@ type ConnectivityMetricsEvent struct {
 
 var _ parcel.Parcelable = (*ConnectivityMetricsEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.ConnectivityMetricsEvent decode into ConnectivityMetricsEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConnectivityMetricsEvent]("android.net.ConnectivityMetricsEvent")
+}
+
 func (s *ConnectivityMetricsEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

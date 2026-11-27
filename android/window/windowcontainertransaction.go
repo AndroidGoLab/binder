@@ -12,6 +12,13 @@ type WindowContainerTransaction struct {
 
 var _ parcel.Parcelable = (*WindowContainerTransaction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.WindowContainerTransaction decode into WindowContainerTransaction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowContainerTransaction]("android.window.WindowContainerTransaction")
+}
+
 func (s *WindowContainerTransaction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

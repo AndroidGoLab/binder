@@ -15,6 +15,11 @@ type EnforcingAdmin struct {
 
 var _ parcel.Parcelable = (*EnforcingAdmin)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.EnforcingAdmin decode into EnforcingAdmin.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EnforcingAdmin]("android.app.admin.EnforcingAdmin") }
+
 func (s *EnforcingAdmin) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

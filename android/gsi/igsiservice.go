@@ -142,13 +142,18 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 		"Landroid/os/ParcelFileDescriptor;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(stream)
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(stream)
 			case 1:
@@ -256,13 +261,18 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 		"Landroid/os/ParcelFileDescriptor;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(stream)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(stream)
 			case 1:
@@ -319,12 +329,17 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(bytes)
 			}
@@ -381,13 +396,18 @@ func (p *GsiServiceProxy) EnableGsi(
 		"Z",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(oneShot)
 		_data.WriteString16(dsuSlot)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(oneShot)
 			case 1:
@@ -453,6 +473,7 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 		"Ljava/lang/String;",
 		"Landroid/gsi/IGsiServiceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(oneShot)
 		_data.WriteString16(dsuSlot)
@@ -460,9 +481,13 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(oneShot)
 			case 1:
@@ -688,14 +713,19 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	_compiledDescs := []string{
 		"Landroid/gsi/IGsiServiceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1013,12 +1043,17 @@ func (p *GsiServiceProxy) OpenInstall(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(installDir)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(installDir)
 			}
@@ -1121,14 +1156,19 @@ func (p *GsiServiceProxy) CreatePartition(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt64(size)
 		_data.WriteBool(readOnly)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			case 1:
@@ -1231,12 +1271,17 @@ func (p *GsiServiceProxy) ZeroPartition(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -1296,12 +1341,17 @@ func (p *GsiServiceProxy) OpenImageService(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(prefix)
 			}
@@ -1414,15 +1464,17 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	_compiledDescs := []string{
 		"Landroid/gsi/AvbPublicKey;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 			}
 		}
 	}
@@ -1456,7 +1508,7 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1465,6 +1517,23 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 			if _nullInd != 0 {
 				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}

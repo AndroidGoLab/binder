@@ -63,6 +63,7 @@ func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 		"Landroid/os/Bundle;",
 		"Landroid/service/ondeviceintelligence/IProcessingUpdateStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := processingState.MarshalParcel(ctx, _data); _err != nil {
@@ -72,9 +73,13 @@ func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteProcessingService+"."+MethodIRemoteProcessingServiceUpdateProcessingState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := processingState.MarshalParcel(ctx, _data); _err != nil {

@@ -102,14 +102,19 @@ func (p *UceServiceProxy) StartService(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/uceservice/IUceListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uceListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -272,7 +277,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -282,16 +287,18 @@ func (p *UceServiceProxy) CreateOptionsService(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -337,7 +344,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -346,6 +353,23 @@ func (p *UceServiceProxy) CreateOptionsService(
 			if _nullInd != 0 {
 				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -381,7 +405,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 		"Ljava/lang/String;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -392,16 +416,18 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -449,7 +475,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -458,6 +484,23 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 			if _nullInd != 0 {
 				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -481,12 +524,17 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			}
@@ -546,7 +594,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -556,16 +604,18 @@ func (p *UceServiceProxy) CreatePresenceService(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -611,7 +661,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -620,6 +670,23 @@ func (p *UceServiceProxy) CreatePresenceService(
 			if _nullInd != 0 {
 				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -655,7 +722,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 		"Ljava/lang/String;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -666,16 +733,18 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -723,7 +792,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -732,6 +801,23 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 			if _nullInd != 0 {
 				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -755,12 +841,17 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			}
@@ -919,12 +1010,17 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iccId)
 			}
@@ -1055,12 +1151,17 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iccId)
 			}

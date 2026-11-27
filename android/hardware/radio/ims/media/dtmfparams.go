@@ -15,6 +15,13 @@ type DtmfParams struct {
 
 var _ parcel.Parcelable = (*DtmfParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.DtmfParams decode into DtmfParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DtmfParams]("android.hardware.radio.ims.media.DtmfParams")
+}
+
 func (s *DtmfParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

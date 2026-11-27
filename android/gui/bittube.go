@@ -12,6 +12,11 @@ type BitTube struct {
 
 var _ parcel.Parcelable = (*BitTube)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.BitTube decode into BitTube.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BitTube]("android.gui.BitTube") }
+
 func (s *BitTube) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

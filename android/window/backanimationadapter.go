@@ -12,6 +12,13 @@ type BackAnimationAdapter struct {
 
 var _ parcel.Parcelable = (*BackAnimationAdapter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.BackAnimationAdapter decode into BackAnimationAdapter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BackAnimationAdapter]("android.window.BackAnimationAdapter")
+}
+
 func (s *BackAnimationAdapter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

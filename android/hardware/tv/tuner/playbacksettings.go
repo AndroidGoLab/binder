@@ -17,6 +17,13 @@ type PlaybackSettings struct {
 
 var _ parcel.Parcelable = (*PlaybackSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.PlaybackSettings decode into PlaybackSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlaybackSettings]("android.hardware.tv.tuner.PlaybackSettings")
+}
+
 func (s *PlaybackSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

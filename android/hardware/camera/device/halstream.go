@@ -22,6 +22,11 @@ type HalStream struct {
 
 var _ parcel.Parcelable = (*HalStream)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.HalStream decode into HalStream.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[HalStream]("android.hardware.camera.device.HalStream") }
+
 func (s *HalStream) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,11 @@ type Geofence struct {
 
 var _ parcel.Parcelable = (*Geofence)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.Geofence decode into Geofence.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Geofence]("android.location.Geofence") }
+
 func (s *Geofence) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type GameModeConfiguration struct {
 
 var _ parcel.Parcelable = (*GameModeConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.GameModeConfiguration decode into GameModeConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GameModeConfiguration]("android.app.GameModeConfiguration")
+}
+
 func (s *GameModeConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

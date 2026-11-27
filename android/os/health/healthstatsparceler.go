@@ -12,6 +12,13 @@ type HealthStatsParceler struct {
 
 var _ parcel.Parcelable = (*HealthStatsParceler)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.health.HealthStatsParceler decode into HealthStatsParceler.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HealthStatsParceler]("android.os.health.HealthStatsParceler")
+}
+
 func (s *HealthStatsParceler) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

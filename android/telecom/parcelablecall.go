@@ -36,6 +36,11 @@ type ParcelableCall struct {
 
 var _ parcel.Parcelable = (*ParcelableCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ParcelableCall decode into ParcelableCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ParcelableCall]("android.telecom.ParcelableCall") }
+
 func (s *ParcelableCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -85,10 +90,10 @@ func (s *ParcelableCall) MarshalParcel(
 	}
 	p.WriteInt32(s.VideoState)
 	p.WriteInt32(-1) // null ConferenceableCallIds
-	if _err := osTypes.WriteBundle(ctx, p, s.IntentExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.IntentExtras); _err != nil {
 		return _err
 	}
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SupportedAudioRoutes)
@@ -211,14 +216,14 @@ func (s *ParcelableCall) UnmarshalParcel(
 		return _listErr
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}
 		s.IntentExtras = _b
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

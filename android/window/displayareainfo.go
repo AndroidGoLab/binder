@@ -18,6 +18,11 @@ type DisplayAreaInfo struct {
 
 var _ parcel.Parcelable = (*DisplayAreaInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.DisplayAreaInfo decode into DisplayAreaInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayAreaInfo]("android.window.DisplayAreaInfo") }
+
 func (s *DisplayAreaInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

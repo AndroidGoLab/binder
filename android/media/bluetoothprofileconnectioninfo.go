@@ -16,6 +16,13 @@ type BluetoothProfileConnectionInfo struct {
 
 var _ parcel.Parcelable = (*BluetoothProfileConnectionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.BluetoothProfileConnectionInfo decode into BluetoothProfileConnectionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothProfileConnectionInfo]("android.media.BluetoothProfileConnectionInfo")
+}
+
 func (s *BluetoothProfileConnectionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

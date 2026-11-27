@@ -15,6 +15,11 @@ type SrvccCall struct {
 
 var _ parcel.Parcelable = (*SrvccCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.SrvccCall decode into SrvccCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SrvccCall]("android.telephony.ims.SrvccCall") }
+
 func (s *SrvccCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

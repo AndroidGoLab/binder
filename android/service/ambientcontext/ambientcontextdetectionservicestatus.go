@@ -15,6 +15,13 @@ type AmbientContextDetectionServiceStatus struct {
 
 var _ parcel.Parcelable = (*AmbientContextDetectionServiceStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.ambientcontext.AmbientContextDetectionServiceStatus decode into AmbientContextDetectionServiceStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmbientContextDetectionServiceStatus]("android.service.ambientcontext.AmbientContextDetectionServiceStatus")
+}
+
 func (s *AmbientContextDetectionServiceStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

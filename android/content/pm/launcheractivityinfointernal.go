@@ -14,6 +14,13 @@ type LauncherActivityInfoInternal struct {
 
 var _ parcel.Parcelable = (*LauncherActivityInfoInternal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.LauncherActivityInfoInternal decode into LauncherActivityInfoInternal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LauncherActivityInfoInternal]("android.content.pm.LauncherActivityInfoInternal")
+}
+
 func (s *LauncherActivityInfoInternal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

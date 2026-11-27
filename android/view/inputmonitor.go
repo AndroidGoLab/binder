@@ -14,6 +14,11 @@ type InputMonitor struct {
 
 var _ parcel.Parcelable = (*InputMonitor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.InputMonitor decode into InputMonitor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputMonitor]("android.view.InputMonitor") }
+
 func (s *InputMonitor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -70,6 +70,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
@@ -80,9 +81,13 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		_data.WriteInt32(height)
 		_data.WriteInt32(int32(pixelFormat))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(streamId)
 			case 1:
@@ -134,13 +139,18 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(frameId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(streamId)
 			case 1:
@@ -181,12 +191,17 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(streamId)
 			}

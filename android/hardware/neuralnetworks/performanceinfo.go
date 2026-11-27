@@ -14,6 +14,13 @@ type PerformanceInfo struct {
 
 var _ parcel.Parcelable = (*PerformanceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.PerformanceInfo decode into PerformanceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PerformanceInfo]("android.hardware.neuralnetworks.PerformanceInfo")
+}
+
 func (s *PerformanceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

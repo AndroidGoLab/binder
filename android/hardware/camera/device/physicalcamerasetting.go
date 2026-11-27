@@ -15,6 +15,13 @@ type PhysicalCameraSetting struct {
 
 var _ parcel.Parcelable = (*PhysicalCameraSetting)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.PhysicalCameraSetting decode into PhysicalCameraSetting.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhysicalCameraSetting]("android.hardware.camera.device.PhysicalCameraSetting")
+}
+
 func (s *PhysicalCameraSetting) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

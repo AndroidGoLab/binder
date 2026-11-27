@@ -16,6 +16,11 @@ type Event struct {
 
 var _ parcel.Parcelable = (*Event)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.Event decode into Event.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Event]("android.hardware.sensors.Event") }
+
 func (s *Event) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

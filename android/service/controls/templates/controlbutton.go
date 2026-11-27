@@ -13,6 +13,13 @@ type ControlButton struct {
 
 var _ parcel.Parcelable = (*ControlButton)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.controls.templates.ControlButton decode into ControlButton.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ControlButton]("android.service.controls.templates.ControlButton")
+}
+
 func (s *ControlButton) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

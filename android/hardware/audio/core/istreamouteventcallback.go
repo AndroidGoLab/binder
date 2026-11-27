@@ -59,6 +59,7 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if audioMetadata == nil {
 			_data.WriteInt32(0)
@@ -66,9 +67,13 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 			_data.WriteByteArray(audioMetadata)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, _di, _err)
+				}
 			case 0:
 				if audioMetadata == nil {
 					_data.WriteInt32(0)
@@ -111,6 +116,7 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(modes)))
@@ -119,9 +125,13 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(modes)))

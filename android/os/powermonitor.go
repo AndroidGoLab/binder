@@ -15,6 +15,11 @@ type PowerMonitor struct {
 
 var _ parcel.Parcelable = (*PowerMonitor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.PowerMonitor decode into PowerMonitor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PowerMonitor]("android.os.PowerMonitor") }
+
 func (s *PowerMonitor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

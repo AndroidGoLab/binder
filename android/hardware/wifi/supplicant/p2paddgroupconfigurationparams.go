@@ -21,6 +21,13 @@ type P2pAddGroupConfigurationParams struct {
 
 var _ parcel.Parcelable = (*P2pAddGroupConfigurationParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pAddGroupConfigurationParams decode into P2pAddGroupConfigurationParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pAddGroupConfigurationParams]("android.hardware.wifi.supplicant.P2pAddGroupConfigurationParams")
+}
+
 func (s *P2pAddGroupConfigurationParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

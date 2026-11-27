@@ -16,6 +16,11 @@ type LegacyVpnInfo struct {
 
 var _ parcel.Parcelable = (*LegacyVpnInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.net.LegacyVpnInfo decode into LegacyVpnInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LegacyVpnInfo]("com.android.internal.net.LegacyVpnInfo") }
+
 func (s *LegacyVpnInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

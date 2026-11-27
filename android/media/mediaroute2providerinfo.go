@@ -13,6 +13,13 @@ type MediaRoute2ProviderInfo struct {
 
 var _ parcel.Parcelable = (*MediaRoute2ProviderInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaRoute2ProviderInfo decode into MediaRoute2ProviderInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaRoute2ProviderInfo]("android.media.MediaRoute2ProviderInfo")
+}
+
 func (s *MediaRoute2ProviderInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type UceLong struct {
 
 var _ parcel.Parcelable = (*UceLong)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.common.UceLong decode into UceLong.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UceLong]("com.android.ims.internal.uce.common.UceLong") }
+
 func (s *UceLong) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

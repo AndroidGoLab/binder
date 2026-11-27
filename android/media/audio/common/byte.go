@@ -13,6 +13,11 @@ type Byte struct {
 
 var _ parcel.Parcelable = (*Byte)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Byte decode into Byte.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Byte]("android.media.audio.common.Byte") }
+
 func (s *Byte) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

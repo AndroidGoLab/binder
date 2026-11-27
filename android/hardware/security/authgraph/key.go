@@ -14,6 +14,11 @@ type Key struct {
 
 var _ parcel.Parcelable = (*Key)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.authgraph.Key decode into Key.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Key]("android.hardware.security.authgraph.Key") }
+
 func (s *Key) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

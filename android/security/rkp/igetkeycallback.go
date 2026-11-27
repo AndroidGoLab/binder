@@ -61,15 +61,20 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 	_compiledDescs := []string{
 		"Landroid/security/rkp/RemotelyProvisionedKey;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := key.MarshalParcel(ctx, _data); _err != nil {
@@ -141,13 +146,18 @@ func (p *GetKeyCallbackProxy) OnError(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(error_))
 		_data.WriteString16(description)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(error_))
 			case 1:

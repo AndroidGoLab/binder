@@ -130,6 +130,7 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetAllProfilesCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -137,9 +138,13 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetAllProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -195,6 +200,7 @@ func (p *EuiccCardControllerProxy) GetProfile(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetProfileCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -203,9 +209,13 @@ func (p *EuiccCardControllerProxy) GetProfile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -263,6 +273,7 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IGetProfileCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -271,9 +282,13 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEnabledProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -333,6 +348,7 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 		"Z",
 		"Lcom/android/internal/telephony/euicc/IDisableProfileCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -342,9 +358,13 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDisableProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -408,6 +428,7 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 		"Z",
 		"Lcom/android/internal/telephony/euicc/ISwitchToProfileCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -418,9 +439,13 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSwitchToProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -484,6 +509,7 @@ func (p *EuiccCardControllerProxy) SetNickname(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/ISetNicknameCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -493,9 +519,13 @@ func (p *EuiccCardControllerProxy) SetNickname(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetNickname, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -555,6 +585,7 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IDeleteProfileCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -563,9 +594,13 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDeleteProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -623,6 +658,7 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IResetMemoryCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -631,9 +667,13 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerResetMemory, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -689,6 +729,7 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetDefaultSmdpAddressCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -696,9 +737,13 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetDefaultSmdpAddress, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -752,6 +797,7 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetSmdsAddressCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -759,9 +805,13 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetSmdsAddress, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -817,6 +867,7 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/ISetDefaultSmdpAddressCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -825,9 +876,13 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetDefaultSmdpAddress, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -883,6 +938,7 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetRulesAuthTableCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -890,9 +946,13 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetRulesAuthTable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -946,6 +1006,7 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetEuiccChallengeCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -953,9 +1014,13 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccChallenge, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1009,6 +1074,7 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetEuiccInfo1Callback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1016,9 +1082,13 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo1, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1072,6 +1142,7 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/euicc/IGetEuiccInfo2Callback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1079,9 +1150,13 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo2, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1145,6 +1220,7 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		"[B",
 		"Lcom/android/internal/telephony/euicc/IAuthenticateServerCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1157,9 +1233,13 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerAuthenticateServer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1231,6 +1311,7 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 		"[B",
 		"Lcom/android/internal/telephony/euicc/IPrepareDownloadCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1242,9 +1323,13 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerPrepareDownload, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1308,6 +1393,7 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 		"[B",
 		"Lcom/android/internal/telephony/euicc/ILoadBoundProfilePackageCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1316,9 +1402,13 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerLoadBoundProfilePackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1378,6 +1468,7 @@ func (p *EuiccCardControllerProxy) CancelSession(
 		"I",
 		"Lcom/android/internal/telephony/euicc/ICancelSessionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1387,9 +1478,13 @@ func (p *EuiccCardControllerProxy) CancelSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerCancelSession, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1449,6 +1544,7 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IListNotificationsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1457,9 +1553,13 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerListNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1517,6 +1617,7 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IRetrieveNotificationListCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1525,9 +1626,13 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotificationList, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1585,6 +1690,7 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IRetrieveNotificationCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1593,9 +1699,13 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotification, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1653,6 +1763,7 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 		"I",
 		"Lcom/android/internal/telephony/euicc/IRemoveNotificationFromListCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
@@ -1661,9 +1772,13 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRemoveNotificationFromList, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:

@@ -115,6 +115,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	_compiledDescs := []string{
 		"[Landroid/hardware/location/GeofenceHardwareRequestParcelable;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if geofenceRequestsArray == nil {
 			_data.WriteInt32(-1)
@@ -128,9 +129,13 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareAddGeofences, _di, _err)
+				}
 			case 0:
 				if geofenceRequestsArray == nil {
 					_data.WriteInt32(-1)
@@ -190,6 +195,7 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if geofenceIds == nil {
 			_data.WriteInt32(-1)
@@ -200,9 +206,13 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareRemoveGeofences, _di, _err)
+				}
 			case 0:
 				if geofenceIds == nil {
 					_data.WriteInt32(-1)
@@ -259,12 +269,17 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwarePauseMonitoringGeofence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			}
@@ -316,13 +331,18 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(monitorTransitions)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareResumeMonitoringGeofence, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -384,6 +404,7 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(lastTransition)
@@ -392,9 +413,13 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 		_data.WriteInt32(unknownTimer)
 		_data.WriteInt32(sourcesToUse)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFusedGeofenceHardware+"."+MethodIFusedGeofenceHardwareModifyGeofenceOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:

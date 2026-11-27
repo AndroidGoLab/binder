@@ -17,6 +17,13 @@ type InlineSuggestionInfo struct {
 
 var _ parcel.Parcelable = (*InlineSuggestionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InlineSuggestionInfo decode into InlineSuggestionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InlineSuggestionInfo]("android.view.inputmethod.InlineSuggestionInfo")
+}
+
 func (s *InlineSuggestionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

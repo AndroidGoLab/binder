@@ -16,6 +16,13 @@ type AdminPermissionControlParams struct {
 
 var _ parcel.Parcelable = (*AdminPermissionControlParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.permission.AdminPermissionControlParams decode into AdminPermissionControlParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AdminPermissionControlParams]("android.permission.AdminPermissionControlParams")
+}
+
 func (s *AdminPermissionControlParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

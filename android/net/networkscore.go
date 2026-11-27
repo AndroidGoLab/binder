@@ -15,6 +15,11 @@ type NetworkScore struct {
 
 var _ parcel.Parcelable = (*NetworkScore)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.NetworkScore decode into NetworkScore.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkScore]("android.net.NetworkScore") }
+
 func (s *NetworkScore) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

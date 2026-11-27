@@ -22,6 +22,13 @@ const (
 
 var _ parcel.Parcelable = (*SmsWriteArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.messaging.SmsWriteArgs decode into SmsWriteArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SmsWriteArgs]("android.hardware.radio.messaging.SmsWriteArgs")
+}
+
 func (s *SmsWriteArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

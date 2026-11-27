@@ -15,6 +15,13 @@ type SatelliteClockInfo struct {
 
 var _ parcel.Parcelable = (*SatelliteClockInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.SatelliteClockInfo decode into SatelliteClockInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SatelliteClockInfo]("android.hardware.gnss.SatelliteClockInfo")
+}
+
 func (s *SatelliteClockInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

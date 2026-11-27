@@ -19,6 +19,11 @@ type Operand struct {
 
 var _ parcel.Parcelable = (*Operand)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Operand decode into Operand.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Operand]("android.hardware.neuralnetworks.Operand") }
+
 func (s *Operand) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,11 @@ type ChannelMessage struct {
 
 var _ parcel.Parcelable = (*ChannelMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.ChannelMessage decode into ChannelMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ChannelMessage]("android.hardware.power.ChannelMessage") }
+
 func (s *ChannelMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

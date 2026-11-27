@@ -14,6 +14,13 @@ type CommandError struct {
 
 var _ parcel.Parcelable = (*CommandError)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.CommandError decode into CommandError.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CommandError]("android.hardware.graphics.composer3.CommandError")
+}
+
 func (s *CommandError) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

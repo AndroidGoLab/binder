@@ -23,6 +23,11 @@ type CreateRecordRequest struct {
 
 var _ parcel.Parcelable = (*CreateRecordRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.CreateRecordRequest decode into CreateRecordRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CreateRecordRequest]("android.media.CreateRecordRequest") }
+
 func (s *CreateRecordRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

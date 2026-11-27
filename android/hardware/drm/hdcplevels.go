@@ -14,6 +14,11 @@ type HdcpLevels struct {
 
 var _ parcel.Parcelable = (*HdcpLevels)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.HdcpLevels decode into HdcpLevels.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[HdcpLevels]("android.hardware.drm.HdcpLevels") }
+
 func (s *HdcpLevels) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

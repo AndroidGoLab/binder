@@ -20,6 +20,11 @@ type StaScanResult struct {
 
 var _ parcel.Parcelable = (*StaScanResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.StaScanResult decode into StaScanResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StaScanResult]("android.hardware.wifi.StaScanResult") }
+
 func (s *StaScanResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

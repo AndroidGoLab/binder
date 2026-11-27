@@ -81,6 +81,7 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		"Ljava/lang/String;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
@@ -97,9 +98,13 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(salt)
 			case 1:
@@ -164,6 +169,7 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		"Landroid/view/displayhash/DisplayHash;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
@@ -175,9 +181,13 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(salt)
 			case 1:
@@ -231,15 +241,20 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
@@ -286,15 +301,20 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {

@@ -20,6 +20,13 @@ type PermissionGroupInfo struct {
 
 var _ parcel.Parcelable = (*PermissionGroupInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PermissionGroupInfo decode into PermissionGroupInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PermissionGroupInfo]("android.content.pm.PermissionGroupInfo")
+}
+
 func (s *PermissionGroupInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

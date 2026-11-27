@@ -12,6 +12,13 @@ type ActivityOptionsLaunchCookie struct {
 
 var _ parcel.Parcelable = (*ActivityOptionsLaunchCookie)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityOptions$LaunchCookie decode into ActivityOptionsLaunchCookie.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityOptionsLaunchCookie]("android.app.ActivityOptions$LaunchCookie")
+}
+
 func (s *ActivityOptionsLaunchCookie) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type DefaultExtension struct {
 
 var _ parcel.Parcelable = (*DefaultExtension)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.DefaultExtension decode into DefaultExtension.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DefaultExtension]("android.hardware.audio.effect.DefaultExtension")
+}
+
 func (s *DefaultExtension) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

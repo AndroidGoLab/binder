@@ -13,6 +13,11 @@ type Rule struct {
 
 var _ parcel.Parcelable = (*Rule)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.integrity.Rule decode into Rule.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Rule]("android.content.integrity.Rule") }
+
 func (s *Rule) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

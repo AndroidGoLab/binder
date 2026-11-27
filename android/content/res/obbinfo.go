@@ -16,6 +16,11 @@ type ObbInfo struct {
 
 var _ parcel.Parcelable = (*ObbInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.res.ObbInfo decode into ObbInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ObbInfo]("android.content.res.ObbInfo") }
+
 func (s *ObbInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

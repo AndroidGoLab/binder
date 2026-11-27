@@ -16,6 +16,11 @@ type MergedConfiguration struct {
 
 var _ parcel.Parcelable = (*MergedConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.util.MergedConfiguration decode into MergedConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MergedConfiguration]("android.util.MergedConfiguration") }
+
 func (s *MergedConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

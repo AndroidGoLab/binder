@@ -17,6 +17,13 @@ type DisplayPortAltModeInfo struct {
 
 var _ parcel.Parcelable = (*DisplayPortAltModeInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.usb.DisplayPortAltModeInfo decode into DisplayPortAltModeInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayPortAltModeInfo]("android.hardware.usb.DisplayPortAltModeInfo")
+}
+
 func (s *DisplayPortAltModeInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

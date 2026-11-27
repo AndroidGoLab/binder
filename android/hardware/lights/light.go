@@ -17,6 +17,11 @@ type Light struct {
 
 var _ parcel.Parcelable = (*Light)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.lights.Light decode into Light.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Light]("android.hardware.lights.Light") }
+
 func (s *Light) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type ParcelableException struct {
 
 var _ parcel.Parcelable = (*ParcelableException)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ParcelableException decode into ParcelableException.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ParcelableException]("android.os.ParcelableException") }
+
 func (s *ParcelableException) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

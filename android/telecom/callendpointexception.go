@@ -14,6 +14,13 @@ type CallEndpointException struct {
 
 var _ parcel.Parcelable = (*CallEndpointException)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.CallEndpointException decode into CallEndpointException.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CallEndpointException]("android.telecom.CallEndpointException")
+}
+
 func (s *CallEndpointException) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

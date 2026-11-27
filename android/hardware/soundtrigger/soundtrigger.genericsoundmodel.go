@@ -12,6 +12,13 @@ type SoundTriggerGenericSoundModel struct {
 
 var _ parcel.Parcelable = (*SoundTriggerGenericSoundModel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.soundtrigger.SoundTrigger$GenericSoundModel decode into SoundTriggerGenericSoundModel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerGenericSoundModel]("android.hardware.soundtrigger.SoundTrigger$GenericSoundModel")
+}
+
 func (s *SoundTriggerGenericSoundModel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

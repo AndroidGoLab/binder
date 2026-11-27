@@ -26,6 +26,13 @@ const (
 
 var _ parcel.Parcelable = (*MemtrackRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.memtrack.MemtrackRecord decode into MemtrackRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MemtrackRecord]("android.hardware.memtrack.MemtrackRecord")
+}
+
 func (s *MemtrackRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

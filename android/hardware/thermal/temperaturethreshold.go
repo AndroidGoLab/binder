@@ -16,6 +16,13 @@ type TemperatureThreshold struct {
 
 var _ parcel.Parcelable = (*TemperatureThreshold)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.thermal.TemperatureThreshold decode into TemperatureThreshold.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TemperatureThreshold]("android.hardware.thermal.TemperatureThreshold")
+}
+
 func (s *TemperatureThreshold) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

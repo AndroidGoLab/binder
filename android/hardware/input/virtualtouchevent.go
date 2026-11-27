@@ -20,6 +20,13 @@ type VirtualTouchEvent struct {
 
 var _ parcel.Parcelable = (*VirtualTouchEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualTouchEvent decode into VirtualTouchEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualTouchEvent]("android.hardware.input.VirtualTouchEvent")
+}
+
 func (s *VirtualTouchEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

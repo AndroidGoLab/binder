@@ -21,6 +21,13 @@ type IccLogicalChannelRequest struct {
 
 var _ parcel.Parcelable = (*IccLogicalChannelRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.telephony.IccLogicalChannelRequest decode into IccLogicalChannelRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IccLogicalChannelRequest]("com.android.internal.telephony.IccLogicalChannelRequest")
+}
+
 func (s *IccLogicalChannelRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

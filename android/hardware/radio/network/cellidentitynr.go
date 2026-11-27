@@ -21,6 +21,13 @@ type CellIdentityNr struct {
 
 var _ parcel.Parcelable = (*CellIdentityNr)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.CellIdentityNr decode into CellIdentityNr.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CellIdentityNr]("android.hardware.radio.network.CellIdentityNr")
+}
+
 func (s *CellIdentityNr) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

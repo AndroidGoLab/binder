@@ -12,6 +12,11 @@ type Messenger struct {
 
 var _ parcel.Parcelable = (*Messenger)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.Messenger decode into Messenger.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Messenger]("android.os.Messenger") }
+
 func (s *Messenger) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type Bitmap struct {
 
 var _ parcel.Parcelable = (*Bitmap)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.Bitmap decode into Bitmap.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Bitmap]("android.graphics.Bitmap") }
+
 func (s *Bitmap) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type CaptureRequest struct {
 
 var _ parcel.Parcelable = (*CaptureRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.cameraservice.device.CaptureRequest decode into CaptureRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CaptureRequest]("android.frameworks.cameraservice.device.CaptureRequest")
+}
+
 func (s *CaptureRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

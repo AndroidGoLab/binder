@@ -119,13 +119,18 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 		"Z",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
 		_data.WriteByteArray(signature)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByCarrier, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(allowed)
 			case 1:
@@ -221,12 +226,17 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLockService+"."+MethodIOemLockServiceSetOemUnlockAllowedByUser, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(allowed)
 			}

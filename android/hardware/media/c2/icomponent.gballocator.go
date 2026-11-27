@@ -15,6 +15,13 @@ type IComponentGbAllocator struct {
 
 var _ parcel.Parcelable = (*IComponentGbAllocator)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IComponent$GbAllocator decode into IComponentGbAllocator.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IComponentGbAllocator]("android.hardware.media.c2.IComponent$GbAllocator")
+}
+
 func (s *IComponentGbAllocator) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

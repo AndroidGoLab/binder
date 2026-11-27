@@ -15,6 +15,11 @@ type AudioPortFw struct {
 
 var _ parcel.Parcelable = (*AudioPortFw)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioPortFw decode into AudioPortFw.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioPortFw]("android.media.AudioPortFw") }
+
 func (s *AudioPortFw) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,11 +14,18 @@ type CreateCredentialResponse struct {
 
 var _ parcel.Parcelable = (*CreateCredentialResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.CreateCredentialResponse decode into CreateCredentialResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CreateCredentialResponse]("android.credentials.CreateCredentialResponse")
+}
+
 func (s *CreateCredentialResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := types.WriteBundle(ctx, p, s.Data); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Data); _err != nil {
 		return _err
 	}
 	return nil
@@ -28,7 +35,7 @@ func (s *CreateCredentialResponse) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

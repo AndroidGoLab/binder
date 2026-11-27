@@ -13,6 +13,13 @@ type HibernationStats struct {
 
 var _ parcel.Parcelable = (*HibernationStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.apphibernation.HibernationStats decode into HibernationStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HibernationStats]("android.apphibernation.HibernationStats")
+}
+
 func (s *HibernationStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

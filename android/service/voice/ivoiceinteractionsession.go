@@ -96,6 +96,7 @@ func (p *VoiceInteractionSessionProxy) Show(
 		"I",
 		"Lcom/android/internal/app/IVoiceInteractionSessionShowCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionArgs.MarshalParcel(ctx, _data); _err != nil {
@@ -106,9 +107,13 @@ func (p *VoiceInteractionSessionProxy) Show(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionShow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionArgs.MarshalParcel(ctx, _data); _err != nil {
@@ -201,6 +206,7 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityId, p.Remote.Transport()); _err != nil {
@@ -221,9 +227,13 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 		_data.WriteInt32(index)
 		_data.WriteInt32(count)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleAssist, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -285,15 +295,20 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	_compiledDescs := []string{
 		"Landroid/graphics/Bitmap;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := screenshot.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionHandleScreenshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := screenshot.MarshalParcel(ctx, _data); _err != nil {
@@ -342,6 +357,7 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 		"Landroid/content/Intent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -349,9 +365,13 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 		}
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -402,6 +422,7 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 		"Landroid/content/Intent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -409,9 +430,13 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 		}
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionTaskFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -546,6 +571,7 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 		"Landroid/service/voice/VisibleActivityInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := visibleActivityInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -553,9 +579,13 @@ func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 		}
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSession+"."+MethodIVoiceInteractionSessionNotifyVisibleActivityInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := visibleActivityInfo.MarshalParcel(ctx, _data); _err != nil {

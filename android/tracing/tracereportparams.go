@@ -18,6 +18,11 @@ type TraceReportParams struct {
 
 var _ parcel.Parcelable = (*TraceReportParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.tracing.TraceReportParams decode into TraceReportParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TraceReportParams]("android.tracing.TraceReportParams") }
+
 func (s *TraceReportParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

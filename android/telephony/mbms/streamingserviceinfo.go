@@ -12,6 +12,13 @@ type StreamingServiceInfo struct {
 
 var _ parcel.Parcelable = (*StreamingServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.mbms.StreamingServiceInfo decode into StreamingServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StreamingServiceInfo]("android.telephony.mbms.StreamingServiceInfo")
+}
+
 func (s *StreamingServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

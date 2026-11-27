@@ -15,6 +15,13 @@ type HotwordAudioStream struct {
 
 var _ parcel.Parcelable = (*HotwordAudioStream)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.HotwordAudioStream decode into HotwordAudioStream.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HotwordAudioStream]("android.service.voice.HotwordAudioStream")
+}
+
 func (s *HotwordAudioStream) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

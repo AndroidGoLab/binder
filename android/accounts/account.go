@@ -15,6 +15,11 @@ type Account struct {
 
 var _ parcel.Parcelable = (*Account)(nil)
 
+// init makes Parcel.writeValue values of Java class android.accounts.Account decode into Account.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Account]("android.accounts.Account") }
+
 func (s *Account) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

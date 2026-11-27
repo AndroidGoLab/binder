@@ -14,6 +14,11 @@ type Ashmem struct {
 
 var _ parcel.Parcelable = (*Ashmem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.common.Ashmem decode into Ashmem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Ashmem]("android.hardware.common.Ashmem") }
+
 func (s *Ashmem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,11 @@ type Time struct {
 
 var _ parcel.Parcelable = (*Time)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.display.Time decode into Time.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Time]("android.hardware.display.Time") }
+
 func (s *Time) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

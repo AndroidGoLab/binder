@@ -14,6 +14,11 @@ type NanStatus struct {
 
 var _ parcel.Parcelable = (*NanStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanStatus decode into NanStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NanStatus]("android.hardware.wifi.NanStatus") }
+
 func (s *NanStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

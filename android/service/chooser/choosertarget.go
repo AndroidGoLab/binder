@@ -19,6 +19,11 @@ type ChooserTarget struct {
 
 var _ parcel.Parcelable = (*ChooserTarget)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.chooser.ChooserTarget decode into ChooserTarget.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ChooserTarget]("android.service.chooser.ChooserTarget") }
+
 func (s *ChooserTarget) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -36,7 +41,7 @@ func (s *ChooserTarget) MarshalParcel(
 	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := os.WriteBundle(ctx, p, s.IntentExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.IntentExtras); _err != nil {
 		return _err
 	}
 	return nil

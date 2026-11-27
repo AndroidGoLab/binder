@@ -12,6 +12,11 @@ type PersistableBundle struct {
 
 var _ parcel.Parcelable = (*PersistableBundle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.PersistableBundle decode into PersistableBundle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PersistableBundle]("android.os.PersistableBundle") }
+
 func (s *PersistableBundle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

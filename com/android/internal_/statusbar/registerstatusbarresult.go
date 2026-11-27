@@ -23,6 +23,13 @@ type RegisterStatusBarResult struct {
 
 var _ parcel.Parcelable = (*RegisterStatusBarResult)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.statusbar.RegisterStatusBarResult decode into RegisterStatusBarResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RegisterStatusBarResult]("com.android.internal.statusbar.RegisterStatusBarResult")
+}
+
 func (s *RegisterStatusBarResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

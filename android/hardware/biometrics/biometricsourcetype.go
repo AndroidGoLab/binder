@@ -12,6 +12,13 @@ type BiometricSourceType struct {
 
 var _ parcel.Parcelable = (*BiometricSourceType)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.BiometricSourceType decode into BiometricSourceType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BiometricSourceType]("android.hardware.biometrics.BiometricSourceType")
+}
+
 func (s *BiometricSourceType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

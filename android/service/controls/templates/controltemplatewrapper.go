@@ -12,6 +12,13 @@ type ControlTemplateWrapper struct {
 
 var _ parcel.Parcelable = (*ControlTemplateWrapper)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.controls.templates.ControlTemplateWrapper decode into ControlTemplateWrapper.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ControlTemplateWrapper]("android.service.controls.templates.ControlTemplateWrapper")
+}
+
 func (s *ControlTemplateWrapper) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

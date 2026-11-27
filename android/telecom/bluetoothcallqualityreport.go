@@ -19,6 +19,13 @@ type BluetoothCallQualityReport struct {
 
 var _ parcel.Parcelable = (*BluetoothCallQualityReport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.BluetoothCallQualityReport decode into BluetoothCallQualityReport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothCallQualityReport]("android.telecom.BluetoothCallQualityReport")
+}
+
 func (s *BluetoothCallQualityReport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type BluetoothHearingAidAdvertisementServiceData struct {
 
 var _ parcel.Parcelable = (*BluetoothHearingAidAdvertisementServiceData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothHearingAid$AdvertisementServiceData decode into BluetoothHearingAidAdvertisementServiceData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothHearingAidAdvertisementServiceData]("android.bluetooth.BluetoothHearingAid$AdvertisementServiceData")
+}
+
 func (s *BluetoothHearingAidAdvertisementServiceData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

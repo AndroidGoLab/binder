@@ -17,6 +17,13 @@ type ParameterCommon struct {
 
 var _ parcel.Parcelable = (*ParameterCommon)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Parameter$Common decode into ParameterCommon.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParameterCommon]("android.hardware.audio.effect.Parameter$Common")
+}
+
 func (s *ParameterCommon) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

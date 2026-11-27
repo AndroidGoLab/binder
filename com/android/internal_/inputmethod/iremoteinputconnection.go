@@ -171,6 +171,7 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -183,9 +184,13 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -242,6 +247,7 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -254,9 +260,13 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -311,6 +321,7 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -322,9 +333,13 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -379,6 +394,7 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -394,9 +410,13 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -454,6 +474,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -462,9 +483,13 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -514,6 +539,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -522,9 +548,13 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -579,6 +609,7 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 		"Ljava/lang/CharSequence;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -587,9 +618,13 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 		_data.WriteString16(text)
 		_data.WriteInt32(newCursorPosition)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -646,6 +681,7 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 		"I",
 		"Landroid/view/inputmethod/TextAttribute;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -658,9 +694,13 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -711,15 +751,20 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -770,6 +815,7 @@ func (p *RemoteInputConnectionProxy) CommitText(
 		"Ljava/lang/CharSequence;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -778,9 +824,13 @@ func (p *RemoteInputConnectionProxy) CommitText(
 		_data.WriteString16(text)
 		_data.WriteInt32(newCursorPosition)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -837,6 +887,7 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 		"I",
 		"Landroid/view/inputmethod/TextAttribute;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -849,9 +900,13 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -909,6 +964,7 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"Landroid/view/inputmethod/CompletionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -919,9 +975,13 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -975,6 +1035,7 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"Landroid/view/inputmethod/CorrectionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -985,9 +1046,13 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1038,6 +1103,7 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1046,9 +1112,13 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1096,6 +1166,7 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1103,9 +1174,13 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 		}
 		_data.WriteInt32(actionCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1151,6 +1226,7 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1158,9 +1234,13 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 		}
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1204,15 +1284,20 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1254,15 +1339,20 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1306,6 +1396,7 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"Landroid/view/KeyEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1316,9 +1407,13 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1367,6 +1462,7 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1374,9 +1470,13 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 		}
 		_data.WriteInt32(states)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1420,15 +1520,20 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1479,6 +1584,7 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1490,9 +1596,13 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1550,6 +1660,7 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 		"Landroid/view/inputmethod/ParcelableHandwritingGesture;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1564,9 +1675,13 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1627,6 +1742,7 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 		"Landroid/view/inputmethod/ParcelableHandwritingGesture;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1640,9 +1756,13 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1697,6 +1817,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1705,9 +1826,13 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1759,6 +1884,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 		"I",
 		"Landroid/view/inputmethod/TextAttribute;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1771,9 +1897,13 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1828,6 +1958,7 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1839,9 +1970,13 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1896,6 +2031,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1908,9 +2044,13 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1969,6 +2109,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -1982,9 +2123,13 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2046,6 +2191,7 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 		"Landroid/graphics/RectF;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2060,9 +2206,13 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2127,6 +2277,7 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 		"Landroid/os/Bundle;",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2146,9 +2297,13 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2215,6 +2370,7 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2228,9 +2384,13 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2285,6 +2445,7 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2292,9 +2453,13 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 		}
 		_data.WriteBool(imeConsumesInput)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2353,6 +2518,7 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 		"I",
 		"Landroid/view/inputmethod/TextAttribute;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2367,9 +2533,13 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -2429,14 +2599,19 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2482,14 +2657,19 @@ func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err

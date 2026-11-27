@@ -17,6 +17,13 @@ type SpellCheckerSubtype struct {
 
 var _ parcel.Parcelable = (*SpellCheckerSubtype)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textservice.SpellCheckerSubtype decode into SpellCheckerSubtype.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SpellCheckerSubtype]("android.view.textservice.SpellCheckerSubtype")
+}
+
 func (s *SpellCheckerSubtype) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -310,6 +310,7 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 		"I",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(vsyncSource))
 		_data.WriteInt32(int32(eventRegistration))
@@ -317,9 +318,13 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(vsyncSource))
 			case 1:
@@ -460,14 +465,19 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 		"Z",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(displayName)
 		_data.WriteBool(secure)
 		_data.WriteFloat32(requestedRefreshRate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(displayName)
 			case 1:
@@ -540,14 +550,19 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerDestroyDisplay, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -669,12 +684,17 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(displayId)
 			}
@@ -803,15 +823,20 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetPowerMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -878,14 +903,19 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -960,14 +990,19 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1037,12 +1072,17 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(displayId)
 			}
@@ -1102,12 +1142,17 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(displayId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(displayId)
 			}
@@ -1172,14 +1217,19 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1254,14 +1304,19 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1338,15 +1393,20 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(colorMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetActiveColorMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1415,15 +1475,20 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayModeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetBootDisplayMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1490,14 +1555,19 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearBootDisplayMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1663,15 +1733,20 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	_compiledDescs := []string{
 		"Landroid/gui/HdrConversionStrategy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hdrConversionStrategy.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetHdrConversionStrategy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hdrConversionStrategy.MarshalParcel(ctx, _data); _err != nil {
@@ -1780,15 +1855,20 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(on)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetAutoLowLatencyMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1857,15 +1937,20 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(on)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameContentType, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1934,6 +2019,7 @@ func (p *SurfaceComposerProxy) CaptureDisplay(
 		"Landroid/gui/DisplayCaptureArgs;",
 		"Landroid/gui/IScreenCaptureListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -1943,9 +2029,13 @@ func (p *SurfaceComposerProxy) CaptureDisplay(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -2000,6 +2090,7 @@ func (p *SurfaceComposerProxy) CaptureDisplayById(
 		"Landroid/gui/CaptureArgs;",
 		"Landroid/gui/IScreenCaptureListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(displayId)
 		_data.WriteInt32(1)
@@ -2010,9 +2101,13 @@ func (p *SurfaceComposerProxy) CaptureDisplayById(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureDisplayById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(displayId)
 			case 1:
@@ -2065,15 +2160,20 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	_compiledDescs := []string{
 		"Landroid/gui/LayerCaptureArgs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -2151,6 +2251,7 @@ func (p *SurfaceComposerProxy) CaptureLayers(
 		"Landroid/gui/LayerCaptureArgs;",
 		"Landroid/gui/IScreenCaptureListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -2160,9 +2261,13 @@ func (p *SurfaceComposerProxy) CaptureLayers(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayers, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -2303,6 +2408,7 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 		"Landroid/os/IBinder;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2314,9 +2420,13 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOverrideHdrTypes, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2383,12 +2493,17 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(atomId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(atomId)
 			}
@@ -2564,14 +2679,19 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2652,6 +2772,7 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 		"B",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2660,9 +2781,13 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 		_data.WritePaddedByte(componentMask)
 		_data.WriteInt64(maxFrames)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayContentSamplingEnabled, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2737,6 +2862,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -2744,9 +2870,13 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 		_data.WriteInt64(maxFrames)
 		_data.WriteInt64(timestamp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2869,14 +2999,19 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerIsWideColorDisplay, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2950,6 +3085,7 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 		"Landroid/os/IBinder;",
 		"Landroid/gui/IRegionSamplingListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := samplingArea.MarshalParcel(ctx, _data); _err != nil {
@@ -2962,9 +3098,13 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddRegionSamplingListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := samplingArea.MarshalParcel(ctx, _data); _err != nil {
@@ -3038,14 +3178,19 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	_compiledDescs := []string{
 		"Landroid/gui/IRegionSamplingListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveRegionSamplingListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3112,15 +3257,20 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 		"I",
 		"Landroid/gui/IFpsListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddFpsListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -3187,14 +3337,19 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 	_compiledDescs := []string{
 		"Landroid/gui/IFpsListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveFpsListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3259,14 +3414,19 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	_compiledDescs := []string{
 		"Landroid/gui/ITunnelModeEnabledListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddTunnelModeEnabledListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3331,14 +3491,19 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	_compiledDescs := []string{
 		"Landroid/gui/ITunnelModeEnabledListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveTunnelModeEnabledListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3405,6 +3570,7 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 		"Landroid/os/IBinder;",
 		"Landroid/gui/DisplayModeSpecs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3414,9 +3580,13 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDesiredDisplayModeSpecs, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3486,14 +3656,19 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -3568,14 +3743,19 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayBrightnessSupport, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -3647,6 +3827,7 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 		"Landroid/os/IBinder;",
 		"Landroid/gui/DisplayBrightness;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3656,9 +3837,13 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayBrightness, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3730,6 +3915,7 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 		"Landroid/os/IBinder;",
 		"Landroid/gui/IHdrLayerInfoListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3738,9 +3924,13 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddHdrLayerInfoListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3811,6 +4001,7 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 		"Landroid/os/IBinder;",
 		"Landroid/gui/IHdrLayerInfoListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3819,9 +4010,13 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveHdrLayerInfoListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3885,12 +4080,17 @@ func (p *SurfaceComposerProxy) NotifyPowerBoost(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(boostId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerNotifyPowerBoost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(boostId)
 			}
@@ -3937,6 +4137,7 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ambientColor.MarshalParcel(ctx, _data); _err != nil {
@@ -3950,9 +4151,13 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 		_data.WriteFloat32(lightPosZ)
 		_data.WriteFloat32(lightRadius)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGlobalShadowSettings, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ambientColor.MarshalParcel(ctx, _data); _err != nil {
@@ -4010,14 +4215,19 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, displayToken, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -4089,13 +4299,18 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 		"I",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteFloat32(frameRate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameModeFrameRateOverride, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -4149,13 +4364,18 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 		"I",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteFloat32(frameRate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameDefaultFrameRateOverride, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -4209,6 +4429,7 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 		"[I",
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(appIds)))
@@ -4223,9 +4444,13 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerUpdateSmallAreaDetection, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(appIds)))
@@ -4278,13 +4503,18 @@ func (p *SurfaceComposerProxy) SetSmallAreaDetectionThreshold(
 		"I",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appId)
 		_data.WriteFloat32(threshold)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetSmallAreaDetectionThreshold, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appId)
 			case 1:
@@ -4325,12 +4555,17 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(active)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerEnableRefreshRateOverlay, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(active)
 			}
@@ -4380,12 +4615,17 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(delay)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDebugFlash, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(delay)
 			}
@@ -4513,12 +4753,17 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerForceClientComposition, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -4661,14 +4906,19 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	_compiledDescs := []string{
 		"Landroid/gui/IWindowInfosListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -4743,14 +4993,19 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	_compiledDescs := []string{
 		"Landroid/gui/IWindowInfosListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveWindowInfosListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(windowInfosListener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -4859,12 +5114,17 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(pid)
 			}

@@ -78,6 +78,7 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 		"I",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
@@ -90,9 +91,13 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceProvideContextImage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -150,6 +155,7 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 		"Landroid/app/contentsuggestions/SelectionsRequest;",
 		"Landroid/app/contentsuggestions/ISelectionsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -159,9 +165,13 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceSuggestContentSelections, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -214,6 +224,7 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 		"Landroid/app/contentsuggestions/ClassificationsRequest;",
 		"Landroid/app/contentsuggestions/IClassificationsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -223,9 +234,13 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceClassifyContentSelections, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -278,6 +293,7 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
@@ -285,9 +301,13 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceNotifyInteraction, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(requestId)
 			case 1:

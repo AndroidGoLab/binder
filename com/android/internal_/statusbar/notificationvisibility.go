@@ -16,6 +16,13 @@ type NotificationVisibility struct {
 
 var _ parcel.Parcelable = (*NotificationVisibility)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.statusbar.NotificationVisibility decode into NotificationVisibility.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NotificationVisibility]("com.android.internal.statusbar.NotificationVisibility")
+}
+
 func (s *NotificationVisibility) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

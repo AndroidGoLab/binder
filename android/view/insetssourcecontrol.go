@@ -16,6 +16,11 @@ type InsetsSourceControl struct {
 
 var _ parcel.Parcelable = (*InsetsSourceControl)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.InsetsSourceControl decode into InsetsSourceControl.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InsetsSourceControl]("android.view.InsetsSourceControl") }
+
 func (s *InsetsSourceControl) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

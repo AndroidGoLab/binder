@@ -162,15 +162,20 @@ func (p *StreamOutProxy) UpdateMetadata(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/common/SourceMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
@@ -223,15 +228,20 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/common/AudioOffloadMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := offloadMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := offloadMetadata.MarshalParcel(ctx, _data); _err != nil {
@@ -341,6 +351,7 @@ func (p *StreamOutProxy) SetHwVolume(
 	_compiledDescs := []string{
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(channelVolumes)))
@@ -349,9 +360,13 @@ func (p *StreamOutProxy) SetHwVolume(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(channelVolumes)))
@@ -450,12 +465,17 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(leveldB)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(leveldB)
 			}
@@ -550,12 +570,17 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(mode))
 			}
@@ -663,12 +688,17 @@ func (p *StreamOutProxy) SetLatencyMode(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(mode))
 			}
@@ -767,15 +797,20 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/AudioPlaybackRate;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
@@ -830,13 +865,18 @@ func (p *StreamOutProxy) SelectPresentation(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presentationId)
 		_data.WriteInt32(programId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(presentationId)
 			case 1:

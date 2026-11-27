@@ -17,6 +17,11 @@ const (
 
 var _ parcel.Parcelable = (*CfData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.CfData decode into CfData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CfData]("android.hardware.radio.voice.CfData") }
+
 func (s *CfData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

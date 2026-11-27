@@ -16,6 +16,13 @@ type HostEndpointInfo struct {
 
 var _ parcel.Parcelable = (*HostEndpointInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.contexthub.HostEndpointInfo decode into HostEndpointInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HostEndpointInfo]("android.hardware.contexthub.HostEndpointInfo")
+}
+
 func (s *HostEndpointInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type RangeEnvironmentalReverbRange struct {
 
 var _ parcel.Parcelable = (*RangeEnvironmentalReverbRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$EnvironmentalReverbRange decode into RangeEnvironmentalReverbRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeEnvironmentalReverbRange]("android.hardware.audio.effect.Range$EnvironmentalReverbRange")
+}
+
 func (s *RangeEnvironmentalReverbRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

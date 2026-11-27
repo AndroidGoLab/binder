@@ -12,6 +12,11 @@ type UriPathPair struct {
 
 var _ parcel.Parcelable = (*UriPathPair)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.mbms.UriPathPair decode into UriPathPair.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UriPathPair]("android.telephony.mbms.UriPathPair") }
+
 func (s *UriPathPair) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

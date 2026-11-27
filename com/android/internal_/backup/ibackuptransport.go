@@ -138,15 +138,20 @@ func (p *BackupTransportProxy) Name(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -193,15 +198,20 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportConfigurationIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -243,15 +253,20 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -298,15 +313,20 @@ func (p *BackupTransportProxy) DataManagementIntent(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -353,15 +373,20 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntentLabel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -403,15 +428,20 @@ func (p *BackupTransportProxy) TransportDirName(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -453,15 +483,20 @@ func (p *BackupTransportProxy) RequestBackupTime(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -508,14 +543,19 @@ func (p *BackupTransportProxy) InitializeDevice(
 	_compiledDescs := []string{
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportInitializeDevice, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -567,6 +607,7 @@ func (p *BackupTransportProxy) PerformBackup(
 		"I",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := packageInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -578,9 +619,13 @@ func (p *BackupTransportProxy) PerformBackup(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformBackup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := packageInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -637,6 +682,7 @@ func (p *BackupTransportProxy) ClearBackupData(
 		"Landroid/content/pm/PackageInfo;",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := packageInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -646,9 +692,13 @@ func (p *BackupTransportProxy) ClearBackupData(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportClearBackupData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := packageInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -699,14 +749,19 @@ func (p *BackupTransportProxy) FinishBackup(
 	_compiledDescs := []string{
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishBackup, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -747,15 +802,20 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -797,15 +857,20 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -856,6 +921,7 @@ func (p *BackupTransportProxy) StartRestore(
 		"[Landroid/content/pm/PackageInfo;",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(token)
 		if packages == nil {
@@ -873,9 +939,13 @@ func (p *BackupTransportProxy) StartRestore(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportStartRestore, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(token)
 			case 1:
@@ -930,15 +1000,20 @@ func (p *BackupTransportProxy) NextRestorePackage(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -987,15 +1062,20 @@ func (p *BackupTransportProxy) GetRestoreData(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(outFd)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetRestoreData, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(outFd)
 			case 1:
@@ -1043,14 +1123,19 @@ func (p *BackupTransportProxy) FinishRestore(
 	_compiledDescs := []string{
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishRestore, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1091,15 +1176,20 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -1152,6 +1242,7 @@ func (p *BackupTransportProxy) PerformFullBackup(
 		"I",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := targetPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -1163,9 +1254,13 @@ func (p *BackupTransportProxy) PerformFullBackup(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformFullBackup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := targetPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -1222,15 +1317,20 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 		"J",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(size)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCheckFullBackupSize, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(size)
 			case 1:
@@ -1280,15 +1380,20 @@ func (p *BackupTransportProxy) SendBackupData(
 		"I",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(numBytes)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportSendBackupData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(numBytes)
 			case 1:
@@ -1336,14 +1441,19 @@ func (p *BackupTransportProxy) CancelFullBackup(
 	_compiledDescs := []string{
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCancelFullBackup, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1388,6 +1498,7 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 		"Z",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := targetPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -1399,9 +1510,13 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := targetPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -1454,6 +1569,7 @@ func (p *BackupTransportProxy) GetBackupQuota(
 		"Z",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteBool(isFullBackup)
@@ -1462,9 +1578,13 @@ func (p *BackupTransportProxy) GetBackupQuota(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1517,15 +1637,20 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(socket)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetNextFullRestoreDataChunk, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(socket)
 			case 1:
@@ -1573,14 +1698,19 @@ func (p *BackupTransportProxy) AbortFullRestore(
 	_compiledDescs := []string{
 		"Lcom/android/internal/backup/ITransportStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportAbortFullRestore, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1621,15 +1751,20 @@ func (p *BackupTransportProxy) GetTransportFlags(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
@@ -1676,15 +1811,20 @@ func (p *BackupTransportProxy) GetBackupManagerMonitor(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupManagerMonitor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := resultFuture.MarshalParcel(ctx, _data); _err != nil {

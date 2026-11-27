@@ -18,6 +18,13 @@ type FrontendAtsc3Capabilities struct {
 
 var _ parcel.Parcelable = (*FrontendAtsc3Capabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendAtsc3Capabilities decode into FrontendAtsc3Capabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrontendAtsc3Capabilities]("android.hardware.tv.tuner.FrontendAtsc3Capabilities")
+}
+
 func (s *FrontendAtsc3Capabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

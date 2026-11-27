@@ -12,6 +12,11 @@ type ParcelUuid struct {
 
 var _ parcel.Parcelable = (*ParcelUuid)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ParcelUuid decode into ParcelUuid.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ParcelUuid]("android.os.ParcelUuid") }
+
 func (s *ParcelUuid) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

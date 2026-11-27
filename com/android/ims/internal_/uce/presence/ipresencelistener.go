@@ -80,12 +80,17 @@ func (p *PresenceListenerProxy) GetVersionCb(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(version)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerGetVersionCb, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(version)
 			}
@@ -135,15 +140,20 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/common/StatusCode;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
@@ -196,15 +206,20 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/common/StatusCode;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerServiceUnAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
@@ -257,15 +272,20 @@ func (p *PresenceListenerProxy) PublishTriggering(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/presence/PresPublishTriggerType;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := publishTrigger.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerPublishTriggering, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := publishTrigger.MarshalParcel(ctx, _data); _err != nil {
@@ -318,15 +338,20 @@ func (p *PresenceListenerProxy) CmdStatus(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/presence/PresCmdStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerCmdStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
@@ -379,15 +404,20 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/presence/PresSipResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerSipResponseReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
@@ -442,6 +472,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 		"Ljava/lang/String;",
 		"[Lcom/android/ims/internal/uce/presence/PresTupleInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(presentityURI)
 		if tupleInfo == nil {
@@ -456,9 +487,13 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerCapInfoReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(presentityURI)
 			case 1:
@@ -522,6 +557,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 		"Lcom/android/ims/internal/uce/presence/PresRlmiInfo;",
 		"[Lcom/android/ims/internal/uce/presence/PresResInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -539,9 +575,13 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresenceListener+"."+MethodIPresenceListenerListCapInfoReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {

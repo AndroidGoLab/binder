@@ -15,6 +15,11 @@ type PinnedFileStat struct {
 
 var _ parcel.Parcelable = (*PinnedFileStat)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.pinner.PinnedFileStat decode into PinnedFileStat.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PinnedFileStat]("android.app.pinner.PinnedFileStat") }
+
 func (s *PinnedFileStat) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type TunerFrontendInfo struct {
 
 var _ parcel.Parcelable = (*TunerFrontendInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.TunerFrontendInfo decode into TunerFrontendInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TunerFrontendInfo]("android.media.tv.tunerresourcemanager.TunerFrontendInfo")
+}
+
 func (s *TunerFrontendInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

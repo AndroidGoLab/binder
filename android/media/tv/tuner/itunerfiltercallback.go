@@ -59,12 +59,17 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(status))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterStatus, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(status))
 			}
@@ -114,6 +119,7 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 	_compiledDescs := []string{
 		"[Landroid/hardware/tv/tuner/DemuxFilterEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(events)))
@@ -125,9 +131,13 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterEvent, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(events)))

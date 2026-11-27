@@ -392,12 +392,17 @@ func (p *SupplicantStaNetworkProxy) Enable(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(noConnect)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnable, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(noConnect)
 			}
@@ -447,12 +452,17 @@ func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSaePkOnlyMode, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -541,12 +551,17 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -2146,12 +2161,17 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyIdx)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyIdx)
 			}
@@ -2299,14 +2319,19 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/ISupplicantStaNetworkCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkRegisterCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2407,6 +2432,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if identity == nil {
 			_data.WriteInt32(0)
@@ -2419,9 +2445,13 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 			_data.WriteByteArray(encryptedIdentity)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, _di, _err)
+				}
 			case 0:
 				if identity == nil {
 					_data.WriteInt32(0)
@@ -2520,6 +2550,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/supplicant/NetworkResponseEapSimGsmAuthParams;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(params)))
@@ -2531,9 +2562,13 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(params)))
@@ -2630,15 +2665,20 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/NetworkResponseEapSimUmtsAuthParams;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -2691,6 +2731,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if auts == nil {
 			_data.WriteInt32(0)
@@ -2698,9 +2739,13 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 			_data.WriteByteArray(auts)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, _di, _err)
+				}
 			case 0:
 				if auts == nil {
 					_data.WriteInt32(0)
@@ -2754,12 +2799,17 @@ func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(authAlgMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetAuthAlg, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(authAlgMask))
 			}
@@ -2809,6 +2859,7 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if bssid == nil {
 			_data.WriteInt32(0)
@@ -2816,9 +2867,13 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 			_data.WriteByteArray(bssid)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetBssid, _di, _err)
+				}
 			case 0:
 				if bssid == nil {
 					_data.WriteInt32(0)
@@ -2872,15 +2927,20 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/DppConnectionKeys;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := keys.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetDppKeys, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := keys.MarshalParcel(ctx, _data); _err != nil {
@@ -2933,12 +2993,17 @@ func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(match)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAltSubjectMatch, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(match)
 			}
@@ -2988,6 +3053,7 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if identity == nil {
 			_data.WriteInt32(0)
@@ -2995,9 +3061,13 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 			_data.WriteByteArray(identity)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAnonymousIdentity, _di, _err)
+				}
 			case 0:
 				if identity == nil {
 					_data.WriteInt32(0)
@@ -3051,12 +3121,17 @@ func (p *SupplicantStaNetworkProxy) SetEapCACert(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCACert, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -3106,12 +3181,17 @@ func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCAPath, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -3161,12 +3241,17 @@ func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapClientCert, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -3216,12 +3301,17 @@ func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(match)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapDomainSuffixMatch, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(match)
 			}
@@ -3271,6 +3361,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if identity == nil {
 			_data.WriteInt32(0)
@@ -3278,9 +3369,13 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 			_data.WriteByteArray(identity)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, _di, _err)
+				}
 			case 0:
 				if identity == nil {
 					_data.WriteInt32(0)
@@ -3334,12 +3429,17 @@ func (p *SupplicantStaNetworkProxy) SetEapEngine(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngine, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -3389,12 +3489,17 @@ func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngineID, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			}
@@ -3444,12 +3549,17 @@ func (p *SupplicantStaNetworkProxy) SetEapErp(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapErp, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -3499,6 +3609,7 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if identity == nil {
 			_data.WriteInt32(0)
@@ -3506,9 +3617,13 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 			_data.WriteByteArray(identity)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapIdentity, _di, _err)
+				}
 			case 0:
 				if identity == nil {
 					_data.WriteInt32(0)
@@ -3562,12 +3677,17 @@ func (p *SupplicantStaNetworkProxy) SetEapMethod(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(method))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapMethod, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(method))
 			}
@@ -3617,6 +3737,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if password == nil {
 			_data.WriteInt32(0)
@@ -3624,9 +3745,13 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 			_data.WriteByteArray(password)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPassword, _di, _err)
+				}
 			case 0:
 				if password == nil {
 					_data.WriteInt32(0)
@@ -3680,12 +3805,17 @@ func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(method))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPhase2Method, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(method))
 			}
@@ -3735,12 +3865,17 @@ func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPrivateKeyId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			}
@@ -3790,12 +3925,17 @@ func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(match)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapSubjectMatch, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(match)
 			}
@@ -3845,12 +3985,17 @@ func (p *SupplicantStaNetworkProxy) SetEdmg(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEdmg, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -3900,12 +4045,17 @@ func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(groupCipherMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupCipher, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(groupCipherMask))
 			}
@@ -3955,12 +4105,17 @@ func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(groupMgmtCipherMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupMgmtCipher, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(groupMgmtCipherMask))
 			}
@@ -4010,12 +4165,17 @@ func (p *SupplicantStaNetworkProxy) SetIdStr(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(idStr)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetIdStr, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(idStr)
 			}
@@ -4065,12 +4225,17 @@ func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(keyMgmtMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetKeyMgmt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(keyMgmtMask))
 			}
@@ -4120,12 +4285,17 @@ func (p *SupplicantStaNetworkProxy) SetOcsp(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(ocspType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetOcsp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(ocspType))
 			}
@@ -4175,12 +4345,17 @@ func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(pairwiseCipherMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPairwiseCipher, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(pairwiseCipherMask))
 			}
@@ -4230,6 +4405,7 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if serializedEntry == nil {
 			_data.WriteInt32(0)
@@ -4237,9 +4413,13 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 			_data.WriteByteArray(serializedEntry)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPmkCache, _di, _err)
+				}
 			case 0:
 				if serializedEntry == nil {
 					_data.WriteInt32(0)
@@ -4293,12 +4473,17 @@ func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProactiveKeyCaching, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -4348,12 +4533,17 @@ func (p *SupplicantStaNetworkProxy) SetProto(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(protoMask))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProto, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(protoMask))
 			}
@@ -4403,6 +4593,7 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if psk == nil {
 			_data.WriteInt32(0)
@@ -4410,9 +4601,13 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 			_data.WriteByteArray(psk)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPsk, _di, _err)
+				}
 			case 0:
 				if psk == nil {
 					_data.WriteInt32(0)
@@ -4466,12 +4661,17 @@ func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(psk)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPskPassphrase, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(psk)
 			}
@@ -4521,12 +4721,17 @@ func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRequirePmf, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -4576,12 +4781,17 @@ func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaeH2eMode, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(mode))
 			}
@@ -4631,12 +4841,17 @@ func (p *SupplicantStaNetworkProxy) SetSaePassword(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(saePassword)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePassword, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(saePassword)
 			}
@@ -4686,12 +4901,17 @@ func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(saePasswordId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePasswordId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(saePasswordId)
 			}
@@ -4741,12 +4961,17 @@ func (p *SupplicantStaNetworkProxy) SetScanSsid(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetScanSsid, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -4796,6 +5021,7 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ssid == nil {
 			_data.WriteInt32(0)
@@ -4803,9 +5029,13 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 			_data.WriteByteArray(ssid)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSsid, _di, _err)
+				}
 			case 0:
 				if ssid == nil {
 					_data.WriteInt32(0)
@@ -4859,12 +5089,17 @@ func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetUpdateIdentifier, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -4914,12 +5149,17 @@ func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(suite)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWapiCertSuite, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(suite)
 			}
@@ -4971,6 +5211,7 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyIdx)
 		if wepKey == nil {
@@ -4979,9 +5220,13 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 			_data.WriteByteArray(wepKey)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepKey, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyIdx)
 			case 1:
@@ -5037,12 +5282,17 @@ func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyIdx)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepTxKeyIdx, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyIdx)
 			}
@@ -5092,6 +5342,7 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if selectedRcoi == nil {
 			_data.WriteInt32(0)
@@ -5099,9 +5350,13 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 			_data.WriteByteArray(selectedRcoi)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRoamingConsortiumSelection, _di, _err)
+				}
 			case 0:
 				if selectedRcoi == nil {
 					_data.WriteInt32(0)
@@ -5155,12 +5410,17 @@ func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(tlsVersion))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(tlsVersion))
 			}
@@ -5210,12 +5470,17 @@ func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetStrictConservativePeerMode, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -5304,6 +5569,7 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/common/OuiKeyedData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(vendorData)))
@@ -5315,9 +5581,13 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetVendorData, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(vendorData)))

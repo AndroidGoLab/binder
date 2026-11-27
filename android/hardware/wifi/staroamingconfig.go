@@ -14,6 +14,13 @@ type StaRoamingConfig struct {
 
 var _ parcel.Parcelable = (*StaRoamingConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.StaRoamingConfig decode into StaRoamingConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StaRoamingConfig]("android.hardware.wifi.StaRoamingConfig")
+}
+
 func (s *StaRoamingConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

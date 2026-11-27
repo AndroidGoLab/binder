@@ -14,6 +14,13 @@ type NanIdentityResolutionAttribute struct {
 
 var _ parcel.Parcelable = (*NanIdentityResolutionAttribute)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanIdentityResolutionAttribute decode into NanIdentityResolutionAttribute.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanIdentityResolutionAttribute]("android.hardware.wifi.NanIdentityResolutionAttribute")
+}
+
 func (s *NanIdentityResolutionAttribute) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

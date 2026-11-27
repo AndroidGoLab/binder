@@ -13,6 +13,13 @@ type ClientTransaction struct {
 
 var _ parcel.Parcelable = (*ClientTransaction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.servertransaction.ClientTransaction decode into ClientTransaction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClientTransaction]("android.app.servertransaction.ClientTransaction")
+}
+
 func (s *ClientTransaction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

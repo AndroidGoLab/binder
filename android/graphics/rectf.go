@@ -16,6 +16,11 @@ type RectF struct {
 
 var _ parcel.Parcelable = (*RectF)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.RectF decode into RectF.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RectF]("android.graphics.RectF") }
+
 func (s *RectF) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

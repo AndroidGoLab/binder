@@ -113,6 +113,7 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 		"Landroid/app/PendingIntent;",
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := incomingCallIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -122,9 +123,13 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureStartSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := incomingCallIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -194,12 +199,17 @@ func (p *ImsMMTelFeatureProxy) EndSession(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureEndSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			}
@@ -251,13 +261,18 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callSessionType)
 		_data.WriteInt32(callType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureIsConnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(callSessionType)
 			case 1:
@@ -407,14 +422,19 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureAddRegistrationListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -479,14 +499,19 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureRemoveRegistrationListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -550,14 +575,19 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(callSessionType)
 		_data.WriteInt32(callType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -628,6 +658,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 		"I",
 		"Landroid/telephony/ims/ImsCallProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -635,9 +666,13 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureCreateCallSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -715,13 +750,18 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteString16(callId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureGetPendingCallSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -1049,6 +1089,7 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 		"I",
 		"Landroid/os/Message;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uiTtyMode)
 		_data.WriteInt32(1)
@@ -1056,9 +1097,13 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMMTelFeature+"."+MethodIImsMMTelFeatureSetUiTTYMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uiTtyMode)
 			case 1:

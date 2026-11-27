@@ -18,6 +18,13 @@ type HardwareAuthToken struct {
 
 var _ parcel.Parcelable = (*HardwareAuthToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.keymaster.HardwareAuthToken decode into HardwareAuthToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HardwareAuthToken]("android.hardware.keymaster.HardwareAuthToken")
+}
+
 func (s *HardwareAuthToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

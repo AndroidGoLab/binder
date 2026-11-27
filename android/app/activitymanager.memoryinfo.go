@@ -12,6 +12,13 @@ type ActivityManagerMemoryInfo struct {
 
 var _ parcel.Parcelable = (*ActivityManagerMemoryInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityManager$MemoryInfo decode into ActivityManagerMemoryInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityManagerMemoryInfo]("android.app.ActivityManager$MemoryInfo")
+}
+
 func (s *ActivityManagerMemoryInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

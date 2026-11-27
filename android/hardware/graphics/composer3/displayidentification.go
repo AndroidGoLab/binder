@@ -14,6 +14,13 @@ type DisplayIdentification struct {
 
 var _ parcel.Parcelable = (*DisplayIdentification)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayIdentification decode into DisplayIdentification.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayIdentification]("android.hardware.graphics.composer3.DisplayIdentification")
+}
+
 func (s *DisplayIdentification) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

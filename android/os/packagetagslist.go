@@ -13,6 +13,11 @@ type PackageTagsList struct {
 
 var _ parcel.Parcelable = (*PackageTagsList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.PackageTagsList decode into PackageTagsList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PackageTagsList]("android.os.PackageTagsList") }
+
 func (s *PackageTagsList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

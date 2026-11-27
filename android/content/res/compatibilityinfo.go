@@ -18,6 +18,13 @@ type CompatibilityInfo struct {
 
 var _ parcel.Parcelable = (*CompatibilityInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.res.CompatibilityInfo decode into CompatibilityInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompatibilityInfo]("android.content.res.CompatibilityInfo")
+}
+
 func (s *CompatibilityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

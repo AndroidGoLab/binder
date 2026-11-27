@@ -12,6 +12,13 @@ type ParcelableVsyncEventData struct {
 
 var _ parcel.Parcelable = (*ParcelableVsyncEventData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.ParcelableVsyncEventData decode into ParcelableVsyncEventData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableVsyncEventData]("android.gui.ParcelableVsyncEventData")
+}
+
 func (s *ParcelableVsyncEventData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

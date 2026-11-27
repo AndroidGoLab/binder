@@ -17,6 +17,11 @@ type StreamRequest struct {
 
 var _ parcel.Parcelable = (*StreamRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class aaudio.StreamRequest decode into StreamRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StreamRequest]("aaudio.StreamRequest") }
+
 func (s *StreamRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

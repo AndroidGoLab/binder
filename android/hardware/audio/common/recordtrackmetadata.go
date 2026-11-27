@@ -18,6 +18,13 @@ type RecordTrackMetadata struct {
 
 var _ parcel.Parcelable = (*RecordTrackMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.common.RecordTrackMetadata decode into RecordTrackMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecordTrackMetadata]("android.hardware.audio.common.RecordTrackMetadata")
+}
+
 func (s *RecordTrackMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

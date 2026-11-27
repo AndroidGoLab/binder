@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*PrepareModelConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.PrepareModelConfig decode into PrepareModelConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PrepareModelConfig]("android.hardware.neuralnetworks.PrepareModelConfig")
+}
+
 func (s *PrepareModelConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

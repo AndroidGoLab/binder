@@ -66,14 +66,19 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(appPackageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(gender)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(appPackageName)
 			case 1:
@@ -129,13 +134,18 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gender)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(gender)
 			case 1:
@@ -194,6 +204,7 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 		"Landroid/content/AttributionSource;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -201,9 +212,13 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {

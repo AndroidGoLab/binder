@@ -13,6 +13,13 @@ type WrappedApplicationKey struct {
 
 var _ parcel.Parcelable = (*WrappedApplicationKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.recovery.WrappedApplicationKey decode into WrappedApplicationKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WrappedApplicationKey]("android.security.keystore.recovery.WrappedApplicationKey")
+}
+
 func (s *WrappedApplicationKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

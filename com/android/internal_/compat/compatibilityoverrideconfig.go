@@ -12,6 +12,13 @@ type CompatibilityOverrideConfig struct {
 
 var _ parcel.Parcelable = (*CompatibilityOverrideConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.compat.CompatibilityOverrideConfig decode into CompatibilityOverrideConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompatibilityOverrideConfig]("com.android.internal.compat.CompatibilityOverrideConfig")
+}
+
 func (s *CompatibilityOverrideConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

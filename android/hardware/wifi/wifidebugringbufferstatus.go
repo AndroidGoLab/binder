@@ -18,6 +18,13 @@ type WifiDebugRingBufferStatus struct {
 
 var _ parcel.Parcelable = (*WifiDebugRingBufferStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.WifiDebugRingBufferStatus decode into WifiDebugRingBufferStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WifiDebugRingBufferStatus]("android.hardware.wifi.WifiDebugRingBufferStatus")
+}
+
 func (s *WifiDebugRingBufferStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

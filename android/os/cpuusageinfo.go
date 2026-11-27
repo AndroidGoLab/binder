@@ -14,6 +14,11 @@ type CpuUsageInfo struct {
 
 var _ parcel.Parcelable = (*CpuUsageInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.CpuUsageInfo decode into CpuUsageInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CpuUsageInfo]("android.os.CpuUsageInfo") }
+
 func (s *CpuUsageInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

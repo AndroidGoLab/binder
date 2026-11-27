@@ -20,6 +20,11 @@ type SimApdu struct {
 
 var _ parcel.Parcelable = (*SimApdu)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.sim.SimApdu decode into SimApdu.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SimApdu]("android.hardware.radio.sim.SimApdu") }
+
 func (s *SimApdu) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

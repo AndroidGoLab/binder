@@ -17,6 +17,13 @@ type ConversationChannelWrapper struct {
 
 var _ parcel.Parcelable = (*ConversationChannelWrapper)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.ConversationChannelWrapper decode into ConversationChannelWrapper.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConversationChannelWrapper]("android.service.notification.ConversationChannelWrapper")
+}
+
 func (s *ConversationChannelWrapper) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

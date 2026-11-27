@@ -16,6 +16,13 @@ type LdacCapabilities struct {
 
 var _ parcel.Parcelable = (*LdacCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.LdacCapabilities decode into LdacCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LdacCapabilities]("android.hardware.bluetooth.audio.LdacCapabilities")
+}
+
 func (s *LdacCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

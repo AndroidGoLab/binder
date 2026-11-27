@@ -21,6 +21,11 @@ type ClipData struct {
 
 var _ parcel.Parcelable = (*ClipData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.ClipData decode into ClipData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ClipData]("android.content.ClipData") }
+
 func (s *ClipData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

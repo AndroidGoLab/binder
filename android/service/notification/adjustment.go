@@ -18,6 +18,11 @@ type Adjustment struct {
 
 var _ parcel.Parcelable = (*Adjustment)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.Adjustment decode into Adjustment.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Adjustment]("android.service.notification.Adjustment") }
+
 func (s *Adjustment) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -35,7 +40,7 @@ func (s *Adjustment) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(0) // null Explanation
-	if _err := types.WriteBundle(ctx, p, s.Signals); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Signals); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.User)

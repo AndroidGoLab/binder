@@ -53,7 +53,7 @@ func (s *PrintJobInfo) MarshalParcel(
 	p.WriteInt32(s.StatusRes)
 	p.WriteInt32(-1) // null StatusResAppPackageName
 	p.WriteBool(s.Canceling)
-	if _err := os.WriteBundle(ctx, p, s.AdvancedOptions); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.AdvancedOptions); _err != nil {
 		return _err
 	}
 	return nil

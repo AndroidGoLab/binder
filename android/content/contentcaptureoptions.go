@@ -20,6 +20,13 @@ type ContentCaptureOptions struct {
 
 var _ parcel.Parcelable = (*ContentCaptureOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.ContentCaptureOptions decode into ContentCaptureOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentCaptureOptions]("android.content.ContentCaptureOptions")
+}
+
 func (s *ContentCaptureOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

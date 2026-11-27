@@ -15,6 +15,13 @@ type RemoveUserRequest struct {
 
 var _ parcel.Parcelable = (*RemoveUserRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.RemoveUserRequest decode into RemoveUserRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemoveUserRequest]("android.hardware.automotive.vehicle.RemoveUserRequest")
+}
+
 func (s *RemoveUserRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

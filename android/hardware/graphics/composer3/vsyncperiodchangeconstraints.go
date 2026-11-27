@@ -14,6 +14,13 @@ type VsyncPeriodChangeConstraints struct {
 
 var _ parcel.Parcelable = (*VsyncPeriodChangeConstraints)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.VsyncPeriodChangeConstraints decode into VsyncPeriodChangeConstraints.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VsyncPeriodChangeConstraints]("android.hardware.graphics.composer3.VsyncPeriodChangeConstraints")
+}
+
 func (s *VsyncPeriodChangeConstraints) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

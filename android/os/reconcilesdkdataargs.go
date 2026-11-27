@@ -20,6 +20,11 @@ type ReconcileSdkDataArgs struct {
 
 var _ parcel.Parcelable = (*ReconcileSdkDataArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ReconcileSdkDataArgs decode into ReconcileSdkDataArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ReconcileSdkDataArgs]("android.os.ReconcileSdkDataArgs") }
+
 func (s *ReconcileSdkDataArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

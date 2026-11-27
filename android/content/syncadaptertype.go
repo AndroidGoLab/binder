@@ -20,6 +20,11 @@ type SyncAdapterType struct {
 
 var _ parcel.Parcelable = (*SyncAdapterType)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.SyncAdapterType decode into SyncAdapterType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SyncAdapterType]("android.content.SyncAdapterType") }
+
 func (s *SyncAdapterType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

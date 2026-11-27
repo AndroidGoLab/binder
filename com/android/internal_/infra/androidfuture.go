@@ -13,6 +13,13 @@ type AndroidFuture struct {
 
 var _ parcel.Parcelable = (*AndroidFuture)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.infra.AndroidFuture decode into AndroidFuture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AndroidFuture]("com.android.internal.infra.AndroidFuture")
+}
+
 func (s *AndroidFuture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

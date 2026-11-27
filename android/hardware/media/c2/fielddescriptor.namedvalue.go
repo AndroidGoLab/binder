@@ -14,6 +14,13 @@ type FieldDescriptorNamedValue struct {
 
 var _ parcel.Parcelable = (*FieldDescriptorNamedValue)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.FieldDescriptor$NamedValue decode into FieldDescriptorNamedValue.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FieldDescriptorNamedValue]("android.hardware.media.c2.FieldDescriptor$NamedValue")
+}
+
 func (s *FieldDescriptorNamedValue) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

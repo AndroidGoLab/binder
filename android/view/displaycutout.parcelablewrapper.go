@@ -12,6 +12,13 @@ type DisplayCutoutParcelableWrapper struct {
 
 var _ parcel.Parcelable = (*DisplayCutoutParcelableWrapper)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.DisplayCutout$ParcelableWrapper decode into DisplayCutoutParcelableWrapper.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayCutoutParcelableWrapper]("android.view.DisplayCutout$ParcelableWrapper")
+}
+
 func (s *DisplayCutoutParcelableWrapper) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

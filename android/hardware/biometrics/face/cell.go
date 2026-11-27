@@ -15,6 +15,11 @@ type Cell struct {
 
 var _ parcel.Parcelable = (*Cell)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.face.Cell decode into Cell.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Cell]("android.hardware.biometrics.face.Cell") }
+
 func (s *Cell) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

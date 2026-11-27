@@ -20,6 +20,13 @@ type DynamicsProcessingLimiterConfig struct {
 
 var _ parcel.Parcelable = (*DynamicsProcessingLimiterConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.DynamicsProcessing$LimiterConfig decode into DynamicsProcessingLimiterConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DynamicsProcessingLimiterConfig]("android.hardware.audio.effect.DynamicsProcessing$LimiterConfig")
+}
+
 func (s *DynamicsProcessingLimiterConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

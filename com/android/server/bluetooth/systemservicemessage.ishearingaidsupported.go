@@ -12,6 +12,13 @@ type SystemServiceMessageIsHearingAidSupported struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageIsHearingAidSupported)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$IsHearingAidSupported decode into SystemServiceMessageIsHearingAidSupported.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageIsHearingAidSupported]("com.android.server.bluetooth.SystemServiceMessage$IsHearingAidSupported")
+}
+
 func (s *SystemServiceMessageIsHearingAidSupported) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

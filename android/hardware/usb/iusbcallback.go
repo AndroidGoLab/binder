@@ -78,6 +78,7 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 		"[Landroid/hardware/usb/PortStatus;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(currentPortStatus)))
@@ -90,9 +91,13 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 		}
 		_data.WriteInt32(int32(retval))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(currentPortStatus)))
@@ -147,6 +152,7 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(1)
@@ -156,9 +162,13 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -212,15 +222,20 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteBool(enable)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -269,14 +284,19 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -325,15 +345,20 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteBool(enable)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -382,14 +407,19 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -438,15 +468,20 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteBool(limit)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:
@@ -495,14 +530,19 @@ func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(int32(retval))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(portName)
 			case 1:

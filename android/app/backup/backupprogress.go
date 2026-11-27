@@ -14,6 +14,11 @@ type BackupProgress struct {
 
 var _ parcel.Parcelable = (*BackupProgress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.backup.BackupProgress decode into BackupProgress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BackupProgress]("android.app.backup.BackupProgress") }
+
 func (s *BackupProgress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

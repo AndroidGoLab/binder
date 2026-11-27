@@ -15,6 +15,13 @@ type SystemTextClassifierMetadata struct {
 
 var _ parcel.Parcelable = (*SystemTextClassifierMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.SystemTextClassifierMetadata decode into SystemTextClassifierMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemTextClassifierMetadata]("android.view.textclassifier.SystemTextClassifierMetadata")
+}
+
 func (s *SystemTextClassifierMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

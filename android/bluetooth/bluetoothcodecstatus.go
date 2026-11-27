@@ -12,6 +12,13 @@ type BluetoothCodecStatus struct {
 
 var _ parcel.Parcelable = (*BluetoothCodecStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothCodecStatus decode into BluetoothCodecStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothCodecStatus]("android.bluetooth.BluetoothCodecStatus")
+}
+
 func (s *BluetoothCodecStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -84,13 +84,18 @@ func (p *VoldListenerProxy) OnDiskCreated(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(diskId)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(diskId)
 			case 1:
@@ -131,12 +136,17 @@ func (p *VoldListenerProxy) OnDiskScanned(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(diskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(diskId)
 			}
@@ -181,15 +191,20 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(diskId)
 		_data.WriteInt64(sizeBytes)
 		_data.WriteString16(label)
 		_data.WriteString16(sysPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(diskId)
 			case 1:
@@ -234,12 +249,17 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(diskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(diskId)
 			}
@@ -286,6 +306,7 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 		_data.WriteInt32(type_)
@@ -293,9 +314,13 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 		_data.WriteString16(partGuid)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			case 1:
@@ -346,14 +371,19 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 		_data.WriteInt32(state)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			case 1:
@@ -402,15 +432,20 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 		_data.WriteString16(fsType)
 		_data.WriteString16(fsUuid)
 		_data.WriteString16(fsLabel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			case 1:
@@ -457,13 +492,18 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			case 1:
@@ -506,13 +546,18 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 		_data.WriteString16(internalPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			case 1:
@@ -553,12 +598,17 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volId)
 			}

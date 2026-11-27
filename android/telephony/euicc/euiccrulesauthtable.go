@@ -12,6 +12,13 @@ type EuiccRulesAuthTable struct {
 
 var _ parcel.Parcelable = (*EuiccRulesAuthTable)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.euicc.EuiccRulesAuthTable decode into EuiccRulesAuthTable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EuiccRulesAuthTable]("android.telephony.euicc.EuiccRulesAuthTable")
+}
+
 func (s *EuiccRulesAuthTable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

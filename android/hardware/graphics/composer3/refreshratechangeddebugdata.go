@@ -15,6 +15,13 @@ type RefreshRateChangedDebugData struct {
 
 var _ parcel.Parcelable = (*RefreshRateChangedDebugData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.RefreshRateChangedDebugData decode into RefreshRateChangedDebugData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RefreshRateChangedDebugData]("android.hardware.graphics.composer3.RefreshRateChangedDebugData")
+}
+
 func (s *RefreshRateChangedDebugData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

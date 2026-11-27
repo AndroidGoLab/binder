@@ -13,6 +13,13 @@ type CallbackConfig struct {
 
 var _ parcel.Parcelable = (*CallbackConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.automotive.telemetry.CallbackConfig decode into CallbackConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CallbackConfig]("android.frameworks.automotive.telemetry.CallbackConfig")
+}
+
 func (s *CallbackConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

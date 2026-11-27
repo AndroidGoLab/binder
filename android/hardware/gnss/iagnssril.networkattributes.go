@@ -16,6 +16,13 @@ type IAGnssRilNetworkAttributes struct {
 
 var _ parcel.Parcelable = (*IAGnssRilNetworkAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IAGnssRil$NetworkAttributes decode into IAGnssRilNetworkAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IAGnssRilNetworkAttributes]("android.hardware.gnss.IAGnssRil$NetworkAttributes")
+}
+
 func (s *IAGnssRilNetworkAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

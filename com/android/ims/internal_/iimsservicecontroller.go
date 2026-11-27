@@ -75,12 +75,17 @@ func (p *ImsServiceControllerProxy) CreateEmergencyMMTelFeature(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateEmergencyMMTelFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			}
@@ -151,12 +156,17 @@ func (p *ImsServiceControllerProxy) CreateMMTelFeature(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateMMTelFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			}
@@ -227,12 +237,17 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateRcsFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			}
@@ -300,13 +315,18 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveImsFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
@@ -367,6 +387,7 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 		"I",
 		"Lcom/android/ims/internal/IImsFeatureStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
@@ -374,9 +395,13 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerAddFeatureStatusCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
@@ -449,6 +474,7 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 		"I",
 		"Lcom/android/ims/internal/IImsFeatureStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
@@ -456,9 +482,13 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveFeatureStatusCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:

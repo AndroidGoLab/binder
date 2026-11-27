@@ -13,6 +13,13 @@ type PlaneAlpha struct {
 
 var _ parcel.Parcelable = (*PlaneAlpha)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.PlaneAlpha decode into PlaneAlpha.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlaneAlpha]("android.hardware.graphics.composer3.PlaneAlpha")
+}
+
 func (s *PlaneAlpha) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

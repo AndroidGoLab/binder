@@ -12,6 +12,11 @@ type DomainSet struct {
 
 var _ parcel.Parcelable = (*DomainSet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.verify.domain.DomainSet decode into DomainSet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DomainSet]("android.content.pm.verify.domain.DomainSet") }
+
 func (s *DomainSet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

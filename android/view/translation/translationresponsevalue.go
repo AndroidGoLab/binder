@@ -16,6 +16,13 @@ type TranslationResponseValue struct {
 
 var _ parcel.Parcelable = (*TranslationResponseValue)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.translation.TranslationResponseValue decode into TranslationResponseValue.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranslationResponseValue]("android.view.translation.TranslationResponseValue")
+}
+
 func (s *TranslationResponseValue) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -23,7 +30,7 @@ func (s *TranslationResponseValue) MarshalParcel(
 	p.WriteInt32(s.Flg)
 	p.WriteInt32(s.StatusCode)
 	p.WriteInt32(-1) // null Text
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null Transliteration

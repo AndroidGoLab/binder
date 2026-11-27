@@ -18,6 +18,13 @@ type StatusBarIcon struct {
 
 var _ parcel.Parcelable = (*StatusBarIcon)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.statusbar.StatusBarIcon decode into StatusBarIcon.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StatusBarIcon]("com.android.internal.statusbar.StatusBarIcon")
+}
+
 func (s *StatusBarIcon) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

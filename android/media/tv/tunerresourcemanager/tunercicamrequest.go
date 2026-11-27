@@ -14,6 +14,13 @@ type TunerCiCamRequest struct {
 
 var _ parcel.Parcelable = (*TunerCiCamRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.TunerCiCamRequest decode into TunerCiCamRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TunerCiCamRequest]("android.media.tv.tunerresourcemanager.TunerCiCamRequest")
+}
+
 func (s *TunerCiCamRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

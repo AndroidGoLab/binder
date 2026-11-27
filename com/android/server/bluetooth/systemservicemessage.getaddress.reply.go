@@ -13,6 +13,13 @@ type SystemServiceMessageGetAddressReply struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageGetAddressReply)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$GetAddress$Reply decode into SystemServiceMessageGetAddressReply.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageGetAddressReply]("com.android.server.bluetooth.SystemServiceMessage$GetAddress$Reply")
+}
+
 func (s *SystemServiceMessageGetAddressReply) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type AccessibilityWindowInfoWindowListSparseArray struct {
 
 var _ parcel.Parcelable = (*AccessibilityWindowInfoWindowListSparseArray)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.AccessibilityWindowInfo$WindowListSparseArray decode into AccessibilityWindowInfoWindowListSparseArray.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityWindowInfoWindowListSparseArray]("android.view.accessibility.AccessibilityWindowInfo$WindowListSparseArray")
+}
+
 func (s *AccessibilityWindowInfoWindowListSparseArray) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type BroadcastResponseStatsList struct {
 
 var _ parcel.Parcelable = (*BroadcastResponseStatsList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.usage.BroadcastResponseStatsList decode into BroadcastResponseStatsList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BroadcastResponseStatsList]("android.app.usage.BroadcastResponseStatsList")
+}
+
 func (s *BroadcastResponseStatsList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

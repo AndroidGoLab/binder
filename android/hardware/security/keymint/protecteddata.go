@@ -13,6 +13,13 @@ type ProtectedData struct {
 
 var _ parcel.Parcelable = (*ProtectedData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.ProtectedData decode into ProtectedData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProtectedData]("android.hardware.security.keymint.ProtectedData")
+}
+
 func (s *ProtectedData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

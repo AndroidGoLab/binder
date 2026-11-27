@@ -13,6 +13,13 @@ type StatusCode struct {
 
 var _ parcel.Parcelable = (*StatusCode)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.common.StatusCode decode into StatusCode.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StatusCode]("com.android.ims.internal.uce.common.StatusCode")
+}
+
 func (s *StatusCode) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

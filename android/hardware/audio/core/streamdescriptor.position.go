@@ -18,6 +18,13 @@ const (
 
 var _ parcel.Parcelable = (*StreamDescriptorPosition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.StreamDescriptor$Position decode into StreamDescriptorPosition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StreamDescriptorPosition]("android.hardware.audio.core.StreamDescriptor$Position")
+}
+
 func (s *StreamDescriptorPosition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

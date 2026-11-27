@@ -16,6 +16,13 @@ type BeginResult struct {
 
 var _ parcel.Parcelable = (*BeginResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.BeginResult decode into BeginResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BeginResult]("android.hardware.security.keymint.BeginResult")
+}
+
 func (s *BeginResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type CallException struct {
 
 var _ parcel.Parcelable = (*CallException)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.CallException decode into CallException.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CallException]("android.telecom.CallException") }
+
 func (s *CallException) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type KeepalivePacketData struct {
 
 var _ parcel.Parcelable = (*KeepalivePacketData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.KeepalivePacketData decode into KeepalivePacketData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeepalivePacketData]("android.net.KeepalivePacketData") }
+
 func (s *KeepalivePacketData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

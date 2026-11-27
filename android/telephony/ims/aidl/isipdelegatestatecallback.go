@@ -75,6 +75,7 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 		"Landroid/telephony/ims/aidl/ISipDelegate;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
@@ -91,9 +92,13 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnCreated, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 					return _err
@@ -146,15 +151,20 @@ func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/DelegateRegistrationState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnFeatureTagRegistrationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
@@ -196,15 +206,20 @@ func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/SipDelegateImsConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnImsConfigurationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -246,15 +261,20 @@ func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/SipDelegateConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnConfigurationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -296,12 +316,17 @@ func (p *SipDelegateStateCallbackProxy) OnDestroyed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateStateCallback+"."+MethodISipDelegateStateCallbackOnDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}

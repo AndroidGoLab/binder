@@ -26,6 +26,11 @@ type PromptInfo struct {
 
 var _ parcel.Parcelable = (*PromptInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.PromptInfo decode into PromptInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PromptInfo]("android.hardware.biometrics.PromptInfo") }
+
 func (s *PromptInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

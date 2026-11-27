@@ -14,6 +14,13 @@ type PublishAttributes struct {
 
 var _ parcel.Parcelable = (*PublishAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.PublishAttributes decode into PublishAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PublishAttributes]("android.telephony.ims.PublishAttributes")
+}
+
 func (s *PublishAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

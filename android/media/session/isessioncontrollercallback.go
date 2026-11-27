@@ -86,6 +86,7 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
@@ -93,9 +94,13 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(event)
 			case 1:
@@ -172,15 +177,20 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	_compiledDescs := []string{
 		"Landroid/media/session/PlaybackState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnPlaybackStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := state.MarshalParcel(ctx, _data); _err != nil {
@@ -222,15 +232,20 @@ func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 	_compiledDescs := []string{
 		"Landroid/media/MediaMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnMetadataChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
@@ -272,15 +287,20 @@ func (p *SessionControllerCallbackProxy) OnQueueChanged(
 	_compiledDescs := []string{
 		"Landroid/content/pm/ParceledListSlice;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := queue.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := queue.MarshalParcel(ctx, _data); _err != nil {
@@ -327,12 +347,17 @@ func (p *SessionControllerCallbackProxy) OnQueueTitleChanged(
 	_compiledDescs := []string{
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(title)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueTitleChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(title)
 			}
@@ -376,15 +401,20 @@ func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 	_compiledDescs := []string{
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnExtrasChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
@@ -426,15 +456,20 @@ func (p *SessionControllerCallbackProxy) OnVolumeInfoChanged(
 	_compiledDescs := []string{
 		"Landroid/media/session/MediaController$PlaybackInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnVolumeInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {

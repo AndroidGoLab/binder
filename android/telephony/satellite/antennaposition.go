@@ -14,6 +14,13 @@ type AntennaPosition struct {
 
 var _ parcel.Parcelable = (*AntennaPosition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.satellite.AntennaPosition decode into AntennaPosition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AntennaPosition]("android.telephony.satellite.AntennaPosition")
+}
+
 func (s *AntennaPosition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

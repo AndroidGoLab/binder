@@ -16,6 +16,13 @@ type WorkDurationFixedV1 struct {
 
 var _ parcel.Parcelable = (*WorkDurationFixedV1)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.WorkDurationFixedV1 decode into WorkDurationFixedV1.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WorkDurationFixedV1]("android.hardware.power.WorkDurationFixedV1")
+}
+
 func (s *WorkDurationFixedV1) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

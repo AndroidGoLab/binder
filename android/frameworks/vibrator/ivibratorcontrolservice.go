@@ -72,14 +72,19 @@ func (p *VibratorControlServiceProxy) RegisterVibratorController(
 	_compiledDescs := []string{
 		"Landroid/frameworks/vibrator/IVibratorController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceRegisterVibratorController, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 					return _err
@@ -125,14 +130,19 @@ func (p *VibratorControlServiceProxy) UnregisterVibratorController(
 	_compiledDescs := []string{
 		"Landroid/frameworks/vibrator/IVibratorController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceUnregisterVibratorController, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 					return _err
@@ -180,6 +190,7 @@ func (p *VibratorControlServiceProxy) SetVibrationParams(
 		"[Landroid/frameworks/vibrator/VibrationParam;",
 		"Landroid/frameworks/vibrator/IVibratorController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(params)))
@@ -194,9 +205,13 @@ func (p *VibratorControlServiceProxy) SetVibrationParams(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceSetVibrationParams, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(params)))
@@ -254,15 +269,20 @@ func (p *VibratorControlServiceProxy) ClearVibrationParams(
 		"I",
 		"Landroid/frameworks/vibrator/IVibratorController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(typesMask)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceClearVibrationParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(typesMask)
 			case 1:
@@ -312,6 +332,7 @@ func (p *VibratorControlServiceProxy) OnRequestVibrationParamsComplete(
 		"Landroid/os/IBinder;",
 		"[Landroid/frameworks/vibrator/VibrationParam;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -326,9 +347,13 @@ func (p *VibratorControlServiceProxy) OnRequestVibrationParamsComplete(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceOnRequestVibrationParamsComplete, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
 					return _err

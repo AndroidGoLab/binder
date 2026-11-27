@@ -15,6 +15,13 @@ type DemuxFilterTemiEvent struct {
 
 var _ parcel.Parcelable = (*DemuxFilterTemiEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.DemuxFilterTemiEvent decode into DemuxFilterTemiEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DemuxFilterTemiEvent]("android.hardware.tv.tuner.DemuxFilterTemiEvent")
+}
+
 func (s *DemuxFilterTemiEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

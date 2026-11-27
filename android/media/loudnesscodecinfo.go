@@ -14,6 +14,11 @@ type LoudnessCodecInfo struct {
 
 var _ parcel.Parcelable = (*LoudnessCodecInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.LoudnessCodecInfo decode into LoudnessCodecInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LoudnessCodecInfo]("android.media.LoudnessCodecInfo") }
+
 func (s *LoudnessCodecInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,11 @@ type KeyDescriptor struct {
 
 var _ parcel.Parcelable = (*KeyDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.KeyDescriptor decode into KeyDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeyDescriptor]("android.system.keystore2.KeyDescriptor") }
+
 func (s *KeyDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

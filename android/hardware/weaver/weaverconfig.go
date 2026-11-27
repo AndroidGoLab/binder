@@ -15,6 +15,11 @@ type WeaverConfig struct {
 
 var _ parcel.Parcelable = (*WeaverConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.weaver.WeaverConfig decode into WeaverConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WeaverConfig]("android.hardware.weaver.WeaverConfig") }
+
 func (s *WeaverConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

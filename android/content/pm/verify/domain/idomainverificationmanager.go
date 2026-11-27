@@ -137,12 +137,17 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -204,13 +209,18 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -274,13 +284,18 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(domain)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(domain)
 			case 1:
@@ -359,6 +374,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		"Landroid/content/pm/verify/domain/DomainSet;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
@@ -367,9 +383,13 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(domainSetId)
 			case 1:
@@ -435,14 +455,19 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteBool(allowed)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -502,6 +527,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
@@ -511,9 +537,13 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		_data.WriteBool(enabled)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(domainSetId)
 			case 1:
@@ -584,6 +614,7 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -591,9 +622,13 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -663,6 +698,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if domains == nil {
@@ -674,9 +710,13 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

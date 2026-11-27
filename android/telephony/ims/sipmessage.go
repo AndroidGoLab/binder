@@ -17,6 +17,11 @@ type SipMessage struct {
 
 var _ parcel.Parcelable = (*SipMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.SipMessage decode into SipMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SipMessage]("android.telephony.ims.SipMessage") }
+
 func (s *SipMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,13 +14,20 @@ type NotificationRankingUpdate struct {
 
 var _ parcel.Parcelable = (*NotificationRankingUpdate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.NotificationRankingUpdate decode into NotificationRankingUpdate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NotificationRankingUpdate]("android.service.notification.NotificationRankingUpdate")
+}
+
 func (s *NotificationRankingUpdate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null MarshalableRankingMap
 	p.WriteInt32(0) // null RankingMapFd
-	if _err := types.WriteBundle(ctx, p, s.SmartActionsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.SmartActionsBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -48,7 +55,7 @@ func (s *NotificationRankingUpdate) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

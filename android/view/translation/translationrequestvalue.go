@@ -13,6 +13,13 @@ type TranslationRequestValue struct {
 
 var _ parcel.Parcelable = (*TranslationRequestValue)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.translation.TranslationRequestValue decode into TranslationRequestValue.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranslationRequestValue]("android.view.translation.TranslationRequestValue")
+}
+
 func (s *TranslationRequestValue) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

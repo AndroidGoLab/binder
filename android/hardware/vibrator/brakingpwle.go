@@ -14,6 +14,11 @@ type BrakingPwle struct {
 
 var _ parcel.Parcelable = (*BrakingPwle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.vibrator.BrakingPwle decode into BrakingPwle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BrakingPwle]("android.hardware.vibrator.BrakingPwle") }
+
 func (s *BrakingPwle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

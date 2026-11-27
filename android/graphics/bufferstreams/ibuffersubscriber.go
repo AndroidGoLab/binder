@@ -72,14 +72,19 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 	_compiledDescs := []string{
 		"Landroid/graphics/bufferstreams/IBufferSubscription;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscription), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnSubscribe, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscription), p.Remote.Transport()); _err != nil {
 					return _err
@@ -125,15 +130,20 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	_compiledDescs := []string{
 		"Landroid/graphics/bufferstreams/BufferCacheUpdate;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnBufferCacheUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := update.MarshalParcel(ctx, _data); _err != nil {
@@ -175,15 +185,20 @@ func (p *BufferSubscriberProxy) OnNext(
 	_compiledDescs := []string{
 		"Landroid/graphics/bufferstreams/Frame;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := frame.MarshalParcel(ctx, _data); _err != nil {

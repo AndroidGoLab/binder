@@ -71,12 +71,17 @@ func (p *OptionsListenerProxy) GetVersionCb(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(version)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerGetVersionCb, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(version)
 			}
@@ -126,15 +131,20 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/common/StatusCode;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
@@ -187,15 +197,20 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/common/StatusCode;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerServiceUnavailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
@@ -252,6 +267,7 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 		"Lcom/android/ims/internal/uce/options/OptionsSipResponse;",
 		"Lcom/android/ims/internal/uce/options/OptionsCapInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
@@ -263,9 +279,13 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerSipResponseReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -325,15 +345,20 @@ func (p *OptionsListenerProxy) CmdStatus(
 	_compiledDescs := []string{
 		"Lcom/android/ims/internal/uce/options/OptionsCmdStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerCmdStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
@@ -390,6 +415,7 @@ func (p *OptionsListenerProxy) IncomingOptions(
 		"Lcom/android/ims/internal/uce/options/OptionsCapInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
@@ -398,9 +424,13 @@ func (p *OptionsListenerProxy) IncomingOptions(
 		}
 		_data.WriteInt32(tID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsListener+"."+MethodIOptionsListenerIncomingOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:

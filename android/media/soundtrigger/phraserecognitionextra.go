@@ -16,6 +16,13 @@ type PhraseRecognitionExtra struct {
 
 var _ parcel.Parcelable = (*PhraseRecognitionExtra)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.soundtrigger.PhraseRecognitionExtra decode into PhraseRecognitionExtra.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhraseRecognitionExtra]("android.media.soundtrigger.PhraseRecognitionExtra")
+}
+
 func (s *PhraseRecognitionExtra) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

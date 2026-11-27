@@ -14,6 +14,11 @@ type ModuleDebug struct {
 
 var _ parcel.Parcelable = (*ModuleDebug)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.ModuleDebug decode into ModuleDebug.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ModuleDebug]("android.hardware.audio.core.ModuleDebug") }
+
 func (s *ModuleDebug) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

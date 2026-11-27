@@ -15,6 +15,13 @@ type UsersInfo struct {
 
 var _ parcel.Parcelable = (*UsersInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.UsersInfo decode into UsersInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UsersInfo]("android.hardware.automotive.vehicle.UsersInfo")
+}
+
 func (s *UsersInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

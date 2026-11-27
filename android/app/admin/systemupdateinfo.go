@@ -12,6 +12,11 @@ type SystemUpdateInfo struct {
 
 var _ parcel.Parcelable = (*SystemUpdateInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.SystemUpdateInfo decode into SystemUpdateInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SystemUpdateInfo]("android.app.admin.SystemUpdateInfo") }
+
 func (s *SystemUpdateInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

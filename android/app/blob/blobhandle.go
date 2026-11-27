@@ -15,6 +15,11 @@ type BlobHandle struct {
 
 var _ parcel.Parcelable = (*BlobHandle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.blob.BlobHandle decode into BlobHandle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BlobHandle]("android.app.blob.BlobHandle") }
+
 func (s *BlobHandle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

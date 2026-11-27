@@ -12,6 +12,11 @@ type RemoteCallback struct {
 
 var _ parcel.Parcelable = (*RemoteCallback)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.RemoteCallback decode into RemoteCallback.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RemoteCallback]("android.os.RemoteCallback") }
+
 func (s *RemoteCallback) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

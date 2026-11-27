@@ -76,6 +76,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(transition)
@@ -86,9 +87,13 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardwareCallback+"."+MethodIGeofenceHardwareCallbackOnGeofenceTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -140,13 +145,18 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceAdd(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardwareCallback+"."+MethodIGeofenceHardwareCallbackOnGeofenceAdd, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -189,13 +199,18 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceRemove(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardwareCallback+"."+MethodIGeofenceHardwareCallbackOnGeofenceRemove, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -238,13 +253,18 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofencePause(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardwareCallback+"."+MethodIGeofenceHardwareCallbackOnGeofencePause, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -287,13 +307,18 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceResume(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardwareCallback+"."+MethodIGeofenceHardwareCallbackOnGeofenceResume, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:

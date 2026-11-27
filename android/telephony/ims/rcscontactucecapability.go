@@ -15,6 +15,13 @@ type RcsContactUceCapability struct {
 
 var _ parcel.Parcelable = (*RcsContactUceCapability)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.RcsContactUceCapability decode into RcsContactUceCapability.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RcsContactUceCapability]("android.telephony.ims.RcsContactUceCapability")
+}
+
 func (s *RcsContactUceCapability) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

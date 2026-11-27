@@ -15,6 +15,13 @@ type UaSecurityProtocolIdentifier struct {
 
 var _ parcel.Parcelable = (*UaSecurityProtocolIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.gba.UaSecurityProtocolIdentifier decode into UaSecurityProtocolIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UaSecurityProtocolIdentifier]("android.telephony.gba.UaSecurityProtocolIdentifier")
+}
+
 func (s *UaSecurityProtocolIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type RequestNamespace struct {
 
 var _ parcel.Parcelable = (*RequestNamespace)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.identity.RequestNamespace decode into RequestNamespace.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RequestNamespace]("android.hardware.identity.RequestNamespace")
+}
+
 func (s *RequestNamespace) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

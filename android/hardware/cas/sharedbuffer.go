@@ -16,6 +16,11 @@ type SharedBuffer struct {
 
 var _ parcel.Parcelable = (*SharedBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.cas.SharedBuffer decode into SharedBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SharedBuffer]("android.hardware.cas.SharedBuffer") }
+
 func (s *SharedBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

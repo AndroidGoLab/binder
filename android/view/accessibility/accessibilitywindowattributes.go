@@ -12,6 +12,13 @@ type AccessibilityWindowAttributes struct {
 
 var _ parcel.Parcelable = (*AccessibilityWindowAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.AccessibilityWindowAttributes decode into AccessibilityWindowAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityWindowAttributes]("android.view.accessibility.AccessibilityWindowAttributes")
+}
+
 func (s *AccessibilityWindowAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

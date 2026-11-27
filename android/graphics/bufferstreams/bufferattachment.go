@@ -16,6 +16,13 @@ type BufferAttachment struct {
 
 var _ parcel.Parcelable = (*BufferAttachment)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.bufferstreams.BufferAttachment decode into BufferAttachment.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferAttachment]("android.graphics.bufferstreams.BufferAttachment")
+}
+
 func (s *BufferAttachment) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

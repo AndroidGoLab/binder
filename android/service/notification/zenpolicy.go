@@ -15,6 +15,11 @@ type ZenPolicy struct {
 
 var _ parcel.Parcelable = (*ZenPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.ZenPolicy decode into ZenPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ZenPolicy]("android.service.notification.ZenPolicy") }
+
 func (s *ZenPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

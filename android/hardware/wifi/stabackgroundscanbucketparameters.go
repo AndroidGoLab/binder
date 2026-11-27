@@ -20,6 +20,13 @@ type StaBackgroundScanBucketParameters struct {
 
 var _ parcel.Parcelable = (*StaBackgroundScanBucketParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.StaBackgroundScanBucketParameters decode into StaBackgroundScanBucketParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StaBackgroundScanBucketParameters]("android.hardware.wifi.StaBackgroundScanBucketParameters")
+}
+
 func (s *StaBackgroundScanBucketParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

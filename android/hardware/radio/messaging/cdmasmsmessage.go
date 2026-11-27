@@ -18,6 +18,13 @@ type CdmaSmsMessage struct {
 
 var _ parcel.Parcelable = (*CdmaSmsMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.messaging.CdmaSmsMessage decode into CdmaSmsMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CdmaSmsMessage]("android.hardware.radio.messaging.CdmaSmsMessage")
+}
+
 func (s *CdmaSmsMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -18,6 +18,13 @@ type LeAudioConfigurationStreamMap struct {
 
 var _ parcel.Parcelable = (*LeAudioConfigurationStreamMap)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.LeAudioConfiguration$StreamMap decode into LeAudioConfigurationStreamMap.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LeAudioConfigurationStreamMap]("android.hardware.bluetooth.audio.LeAudioConfiguration$StreamMap")
+}
+
 func (s *LeAudioConfigurationStreamMap) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

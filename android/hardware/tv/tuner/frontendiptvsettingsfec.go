@@ -15,6 +15,13 @@ type FrontendIptvSettingsFec struct {
 
 var _ parcel.Parcelable = (*FrontendIptvSettingsFec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendIptvSettingsFec decode into FrontendIptvSettingsFec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrontendIptvSettingsFec]("android.hardware.tv.tuner.FrontendIptvSettingsFec")
+}
+
 func (s *FrontendIptvSettingsFec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

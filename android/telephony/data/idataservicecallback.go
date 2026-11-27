@@ -84,6 +84,7 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 		"I",
 		"Landroid/telephony/data/DataCallResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		_data.WriteInt32(1)
@@ -91,9 +92,13 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetupDataCallComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
@@ -137,12 +142,17 @@ func (p *DataServiceCallbackProxy) OnDeactivateDataCallComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDeactivateDataCallComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -181,12 +191,17 @@ func (p *DataServiceCallbackProxy) OnSetInitialAttachApnComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetInitialAttachApnComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -225,12 +240,17 @@ func (p *DataServiceCallbackProxy) OnSetDataProfileComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnSetDataProfileComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -271,6 +291,7 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		if dataCallList == nil {
@@ -285,9 +306,13 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnRequestDataCallListComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
@@ -338,6 +363,7 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if dataCallList == nil {
 			_data.WriteInt32(-1)
@@ -351,9 +377,13 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataCallListChanged, _di, _err)
+				}
 			case 0:
 				if dataCallList == nil {
 					_data.WriteInt32(-1)
@@ -402,12 +432,17 @@ func (p *DataServiceCallbackProxy) OnHandoverStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -446,12 +481,17 @@ func (p *DataServiceCallbackProxy) OnHandoverCancelled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnHandoverCancelled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -490,12 +530,17 @@ func (p *DataServiceCallbackProxy) OnApnUnthrottled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(apn)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnApnUnthrottled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(apn)
 			}
@@ -534,15 +579,20 @@ func (p *DataServiceCallbackProxy) OnDataProfileUnthrottled(
 	_compiledDescs := []string{
 		"Landroid/telephony/data/DataProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := dp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataServiceCallback+"."+MethodIDataServiceCallbackOnDataProfileUnthrottled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := dp.MarshalParcel(ctx, _data); _err != nil {

@@ -33,6 +33,11 @@ const (
 
 var _ parcel.Parcelable = (*GnssClock)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.GnssClock decode into GnssClock.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GnssClock]("android.hardware.gnss.GnssClock") }
+
 func (s *GnssClock) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

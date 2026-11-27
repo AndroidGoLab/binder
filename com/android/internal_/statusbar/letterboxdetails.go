@@ -13,6 +13,13 @@ type LetterboxDetails struct {
 
 var _ parcel.Parcelable = (*LetterboxDetails)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.statusbar.LetterboxDetails decode into LetterboxDetails.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LetterboxDetails]("com.android.internal.statusbar.LetterboxDetails")
+}
+
 func (s *LetterboxDetails) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

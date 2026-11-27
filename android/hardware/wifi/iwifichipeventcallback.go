@@ -73,12 +73,17 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(status))
 			}
@@ -117,12 +122,17 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modeId)
 			}
@@ -163,6 +173,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		if debugData == nil {
@@ -171,9 +182,13 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 			_data.WriteByteArray(debugData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			case 1:
@@ -220,6 +235,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 		"Landroid/hardware/wifi/WifiDebugRingBufferStatus;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -231,9 +247,13 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -283,13 +303,18 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -332,13 +357,18 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -379,6 +409,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(radioModeInfos)))
@@ -390,9 +421,13 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(radioModeInfos)))

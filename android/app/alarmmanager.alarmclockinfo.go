@@ -12,6 +12,13 @@ type AlarmManagerAlarmClockInfo struct {
 
 var _ parcel.Parcelable = (*AlarmManagerAlarmClockInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AlarmManager$AlarmClockInfo decode into AlarmManagerAlarmClockInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AlarmManagerAlarmClockInfo]("android.app.AlarmManager$AlarmClockInfo")
+}
+
 func (s *AlarmManagerAlarmClockInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type LocationTime struct {
 
 var _ parcel.Parcelable = (*LocationTime)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.LocationTime decode into LocationTime.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LocationTime]("android.location.LocationTime") }
+
 func (s *LocationTime) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

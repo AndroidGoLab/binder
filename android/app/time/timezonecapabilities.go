@@ -18,6 +18,13 @@ type TimeZoneCapabilities struct {
 
 var _ parcel.Parcelable = (*TimeZoneCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.time.TimeZoneCapabilities decode into TimeZoneCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TimeZoneCapabilities]("android.app.time.TimeZoneCapabilities")
+}
+
 func (s *TimeZoneCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

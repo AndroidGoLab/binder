@@ -15,6 +15,13 @@ type IGnssBatchingOptions struct {
 
 var _ parcel.Parcelable = (*IGnssBatchingOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssBatching$Options decode into IGnssBatchingOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssBatchingOptions]("android.hardware.gnss.IGnssBatching$Options")
+}
+
 func (s *IGnssBatchingOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

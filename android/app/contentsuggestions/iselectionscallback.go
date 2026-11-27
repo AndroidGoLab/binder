@@ -57,6 +57,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
 		if selections == nil {
@@ -71,9 +72,13 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(statusCode)
 			case 1:

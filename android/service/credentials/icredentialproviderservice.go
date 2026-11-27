@@ -68,6 +68,7 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 		"Landroid/service/credentials/BeginGetCredentialRequest;",
 		"Landroid/service/credentials/IBeginGetCredentialCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -77,9 +78,13 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -132,6 +137,7 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 		"Landroid/service/credentials/BeginCreateCredentialRequest;",
 		"Landroid/service/credentials/IBeginCreateCredentialCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -141,9 +147,13 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -196,6 +206,7 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 		"Landroid/service/credentials/ClearCredentialStateRequest;",
 		"Landroid/service/credentials/IClearCredentialStateCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -205,9 +216,13 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {

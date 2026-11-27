@@ -18,6 +18,11 @@ type DnsEvent struct {
 
 var _ parcel.Parcelable = (*DnsEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.DnsEvent decode into DnsEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DnsEvent]("android.app.admin.DnsEvent") }
+
 func (s *DnsEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

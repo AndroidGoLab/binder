@@ -13,6 +13,11 @@ type PackagePolicy struct {
 
 var _ parcel.Parcelable = (*PackagePolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.PackagePolicy decode into PackagePolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PackagePolicy]("android.app.admin.PackagePolicy") }
+
 func (s *PackagePolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

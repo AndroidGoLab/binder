@@ -29,6 +29,11 @@ type RoutingSessionInfo struct {
 
 var _ parcel.Parcelable = (*RoutingSessionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.RoutingSessionInfo decode into RoutingSessionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RoutingSessionInfo]("android.media.RoutingSessionInfo") }
+
 func (s *RoutingSessionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -45,7 +50,7 @@ func (s *RoutingSessionInfo) MarshalParcel(
 	p.WriteInt32(s.VolumeHandling)
 	p.WriteInt32(s.VolumeMax)
 	p.WriteInt32(s.Volume)
-	if _err := types.WriteBundle(ctx, p, s.ControlHints); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.ControlHints); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsSystemSession)

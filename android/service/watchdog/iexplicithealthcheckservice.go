@@ -73,6 +73,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if callback != nil {
 			_data.WriteInt32(1)
@@ -83,9 +84,13 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, _di, _err)
+				}
 			case 0:
 				if callback != nil {
 					_data.WriteInt32(1)
@@ -131,12 +136,17 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -175,12 +185,17 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -224,15 +239,20 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
@@ -279,15 +299,20 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {

@@ -16,6 +16,13 @@ type MediaQualityStatus struct {
 
 var _ parcel.Parcelable = (*MediaQualityStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.MediaQualityStatus decode into MediaQualityStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaQualityStatus]("android.hardware.radio.ims.media.MediaQualityStatus")
+}
+
 func (s *MediaQualityStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

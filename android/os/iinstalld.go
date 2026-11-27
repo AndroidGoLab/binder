@@ -231,15 +231,20 @@ func (p *InstalldProxy) CreateUserData(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(userSerial)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateUserData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -299,14 +304,19 @@ func (p *InstalldProxy) DestroyUserData(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyUserData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -399,15 +409,20 @@ func (p *InstalldProxy) CreateAppData(
 	_compiledDescs := []string{
 		"Landroid/os/CreateAppDataArgs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -470,6 +485,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 	_compiledDescs := []string{
 		"[Landroid/os/CreateAppDataArgs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(args)))
@@ -481,9 +497,13 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateAppDataBatched, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(args)))
@@ -564,15 +584,20 @@ func (p *InstalldProxy) ReconcileSdkData(
 	_compiledDescs := []string{
 		"Landroid/os/ReconcileSdkDataArgs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldReconcileSdkData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -635,6 +660,7 @@ func (p *InstalldProxy) RestoreconAppData(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -643,9 +669,13 @@ func (p *InstalldProxy) RestoreconAppData(
 		_data.WriteInt32(appId)
 		_data.WriteString16(seInfo)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldRestoreconAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -711,15 +741,20 @@ func (p *InstalldProxy) MigrateAppData(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldMigrateAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -783,6 +818,7 @@ func (p *InstalldProxy) ClearAppData(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -790,9 +826,13 @@ func (p *InstalldProxy) ClearAppData(
 		_data.WriteInt32(flags)
 		_data.WriteInt64(ceDataInode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldClearAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -858,6 +898,7 @@ func (p *InstalldProxy) DestroyAppData(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -865,9 +906,13 @@ func (p *InstalldProxy) DestroyAppData(
 		_data.WriteInt32(flags)
 		_data.WriteInt64(ceDataInode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -927,13 +972,18 @@ func (p *InstalldProxy) FixupAppData(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldFixupAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -997,6 +1047,7 @@ func (p *InstalldProxy) GetAppSize(
 		"[J",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		{
@@ -1021,9 +1072,13 @@ func (p *InstalldProxy) GetAppSize(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppSize, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1124,6 +1179,7 @@ func (p *InstalldProxy) GetUserSize(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
@@ -1135,9 +1191,13 @@ func (p *InstalldProxy) GetUserSize(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserSize, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1222,6 +1282,7 @@ func (p *InstalldProxy) GetExternalSize(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
@@ -1233,9 +1294,13 @@ func (p *InstalldProxy) GetExternalSize(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetExternalSize, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1318,6 +1383,7 @@ func (p *InstalldProxy) GetAppCrates(
 		"[Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		{
@@ -1328,9 +1394,13 @@ func (p *InstalldProxy) GetAppCrates(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetAppCrates, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1414,13 +1484,18 @@ func (p *InstalldProxy) GetUserCrates(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetUserCrates, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1501,15 +1576,20 @@ func (p *InstalldProxy) SetAppQuota(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(appId)
 		_data.WriteInt64(cacheQuota)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldSetAppQuota, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -1577,6 +1657,7 @@ func (p *InstalldProxy) MoveCompleteApp(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(fromUuid)
 		_data.WriteString16(toUuid)
@@ -1586,9 +1667,13 @@ func (p *InstalldProxy) MoveCompleteApp(
 		_data.WriteInt32(targetSdkVersion)
 		_data.WriteString16(fromCodePath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldMoveCompleteApp, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(fromUuid)
 			case 1:
@@ -1680,6 +1765,7 @@ func (p *InstalldProxy) Dexopt(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(apkPath)
 		_data.WriteInt32(uid)
@@ -1698,9 +1784,13 @@ func (p *InstalldProxy) Dexopt(
 		_data.WriteString16(dexMetadataPath)
 		_data.WriteString16(compilationReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDexopt, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(apkPath)
 			case 1:
@@ -1785,12 +1875,17 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(block)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldControlDexOptBlocking, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(block)
 			}
@@ -1842,13 +1937,18 @@ func (p *InstalldProxy) Rmdex(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(codePath)
 		_data.WriteString16(instructionSet)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldRmdex, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(codePath)
 			case 1:
@@ -1904,14 +2004,19 @@ func (p *InstalldProxy) MergeProfiles(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldMergeProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1978,6 +2083,7 @@ func (p *InstalldProxy) DumpProfiles(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
@@ -1985,9 +2091,13 @@ func (p *InstalldProxy) DumpProfiles(
 		_data.WriteString16(codePath)
 		_data.WriteBool(dumpClassesAndMethods)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDumpProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2056,15 +2166,20 @@ func (p *InstalldProxy) CopySystemProfile(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(systemProfile)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCopySystemProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(systemProfile)
 			case 1:
@@ -2127,13 +2242,18 @@ func (p *InstalldProxy) ClearAppProfiles(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldClearAppProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2185,12 +2305,17 @@ func (p *InstalldProxy) DestroyAppProfiles(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyAppProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -2242,13 +2367,18 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDeleteReferenceProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2306,15 +2436,20 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appId)
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 		_data.WriteString16(classpath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateProfileSnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appId)
 			case 1:
@@ -2377,13 +2512,18 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyProfileSnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2437,13 +2577,18 @@ func (p *InstalldProxy) RmPackageDir(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(packageDir)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldRmPackageDir, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2499,14 +2644,19 @@ func (p *InstalldProxy) FreeCache(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt64(targetFreeBytes)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldFreeCache, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -2566,15 +2716,20 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(nativeLibPath32)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldLinkNativeLibraryDirectory, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -2634,14 +2789,19 @@ func (p *InstalldProxy) CreateOatDir(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(oatDir)
 		_data.WriteString16(instructionSet)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateOatDir, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2701,15 +2861,20 @@ func (p *InstalldProxy) LinkFile(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(relativePath)
 		_data.WriteString16(fromBase)
 		_data.WriteString16(toBase)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldLinkFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2771,15 +2936,20 @@ func (p *InstalldProxy) MoveAb(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(apkPath)
 		_data.WriteString16(instructionSet)
 		_data.WriteString16(outputPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldMoveAb, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2841,15 +3011,20 @@ func (p *InstalldProxy) DeleteOdex(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(apkPath)
 		_data.WriteString16(instructionSet)
 		_data.WriteString16(outputPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDeleteOdex, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -2920,6 +3095,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(dexPath)
 		_data.WriteString16(pkgName)
@@ -2933,9 +3109,13 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		_data.WriteString16(volume_uuid)
 		_data.WriteInt32(storage_flag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldReconcileSecondaryDexFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(dexPath)
 			case 1:
@@ -3013,6 +3193,7 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(dexPath)
 		_data.WriteString16(pkgName)
@@ -3020,9 +3201,13 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(storageFlag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldHashSecondaryDexFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(dexPath)
 			case 1:
@@ -3124,12 +3309,17 @@ func (p *InstalldProxy) IsQuotaSupported(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldIsQuotaSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			}
@@ -3194,6 +3384,7 @@ func (p *InstalldProxy) PrepareAppProfile(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
@@ -3202,9 +3393,13 @@ func (p *InstalldProxy) PrepareAppProfile(
 		_data.WriteString16(codePath)
 		_data.WriteString16(dexMetadata)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldPrepareAppProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3277,6 +3472,7 @@ func (p *InstalldProxy) SnapshotAppData(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -3284,9 +3480,13 @@ func (p *InstalldProxy) SnapshotAppData(
 		_data.WriteInt32(snapshotId)
 		_data.WriteInt32(storageFlags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldSnapshotAppData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -3361,6 +3561,7 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -3370,9 +3571,13 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 		_data.WriteInt32(snapshotId)
 		_data.WriteInt32(storageflags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldRestoreAppDataSnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -3444,6 +3649,7 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteString16(packageName)
@@ -3452,9 +3658,13 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 		_data.WriteInt32(snapshotId)
 		_data.WriteInt32(storageFlags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyAppDataSnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -3518,6 +3728,7 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
@@ -3528,9 +3739,13 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldDestroyCeSnapshotsNotSpecified, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -3589,12 +3804,17 @@ func (p *InstalldProxy) TryMountDataMirror(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volumeUuid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldTryMountDataMirror, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volumeUuid)
 			}
@@ -3644,12 +3864,17 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volumeUuid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldOnPrivateVolumeRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(volumeUuid)
 			}
@@ -3742,14 +3967,19 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCleanupInvalidPackageDirs, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
@@ -3809,15 +4039,20 @@ func (p *InstalldProxy) GetOdexVisibility(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(apkPath)
 		_data.WriteString16(instructionSet)
 		_data.WriteString16(outputPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldGetOdexVisibility, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3885,13 +4120,18 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 		"Landroid/os/ParcelFileDescriptor;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(authFd)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldCreateFsveritySetupAuthToken, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(authFd)
 			case 1:
@@ -3968,6 +4208,7 @@ func (p *InstalldProxy) EnableFsverity(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -3975,9 +4216,13 @@ func (p *InstalldProxy) EnableFsverity(
 		_data.WriteString16(filePath)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInstalld+"."+MethodIInstalldEnableFsverity, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
 					return _result, _err

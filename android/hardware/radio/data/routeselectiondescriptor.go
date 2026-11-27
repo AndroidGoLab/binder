@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*RouteSelectionDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.RouteSelectionDescriptor decode into RouteSelectionDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RouteSelectionDescriptor]("android.hardware.radio.data.RouteSelectionDescriptor")
+}
+
 func (s *RouteSelectionDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

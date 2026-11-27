@@ -14,6 +14,13 @@ type CarData struct {
 
 var _ parcel.Parcelable = (*CarData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.automotive.telemetry.CarData decode into CarData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CarData]("android.frameworks.automotive.telemetry.CarData")
+}
+
 func (s *CarData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

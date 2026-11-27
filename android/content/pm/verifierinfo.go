@@ -13,6 +13,11 @@ type VerifierInfo struct {
 
 var _ parcel.Parcelable = (*VerifierInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.VerifierInfo decode into VerifierInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VerifierInfo]("android.content.pm.VerifierInfo") }
+
 func (s *VerifierInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

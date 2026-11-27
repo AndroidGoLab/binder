@@ -17,6 +17,11 @@ type ActivePwle struct {
 
 var _ parcel.Parcelable = (*ActivePwle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.vibrator.ActivePwle decode into ActivePwle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ActivePwle]("android.hardware.vibrator.ActivePwle") }
+
 func (s *ActivePwle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type Boolean struct {
 
 var _ parcel.Parcelable = (*Boolean)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Boolean decode into Boolean.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Boolean]("android.media.audio.common.Boolean") }
+
 func (s *Boolean) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

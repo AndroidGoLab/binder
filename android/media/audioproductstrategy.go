@@ -15,6 +15,13 @@ type AudioProductStrategy struct {
 
 var _ parcel.Parcelable = (*AudioProductStrategy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioProductStrategy decode into AudioProductStrategy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioProductStrategy]("android.media.AudioProductStrategy")
+}
+
 func (s *AudioProductStrategy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

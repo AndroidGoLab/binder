@@ -20,6 +20,11 @@ type KeyboardLayout struct {
 
 var _ parcel.Parcelable = (*KeyboardLayout)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.KeyboardLayout decode into KeyboardLayout.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeyboardLayout]("android.hardware.input.KeyboardLayout") }
+
 func (s *KeyboardLayout) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

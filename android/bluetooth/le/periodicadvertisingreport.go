@@ -16,6 +16,13 @@ type PeriodicAdvertisingReport struct {
 
 var _ parcel.Parcelable = (*PeriodicAdvertisingReport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.PeriodicAdvertisingReport decode into PeriodicAdvertisingReport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PeriodicAdvertisingReport]("android.bluetooth.le.PeriodicAdvertisingReport")
+}
+
 func (s *PeriodicAdvertisingReport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

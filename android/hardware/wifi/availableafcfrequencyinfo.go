@@ -15,6 +15,13 @@ type AvailableAfcFrequencyInfo struct {
 
 var _ parcel.Parcelable = (*AvailableAfcFrequencyInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.AvailableAfcFrequencyInfo decode into AvailableAfcFrequencyInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AvailableAfcFrequencyInfo]("android.hardware.wifi.AvailableAfcFrequencyInfo")
+}
+
 func (s *AvailableAfcFrequencyInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

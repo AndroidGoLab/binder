@@ -12,6 +12,13 @@ type DelegateRegistrationState struct {
 
 var _ parcel.Parcelable = (*DelegateRegistrationState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.DelegateRegistrationState decode into DelegateRegistrationState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DelegateRegistrationState]("android.telephony.ims.DelegateRegistrationState")
+}
+
 func (s *DelegateRegistrationState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

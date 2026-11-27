@@ -14,6 +14,13 @@ type SlotPortMapping struct {
 
 var _ parcel.Parcelable = (*SlotPortMapping)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.config.SlotPortMapping decode into SlotPortMapping.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SlotPortMapping]("android.hardware.radio.config.SlotPortMapping")
+}
+
 func (s *SlotPortMapping) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type PresServiceInfo struct {
 
 var _ parcel.Parcelable = (*PresServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresServiceInfo decode into PresServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresServiceInfo]("com.android.ims.internal.uce.presence.PresServiceInfo")
+}
+
 func (s *PresServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

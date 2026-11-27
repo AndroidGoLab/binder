@@ -16,6 +16,13 @@ type CreateUserRequest struct {
 
 var _ parcel.Parcelable = (*CreateUserRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.CreateUserRequest decode into CreateUserRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CreateUserRequest]("android.hardware.automotive.vehicle.CreateUserRequest")
+}
+
 func (s *CreateUserRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

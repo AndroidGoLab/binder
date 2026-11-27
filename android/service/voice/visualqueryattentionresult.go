@@ -14,6 +14,13 @@ type VisualQueryAttentionResult struct {
 
 var _ parcel.Parcelable = (*VisualQueryAttentionResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.VisualQueryAttentionResult decode into VisualQueryAttentionResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisualQueryAttentionResult]("android.service.voice.VisualQueryAttentionResult")
+}
+
 func (s *VisualQueryAttentionResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

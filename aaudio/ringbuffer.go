@@ -19,6 +19,11 @@ type RingBuffer struct {
 
 var _ parcel.Parcelable = (*RingBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class aaudio.RingBuffer decode into RingBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RingBuffer]("aaudio.RingBuffer") }
+
 func (s *RingBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type ConferenceParticipant struct {
 
 var _ parcel.Parcelable = (*ConferenceParticipant)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ConferenceParticipant decode into ConferenceParticipant.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConferenceParticipant]("android.telecom.ConferenceParticipant")
+}
+
 func (s *ConferenceParticipant) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

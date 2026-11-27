@@ -13,6 +13,11 @@ type LauncherUserInfo struct {
 
 var _ parcel.Parcelable = (*LauncherUserInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.LauncherUserInfo decode into LauncherUserInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LauncherUserInfo]("android.content.pm.LauncherUserInfo") }
+
 func (s *LauncherUserInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

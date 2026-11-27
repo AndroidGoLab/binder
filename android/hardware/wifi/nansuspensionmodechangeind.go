@@ -13,6 +13,13 @@ type NanSuspensionModeChangeInd struct {
 
 var _ parcel.Parcelable = (*NanSuspensionModeChangeInd)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanSuspensionModeChangeInd decode into NanSuspensionModeChangeInd.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanSuspensionModeChangeInd]("android.hardware.wifi.NanSuspensionModeChangeInd")
+}
+
 func (s *NanSuspensionModeChangeInd) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

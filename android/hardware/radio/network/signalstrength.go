@@ -19,6 +19,13 @@ type SignalStrength struct {
 
 var _ parcel.Parcelable = (*SignalStrength)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.SignalStrength decode into SignalStrength.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SignalStrength]("android.hardware.radio.network.SignalStrength")
+}
+
 func (s *SignalStrength) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

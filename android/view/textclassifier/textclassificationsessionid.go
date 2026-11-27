@@ -13,6 +13,13 @@ type TextClassificationSessionId struct {
 
 var _ parcel.Parcelable = (*TextClassificationSessionId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextClassificationSessionId decode into TextClassificationSessionId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextClassificationSessionId]("android.view.textclassifier.TextClassificationSessionId")
+}
+
 func (s *TextClassificationSessionId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

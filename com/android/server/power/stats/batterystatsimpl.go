@@ -12,6 +12,13 @@ type BatteryStatsImpl struct {
 
 var _ parcel.Parcelable = (*BatteryStatsImpl)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.power.stats.BatteryStatsImpl decode into BatteryStatsImpl.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BatteryStatsImpl]("com.android.server.power.stats.BatteryStatsImpl")
+}
+
 func (s *BatteryStatsImpl) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

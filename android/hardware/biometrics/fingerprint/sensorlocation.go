@@ -18,6 +18,13 @@ type SensorLocation struct {
 
 var _ parcel.Parcelable = (*SensorLocation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.fingerprint.SensorLocation decode into SensorLocation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SensorLocation]("android.hardware.biometrics.fingerprint.SensorLocation")
+}
+
 func (s *SensorLocation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

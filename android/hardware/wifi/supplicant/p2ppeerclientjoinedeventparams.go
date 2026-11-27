@@ -18,6 +18,13 @@ type P2pPeerClientJoinedEventParams struct {
 
 var _ parcel.Parcelable = (*P2pPeerClientJoinedEventParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pPeerClientJoinedEventParams decode into P2pPeerClientJoinedEventParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pPeerClientJoinedEventParams]("android.hardware.wifi.supplicant.P2pPeerClientJoinedEventParams")
+}
+
 func (s *P2pPeerClientJoinedEventParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

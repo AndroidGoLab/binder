@@ -16,13 +16,18 @@ type NetworkEvent struct {
 
 var _ parcel.Parcelable = (*NetworkEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.NetworkEvent decode into NetworkEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkEvent]("android.media.metrics.NetworkEvent") }
+
 func (s *NetworkEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.NetworkType)
 	p.WriteInt64(s.TimeSinceCreatedMillis)
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -41,7 +46,7 @@ func (s *NetworkEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

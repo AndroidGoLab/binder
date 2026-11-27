@@ -41,13 +41,18 @@ type JobInfo struct {
 
 var _ parcel.Parcelable = (*JobInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.job.JobInfo decode into JobInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[JobInfo]("android.app.job.JobInfo") }
+
 func (s *JobInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.JobId)
 	p.WriteInt32(-1) // null Extras
-	if _err := os.WriteBundle(ctx, p, s.TransientExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.TransientExtras); _err != nil {
 		return _err
 	}
 	if s.ClipData != nil {
@@ -107,7 +112,7 @@ func (s *JobInfo) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

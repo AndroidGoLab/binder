@@ -16,6 +16,13 @@ type ReflectingPlane struct {
 
 var _ parcel.Parcelable = (*ReflectingPlane)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.measurement_corrections.ReflectingPlane decode into ReflectingPlane.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ReflectingPlane]("android.hardware.gnss.measurement_corrections.ReflectingPlane")
+}
+
 func (s *ReflectingPlane) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

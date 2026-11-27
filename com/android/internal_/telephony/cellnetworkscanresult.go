@@ -13,6 +13,13 @@ type CellNetworkScanResult struct {
 
 var _ parcel.Parcelable = (*CellNetworkScanResult)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.telephony.CellNetworkScanResult decode into CellNetworkScanResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CellNetworkScanResult]("com.android.internal.telephony.CellNetworkScanResult")
+}
+
 func (s *CellNetworkScanResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

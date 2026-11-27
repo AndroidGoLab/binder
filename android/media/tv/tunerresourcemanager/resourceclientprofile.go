@@ -14,6 +14,13 @@ type ResourceClientProfile struct {
 
 var _ parcel.Parcelable = (*ResourceClientProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.ResourceClientProfile decode into ResourceClientProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ResourceClientProfile]("android.media.tv.tunerresourcemanager.ResourceClientProfile")
+}
+
 func (s *ResourceClientProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

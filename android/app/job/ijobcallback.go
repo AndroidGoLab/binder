@@ -87,14 +87,19 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 		_data.WriteInt64(transferredBytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -152,14 +157,19 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 		_data.WriteInt64(transferredBytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -215,13 +225,18 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(ongoing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -275,13 +290,18 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(reschedule)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -338,12 +358,17 @@ func (p *JobCallbackProxy) DequeueWork(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			}
@@ -413,13 +438,18 @@ func (p *JobCallbackProxy) CompleteWork(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -478,13 +508,18 @@ func (p *JobCallbackProxy) JobFinished(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(reschedule)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -547,6 +582,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
@@ -556,9 +592,13 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		_data.WriteInt64(downloadBytes)
 		_data.WriteInt64(uploadBytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -636,6 +676,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
@@ -645,9 +686,13 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		_data.WriteInt64(transferredDownloadBytes)
 		_data.WriteInt64(transferredUploadBytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:
@@ -725,6 +770,7 @@ func (p *JobCallbackProxy) SetNotification(
 		"Landroid/app/Notification;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(notificationId)
@@ -734,9 +780,13 @@ func (p *JobCallbackProxy) SetNotification(
 		}
 		_data.WriteInt32(jobEndNotificationPolicy)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(jobId)
 			case 1:

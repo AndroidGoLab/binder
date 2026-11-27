@@ -157,6 +157,7 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if data == nil {
 			_data.WriteInt32(0)
@@ -164,9 +165,13 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _di, _err)
+				}
 			case 0:
 				if data == nil {
 					_data.WriteInt32(0)
@@ -222,6 +227,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		"[Landroid/hardware/security/keymint/KeyParameter;",
 		"Landroid/hardware/security/keymint/AttestationKey;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(keyParams)))
@@ -241,9 +247,13 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(keyParams)))
@@ -326,6 +336,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		"[B",
 		"Landroid/hardware/security/keymint/AttestationKey;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(keyParams)))
@@ -351,9 +362,13 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(keyParams)))
@@ -448,6 +463,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if wrappedKeyData == nil {
 			_data.WriteInt32(0)
@@ -476,9 +492,13 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		_data.WriteInt64(passwordSid)
 		_data.WriteInt64(biometricSid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _di, _err)
+				}
 			case 0:
 				if wrappedKeyData == nil {
 					_data.WriteInt32(0)
@@ -570,6 +590,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		"[B",
 		"[Landroid/hardware/security/keymint/KeyParameter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyBlobToUpgrade == nil {
 			_data.WriteInt32(0)
@@ -586,9 +607,13 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _di, _err)
+				}
 			case 0:
 				if keyBlobToUpgrade == nil {
 					_data.WriteInt32(0)
@@ -657,6 +682,7 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyBlob == nil {
 			_data.WriteInt32(0)
@@ -664,9 +690,13 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 			_data.WriteByteArray(keyBlob)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _di, _err)
+				}
 			case 0:
 				if keyBlob == nil {
 					_data.WriteInt32(0)
@@ -809,6 +839,7 @@ func (p *KeyMintDeviceProxy) Begin(
 		"[Landroid/hardware/security/keymint/KeyParameter;",
 		"Landroid/hardware/security/keymint/HardwareAuthToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(purpose))
 		if keyBlob == nil {
@@ -834,9 +865,13 @@ func (p *KeyMintDeviceProxy) Begin(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(purpose))
 			case 1:
@@ -931,6 +966,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		"Z",
 		"Landroid/hardware/security/secureclock/TimeStampToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(passwordOnly)
 		if timestampToken != nil {
@@ -942,9 +978,13 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(passwordOnly)
 			case 1:
@@ -1042,6 +1082,7 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if storageKeyBlob == nil {
 			_data.WriteInt32(0)
@@ -1049,9 +1090,13 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 			_data.WriteByteArray(storageKeyBlob)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _di, _err)
+				}
 			case 0:
 				if storageKeyBlob == nil {
 					_data.WriteInt32(0)
@@ -1114,6 +1159,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyBlob == nil {
 			_data.WriteInt32(0)
@@ -1131,9 +1177,13 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 			_data.WriteByteArray(appData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _di, _err)
+				}
 			case 0:
 				if keyBlob == nil {
 					_data.WriteInt32(0)
@@ -1266,6 +1316,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if challenge == nil {
 			_data.WriteInt32(0)
@@ -1273,9 +1324,13 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _di, _err)
+				}
 			case 0:
 				if challenge == nil {
 					_data.WriteInt32(0)
@@ -1334,6 +1389,7 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if rootOfTrust == nil {
 			_data.WriteInt32(0)
@@ -1341,9 +1397,13 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 			_data.WriteByteArray(rootOfTrust)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _di, _err)
+				}
 			case 0:
 				if rootOfTrust == nil {
 					_data.WriteInt32(0)

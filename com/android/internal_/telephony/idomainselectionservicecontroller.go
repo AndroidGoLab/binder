@@ -69,6 +69,7 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 		"Landroid/telephony/DomainSelectionService$SelectionAttributes;",
 		"Lcom/android/internal/telephony/ITransportSelectorCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
@@ -78,9 +79,13 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerSelectDomain, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
@@ -130,6 +135,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 		"I",
 		"Landroid/telephony/ServiceState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
@@ -138,9 +144,13 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateServiceState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
@@ -190,6 +200,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 		"I",
 		"Landroid/telephony/BarringInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
@@ -198,9 +209,13 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainSelectionServiceController+"."+MethodIDomainSelectionServiceControllerUpdateBarringInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:

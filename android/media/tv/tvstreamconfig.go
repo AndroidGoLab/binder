@@ -17,6 +17,11 @@ type TvStreamConfig struct {
 
 var _ parcel.Parcelable = (*TvStreamConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.TvStreamConfig decode into TvStreamConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvStreamConfig]("android.media.tv.TvStreamConfig") }
+
 func (s *TvStreamConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

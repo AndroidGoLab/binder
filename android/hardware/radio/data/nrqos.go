@@ -24,6 +24,11 @@ const (
 
 var _ parcel.Parcelable = (*NrQos)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.NrQos decode into NrQos.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NrQos]("android.hardware.radio.data.NrQos") }
+
 func (s *NrQos) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

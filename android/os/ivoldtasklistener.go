@@ -60,6 +60,7 @@ func (p *VoldTaskListenerProxy) OnStatus(
 		"I",
 		"Landroid/os/PersistableBundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(1)
@@ -67,9 +68,13 @@ func (p *VoldTaskListenerProxy) OnStatus(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -115,6 +120,7 @@ func (p *VoldTaskListenerProxy) OnFinished(
 		"I",
 		"Landroid/os/PersistableBundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(1)
@@ -122,9 +128,13 @@ func (p *VoldTaskListenerProxy) OnFinished(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldTaskListener+"."+MethodIVoldTaskListenerOnFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:

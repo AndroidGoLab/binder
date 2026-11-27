@@ -14,6 +14,13 @@ type PhysicalCaptureResultInfo struct {
 
 var _ parcel.Parcelable = (*PhysicalCaptureResultInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.impl.PhysicalCaptureResultInfo decode into PhysicalCaptureResultInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhysicalCaptureResultInfo]("android.hardware.camera2.impl.PhysicalCaptureResultInfo")
+}
+
 func (s *PhysicalCaptureResultInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

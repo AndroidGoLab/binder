@@ -20,6 +20,11 @@ type ExtractedText struct {
 
 var _ parcel.Parcelable = (*ExtractedText)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.ExtractedText decode into ExtractedText.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ExtractedText]("android.view.inputmethod.ExtractedText") }
+
 func (s *ExtractedText) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

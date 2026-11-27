@@ -14,11 +14,16 @@ type TimeConfiguration struct {
 
 var _ parcel.Parcelable = (*TimeConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.time.TimeConfiguration decode into TimeConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TimeConfiguration]("android.app.time.TimeConfiguration") }
+
 func (s *TimeConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := os.WriteBundle(ctx, p, s.Bundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Bundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -28,7 +33,7 @@ func (s *TimeConfiguration) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -14,6 +14,11 @@ type CachedScanData struct {
 
 var _ parcel.Parcelable = (*CachedScanData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.CachedScanData decode into CachedScanData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CachedScanData]("android.hardware.wifi.CachedScanData") }
+
 func (s *CachedScanData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

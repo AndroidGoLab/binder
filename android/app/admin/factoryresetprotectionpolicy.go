@@ -14,6 +14,13 @@ type FactoryResetProtectionPolicy struct {
 
 var _ parcel.Parcelable = (*FactoryResetProtectionPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.FactoryResetProtectionPolicy decode into FactoryResetProtectionPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FactoryResetProtectionPolicy]("android.app.admin.FactoryResetProtectionPolicy")
+}
+
 func (s *FactoryResetProtectionPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

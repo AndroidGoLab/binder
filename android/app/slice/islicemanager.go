@@ -97,6 +97,7 @@ func (p *SliceManagerProxy) PinSlice(
 		"[Landroid/app/slice/SliceSpec;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -118,9 +119,13 @@ func (p *SliceManagerProxy) PinSlice(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -208,6 +213,7 @@ func (p *SliceManagerProxy) UnpinSlice(
 		"Landroid/net/Uri;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -218,9 +224,13 @@ func (p *SliceManagerProxy) UnpinSlice(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -287,12 +297,17 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -354,6 +369,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		"Landroid/net/Uri;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -361,9 +377,13 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		}
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -454,12 +474,17 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -540,12 +565,17 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(user)
 			}
@@ -602,13 +632,18 @@ func (p *SliceManagerProxy) ApplyRestore(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(payload)
 			case 1:
@@ -669,6 +704,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 		"Ljava/lang/String;",
 		"Landroid/net/Uri;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
@@ -677,9 +713,13 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -753,6 +793,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 		"Ljava/lang/String;",
 		"Landroid/net/Uri;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
@@ -761,9 +802,13 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callingPkg)
 			case 1:
@@ -841,6 +886,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		"I",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -858,9 +904,13 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -952,6 +1002,7 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -961,9 +1012,13 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		_data.WriteString16(callingPkg)
 		_data.WriteBool(allSlices)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {

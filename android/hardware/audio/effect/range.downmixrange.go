@@ -14,6 +14,13 @@ type RangeDownmixRange struct {
 
 var _ parcel.Parcelable = (*RangeDownmixRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$DownmixRange decode into RangeDownmixRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeDownmixRange]("android.hardware.audio.effect.Range$DownmixRange")
+}
+
 func (s *RangeDownmixRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

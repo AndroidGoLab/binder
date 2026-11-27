@@ -14,6 +14,13 @@ type RangeAcousticEchoCancelerRange struct {
 
 var _ parcel.Parcelable = (*RangeAcousticEchoCancelerRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$AcousticEchoCancelerRange decode into RangeAcousticEchoCancelerRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeAcousticEchoCancelerRange]("android.hardware.audio.effect.Range$AcousticEchoCancelerRange")
+}
+
 func (s *RangeAcousticEchoCancelerRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

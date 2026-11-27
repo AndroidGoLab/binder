@@ -14,6 +14,11 @@ type FontConfig struct {
 
 var _ parcel.Parcelable = (*FontConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.text.FontConfig decode into FontConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FontConfig]("android.text.FontConfig") }
+
 func (s *FontConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

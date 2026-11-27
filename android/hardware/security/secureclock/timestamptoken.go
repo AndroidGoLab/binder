@@ -15,6 +15,13 @@ type TimeStampToken struct {
 
 var _ parcel.Parcelable = (*TimeStampToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.secureclock.TimeStampToken decode into TimeStampToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TimeStampToken]("android.hardware.security.secureclock.TimeStampToken")
+}
+
 func (s *TimeStampToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type Size struct {
 
 var _ parcel.Parcelable = (*Size)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.Size decode into Size.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Size]("android.gui.Size") }
+
 func (s *Size) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

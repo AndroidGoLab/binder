@@ -14,6 +14,13 @@ type GetValueRequests struct {
 
 var _ parcel.Parcelable = (*GetValueRequests)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.GetValueRequests decode into GetValueRequests.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetValueRequests]("android.hardware.automotive.vehicle.GetValueRequests")
+}
+
 func (s *GetValueRequests) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

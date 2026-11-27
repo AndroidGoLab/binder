@@ -67,12 +67,17 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(partialQuery)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(partialQuery)
 			}
@@ -111,15 +116,20 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	_compiledDescs := []string{
 		"Landroid/service/voice/VisualQueryDetectedResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
@@ -217,15 +227,20 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 	_compiledDescs := []string{
 		"Landroid/service/voice/VisualQueryDetectionServiceFailure;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {

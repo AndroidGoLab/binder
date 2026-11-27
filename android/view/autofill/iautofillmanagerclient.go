@@ -120,12 +120,17 @@ func (p *AutoFillManagerClientProxy) SetState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientSetState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flags)
 			}
@@ -170,6 +175,7 @@ func (p *AutoFillManagerClientProxy) Autofill(
 		"Ljava/util/List;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		if ids == nil {
@@ -196,9 +202,13 @@ func (p *AutoFillManagerClientProxy) Autofill(
 		}
 		_data.WriteBool(hideHighlight)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientAutofill, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -267,6 +277,7 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 		"Landroid/view/autofill/AutofillId;",
 		"Landroid/credentials/GetCredentialResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -278,9 +289,13 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientOnGetCredentialResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -335,6 +350,7 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -344,9 +360,13 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 		_data.WriteString16(errorType)
 		_data.WriteString16(errorMsg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientOnGetCredentialException, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -403,6 +423,7 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 		"Landroid/view/autofill/AutofillId;",
 		"Landroid/content/ClipData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -414,9 +435,13 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientAutofillContent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -478,6 +503,7 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 		"Landroid/content/Intent;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(authenticationId)
@@ -491,9 +517,13 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 		}
 		_data.WriteBool(authenticateInline)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientAuthenticate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -556,6 +586,7 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 		"[Landroid/view/autofill/AutofillId;",
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		if savableIds == nil {
@@ -587,9 +618,13 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientSetTrackedViews, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -676,6 +711,7 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 		"Landroid/graphics/Rect;",
 		"Landroid/view/autofill/IAutofillWindowPresenter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -692,9 +728,13 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientRequestShowFillUi, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -753,6 +793,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 		"I",
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -760,9 +801,13 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientRequestHideFillUi, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -808,6 +853,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 		"I",
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -815,9 +861,13 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientRequestHideFillUiWhenDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -865,6 +915,7 @@ func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 		"Landroid/view/autofill/AutofillId;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -873,9 +924,13 @@ func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 		}
 		_data.WriteInt32(sessionFinishedState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientNotifyNoFillUi, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -923,6 +978,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 		"I",
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -930,9 +986,13 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientNotifyFillUiShown, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -978,6 +1038,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 		"I",
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -985,9 +1046,13 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientNotifyFillUiHidden, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -1035,6 +1100,7 @@ func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 		"Landroid/view/autofill/AutofillId;",
 		"Landroid/view/KeyEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -1046,9 +1112,13 @@ func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientDispatchUnhandledKey, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -1104,6 +1174,7 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 		"Landroid/content/IntentSender;",
 		"Landroid/content/Intent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
@@ -1114,9 +1185,13 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientStartIntentSender, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
@@ -1165,13 +1240,18 @@ func (p *AutoFillManagerClientProxy) SetSaveUiState(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteBool(shown)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientSetSaveUiState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -1214,6 +1294,7 @@ func (p *AutoFillManagerClientProxy) SetSessionFinished(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newState)
 		if autofillableIds == nil {
@@ -1228,9 +1309,13 @@ func (p *AutoFillManagerClientProxy) SetSessionFinished(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientSetSessionFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newState)
 			case 1:
@@ -1286,14 +1371,19 @@ func (p *AutoFillManagerClientProxy) GetAugmentedAutofillClient(
 	_compiledDescs := []string{
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientGetAugmentedAutofillClient, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1336,6 +1426,7 @@ func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 		"J",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(disableDuration)
 		_data.WriteInt32(1)
@@ -1343,9 +1434,13 @@ func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientNotifyDisableAutofill, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(disableDuration)
 			case 1:
@@ -1389,15 +1484,20 @@ func (p *AutoFillManagerClientProxy) RequestShowSoftInput(
 	_compiledDescs := []string{
 		"Landroid/view/autofill/AutofillId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientRequestShowSoftInput, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := id.MarshalParcel(ctx, _data); _err != nil {
@@ -1439,6 +1539,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillDialogTriggerIds(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ids == nil {
 			_data.WriteInt32(-1)
@@ -1452,9 +1553,13 @@ func (p *AutoFillManagerClientProxy) NotifyFillDialogTriggerIds(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAutoFillManagerClient+"."+MethodIAutoFillManagerClientNotifyFillDialogTriggerIds, _di, _err)
+				}
 			case 0:
 				if ids == nil {
 					_data.WriteInt32(-1)

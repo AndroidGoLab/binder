@@ -14,6 +14,13 @@ type ParamFieldValues struct {
 
 var _ parcel.Parcelable = (*ParamFieldValues)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.ParamFieldValues decode into ParamFieldValues.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParamFieldValues]("android.hardware.media.c2.ParamFieldValues")
+}
+
 func (s *ParamFieldValues) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

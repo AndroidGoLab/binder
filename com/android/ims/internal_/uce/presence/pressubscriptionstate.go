@@ -13,6 +13,13 @@ type PresSubscriptionState struct {
 
 var _ parcel.Parcelable = (*PresSubscriptionState)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresSubscriptionState decode into PresSubscriptionState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresSubscriptionState]("com.android.ims.internal.uce.presence.PresSubscriptionState")
+}
+
 func (s *PresSubscriptionState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

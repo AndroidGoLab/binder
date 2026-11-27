@@ -183,15 +183,20 @@ func (p *ModuleProxy) SetModuleDebug(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/core/ModuleDebug;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := debug.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetModuleDebug, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := debug.MarshalParcel(ctx, _data); _err != nil {
@@ -484,15 +489,20 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/AudioPort;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
@@ -555,12 +565,17 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portId)
 			}
@@ -672,12 +687,17 @@ func (p *ModuleProxy) GetAudioPort(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portId)
 			}
@@ -923,12 +943,17 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portId)
 			}
@@ -1006,15 +1031,20 @@ func (p *ModuleProxy) OpenInputStream(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/core/IModule$OpenInputStreamArguments;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -1090,15 +1120,20 @@ func (p *ModuleProxy) OpenOutputStream(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/core/IModule$OpenOutputStreamArguments;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -1218,15 +1253,20 @@ func (p *ModuleProxy) SetAudioPatch(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/core/AudioPatch;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
@@ -1294,24 +1334,26 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		"Landroid/media/audio/common/AudioPortConfig;",
 		"Landroid/media/audio/common/AudioPortConfig;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 			}
 		}
 	}
@@ -1345,7 +1387,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1354,6 +1396,23 @@ func (p *ModuleProxy) SetAudioPortConfig(
 			if _nullInd != 0 {
 				if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -1377,12 +1436,17 @@ func (p *ModuleProxy) ResetAudioPatch(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(patchId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleResetAudioPatch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(patchId)
 			}
@@ -1432,12 +1496,17 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portConfigId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portConfigId)
 			}
@@ -1531,12 +1600,17 @@ func (p *ModuleProxy) SetMasterMute(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(mute)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetMasterMute, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(mute)
 			}
@@ -1630,12 +1704,17 @@ func (p *ModuleProxy) SetMasterVolume(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(volume)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetMasterVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(volume)
 			}
@@ -1729,12 +1808,17 @@ func (p *ModuleProxy) SetMicMute(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(mute)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetMicMute, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(mute)
 			}
@@ -1846,12 +1930,17 @@ func (p *ModuleProxy) UpdateAudioMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleUpdateAudioMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(mode))
 			}
@@ -1901,12 +1990,17 @@ func (p *ModuleProxy) UpdateScreenRotation(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(rotation))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(rotation))
 			}
@@ -1956,12 +2050,17 @@ func (p *ModuleProxy) UpdateScreenState(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isTurnedOn)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenState, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isTurnedOn)
 			}
@@ -2115,6 +2214,7 @@ func (p *ModuleProxy) GetVendorParameters(
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(ids)))
@@ -2123,9 +2223,13 @@ func (p *ModuleProxy) GetVendorParameters(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(ids)))
@@ -2205,6 +2309,7 @@ func (p *ModuleProxy) SetVendorParameters(
 		"[Landroid/hardware/audio/core/VendorParameter;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(parameters)))
@@ -2217,9 +2322,13 @@ func (p *ModuleProxy) SetVendorParameters(
 		}
 		_data.WriteBool(async)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleSetVendorParameters, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(parameters)))
@@ -2286,15 +2395,20 @@ func (p *ModuleProxy) AddDeviceEffect(
 		"I",
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portConfigId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleAddDeviceEffect, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portConfigId)
 			case 1:
@@ -2363,15 +2477,20 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 		"I",
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portConfigId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleRemoveDeviceEffect, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portConfigId)
 			case 1:
@@ -2433,12 +2552,17 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(mmapPolicyType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(mmapPolicyType))
 			}
@@ -2643,12 +2767,17 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(portId)
 			}

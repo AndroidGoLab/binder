@@ -15,6 +15,13 @@ type DisplayPrimariesCieXyz struct {
 
 var _ parcel.Parcelable = (*DisplayPrimariesCieXyz)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayPrimaries$CieXyz decode into DisplayPrimariesCieXyz.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayPrimariesCieXyz]("android.gui.DisplayPrimaries$CieXyz")
+}
+
 func (s *DisplayPrimariesCieXyz) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

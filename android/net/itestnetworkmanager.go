@@ -77,6 +77,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		"[Landroid/net/LinkAddress;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isTun)
 		_data.WriteBool(hasCarrier)
@@ -89,9 +90,13 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isTun)
 			case 1:
@@ -170,13 +175,18 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 		"Landroid/net/TestNetworkInterface;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			case 1:
@@ -244,6 +254,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		"[I",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
@@ -260,9 +271,13 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -337,12 +352,17 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			}

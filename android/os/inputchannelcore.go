@@ -16,6 +16,11 @@ type InputChannelCore struct {
 
 var _ parcel.Parcelable = (*InputChannelCore)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.InputChannelCore decode into InputChannelCore.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputChannelCore]("android.os.InputChannelCore") }
+
 func (s *InputChannelCore) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

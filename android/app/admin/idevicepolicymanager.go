@@ -1258,6 +1258,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1266,9 +1267,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 		_data.WriteInt32(quality)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1329,6 +1334,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1337,9 +1343,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1405,6 +1415,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1413,9 +1424,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1476,6 +1491,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1484,9 +1500,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1552,6 +1572,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1560,9 +1581,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1623,6 +1648,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1631,9 +1657,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1699,6 +1729,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1707,9 +1738,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1770,6 +1805,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1778,9 +1814,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1846,6 +1886,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1854,9 +1895,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLetters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1917,6 +1962,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1925,9 +1971,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLetters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -1993,6 +2043,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2001,9 +2052,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNumeric, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2064,6 +2119,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2072,9 +2128,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNumeric, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2140,6 +2200,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2148,9 +2209,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumSymbols, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2211,6 +2276,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2219,9 +2285,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumSymbols, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2287,6 +2357,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2295,9 +2366,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2358,6 +2433,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2366,9 +2442,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2432,13 +2512,18 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(deviceWideOnly)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -2504,6 +2589,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2512,9 +2598,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 		_data.WriteInt32(length)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordHistoryLength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2575,6 +2665,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2583,9 +2674,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordHistoryLength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2653,6 +2748,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2662,9 +2758,13 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 		_data.WriteInt64(expiration)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordExpirationTimeout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2727,6 +2827,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2735,9 +2836,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpirationTimeout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2803,6 +2908,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2811,9 +2917,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpiration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -2879,14 +2989,19 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficient, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -2991,13 +3106,18 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(profileUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -3054,12 +3174,17 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordComplexity, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(parent)
 			}
@@ -3118,14 +3243,19 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(passwordComplexity)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredPasswordComplexity, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -3181,13 +3311,18 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredPasswordComplexity, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -3246,13 +3381,18 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(deviceWideOnly)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -3309,15 +3449,20 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsingUnifiedPassword, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -3379,14 +3524,19 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -3447,13 +3597,18 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -3516,6 +3671,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -3525,9 +3681,13 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 		_data.WriteInt32(num)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -3590,6 +3750,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -3598,9 +3759,13 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -3664,13 +3829,18 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(password)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPassword, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(password)
 			case 1:
@@ -3733,6 +3903,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3742,9 +3913,13 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 		_data.WriteInt64(timeMs)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumTimeToLock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3807,6 +3982,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3815,9 +3991,13 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumTimeToLock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3885,6 +4065,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3894,9 +4075,13 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 		_data.WriteInt64(timeMs)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3959,6 +4144,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -3967,9 +4153,13 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4035,14 +4225,19 @@ func (p *DevicePolicyManagerProxy) LockNow(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flags)
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLockNow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flags)
 			case 1:
@@ -4104,6 +4299,7 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(flags)
@@ -4111,9 +4307,13 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 		_data.WriteBool(parent)
 		_data.WriteBool(factoryReset)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerWipeDataWithReason, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -4175,6 +4375,7 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 		"Ljava/lang/String;",
 		"Landroid/app/admin/FactoryResetProtectionPolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4186,9 +4387,13 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4248,15 +4453,20 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4363,15 +4573,20 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	_compiledDescs := []string{
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSendLostModeLocationUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := future.MarshalParcel(ctx, _data); _err != nil {
@@ -4428,6 +4643,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -4436,9 +4652,13 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 		_data.WriteString16(proxySpec)
 		_data.WriteString16(exclusionList)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -4505,12 +4725,17 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -4580,6 +4805,7 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 		"Landroid/content/ComponentName;",
 		"Landroid/net/ProxyInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -4587,9 +4813,13 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 		}
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRecommendedGlobalProxy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -4654,6 +4884,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4661,9 +4892,13 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 		}
 		_data.WriteBool(encrypt)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStorageEncryption, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4725,6 +4960,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4732,9 +4968,13 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryption, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4796,13 +5036,18 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryptionStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -4859,15 +5104,20 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRequestBugreport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4931,6 +5181,7 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -4940,9 +5191,13 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 		_data.WriteBool(disabled)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCameraDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5007,6 +5262,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5016,9 +5272,13 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCameraDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5088,6 +5348,7 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5097,9 +5358,13 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 		_data.WriteBool(disabled)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetScreenCaptureDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5162,6 +5427,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5170,9 +5436,13 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetScreenCaptureDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5234,12 +5504,17 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(policy)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(policy)
 			}
@@ -5289,12 +5564,17 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -5349,12 +5629,17 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(policy)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(policy)
 			}
@@ -5404,12 +5689,17 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -5470,6 +5760,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5479,9 +5770,13 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 		_data.WriteInt32(which)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5544,6 +5839,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5552,9 +5848,13 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -5620,6 +5920,7 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5628,9 +5929,13 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 		_data.WriteBool(refreshing)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetActiveAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5689,6 +5994,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5696,9 +6002,13 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAdminActive, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5758,12 +6068,17 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -5838,13 +6153,18 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerPackageHasActiveAdmins, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -5910,6 +6230,7 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 		"Landroid/os/RemoteCallback;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5921,9 +6242,13 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRemoveWarning, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -5993,6 +6318,7 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6000,9 +6326,13 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveActiveAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6059,6 +6389,7 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6066,9 +6397,13 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceRemoveActiveAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6127,6 +6462,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6135,9 +6471,13 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 		_data.WriteInt32(usesPolicy)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasGrantedPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -6201,6 +6541,7 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 		"Landroid/app/admin/PasswordMetrics;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
@@ -6208,9 +6549,13 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportPasswordChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
@@ -6267,13 +6612,18 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedPasswordAttempt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -6325,12 +6675,17 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6380,12 +6735,17 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedBiometricAttempt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6435,12 +6795,17 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6490,12 +6855,17 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardDismissed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6545,12 +6915,17 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardSecured, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6604,6 +6979,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -6612,9 +6988,13 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(setProfileOwnerOnCurrentUserIfNecessary)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -6676,12 +7056,17 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(callingUserOnly)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(callingUserOnly)
 			}
@@ -6741,12 +7126,17 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6894,12 +7284,17 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearDeviceOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -6995,6 +7390,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7002,9 +7398,13 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7064,12 +7464,17 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -7129,15 +7534,20 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 	_compiledDescs := []string{
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
@@ -7200,15 +7610,20 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSupervisionComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7266,12 +7681,17 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -7326,15 +7746,20 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7389,6 +7814,7 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7396,9 +7822,13 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 		}
 		_data.WriteString16(profileName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7453,15 +7883,20 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearProfileOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7606,14 +8041,19 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -7679,6 +8119,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7686,9 +8127,13 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 		}
 		_data.WriteString16(deviceOwnerInfo)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -7814,6 +8259,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 		"[Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -7830,9 +8276,13 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 		}
 		_data.WriteBool(suspended)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -7920,6 +8370,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -7928,9 +8379,13 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageSuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8053,6 +8508,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8061,9 +8517,13 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 		_data.WriteString16(callerPackage)
 		_data.WriteByteArray(certBuffer)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallCaCert, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8129,6 +8589,7 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8144,9 +8605,13 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallCaCerts, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8212,6 +8677,7 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8219,9 +8685,13 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 		}
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnforceCanManageCaCerts, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -8280,14 +8750,19 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(approval)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerApproveCaCert, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
@@ -8348,13 +8823,18 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCaCertApproved, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
@@ -8425,6 +8905,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8438,9 +8919,13 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 		_data.WriteBool(requestAccess)
 		_data.WriteBool(isUserSelectable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallKeyPair, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8516,6 +9001,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8524,9 +9010,13 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveKeyPair, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8590,13 +9080,18 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasKeyPair, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -8666,7 +9161,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		"I",
 		"Landroid/security/keymaster/KeymasterCertificateChain;",
 	}
-	_sent5 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8680,10 +9175,13 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		}
 		_data.WriteInt32(idAttestationFlags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent5 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8701,7 +9199,6 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			case 4:
 				_data.WriteInt32(idAttestationFlags)
 			case 5:
-				_sent5 = true
 			}
 		}
 	}
@@ -8735,7 +9232,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent5 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -8744,6 +9241,23 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			if _nullInd != 0 {
 				if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 5:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -8777,6 +9291,7 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 		"[B",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8788,9 +9303,13 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 		_data.WriteByteArray(certChainBuffer)
 		_data.WriteBool(isUserSelectable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyPairCertificate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8869,6 +9388,7 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 		"Ljava/lang/String;",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
@@ -8880,9 +9400,13 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerChoosePrivateKeyAlias, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -8955,6 +9479,7 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8970,9 +9495,13 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDelegatedScopes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9038,6 +9567,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9045,9 +9575,13 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 		}
 		_data.WriteString16(delegatePackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9122,6 +9656,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9129,9 +9664,13 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 		}
 		_data.WriteString16(scope)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9206,6 +9745,7 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9213,9 +9753,13 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 		}
 		_data.WriteString16(installerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCertInstallerPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9270,15 +9814,20 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCertInstallerPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9342,6 +9891,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 		"Z",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9358,9 +9908,13 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9431,15 +9985,20 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9497,12 +10056,17 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -9557,15 +10121,20 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9623,12 +10192,17 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -9683,15 +10257,20 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -9768,6 +10347,7 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 		"Landroid/content/IntentFilter;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9783,9 +10363,13 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddPersistentPreferredActivity, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9854,6 +10438,7 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9862,9 +10447,13 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9927,6 +10516,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9936,9 +10526,13 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 		_data.WriteString16(packageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultSmsApplication, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -9997,12 +10591,17 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultDialerApplication, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -10063,6 +10662,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10075,9 +10675,13 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10156,6 +10760,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10164,9 +10769,13 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10243,6 +10852,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10250,9 +10860,13 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10312,15 +10926,20 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10378,12 +10997,17 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -10440,6 +11064,7 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 		"Landroid/content/ComponentName;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10450,9 +11075,13 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRestrictionsProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10510,12 +11139,17 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -10583,6 +11217,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10593,9 +11228,13 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 		_data.WriteBool(enable)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestriction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10658,13 +11297,18 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(key)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestrictionGlobally, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -10725,6 +11369,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10733,9 +11378,13 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 		_data.WriteString16(callerPackage)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -10815,12 +11464,17 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -10894,6 +11548,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 		"Landroid/content/IntentFilter;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10906,9 +11561,13 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 		}
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileIntentFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10972,6 +11631,7 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -10979,9 +11639,13 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearCrossProfileIntentFilters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11038,6 +11702,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11052,9 +11717,13 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedAccessibilityServices, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11121,15 +11790,20 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11200,12 +11874,17 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -11277,6 +11956,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11285,9 +11965,13 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11355,6 +12039,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 		"Ljava/util/List;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11371,9 +12056,13 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 		}
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedInputMethods, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11448,6 +12137,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11456,9 +12146,13 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11533,12 +12227,17 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -11612,6 +12311,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11621,9 +12321,13 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11689,6 +12393,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11703,9 +12408,13 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11772,15 +12481,20 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -11853,13 +12567,18 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -11921,12 +12640,17 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(restriction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(restriction)
 			}
@@ -12001,13 +12725,18 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(restriction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -12079,13 +12808,18 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(restriction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -12168,6 +12902,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -12178,9 +12913,13 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 		_data.WriteBool(hidden)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationHidden, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -12252,6 +12991,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -12261,9 +13001,13 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 		_data.WriteString16(packageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsApplicationHidden, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -12335,6 +13079,7 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 		"Landroid/os/PersistableBundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12351,9 +13096,13 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 		}
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12432,6 +13181,7 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12442,9 +13192,13 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12509,6 +13263,7 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12519,9 +13274,13 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSwitchUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12586,6 +13345,7 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12596,9 +13356,13 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartUserInBackground, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12663,6 +13427,7 @@ func (p *DevicePolicyManagerProxy) StopUser(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12673,9 +13438,13 @@ func (p *DevicePolicyManagerProxy) StopUser(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStopUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12738,15 +13507,20 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12892,15 +13666,20 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -12976,12 +13755,17 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -13031,12 +13815,17 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -13095,6 +13884,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13103,9 +13893,13 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13171,6 +13965,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 		"Ljava/lang/String;",
 		"Landroid/content/Intent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13182,9 +13977,13 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemAppWithIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13261,6 +14060,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13269,9 +14069,13 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallExistingPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -13341,6 +14145,7 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13351,9 +14156,13 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 		_data.WriteBool(disabled)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAccountManagementDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13414,12 +14223,17 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -13491,14 +14305,19 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -13572,6 +14391,7 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13579,9 +14399,13 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13636,15 +14460,20 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	_compiledDescs := []string{
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
@@ -13702,6 +14531,7 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if preferentialNetworkServiceConfigs == nil {
 			_data.WriteInt32(-1)
@@ -13715,9 +14545,13 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, _di, _err)
+				}
 			case 0:
 				if preferentialNetworkServiceConfigs == nil {
 					_data.WriteInt32(-1)
@@ -13843,6 +14677,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13858,9 +14693,13 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13926,6 +14765,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -13933,9 +14773,13 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14008,12 +14852,17 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLockTaskPermitted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			}
@@ -14072,6 +14921,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14080,9 +14930,13 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskFeatures, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14141,6 +14995,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14148,9 +15003,13 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskFeatures, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14214,6 +15073,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14222,9 +15082,13 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 		_data.WriteString16(setting)
 		_data.WriteString16(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalSetting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14285,6 +15149,7 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14293,9 +15158,13 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 		_data.WriteString16(setting)
 		_data.WriteString16(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemSetting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14356,6 +15225,7 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14364,9 +15234,13 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 		_data.WriteString16(setting)
 		_data.WriteString16(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecureSetting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14427,6 +15301,7 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14435,9 +15310,13 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(lockdown)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14494,15 +15373,20 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14562,6 +15446,7 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14569,9 +15454,13 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 		}
 		_data.WriteBool(locationEnabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLocationEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14630,6 +15519,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14638,9 +15528,13 @@ func (p *DevicePolicyManagerProxy) SetTime(
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt64(millis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14706,6 +15600,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14714,9 +15609,13 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(timeZone)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -14780,6 +15679,7 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -14787,9 +15687,13 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 		}
 		_data.WriteBool(on)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMasterVolumeMuted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -14844,15 +15748,20 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMasterVolumeMuted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -14914,14 +15823,19 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isEnabled)
 		_data.WriteString16(pkg)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyLockTaskModeChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isEnabled)
 			case 1:
@@ -14981,6 +15895,7 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -14990,9 +15905,13 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 		_data.WriteString16(packageName)
 		_data.WriteBool(uninstallBlocked)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUninstallBlocked, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -15051,12 +15970,17 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallBlocked, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -15113,6 +16037,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15120,9 +16045,13 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 		}
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15177,15 +16106,20 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15243,12 +16177,17 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -15305,6 +16244,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15312,9 +16252,13 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 		}
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15369,15 +16313,20 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -15435,12 +16384,17 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -15508,6 +16462,7 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 		"J",
 		"Landroid/content/Intent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lookupKey)
 		_data.WriteInt64(contactId)
@@ -15518,9 +16473,13 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartManagedQuickContact, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(lookupKey)
 			case 1:
@@ -15589,15 +16548,20 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	_compiledDescs := []string{
 		"Landroid/app/admin/PackagePolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
@@ -15701,13 +16665,18 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -15764,15 +16733,20 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	_compiledDescs := []string{
 		"Landroid/app/admin/PackagePolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCredentialManagerPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
@@ -15825,12 +16799,17 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -15890,15 +16869,20 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	_compiledDescs := []string{
 		"Landroid/app/admin/PackagePolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
@@ -16002,13 +16986,18 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileContactsAccess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
@@ -16067,6 +17056,7 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16074,9 +17064,13 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 		}
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16131,15 +17125,20 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16197,12 +17196,17 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -16265,6 +17269,7 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 		"Landroid/os/PersistableBundle;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16281,9 +17286,13 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 		}
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTrustAgentConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16356,6 +17365,7 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16368,9 +17378,13 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(parent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16459,6 +17473,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16467,9 +17482,13 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16535,6 +17554,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16543,9 +17563,13 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16609,6 +17633,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16616,9 +17641,13 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -16693,6 +17722,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16700,9 +17730,13 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 		}
 		_data.WriteBool(required)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeRequired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16805,6 +17839,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16813,9 +17848,13 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16874,6 +17913,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16881,9 +17921,13 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16947,6 +17991,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -16955,9 +18000,13 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17016,6 +18065,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17023,9 +18073,13 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17087,6 +18141,7 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17094,9 +18149,13 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 		}
 		_data.WriteBool(forceEpehemeralUsers)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetForceEphemeralUsers, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17151,15 +18210,20 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetForceEphemeralUsers, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17219,6 +18283,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := adminReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -17226,9 +18291,13 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsRemovingAdmin, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := adminReceiver.MarshalParcel(ctx, _data); _err != nil {
@@ -17290,6 +18359,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 		"Landroid/content/ComponentName;",
 		"Landroid/graphics/Bitmap;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17300,9 +18370,13 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17364,6 +18438,7 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 		"Ljava/lang/String;",
 		"Landroid/app/admin/SystemUpdatePolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17375,9 +18450,13 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemUpdatePolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17527,6 +18606,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17534,9 +18614,13 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 		}
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17600,6 +18684,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17608,9 +18693,13 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStatusBarDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -17672,12 +18761,17 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsStatusBarDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -17776,15 +18870,20 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	_compiledDescs := []string{
 		"Landroid/app/admin/SystemUpdateInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyPendingSystemUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -17839,6 +18938,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17846,9 +18946,13 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 		}
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17917,6 +19021,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17925,9 +19030,13 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 		_data.WriteString16(callerPackage)
 		_data.WriteInt32(policy)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -17984,15 +19093,20 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18065,6 +19179,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 		"I",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18079,9 +19194,13 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionGrantState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18161,6 +19280,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18170,9 +19290,13 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 		_data.WriteString16(packageName)
 		_data.WriteString16(permission)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionGrantState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18238,13 +19362,18 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(action)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsProvisioningAllowed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(action)
 			case 1:
@@ -18303,13 +19432,18 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(action)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckProvisioningPrecondition, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(action)
 			case 1:
@@ -18370,6 +19504,7 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18385,9 +19520,13 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeepUninstalledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18453,6 +19592,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18460,9 +19600,13 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 		}
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18535,15 +19679,20 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18603,6 +19752,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18610,9 +19760,13 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiMacAddress, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18672,15 +19826,20 @@ func (p *DevicePolicyManagerProxy) Reboot(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReboot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18742,6 +19901,7 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 		"Ljava/lang/String;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18750,9 +19910,13 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetShortSupportMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18824,6 +19988,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18831,9 +19996,13 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18908,6 +20077,7 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18915,9 +20085,13 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 		}
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLongSupportMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -18985,15 +20159,20 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19066,6 +20245,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19073,9 +20253,13 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessageForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19150,6 +20334,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19157,9 +20342,13 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessageForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19229,6 +20418,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19236,9 +20426,13 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 		}
 		_data.WriteInt32(color)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19295,13 +20489,18 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(color)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColorForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(color)
 			case 1:
@@ -19353,12 +20552,17 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearOrganizationIdForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -19408,15 +20612,20 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19474,12 +20683,17 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColorForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -19543,6 +20757,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 		"Ljava/lang/String;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19551,9 +20766,13 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(title)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19625,6 +20844,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19632,9 +20852,13 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19764,12 +20988,17 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationNameForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -19832,12 +21061,17 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserProvisioningState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -19894,13 +21128,18 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserProvisioningState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			case 1:
@@ -19954,6 +21193,7 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -19968,9 +21208,13 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAffiliationIds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20032,15 +21276,20 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20155,12 +21404,17 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAffiliatedUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -20219,6 +21473,7 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20227,9 +21482,13 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 		_data.WriteString16(packageName)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecurityLoggingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20288,6 +21547,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20295,9 +21555,13 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecurityLoggingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20359,6 +21623,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20366,9 +21631,13 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20435,6 +21704,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20442,9 +21712,13 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -20599,13 +21873,18 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -20657,12 +21936,17 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAuditLogEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -20724,15 +22008,20 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 		"Ljava/lang/String;",
 		"Landroid/app/admin/IAuditLogEventsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEventsCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -20794,12 +22083,17 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallInQueue, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -20854,12 +22148,17 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -21036,12 +22335,17 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceUpdateUserSetupComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -21093,6 +22397,7 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21100,9 +22405,13 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBackupServiceEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21157,15 +22466,20 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsBackupServiceEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21227,6 +22541,7 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21235,9 +22550,13 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 		_data.WriteString16(packageName)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNetworkLoggingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21296,6 +22615,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21303,9 +22623,13 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNetworkLoggingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21369,6 +22693,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21377,9 +22702,13 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 		_data.WriteString16(packageName)
 		_data.WriteInt64(batchToken)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21476,6 +22805,7 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21497,9 +22827,13 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 		_data.WriteInt64(flags)
 		_data.WriteInt32(targetUserId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21586,15 +22920,20 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21670,15 +23009,20 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsEphemeralUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21872,6 +23216,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21880,9 +23225,13 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 		_data.WriteString16(callerPackageName)
 		_data.WriteByteArray(token)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetResetPasswordToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21946,6 +23295,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -21953,9 +23303,13 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearResetPasswordToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22017,6 +23371,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22024,9 +23379,13 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsResetPasswordTokenActive, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22094,6 +23453,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22104,9 +23464,13 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 		_data.WriteByteArray(token)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPasswordWithToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22216,15 +23580,20 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	_compiledDescs := []string{
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -22296,6 +23665,7 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 		"Ljava/lang/String;",
 		"Landroid/content/pm/IPackageDataObserver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22306,9 +23676,13 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearApplicationUserData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22377,6 +23751,7 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22384,9 +23759,13 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLogoutEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22489,6 +23868,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22497,9 +23877,13 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(provisioningAction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22578,6 +23962,7 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/PersistableBundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22592,9 +23977,13 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTransferOwnership, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22713,6 +24102,7 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22720,9 +24110,13 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 		}
 		_data.WriteString16(startUserSessionMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStartUserSessionMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22792,6 +24186,7 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22799,9 +24194,13 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 		}
 		_data.WriteString16(endUserSessionMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetEndUserSessionMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22869,15 +24268,20 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStartUserSessionMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -22948,15 +24352,20 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEndUserSessionMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23024,6 +24433,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23038,9 +24448,13 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23120,15 +24534,20 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23201,6 +24620,7 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 		"Landroid/content/ComponentName;",
 		"Landroid/telephony/data/ApnSetting;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23211,9 +24631,13 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddOverrideApn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23280,6 +24704,7 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 		"I",
 		"Landroid/telephony/data/ApnSetting;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23291,9 +24716,13 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUpdateOverrideApn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23360,6 +24789,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23367,9 +24797,13 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 		}
 		_data.WriteInt32(apnId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveOverrideApn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23429,15 +24863,20 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23515,6 +24954,7 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23522,9 +24962,13 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOverrideApnsEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23579,15 +25023,20 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOverrideApnEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23649,6 +25098,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23657,9 +25107,13 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23725,6 +25179,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23733,9 +25188,13 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 		_data.WriteInt32(mode)
 		_data.WriteString16(privateDnsHost)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalPrivateDns, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23797,15 +25256,20 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23863,15 +25327,20 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -23933,6 +25402,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -23941,9 +25411,13 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isProfileOwnerOnOrganizationOwnedDevice)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -24011,6 +25485,7 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/app/admin/StartInstallingUpdateCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24022,9 +25497,13 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallUpdateFromFile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24095,6 +25574,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24109,9 +25589,13 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24173,15 +25657,20 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24254,13 +25743,18 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -24317,12 +25811,17 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -24392,6 +25891,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24406,9 +25906,13 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfilePackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24470,15 +25974,20 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24549,12 +26058,17 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -24777,6 +26291,7 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt64(eventId)
@@ -24785,9 +26300,13 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 		_data.WriteBool(allDay)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -24860,6 +26379,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24870,9 +26390,13 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 		_data.WriteString16(packageName)
 		_data.WriteBool(hasGrant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantForApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -24940,13 +26464,18 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -25012,14 +26541,19 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
 		_data.WriteBool(hasGrant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -25080,13 +26614,18 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -25147,6 +26686,7 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25162,9 +26702,13 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserControlDisabledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25230,6 +26774,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25237,9 +26782,13 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25316,6 +26865,7 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25324,9 +26874,13 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 		_data.WriteString16(callerPackageName)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25383,15 +26937,20 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25449,15 +27008,20 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25517,6 +27081,7 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 		"Landroid/content/ComponentName;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25524,9 +27089,13 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 		}
 		_data.WriteBool(suspended)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPersonalAppsSuspended, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25581,15 +27150,20 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25649,6 +27223,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 		"Landroid/content/ComponentName;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25656,9 +27231,13 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 		}
 		_data.WriteInt64(timeoutMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -25796,12 +27375,17 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -25858,13 +27442,18 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(operation)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNextOperationSafety, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(operation)
 			case 1:
@@ -25916,12 +27505,17 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSafeOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -25976,12 +27570,17 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnrollmentSpecificId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -26040,14 +27639,19 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(enterpriseId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationIdForUser, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -26103,6 +27707,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 		"Landroid/app/admin/ManagedProfileProvisioningParams;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
@@ -26110,9 +27715,13 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 		}
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
@@ -26179,6 +27788,7 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 		"Landroid/app/admin/FullyManagedDeviceProvisioningParams;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
@@ -26186,9 +27796,13 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 		}
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerProvisionFullyManagedDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
@@ -26245,6 +27859,7 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 		"Landroid/os/UserHandle;",
 		"Landroid/accounts/Account;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := managedProfileUser.MarshalParcel(ctx, _data); _err != nil {
@@ -26255,9 +27870,13 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := managedProfileUser.MarshalParcel(ctx, _data); _err != nil {
@@ -26317,6 +27936,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -26324,9 +27944,13 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 		}
 		_data.WriteInt32(deviceOwnerType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerType, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -26381,15 +28005,20 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	_compiledDescs := []string{
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerType, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
@@ -26447,12 +28076,17 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -26548,13 +28182,18 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -26606,12 +28245,17 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			}
@@ -26712,13 +28356,18 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(level)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -26816,6 +28465,7 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 		"Ljava/lang/String;",
 		"Landroid/app/admin/WifiSsidPolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
@@ -26823,9 +28473,13 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetWifiSsidPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			case 1:
@@ -26880,12 +28534,17 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -26945,12 +28604,17 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsTheftDetectionTriggered, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -27067,6 +28731,7 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if drawables == nil {
 			_data.WriteInt32(-1)
@@ -27080,9 +28745,13 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDrawables, _di, _err)
+				}
 			case 0:
 				if drawables == nil {
 					_data.WriteInt32(-1)
@@ -27142,6 +28811,7 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if drawableIds == nil {
 			_data.WriteInt32(-1)
@@ -27152,9 +28822,13 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDrawables, _di, _err)
+				}
 			case 0:
 				if drawableIds == nil {
 					_data.WriteInt32(-1)
@@ -27215,14 +28889,19 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(drawableId)
 		_data.WriteString16(drawableStyle)
 		_data.WriteString16(drawableSource)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(drawableId)
 			case 1:
@@ -27330,12 +29009,17 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(downloaded)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDpcDownloaded, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(downloaded)
 			}
@@ -27385,6 +29069,7 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if strings == nil {
 			_data.WriteInt32(-1)
@@ -27398,9 +29083,13 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStrings, _di, _err)
+				}
 			case 0:
 				if strings == nil {
 					_data.WriteInt32(-1)
@@ -27460,6 +29149,7 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if stringIds == nil {
 			_data.WriteInt32(-1)
@@ -27470,9 +29160,13 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetStrings, _di, _err)
+				}
 			case 0:
 				if stringIds == nil {
 					_data.WriteInt32(-1)
@@ -27529,12 +29223,17 @@ func (p *DevicePolicyManagerProxy) GetString(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(stringId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(stringId)
 			}
@@ -27677,15 +29376,20 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	_compiledDescs := []string{
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
@@ -27765,6 +29469,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 		"Ljava/lang/String;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
@@ -27777,9 +29482,13 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationExemptions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
@@ -27840,12 +29549,17 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -27915,13 +29629,18 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flag)
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMtePolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(flag)
 			case 1:
@@ -27973,12 +29692,17 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMtePolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -28033,15 +29757,20 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	_compiledDescs := []string{
 		"Landroid/app/admin/ManagedSubscriptionsPolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
@@ -28192,12 +29921,17 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(forceMigration)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(forceMigration)
 			}
@@ -28252,12 +29986,17 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceFinanced, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -28312,12 +30051,17 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -28415,6 +30159,7 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -28423,9 +30168,13 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(policy)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetContentProtectionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -28484,6 +30233,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 		"Landroid/content/ComponentName;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -28491,9 +30241,13 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 		}
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetContentProtectionPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -28553,12 +30307,17 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(callerPackageName)
 			}
@@ -28628,13 +30387,18 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(storageLimit)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -28686,12 +30450,17 @@ func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}

@@ -12,6 +12,11 @@ type LayerDebugInfo struct {
 
 var _ parcel.Parcelable = (*LayerDebugInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.LayerDebugInfo decode into LayerDebugInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LayerDebugInfo]("android.gui.LayerDebugInfo") }
+
 func (s *LayerDebugInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

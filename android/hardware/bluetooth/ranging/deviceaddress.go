@@ -14,6 +14,13 @@ type DeviceAddress struct {
 
 var _ parcel.Parcelable = (*DeviceAddress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.DeviceAddress decode into DeviceAddress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DeviceAddress]("android.hardware.bluetooth.ranging.DeviceAddress")
+}
+
 func (s *DeviceAddress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

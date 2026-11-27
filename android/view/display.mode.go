@@ -22,6 +22,11 @@ type DisplayMode struct {
 
 var _ parcel.Parcelable = (*DisplayMode)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.Display$Mode decode into DisplayMode.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayMode]("android.view.Display$Mode") }
+
 // MarshalParcel writes the Android Parcelable body without a size header.
 //
 // Example: a typed object marker is written by the caller, not by this method.

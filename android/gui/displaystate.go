@@ -15,6 +15,11 @@ type DisplayState struct {
 
 var _ parcel.Parcelable = (*DisplayState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayState decode into DisplayState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayState]("android.gui.DisplayState") }
+
 func (s *DisplayState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -197,12 +197,17 @@ func (p *RadioNetworkProxy) GetAllowedNetworkTypesBitmap(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetAllowedNetworkTypesBitmap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -241,12 +246,17 @@ func (p *RadioNetworkProxy) GetAvailableBandModes(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetAvailableBandModes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -285,12 +295,17 @@ func (p *RadioNetworkProxy) GetAvailableNetworks(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetAvailableNetworks, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -329,12 +344,17 @@ func (p *RadioNetworkProxy) GetBarringInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetBarringInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -373,12 +393,17 @@ func (p *RadioNetworkProxy) GetCdmaRoamingPreference(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetCdmaRoamingPreference, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -417,12 +442,17 @@ func (p *RadioNetworkProxy) GetCellInfoList(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetCellInfoList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -461,12 +491,17 @@ func (p *RadioNetworkProxy) GetDataRegistrationState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetDataRegistrationState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -505,12 +540,17 @@ func (p *RadioNetworkProxy) GetImsRegistrationState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetImsRegistrationState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -549,12 +589,17 @@ func (p *RadioNetworkProxy) GetNetworkSelectionMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetNetworkSelectionMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -593,12 +638,17 @@ func (p *RadioNetworkProxy) GetOperator(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetOperator, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -637,12 +687,17 @@ func (p *RadioNetworkProxy) GetSignalStrength(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetSignalStrength, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -681,12 +736,17 @@ func (p *RadioNetworkProxy) GetSystemSelectionChannels(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetSystemSelectionChannels, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -725,12 +785,17 @@ func (p *RadioNetworkProxy) GetVoiceRadioTechnology(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetVoiceRadioTechnology, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -769,12 +834,17 @@ func (p *RadioNetworkProxy) GetVoiceRegistrationState(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetVoiceRegistrationState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -813,12 +883,17 @@ func (p *RadioNetworkProxy) IsNrDualConnectivityEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkIsNrDualConnectivityEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -887,13 +962,18 @@ func (p *RadioNetworkProxy) SetAllowedNetworkTypesBitmap(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(networkTypeBitmap)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetAllowedNetworkTypesBitmap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -936,13 +1016,18 @@ func (p *RadioNetworkProxy) SetBandMode(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetBandMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -989,15 +1074,20 @@ func (p *RadioNetworkProxy) SetBarringPassword(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteString16(facility)
 		_data.WriteString16(oldPassword)
 		_data.WriteString16(newPassword)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetBarringPassword, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1044,13 +1134,18 @@ func (p *RadioNetworkProxy) SetCdmaRoamingPreference(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetCdmaRoamingPreference, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1093,13 +1188,18 @@ func (p *RadioNetworkProxy) SetCellInfoListRate(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(rate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetCellInfoListRate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1142,13 +1242,18 @@ func (p *RadioNetworkProxy) SetIndicationFilter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(indicationFilter)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetIndicationFilter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1201,6 +1306,7 @@ func (p *RadioNetworkProxy) SetLinkCapacityReportingCriteria(
 		"[I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(hysteresisMs)
@@ -1220,9 +1326,13 @@ func (p *RadioNetworkProxy) SetLinkCapacityReportingCriteria(
 		}
 		_data.WriteInt32(int32(accessNetwork))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetLinkCapacityReportingCriteria, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1285,13 +1395,18 @@ func (p *RadioNetworkProxy) SetLocationUpdates(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetLocationUpdates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1332,12 +1447,17 @@ func (p *RadioNetworkProxy) SetNetworkSelectionModeAutomatic(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetNetworkSelectionModeAutomatic, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -1380,14 +1500,19 @@ func (p *RadioNetworkProxy) SetNetworkSelectionModeManual(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteString16(operatorNumeric)
 		_data.WriteInt32(int32(ran))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetNetworkSelectionModeManual, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1432,13 +1557,18 @@ func (p *RadioNetworkProxy) SetNrDualConnectivityState(
 		"I",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WritePaddedByte(byte(nrDualConnectivityState))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetNrDualConnectivityState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1486,6 +1616,7 @@ func (p *RadioNetworkProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/network/IRadioNetworkResponse;",
 		"Landroid/hardware/radio/network/IRadioNetworkIndication;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkResponse), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1494,9 +1625,13 @@ func (p *RadioNetworkProxy) SetResponseFunctions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetResponseFunctions, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkResponse), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1543,6 +1678,7 @@ func (p *RadioNetworkProxy) SetSignalStrengthReportingCriteria(
 		"I",
 		"[Landroid/hardware/radio/network/SignalThresholdInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		{
@@ -1555,9 +1691,13 @@ func (p *RadioNetworkProxy) SetSignalStrengthReportingCriteria(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetSignalStrengthReportingCriteria, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1608,13 +1748,18 @@ func (p *RadioNetworkProxy) SetSuppServiceNotifications(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetSuppServiceNotifications, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1659,6 +1804,7 @@ func (p *RadioNetworkProxy) SetSystemSelectionChannels(
 		"Z",
 		"[Landroid/hardware/radio/network/RadioAccessSpecifier;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(specifyChannels)
@@ -1672,9 +1818,13 @@ func (p *RadioNetworkProxy) SetSystemSelectionChannels(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetSystemSelectionChannels, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1727,6 +1877,7 @@ func (p *RadioNetworkProxy) StartNetworkScan(
 		"I",
 		"Landroid/hardware/radio/network/NetworkScanRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
@@ -1734,9 +1885,13 @@ func (p *RadioNetworkProxy) StartNetworkScan(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkStartNetworkScan, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1780,12 +1935,17 @@ func (p *RadioNetworkProxy) StopNetworkScan(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkStopNetworkScan, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -1826,13 +1986,18 @@ func (p *RadioNetworkProxy) SupplyNetworkDepersonalization(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteString16(netPin)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSupplyNetworkDepersonalization, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1875,13 +2040,18 @@ func (p *RadioNetworkProxy) SetUsageSetting(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(usageSetting))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetUsageSetting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -1922,12 +2092,17 @@ func (p *RadioNetworkProxy) GetUsageSetting(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkGetUsageSetting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -1968,13 +2143,18 @@ func (p *RadioNetworkProxy) SetEmergencyMode(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(emcModeType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetEmergencyMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2017,6 +2197,7 @@ func (p *RadioNetworkProxy) TriggerEmergencyNetworkScan(
 		"I",
 		"Landroid/hardware/radio/network/EmergencyNetworkScanTrigger;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
@@ -2024,9 +2205,13 @@ func (p *RadioNetworkProxy) TriggerEmergencyNetworkScan(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkTriggerEmergencyNetworkScan, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2072,13 +2257,18 @@ func (p *RadioNetworkProxy) CancelEmergencyNetworkScan(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(resetScan)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkCancelEmergencyNetworkScan, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2119,12 +2309,17 @@ func (p *RadioNetworkProxy) ExitEmergencyMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkExitEmergencyMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -2165,13 +2360,18 @@ func (p *RadioNetworkProxy) SetNullCipherAndIntegrityEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetNullCipherAndIntegrityEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2212,12 +2412,17 @@ func (p *RadioNetworkProxy) IsNullCipherAndIntegrityEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkIsNullCipherAndIntegrityEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -2256,12 +2461,17 @@ func (p *RadioNetworkProxy) IsN1ModeEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkIsN1ModeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -2302,13 +2512,18 @@ func (p *RadioNetworkProxy) SetN1ModeEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetN1ModeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2349,12 +2564,17 @@ func (p *RadioNetworkProxy) IsCellularIdentifierTransparencyEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkIsCellularIdentifierTransparencyEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}
@@ -2395,13 +2615,18 @@ func (p *RadioNetworkProxy) SetCellularIdentifierTransparencyEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetCellularIdentifierTransparencyEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2444,13 +2669,18 @@ func (p *RadioNetworkProxy) SetSecurityAlgorithmsUpdatedEnabled(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkSetSecurityAlgorithmsUpdatedEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			case 1:
@@ -2491,12 +2721,17 @@ func (p *RadioNetworkProxy) IsSecurityAlgorithmsUpdatedEnabled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioNetwork+"."+MethodIRadioNetworkIsSecurityAlgorithmsUpdatedEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serial)
 			}

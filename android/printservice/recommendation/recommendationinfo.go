@@ -13,6 +13,13 @@ type RecommendationInfo struct {
 
 var _ parcel.Parcelable = (*RecommendationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.printservice.recommendation.RecommendationInfo decode into RecommendationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecommendationInfo]("android.printservice.recommendation.RecommendationInfo")
+}
+
 func (s *RecommendationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

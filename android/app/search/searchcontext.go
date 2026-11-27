@@ -17,6 +17,11 @@ type SearchContext struct {
 
 var _ parcel.Parcelable = (*SearchContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.search.SearchContext decode into SearchContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SearchContext]("android.app.search.SearchContext") }
+
 func (s *SearchContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -24,7 +29,7 @@ func (s *SearchContext) MarshalParcel(
 	p.WriteInt32(s.ResultTypes)
 	p.WriteInt32(s.TimeoutMillis)
 	p.WriteString16(s.PackageName)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -47,7 +52,7 @@ func (s *SearchContext) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

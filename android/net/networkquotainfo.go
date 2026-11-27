@@ -12,6 +12,11 @@ type NetworkQuotaInfo struct {
 
 var _ parcel.Parcelable = (*NetworkQuotaInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.NetworkQuotaInfo decode into NetworkQuotaInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkQuotaInfo]("android.net.NetworkQuotaInfo") }
+
 func (s *NetworkQuotaInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

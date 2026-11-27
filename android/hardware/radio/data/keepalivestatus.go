@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*KeepaliveStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.KeepaliveStatus decode into KeepaliveStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeepaliveStatus]("android.hardware.radio.data.KeepaliveStatus")
+}
+
 func (s *KeepaliveStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

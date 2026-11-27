@@ -68,6 +68,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		"Ljava/util/List;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if packages == nil {
 			_data.WriteInt32(-1)
@@ -89,9 +90,13 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _di, _err)
+				}
 			case 0:
 				if packages == nil {
 					_data.WriteInt32(-1)
@@ -151,6 +156,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if conditions == nil {
@@ -165,9 +171,13 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -254,6 +264,7 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		"Landroid/content/ContentCaptureOptions;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -270,9 +281,13 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 		_data.WriteInt32(flushReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:

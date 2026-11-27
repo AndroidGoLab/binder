@@ -55,6 +55,7 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 	_compiledDescs := []string{
 		"[Landroid/service/notification/Condition;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if conditions == nil {
 			_data.WriteInt32(-1)
@@ -68,9 +69,13 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConditionListener+"."+MethodIConditionListenerOnConditionsReceived, _di, _err)
+				}
 			case 0:
 				if conditions == nil {
 					_data.WriteInt32(-1)

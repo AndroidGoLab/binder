@@ -14,6 +14,11 @@ type PrintAttributes struct {
 
 var _ parcel.Parcelable = (*PrintAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.print.PrintAttributes decode into PrintAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PrintAttributes]("android.print.PrintAttributes") }
+
 func (s *PrintAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

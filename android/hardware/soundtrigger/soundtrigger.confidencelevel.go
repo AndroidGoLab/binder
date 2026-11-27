@@ -12,6 +12,13 @@ type SoundTriggerConfidenceLevel struct {
 
 var _ parcel.Parcelable = (*SoundTriggerConfidenceLevel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.soundtrigger.SoundTrigger$ConfidenceLevel decode into SoundTriggerConfidenceLevel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerConfidenceLevel]("android.hardware.soundtrigger.SoundTrigger$ConfidenceLevel")
+}
+
 func (s *SoundTriggerConfidenceLevel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

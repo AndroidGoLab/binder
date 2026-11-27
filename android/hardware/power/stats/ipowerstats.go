@@ -132,6 +132,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(powerEntityIds)))
@@ -140,9 +141,13 @@ func (p *PowerStatsProxy) GetStateResidency(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(powerEntityIds)))
@@ -282,6 +287,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(energyConsumerIds)))
@@ -290,9 +296,13 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(energyConsumerIds)))
@@ -432,6 +442,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(channelIds)))
@@ -440,9 +451,13 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(channelIds)))

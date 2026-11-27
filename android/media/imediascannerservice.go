@@ -67,6 +67,7 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 		"Ljava/lang/String;",
 		"Landroid/media/IMediaScannerListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteString16(mimeType)
@@ -74,9 +75,13 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaScannerService+"."+MethodIMediaScannerServiceRequestScanFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:
@@ -142,13 +147,18 @@ func (p *MediaScannerServiceProxy) ScanFile(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteString16(mimeType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaScannerService+"."+MethodIMediaScannerServiceScanFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:

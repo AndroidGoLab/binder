@@ -27,6 +27,11 @@ type NfcConfig struct {
 
 var _ parcel.Parcelable = (*NfcConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.nfc.NfcConfig decode into NfcConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NfcConfig]("android.hardware.nfc.NfcConfig") }
+
 func (s *NfcConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

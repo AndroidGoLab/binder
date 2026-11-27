@@ -13,6 +13,11 @@ type Icon struct {
 
 var _ parcel.Parcelable = (*Icon)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.drawable.Icon decode into Icon.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Icon]("android.graphics.drawable.Icon") }
+
 func (s *Icon) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

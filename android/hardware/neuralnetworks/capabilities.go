@@ -17,6 +17,13 @@ type Capabilities struct {
 
 var _ parcel.Parcelable = (*Capabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Capabilities decode into Capabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[Capabilities]("android.hardware.neuralnetworks.Capabilities")
+}
+
 func (s *Capabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

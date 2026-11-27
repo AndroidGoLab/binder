@@ -15,6 +15,13 @@ type MloLinksInfo struct {
 
 var _ parcel.Parcelable = (*MloLinksInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.MloLinksInfo decode into MloLinksInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MloLinksInfo]("android.hardware.wifi.supplicant.MloLinksInfo")
+}
+
 func (s *MloLinksInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

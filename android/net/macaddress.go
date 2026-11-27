@@ -13,6 +13,11 @@ type MacAddress struct {
 
 var _ parcel.Parcelable = (*MacAddress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.MacAddress decode into MacAddress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MacAddress]("android.net.MacAddress") }
+
 func (s *MacAddress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

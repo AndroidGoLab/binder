@@ -14,6 +14,11 @@ type PatternMatcher struct {
 
 var _ parcel.Parcelable = (*PatternMatcher)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.PatternMatcher decode into PatternMatcher.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PatternMatcher]("android.os.PatternMatcher") }
+
 func (s *PatternMatcher) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

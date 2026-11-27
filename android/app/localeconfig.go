@@ -13,6 +13,11 @@ type LocaleConfig struct {
 
 var _ parcel.Parcelable = (*LocaleConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.LocaleConfig decode into LocaleConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LocaleConfig]("android.app.LocaleConfig") }
+
 func (s *LocaleConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

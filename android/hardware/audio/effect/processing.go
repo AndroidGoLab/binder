@@ -14,6 +14,11 @@ type Processing struct {
 
 var _ parcel.Parcelable = (*Processing)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Processing decode into Processing.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Processing]("android.hardware.audio.effect.Processing") }
+
 func (s *Processing) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

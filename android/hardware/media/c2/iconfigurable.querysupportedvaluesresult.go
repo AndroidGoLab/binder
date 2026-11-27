@@ -14,6 +14,13 @@ type IConfigurableQuerySupportedValuesResult struct {
 
 var _ parcel.Parcelable = (*IConfigurableQuerySupportedValuesResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IConfigurable$QuerySupportedValuesResult decode into IConfigurableQuerySupportedValuesResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IConfigurableQuerySupportedValuesResult]("android.hardware.media.c2.IConfigurable$QuerySupportedValuesResult")
+}
+
 func (s *IConfigurableQuerySupportedValuesResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

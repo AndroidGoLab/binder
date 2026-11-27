@@ -16,6 +16,13 @@ type SystemUpdatePolicy struct {
 
 var _ parcel.Parcelable = (*SystemUpdatePolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.SystemUpdatePolicy decode into SystemUpdatePolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemUpdatePolicy]("android.app.admin.SystemUpdatePolicy")
+}
+
 func (s *SystemUpdatePolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

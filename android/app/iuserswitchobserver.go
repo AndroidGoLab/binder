@@ -68,12 +68,17 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newUserId)
 			}
@@ -119,15 +124,20 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 		"I",
 		"Landroid/os/IRemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newUserId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(reply), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newUserId)
 			case 1:
@@ -170,12 +180,17 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newUserId)
 			}
@@ -214,12 +229,17 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newProfileId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newProfileId)
 			}
@@ -258,12 +278,17 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newUserId)
 			}

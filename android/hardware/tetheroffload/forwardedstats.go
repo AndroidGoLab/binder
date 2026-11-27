@@ -14,6 +14,13 @@ type ForwardedStats struct {
 
 var _ parcel.Parcelable = (*ForwardedStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tetheroffload.ForwardedStats decode into ForwardedStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ForwardedStats]("android.hardware.tetheroffload.ForwardedStats")
+}
+
 func (s *ForwardedStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

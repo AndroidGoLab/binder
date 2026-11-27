@@ -12,6 +12,13 @@ type UniqueProgramIdentifier struct {
 
 var _ parcel.Parcelable = (*UniqueProgramIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.UniqueProgramIdentifier decode into UniqueProgramIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UniqueProgramIdentifier]("android.hardware.radio.UniqueProgramIdentifier")
+}
+
 func (s *UniqueProgramIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

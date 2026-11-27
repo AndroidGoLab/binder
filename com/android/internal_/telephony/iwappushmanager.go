@@ -74,6 +74,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 		"Ljava/lang/String;",
 		"Landroid/content/Intent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(app_id)
 		_data.WriteString16(content_type)
@@ -82,9 +83,13 @@ func (p *WapPushManagerProxy) ProcessMessage(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerProcessMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(app_id)
 			case 1:
@@ -166,6 +171,7 @@ func (p *WapPushManagerProxy) AddPackage(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(x_app_id)
 		_data.WriteString16(content_type)
@@ -175,9 +181,13 @@ func (p *WapPushManagerProxy) AddPackage(
 		_data.WriteBool(need_signature)
 		_data.WriteBool(further_processing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(x_app_id)
 			case 1:
@@ -256,6 +266,7 @@ func (p *WapPushManagerProxy) UpdatePackage(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(x_app_id)
 		_data.WriteString16(content_type)
@@ -265,9 +276,13 @@ func (p *WapPushManagerProxy) UpdatePackage(
 		_data.WriteBool(need_signature)
 		_data.WriteBool(further_processing)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(x_app_id)
 			case 1:
@@ -340,15 +355,20 @@ func (p *WapPushManagerProxy) DeletePackage(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(x_app_id)
 		_data.WriteString16(content_type)
 		_data.WriteString16(package_name)
 		_data.WriteString16(class_name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(x_app_id)
 			case 1:

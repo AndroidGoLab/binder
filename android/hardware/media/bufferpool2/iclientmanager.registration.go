@@ -14,6 +14,13 @@ type IClientManagerRegistration struct {
 
 var _ parcel.Parcelable = (*IClientManagerRegistration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.bufferpool2.IClientManager$Registration decode into IClientManagerRegistration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IClientManagerRegistration]("android.hardware.media.bufferpool2.IClientManager$Registration")
+}
+
 func (s *IClientManagerRegistration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type SizeList struct {
 
 var _ parcel.Parcelable = (*SizeList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.SizeList decode into SizeList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SizeList]("android.hardware.camera2.extension.SizeList") }
+
 func (s *SizeList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type ImeTrackerToken struct {
 
 var _ parcel.Parcelable = (*ImeTrackerToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.ImeTracker$Token decode into ImeTrackerToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImeTrackerToken]("android.view.inputmethod.ImeTracker$Token")
+}
+
 func (s *ImeTrackerToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type DropBoxManagerEntry struct {
 
 var _ parcel.Parcelable = (*DropBoxManagerEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.DropBoxManager$Entry decode into DropBoxManagerEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DropBoxManagerEntry]("android.os.DropBoxManager$Entry") }
+
 func (s *DropBoxManagerEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

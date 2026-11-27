@@ -33,6 +33,13 @@ type CallQuality struct {
 
 var _ parcel.Parcelable = (*CallQuality)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.CallQuality decode into CallQuality.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CallQuality]("android.hardware.radio.ims.media.CallQuality")
+}
+
 func (s *CallQuality) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type RemoteLockscreenValidationResult struct {
 
 var _ parcel.Parcelable = (*RemoteLockscreenValidationResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.RemoteLockscreenValidationResult decode into RemoteLockscreenValidationResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemoteLockscreenValidationResult]("android.app.RemoteLockscreenValidationResult")
+}
+
 func (s *RemoteLockscreenValidationResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

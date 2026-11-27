@@ -14,6 +14,11 @@ type HostUsiVersion struct {
 
 var _ parcel.Parcelable = (*HostUsiVersion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.HostUsiVersion decode into HostUsiVersion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[HostUsiVersion]("android.hardware.input.HostUsiVersion") }
+
 func (s *HostUsiVersion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

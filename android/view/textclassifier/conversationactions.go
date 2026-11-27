@@ -13,6 +13,13 @@ type ConversationActions struct {
 
 var _ parcel.Parcelable = (*ConversationActions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.ConversationActions decode into ConversationActions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConversationActions]("android.view.textclassifier.ConversationActions")
+}
+
 func (s *ConversationActions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

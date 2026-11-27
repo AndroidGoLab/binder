@@ -16,6 +16,13 @@ type SearchTargetEvent struct {
 
 var _ parcel.Parcelable = (*SearchTargetEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.search.SearchTargetEvent decode into SearchTargetEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SearchTargetEvent]("android.app.search.SearchTargetEvent")
+}
+
 func (s *SearchTargetEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

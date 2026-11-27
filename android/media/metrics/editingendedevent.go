@@ -21,6 +21,13 @@ type EditingEndedEvent struct {
 
 var _ parcel.Parcelable = (*EditingEndedEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.EditingEndedEvent decode into EditingEndedEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EditingEndedEvent]("android.media.metrics.EditingEndedEvent")
+}
+
 func (s *EditingEndedEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -34,7 +41,7 @@ func (s *EditingEndedEvent) MarshalParcel(
 	p.WriteInt32(-1) // null InputMediaItemInfos
 	p.WriteInt32(0)  // null OutputMediaItemInfo
 	p.WriteInt64(s.OperationTypes)
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil

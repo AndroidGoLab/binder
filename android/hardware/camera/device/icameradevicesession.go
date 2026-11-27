@@ -128,15 +128,20 @@ func (p *CameraDeviceSessionProxy) ConfigureStreams(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera/device/StreamConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {
@@ -212,12 +217,17 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConstructDefaultRequestSettings, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			}
@@ -416,6 +426,7 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 		"Landroid/hardware/camera/device/CameraMetadata;",
 		"Landroid/hardware/camera/device/CameraMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := oldSessionParams.MarshalParcel(ctx, _data); _err != nil {
@@ -426,9 +437,13 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionIsReconfigurationRequired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := oldSessionParams.MarshalParcel(ctx, _data); _err != nil {
@@ -493,6 +508,7 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 		"[Landroid/hardware/camera/device/CaptureRequest;",
 		"[Landroid/hardware/camera/device/BufferCache;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(requests)))
@@ -513,9 +529,13 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionProcessCaptureRequest, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(requests)))
@@ -590,6 +610,7 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 		"[I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(streamIds)))
@@ -599,9 +620,13 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 		}
 		_data.WriteInt32(streamConfigCounter)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSignalStreamFlush, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(streamIds)))
@@ -657,7 +682,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 		"[I",
 		"Landroid/hardware/camera/device/CameraOfflineSessionInfo;",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(streamsToKeep)))
@@ -666,10 +691,13 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(streamsToKeep)))
@@ -678,7 +706,6 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 					}
 				}
 			case 1:
-				_sent1 = true
 			}
 		}
 	}
@@ -723,7 +750,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	if _binder != nil {
 		_result = NewCameraOfflineSessionProxy(_binder)
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -732,6 +759,23 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 			if _nullInd != 0 {
 				if _err = (*offlineSessionInfo).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*offlineSessionInfo).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -757,6 +801,7 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frameNumber)
 		{
@@ -766,9 +811,13 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionRepeatingRequestEnd, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frameNumber)
 			case 1:
@@ -825,15 +874,20 @@ func (p *CameraDeviceSessionProxy) ConfigureStreamsV2(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera/device/StreamConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreamsV2, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {

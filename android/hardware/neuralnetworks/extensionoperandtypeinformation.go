@@ -15,6 +15,13 @@ type ExtensionOperandTypeInformation struct {
 
 var _ parcel.Parcelable = (*ExtensionOperandTypeInformation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.ExtensionOperandTypeInformation decode into ExtensionOperandTypeInformation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExtensionOperandTypeInformation]("android.hardware.neuralnetworks.ExtensionOperandTypeInformation")
+}
+
 func (s *ExtensionOperandTypeInformation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type ExternalTimeSuggestion struct {
 
 var _ parcel.Parcelable = (*ExternalTimeSuggestion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.time.ExternalTimeSuggestion decode into ExternalTimeSuggestion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExternalTimeSuggestion]("android.app.time.ExternalTimeSuggestion")
+}
+
 func (s *ExternalTimeSuggestion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

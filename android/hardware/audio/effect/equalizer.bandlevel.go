@@ -14,6 +14,13 @@ type EqualizerBandLevel struct {
 
 var _ parcel.Parcelable = (*EqualizerBandLevel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Equalizer$BandLevel decode into EqualizerBandLevel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EqualizerBandLevel]("android.hardware.audio.effect.Equalizer$BandLevel")
+}
+
 func (s *EqualizerBandLevel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

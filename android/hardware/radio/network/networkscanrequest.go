@@ -31,6 +31,13 @@ const (
 
 var _ parcel.Parcelable = (*NetworkScanRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.NetworkScanRequest decode into NetworkScanRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkScanRequest]("android.hardware.radio.network.NetworkScanRequest")
+}
+
 func (s *NetworkScanRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

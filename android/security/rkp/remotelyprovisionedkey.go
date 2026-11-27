@@ -14,6 +14,13 @@ type RemotelyProvisionedKey struct {
 
 var _ parcel.Parcelable = (*RemotelyProvisionedKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.rkp.RemotelyProvisionedKey decode into RemotelyProvisionedKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemotelyProvisionedKey]("android.security.rkp.RemotelyProvisionedKey")
+}
+
 func (s *RemotelyProvisionedKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

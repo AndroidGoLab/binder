@@ -16,6 +16,11 @@ type VideoFrame struct {
 
 var _ parcel.Parcelable = (*VideoFrame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.common.VideoFrame decode into VideoFrame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VideoFrame]("android.hardware.input.common.VideoFrame") }
+
 func (s *VideoFrame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

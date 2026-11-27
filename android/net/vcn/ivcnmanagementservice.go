@@ -82,6 +82,7 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 		"Landroid/net/vcn/VcnConfig;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -93,9 +94,13 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 		}
 		_data.WriteString16(opPkgName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceSetVcnConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -157,6 +162,7 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 		"Landroid/os/ParcelUuid;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -164,9 +170,13 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 		}
 		_data.WriteString16(opPkgName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceClearVcnConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -221,12 +231,17 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(opPkgName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(opPkgName)
 			}
@@ -304,14 +319,19 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	_compiledDescs := []string{
 		"Landroid/net/vcn/IVcnUnderlyingNetworkPolicyListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -376,14 +396,19 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	_compiledDescs := []string{
 		"Landroid/net/vcn/IVcnUnderlyingNetworkPolicyListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -451,13 +476,18 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		"Landroid/net/NetworkCapabilities;",
 		"Landroid/net/LinkProperties;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			case 1:
@@ -528,6 +558,7 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		"Landroid/net/vcn/IVcnStatusCallback;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -538,9 +569,13 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		}
 		_data.WriteString16(opPkgName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceRegisterVcnStatusCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
@@ -612,14 +647,19 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	_compiledDescs := []string{
 		"Landroid/net/vcn/IVcnStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnManagementService+"."+MethodIVcnManagementServiceUnregisterVcnStatusCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err

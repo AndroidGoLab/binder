@@ -16,6 +16,13 @@ type DemuxIpAddress struct {
 
 var _ parcel.Parcelable = (*DemuxIpAddress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.DemuxIpAddress decode into DemuxIpAddress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DemuxIpAddress]("android.hardware.tv.tuner.DemuxIpAddress")
+}
+
 func (s *DemuxIpAddress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

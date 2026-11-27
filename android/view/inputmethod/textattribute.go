@@ -13,6 +13,11 @@ type TextAttribute struct {
 
 var _ parcel.Parcelable = (*TextAttribute)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.TextAttribute decode into TextAttribute.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TextAttribute]("android.view.inputmethod.TextAttribute") }
+
 func (s *TextAttribute) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

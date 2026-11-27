@@ -71,6 +71,7 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -78,9 +79,13 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 		}
 		_data.WriteInt32(requestedVisibleTypes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -124,15 +129,20 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 	_compiledDescs := []string{
 		"Landroid/view/InsetsState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
@@ -176,6 +186,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 		"Landroid/view/InsetsState;",
 		"[Landroid/view/InsetsSourceControl;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
@@ -193,9 +204,13 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsControlChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
@@ -253,6 +268,7 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 		"Z",
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
@@ -265,9 +281,13 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerShowInsets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(types)
 			case 1:
@@ -321,6 +341,7 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 		"Z",
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
@@ -333,9 +354,13 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerHideInsets, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(types)
 			case 1:

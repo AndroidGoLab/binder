@@ -14,6 +14,13 @@ type GameStartedEvent struct {
 
 var _ parcel.Parcelable = (*GameStartedEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.games.GameStartedEvent decode into GameStartedEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GameStartedEvent]("android.service.games.GameStartedEvent")
+}
+
 func (s *GameStartedEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type Double struct {
 
 var _ parcel.Parcelable = (*Double)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Double decode into Double.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Double]("android.media.audio.common.Double") }
+
 func (s *Double) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

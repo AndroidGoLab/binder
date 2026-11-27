@@ -12,6 +12,13 @@ type CapabilityChangeRequest struct {
 
 var _ parcel.Parcelable = (*CapabilityChangeRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.feature.CapabilityChangeRequest decode into CapabilityChangeRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CapabilityChangeRequest]("android.telephony.ims.feature.CapabilityChangeRequest")
+}
+
 func (s *CapabilityChangeRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

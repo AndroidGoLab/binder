@@ -12,6 +12,11 @@ type Void struct {
 
 var _ parcel.Parcelable = (*Void)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Void decode into Void.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Void]("android.media.audio.common.Void") }
+
 func (s *Void) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

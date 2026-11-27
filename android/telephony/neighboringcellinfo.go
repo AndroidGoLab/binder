@@ -17,6 +17,13 @@ type NeighboringCellInfo struct {
 
 var _ parcel.Parcelable = (*NeighboringCellInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.NeighboringCellInfo decode into NeighboringCellInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NeighboringCellInfo]("android.telephony.NeighboringCellInfo")
+}
+
 func (s *NeighboringCellInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

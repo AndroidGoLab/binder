@@ -14,6 +14,13 @@ type VisualQueryDetectedResult struct {
 
 var _ parcel.Parcelable = (*VisualQueryDetectedResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.VisualQueryDetectedResult decode into VisualQueryDetectedResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisualQueryDetectedResult]("android.service.voice.VisualQueryDetectedResult")
+}
+
 func (s *VisualQueryDetectedResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type ProvisionRequest struct {
 
 var _ parcel.Parcelable = (*ProvisionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.ProvisionRequest decode into ProvisionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProvisionRequest]("android.hardware.drm.ProvisionRequest")
+}
+
 func (s *ProvisionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

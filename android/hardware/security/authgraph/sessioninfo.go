@@ -15,6 +15,13 @@ type SessionInfo struct {
 
 var _ parcel.Parcelable = (*SessionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.authgraph.SessionInfo decode into SessionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SessionInfo]("android.hardware.security.authgraph.SessionInfo")
+}
+
 func (s *SessionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

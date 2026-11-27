@@ -63,6 +63,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 		"Ljava/util/List;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcuts == nil {
@@ -81,9 +82,13 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -143,6 +148,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 		"Ljava/util/List;",
 		"Landroid/os/UserHandle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if shortcuts == nil {
@@ -161,9 +167,13 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

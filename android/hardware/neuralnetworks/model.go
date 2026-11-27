@@ -18,6 +18,11 @@ type Model struct {
 
 var _ parcel.Parcelable = (*Model)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Model decode into Model.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Model]("android.hardware.neuralnetworks.Model") }
+
 func (s *Model) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

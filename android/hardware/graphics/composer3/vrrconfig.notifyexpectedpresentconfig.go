@@ -14,6 +14,13 @@ type VrrConfigNotifyExpectedPresentConfig struct {
 
 var _ parcel.Parcelable = (*VrrConfigNotifyExpectedPresentConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.VrrConfig$NotifyExpectedPresentConfig decode into VrrConfigNotifyExpectedPresentConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VrrConfigNotifyExpectedPresentConfig]("android.hardware.graphics.composer3.VrrConfig$NotifyExpectedPresentConfig")
+}
+
 func (s *VrrConfigNotifyExpectedPresentConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

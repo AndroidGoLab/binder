@@ -14,6 +14,13 @@ type TranscodingTestConfig struct {
 
 var _ parcel.Parcelable = (*TranscodingTestConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.TranscodingTestConfig decode into TranscodingTestConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranscodingTestConfig]("android.media.TranscodingTestConfig")
+}
+
 func (s *TranscodingTestConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

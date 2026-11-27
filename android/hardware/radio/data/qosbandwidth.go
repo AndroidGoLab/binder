@@ -14,6 +14,11 @@ type QosBandwidth struct {
 
 var _ parcel.Parcelable = (*QosBandwidth)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.QosBandwidth decode into QosBandwidth.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[QosBandwidth]("android.hardware.radio.data.QosBandwidth") }
+
 func (s *QosBandwidth) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -77,6 +77,7 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		"I",
 		"Lcom/android/test/viewembed/IAttachEmbeddedWindowCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -87,9 +88,13 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -157,15 +162,20 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	_compiledDescs := []string{
 		"Landroid/view/WindowManager$LayoutParams;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := lp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := lp.MarshalParcel(ctx, _data); _err != nil {
@@ -227,6 +237,7 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 		"I",
 		"Landroid/window/InputTransferToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := parentSurfaceControl.MarshalParcel(ctx, _data); _err != nil {
@@ -238,9 +249,13 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := parentSurfaceControl.MarshalParcel(ctx, _data); _err != nil {

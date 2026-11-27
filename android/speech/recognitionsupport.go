@@ -16,6 +16,11 @@ type RecognitionSupport struct {
 
 var _ parcel.Parcelable = (*RecognitionSupport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.speech.RecognitionSupport decode into RecognitionSupport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RecognitionSupport]("android.speech.RecognitionSupport") }
+
 func (s *RecognitionSupport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type IGnssMeasurementInterfaceOptions struct {
 
 var _ parcel.Parcelable = (*IGnssMeasurementInterfaceOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssMeasurementInterface$Options decode into IGnssMeasurementInterfaceOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssMeasurementInterfaceOptions]("android.hardware.gnss.IGnssMeasurementInterface$Options")
+}
+
 func (s *IGnssMeasurementInterfaceOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

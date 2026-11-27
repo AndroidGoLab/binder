@@ -14,6 +14,11 @@ type Attribution struct {
 
 var _ parcel.Parcelable = (*Attribution)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.Attribution decode into Attribution.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Attribution]("android.content.pm.Attribution") }
+
 func (s *Attribution) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

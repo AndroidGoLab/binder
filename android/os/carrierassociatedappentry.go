@@ -14,6 +14,13 @@ type CarrierAssociatedAppEntry struct {
 
 var _ parcel.Parcelable = (*CarrierAssociatedAppEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.CarrierAssociatedAppEntry decode into CarrierAssociatedAppEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CarrierAssociatedAppEntry]("android.os.CarrierAssociatedAppEntry")
+}
+
 func (s *CarrierAssociatedAppEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

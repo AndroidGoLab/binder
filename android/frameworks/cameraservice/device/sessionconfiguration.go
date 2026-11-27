@@ -17,6 +17,13 @@ type SessionConfiguration struct {
 
 var _ parcel.Parcelable = (*SessionConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.cameraservice.device.SessionConfiguration decode into SessionConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SessionConfiguration]("android.frameworks.cameraservice.device.SessionConfiguration")
+}
+
 func (s *SessionConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

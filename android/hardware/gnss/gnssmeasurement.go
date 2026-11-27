@@ -76,6 +76,11 @@ const (
 
 var _ parcel.Parcelable = (*GnssMeasurement)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.GnssMeasurement decode into GnssMeasurement.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GnssMeasurement]("android.hardware.gnss.GnssMeasurement") }
+
 func (s *GnssMeasurement) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

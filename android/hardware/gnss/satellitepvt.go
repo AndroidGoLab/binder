@@ -29,6 +29,11 @@ const (
 
 var _ parcel.Parcelable = (*SatellitePvt)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.SatellitePvt decode into SatellitePvt.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SatellitePvt]("android.hardware.gnss.SatellitePvt") }
+
 func (s *SatellitePvt) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

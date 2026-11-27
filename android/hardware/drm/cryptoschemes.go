@@ -14,6 +14,11 @@ type CryptoSchemes struct {
 
 var _ parcel.Parcelable = (*CryptoSchemes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.CryptoSchemes decode into CryptoSchemes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CryptoSchemes]("android.hardware.drm.CryptoSchemes") }
+
 func (s *CryptoSchemes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

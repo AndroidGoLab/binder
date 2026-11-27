@@ -71,6 +71,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 		"[Landroid/view/RemoteAnimationTarget;",
 		"Landroid/view/IRemoteAnimationFinishedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(transit)
 		if apps == nil {
@@ -110,9 +111,13 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAnimationRunner+"."+MethodIRemoteAnimationRunnerOnAnimationStart, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(transit)
 			case 1:

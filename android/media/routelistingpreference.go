@@ -15,6 +15,13 @@ type RouteListingPreference struct {
 
 var _ parcel.Parcelable = (*RouteListingPreference)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.RouteListingPreference decode into RouteListingPreference.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RouteListingPreference]("android.media.RouteListingPreference")
+}
+
 func (s *RouteListingPreference) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

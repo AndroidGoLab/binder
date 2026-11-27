@@ -68,12 +68,17 @@ func (p *SubscribeResponseCallbackProxy) OnCommandError(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISubscribeResponseCallback+"."+MethodISubscribeResponseCallbackOnCommandError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			}
@@ -112,15 +117,20 @@ func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/SipDetails;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := detail.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISubscribeResponseCallback+"."+MethodISubscribeResponseCallbackOnNetworkResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := detail.MarshalParcel(ctx, _data); _err != nil {
@@ -162,6 +172,7 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if pidfXmls == nil {
 			_data.WriteInt32(-1)
@@ -172,9 +183,13 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISubscribeResponseCallback+"."+MethodISubscribeResponseCallbackOnNotifyCapabilitiesUpdate, _di, _err)
+				}
 			case 0:
 				if pidfXmls == nil {
 					_data.WriteInt32(-1)
@@ -220,6 +235,7 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if uriTerminatedReason == nil {
 			_data.WriteInt32(-1)
@@ -233,9 +249,13 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISubscribeResponseCallback+"."+MethodISubscribeResponseCallbackOnResourceTerminated, _di, _err)
+				}
 			case 0:
 				if uriTerminatedReason == nil {
 					_data.WriteInt32(-1)
@@ -286,13 +306,18 @@ func (p *SubscribeResponseCallbackProxy) OnTerminated(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(reason)
 		_data.WriteInt64(retryAfterMilliseconds)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISubscribeResponseCallback+"."+MethodISubscribeResponseCallbackOnTerminated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(reason)
 			case 1:

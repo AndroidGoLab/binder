@@ -14,6 +14,13 @@ type ReleaseFencesLayer struct {
 
 var _ parcel.Parcelable = (*ReleaseFencesLayer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ReleaseFences$Layer decode into ReleaseFencesLayer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ReleaseFencesLayer]("android.hardware.graphics.composer3.ReleaseFences$Layer")
+}
+
 func (s *ReleaseFencesLayer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type EphemeralStorageKeyResponse struct {
 
 var _ parcel.Parcelable = (*EphemeralStorageKeyResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.EphemeralStorageKeyResponse decode into EphemeralStorageKeyResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EphemeralStorageKeyResponse]("android.system.keystore2.EphemeralStorageKeyResponse")
+}
+
 func (s *EphemeralStorageKeyResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

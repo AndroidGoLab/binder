@@ -15,6 +15,11 @@ type Request struct {
 
 var _ parcel.Parcelable = (*Request)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Request decode into Request.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Request]("android.hardware.neuralnetworks.Request") }
+
 func (s *Request) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

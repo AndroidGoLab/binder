@@ -67,15 +67,20 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyProviderUpdated(
 	_compiledDescs := []string{
 		"Landroid/media/MediaRoute2ProviderInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := providerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := providerInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -119,6 +124,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 		"J",
 		"Landroid/media/RoutingSessionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteInt32(1)
@@ -126,9 +132,13 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -172,6 +182,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionInfo == nil {
 			_data.WriteInt32(-1)
@@ -185,9 +196,13 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, _di, _err)
+				}
 			case 0:
 				if sessionInfo == nil {
 					_data.WriteInt32(-1)
@@ -236,15 +251,20 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionReleased(
 	_compiledDescs := []string{
 		"Landroid/media/RoutingSessionInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -288,13 +308,18 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyRequestFailed(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:

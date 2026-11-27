@@ -76,15 +76,20 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	_compiledDescs := []string{
 		"Landroid/hardware/location/NanoAppMessage;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnMessageFromNanoApp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := message.MarshalParcel(ctx, _data); _err != nil {
@@ -156,13 +161,18 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 		_data.WriteInt32(abortCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppAborted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			case 1:
@@ -203,12 +213,17 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppLoaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -247,12 +262,17 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppUnloaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -291,12 +311,17 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -335,12 +360,17 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnNanoAppDisabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -381,13 +411,18 @@ func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(nanoAppId)
 		_data.WriteInt32(authorization)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubClientCallback+"."+MethodIContextHubClientCallbackOnClientAuthorizationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(nanoAppId)
 			case 1:

@@ -16,6 +16,13 @@ type IModuleSupportedPlaybackRateFactors struct {
 
 var _ parcel.Parcelable = (*IModuleSupportedPlaybackRateFactors)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.IModule$SupportedPlaybackRateFactors decode into IModuleSupportedPlaybackRateFactors.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IModuleSupportedPlaybackRateFactors]("android.hardware.audio.core.IModule$SupportedPlaybackRateFactors")
+}
+
 func (s *IModuleSupportedPlaybackRateFactors) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

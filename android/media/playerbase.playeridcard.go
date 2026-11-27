@@ -12,6 +12,13 @@ type PlayerBasePlayerIdCard struct {
 
 var _ parcel.Parcelable = (*PlayerBasePlayerIdCard)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.PlayerBase$PlayerIdCard decode into PlayerBasePlayerIdCard.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlayerBasePlayerIdCard]("android.media.PlayerBase$PlayerIdCard")
+}
+
 func (s *PlayerBasePlayerIdCard) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

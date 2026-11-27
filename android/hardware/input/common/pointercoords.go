@@ -14,6 +14,13 @@ type PointerCoords struct {
 
 var _ parcel.Parcelable = (*PointerCoords)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.common.PointerCoords decode into PointerCoords.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PointerCoords]("android.hardware.input.common.PointerCoords")
+}
+
 func (s *PointerCoords) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

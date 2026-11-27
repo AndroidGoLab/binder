@@ -17,6 +17,13 @@ type DistanceMeasurementParams struct {
 
 var _ parcel.Parcelable = (*DistanceMeasurementParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.DistanceMeasurementParams decode into DistanceMeasurementParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DistanceMeasurementParams]("android.bluetooth.le.DistanceMeasurementParams")
+}
+
 func (s *DistanceMeasurementParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

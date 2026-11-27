@@ -136,6 +136,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		"Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
@@ -148,9 +149,13 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		}
 		_data.WriteBool(runInBatterySaver)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:
@@ -233,15 +238,20 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 		"I",
 		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:
@@ -312,14 +322,19 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 		_data.WriteInt32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:
@@ -380,13 +395,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:
@@ -445,13 +465,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:

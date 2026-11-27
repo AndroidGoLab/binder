@@ -12,6 +12,11 @@ type AlternativeSpans struct {
 
 var _ parcel.Parcelable = (*AlternativeSpans)(nil)
 
+// init makes Parcel.writeValue values of Java class android.speech.AlternativeSpans decode into AlternativeSpans.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AlternativeSpans]("android.speech.AlternativeSpans") }
+
 func (s *AlternativeSpans) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

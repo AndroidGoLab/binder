@@ -16,6 +16,11 @@ type SharedFileRegion struct {
 
 var _ parcel.Parcelable = (*SharedFileRegion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.SharedFileRegion decode into SharedFileRegion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SharedFileRegion]("android.media.SharedFileRegion") }
+
 func (s *SharedFileRegion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

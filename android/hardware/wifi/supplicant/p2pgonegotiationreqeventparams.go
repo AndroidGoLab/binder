@@ -16,6 +16,13 @@ type P2pGoNegotiationReqEventParams struct {
 
 var _ parcel.Parcelable = (*P2pGoNegotiationReqEventParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pGoNegotiationReqEventParams decode into P2pGoNegotiationReqEventParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pGoNegotiationReqEventParams]("android.hardware.wifi.supplicant.P2pGoNegotiationReqEventParams")
+}
+
 func (s *P2pGoNegotiationReqEventParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

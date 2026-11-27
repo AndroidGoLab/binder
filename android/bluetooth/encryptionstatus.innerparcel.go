@@ -12,6 +12,13 @@ type EncryptionStatusInnerParcel struct {
 
 var _ parcel.Parcelable = (*EncryptionStatusInnerParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.EncryptionStatus$InnerParcel decode into EncryptionStatusInnerParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EncryptionStatusInnerParcel]("android.bluetooth.EncryptionStatus$InnerParcel")
+}
+
 func (s *EncryptionStatusInnerParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

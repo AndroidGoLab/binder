@@ -12,6 +12,11 @@ type PendingIntent struct {
 
 var _ parcel.Parcelable = (*PendingIntent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.PendingIntent decode into PendingIntent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PendingIntent]("android.app.PendingIntent") }
+
 func (s *PendingIntent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

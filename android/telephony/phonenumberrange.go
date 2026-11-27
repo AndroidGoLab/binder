@@ -16,6 +16,11 @@ type PhoneNumberRange struct {
 
 var _ parcel.Parcelable = (*PhoneNumberRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.PhoneNumberRange decode into PhoneNumberRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PhoneNumberRange]("android.telephony.PhoneNumberRange") }
+
 func (s *PhoneNumberRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

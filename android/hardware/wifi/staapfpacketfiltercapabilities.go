@@ -14,6 +14,13 @@ type StaApfPacketFilterCapabilities struct {
 
 var _ parcel.Parcelable = (*StaApfPacketFilterCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.StaApfPacketFilterCapabilities decode into StaApfPacketFilterCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StaApfPacketFilterCapabilities]("android.hardware.wifi.StaApfPacketFilterCapabilities")
+}
+
 func (s *StaApfPacketFilterCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -134,6 +134,7 @@ func (p *EuiccControllerProxy) ContinueOperation(
 		"Landroid/content/Intent;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
@@ -145,9 +146,13 @@ func (p *EuiccControllerProxy) ContinueOperation(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerContinueOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -207,6 +212,7 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
@@ -219,9 +225,13 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDownloadableSubscriptionMetadata, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -281,6 +291,7 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteString16(_identity.PackageName)
@@ -289,9 +300,13 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -339,13 +354,18 @@ func (p *EuiccControllerProxy) GetEid(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -402,12 +422,17 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			}
@@ -477,6 +502,7 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 		"Landroid/os/Bundle;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
@@ -494,9 +520,13 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDownloadSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -554,12 +584,17 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			}
@@ -630,6 +665,7 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(subscriptionId)
@@ -639,9 +675,13 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDeleteSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -700,6 +740,7 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(subscriptionId)
@@ -709,9 +750,13 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -772,6 +817,7 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(subscriptionId)
@@ -782,9 +828,13 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscriptionWithPort, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -847,6 +897,7 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 		"Ljava/lang/String;",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(subscriptionId)
@@ -857,9 +908,13 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerUpdateSubscriptionNickname, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -916,6 +971,7 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 		"I",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
@@ -923,9 +979,13 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -978,6 +1038,7 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 		"I",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(options)
@@ -986,9 +1047,13 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptionsWithOptions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -1041,6 +1106,7 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 		"I",
 		"Landroid/app/PendingIntent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
@@ -1048,9 +1114,13 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerRetainSubscriptionsForFactoryReset, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -1096,6 +1166,7 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 		"Z",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isSupported)
 		if countriesList == nil {
@@ -1107,9 +1178,13 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isSupported)
 			case 1:
@@ -1168,12 +1243,17 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isSupported)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(isSupported)
 			}
@@ -1241,12 +1321,17 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(countryIso)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(countryIso)
 			}
@@ -1305,14 +1390,19 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(portIndex)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:
@@ -1371,12 +1461,17 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -1433,13 +1528,18 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(changeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
@@ -1496,6 +1596,7 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if carrierIds == nil {
 			_data.WriteInt32(-1)
@@ -1506,9 +1607,13 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, _di, _err)
+				}
 			case 0:
 				if carrierIds == nil {
 					_data.WriteInt32(-1)
@@ -1565,12 +1670,17 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(carrierId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(carrierId)
 			}
@@ -1627,13 +1737,18 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cardId)
 			case 1:

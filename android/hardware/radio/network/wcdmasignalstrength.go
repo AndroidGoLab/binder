@@ -16,6 +16,13 @@ type WcdmaSignalStrength struct {
 
 var _ parcel.Parcelable = (*WcdmaSignalStrength)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.WcdmaSignalStrength decode into WcdmaSignalStrength.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WcdmaSignalStrength]("android.hardware.radio.network.WcdmaSignalStrength")
+}
+
 func (s *WcdmaSignalStrength) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

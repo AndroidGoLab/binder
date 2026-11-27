@@ -14,6 +14,13 @@ type SharedSecretParameters struct {
 
 var _ parcel.Parcelable = (*SharedSecretParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.sharedsecret.SharedSecretParameters decode into SharedSecretParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SharedSecretParameters]("android.hardware.security.sharedsecret.SharedSecretParameters")
+}
+
 func (s *SharedSecretParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

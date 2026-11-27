@@ -24,6 +24,13 @@ type ApduServiceInfo struct {
 
 var _ parcel.Parcelable = (*ApduServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.cardemulation.ApduServiceInfo decode into ApduServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ApduServiceInfo]("android.nfc.cardemulation.ApduServiceInfo")
+}
+
 func (s *ApduServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

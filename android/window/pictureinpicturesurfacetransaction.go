@@ -17,6 +17,13 @@ type PictureInPictureSurfaceTransaction struct {
 
 var _ parcel.Parcelable = (*PictureInPictureSurfaceTransaction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.PictureInPictureSurfaceTransaction decode into PictureInPictureSurfaceTransaction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PictureInPictureSurfaceTransaction]("android.window.PictureInPictureSurfaceTransaction")
+}
+
 func (s *PictureInPictureSurfaceTransaction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

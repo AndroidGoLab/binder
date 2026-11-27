@@ -25,6 +25,11 @@ type PrintJobInfo struct {
 
 var _ parcel.Parcelable = (*PrintJobInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.print.PrintJobInfo decode into PrintJobInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PrintJobInfo]("android.print.PrintJobInfo") }
+
 func (s *PrintJobInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -53,7 +58,7 @@ func (s *PrintJobInfo) MarshalParcel(
 	p.WriteInt32(s.StatusRes)
 	p.WriteInt32(-1) // null StatusResAppPackageName
 	p.WriteBool(s.Canceling)
-	if _err := os.WriteBundle(ctx, p, s.AdvancedOptions); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.AdvancedOptions); _err != nil {
 		return _err
 	}
 	return nil

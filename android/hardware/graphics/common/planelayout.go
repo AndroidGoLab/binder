@@ -21,6 +21,13 @@ type PlaneLayout struct {
 
 var _ parcel.Parcelable = (*PlaneLayout)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.PlaneLayout decode into PlaneLayout.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlaneLayout]("android.hardware.graphics.common.PlaneLayout")
+}
+
 func (s *PlaneLayout) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

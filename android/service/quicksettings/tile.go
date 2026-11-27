@@ -22,6 +22,11 @@ type Tile struct {
 
 var _ parcel.Parcelable = (*Tile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.quicksettings.Tile decode into Tile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Tile]("android.service.quicksettings.Tile") }
+
 func (s *Tile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

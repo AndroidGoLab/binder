@@ -90,6 +90,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(1)
@@ -99,9 +100,13 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 		_data.WriteInt32(transition)
 		_data.WriteInt64(timestampMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -162,6 +167,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 		"I",
 		"Landroid/hardware/gnss/GnssLocation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(availability)
 		_data.WriteInt32(1)
@@ -169,9 +175,13 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(availability)
 			case 1:
@@ -228,13 +238,18 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -288,13 +303,18 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -348,13 +368,18 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:
@@ -408,13 +433,18 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(geofenceId)
 			case 1:

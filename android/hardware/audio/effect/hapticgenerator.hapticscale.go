@@ -14,6 +14,13 @@ type HapticGeneratorHapticScale struct {
 
 var _ parcel.Parcelable = (*HapticGeneratorHapticScale)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.HapticGenerator$HapticScale decode into HapticGeneratorHapticScale.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HapticGeneratorHapticScale]("android.hardware.audio.effect.HapticGenerator$HapticScale")
+}
+
 func (s *HapticGeneratorHapticScale) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

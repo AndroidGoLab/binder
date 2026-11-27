@@ -15,6 +15,11 @@ type JobSnapshot struct {
 
 var _ parcel.Parcelable = (*JobSnapshot)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.job.JobSnapshot decode into JobSnapshot.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[JobSnapshot]("android.app.job.JobSnapshot") }
+
 func (s *JobSnapshot) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

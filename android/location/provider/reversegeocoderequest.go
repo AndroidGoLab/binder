@@ -18,6 +18,13 @@ type ReverseGeocodeRequest struct {
 
 var _ parcel.Parcelable = (*ReverseGeocodeRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.provider.ReverseGeocodeRequest decode into ReverseGeocodeRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ReverseGeocodeRequest]("android.location.provider.ReverseGeocodeRequest")
+}
+
 func (s *ReverseGeocodeRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

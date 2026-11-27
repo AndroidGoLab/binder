@@ -17,6 +17,13 @@ type ContentRecordingSession struct {
 
 var _ parcel.Parcelable = (*ContentRecordingSession)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.ContentRecordingSession decode into ContentRecordingSession.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentRecordingSession]("android.view.ContentRecordingSession")
+}
+
 func (s *ContentRecordingSession) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

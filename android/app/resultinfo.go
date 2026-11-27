@@ -17,6 +17,11 @@ type ResultInfo struct {
 
 var _ parcel.Parcelable = (*ResultInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ResultInfo decode into ResultInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ResultInfo]("android.app.ResultInfo") }
+
 func (s *ResultInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

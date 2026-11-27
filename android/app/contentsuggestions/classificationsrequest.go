@@ -14,12 +14,19 @@ type ClassificationsRequest struct {
 
 var _ parcel.Parcelable = (*ClassificationsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.contentsuggestions.ClassificationsRequest decode into ClassificationsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClassificationsRequest]("android.app.contentsuggestions.ClassificationsRequest")
+}
+
 func (s *ClassificationsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Selections
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil

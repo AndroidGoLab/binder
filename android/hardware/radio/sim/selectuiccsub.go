@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*SelectUiccSub)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.sim.SelectUiccSub decode into SelectUiccSub.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SelectUiccSub]("android.hardware.radio.sim.SelectUiccSub")
+}
+
 func (s *SelectUiccSub) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

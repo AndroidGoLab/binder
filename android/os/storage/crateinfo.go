@@ -16,6 +16,11 @@ type CrateInfo struct {
 
 var _ parcel.Parcelable = (*CrateInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.storage.CrateInfo decode into CrateInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CrateInfo]("android.os.storage.CrateInfo") }
+
 func (s *CrateInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

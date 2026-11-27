@@ -14,6 +14,13 @@ type DeleteOptions struct {
 
 var _ parcel.Parcelable = (*DeleteOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.see.storage.DeleteOptions decode into DeleteOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DeleteOptions]("android.hardware.security.see.storage.DeleteOptions")
+}
+
 func (s *DeleteOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

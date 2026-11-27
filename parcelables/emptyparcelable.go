@@ -12,6 +12,11 @@ type EmptyParcelable struct {
 
 var _ parcel.Parcelable = (*EmptyParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class parcelables.EmptyParcelable decode into EmptyParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EmptyParcelable]("parcelables.EmptyParcelable") }
+
 func (s *EmptyParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

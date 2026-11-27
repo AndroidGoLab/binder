@@ -61,15 +61,20 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	_compiledDescs := []string{
 		"Landroid/hardware/media/c2/IGraphicBufferAllocator$Description;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
@@ -132,12 +137,17 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(id)
 			}

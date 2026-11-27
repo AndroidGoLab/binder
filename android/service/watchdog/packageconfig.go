@@ -12,6 +12,11 @@ type PackageConfig struct {
 
 var _ parcel.Parcelable = (*PackageConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.watchdog.PackageConfig decode into PackageConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PackageConfig]("android.service.watchdog.PackageConfig") }
+
 func (s *PackageConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

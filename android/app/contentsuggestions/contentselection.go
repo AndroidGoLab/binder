@@ -15,12 +15,19 @@ type ContentSelection struct {
 
 var _ parcel.Parcelable = (*ContentSelection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.contentsuggestions.ContentSelection decode into ContentSelection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentSelection]("android.app.contentsuggestions.ContentSelection")
+}
+
 func (s *ContentSelection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.SelectionId)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -35,7 +42,7 @@ func (s *ContentSelection) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

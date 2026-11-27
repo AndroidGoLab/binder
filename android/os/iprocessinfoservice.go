@@ -63,7 +63,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		"[I",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if pids == nil {
 			_data.WriteInt32(-1)
@@ -75,10 +75,13 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		}
 		_data.WriteInt32(int32(len((*states))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _di, _err)
+				}
 			case 0:
 				if pids == nil {
 					_data.WriteInt32(-1)
@@ -89,7 +92,6 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 					}
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*states))))
 			}
 		}
@@ -119,7 +121,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -137,6 +139,30 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			}
 		} else {
 			(*states) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount1 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*states) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*states)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*states) = nil
+				}
+			}
 		}
 	}
 
@@ -168,8 +194,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		"[I",
 		"[I",
 	}
-	_sent1 := true
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if pids == nil {
 			_data.WriteInt32(-1)
@@ -182,11 +207,13 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		_data.WriteInt32(int32(len((*states))))
 		_data.WriteInt32(int32(len((*scores))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _di, _err)
+				}
 			case 0:
 				if pids == nil {
 					_data.WriteInt32(-1)
@@ -197,10 +224,8 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 					}
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*states))))
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(int32(len((*scores))))
 			}
 		}
@@ -230,7 +255,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -249,8 +274,6 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		} else {
 			(*states) = nil
 		}
-	}
-	if _sent2 {
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -268,6 +291,49 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			}
 		} else {
 			(*scores) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount2, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount2 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount2)
+				}
+				if _outCount2 >= 0 {
+					(*states) = make([]int32, _outCount2)
+					for _i := int32(0); _i < _outCount2; _i++ {
+						(*states)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*states) = nil
+				}
+			case 2:
+				_outCount3, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount3 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount3)
+				}
+				if _outCount3 >= 0 {
+					(*scores) = make([]int32, _outCount3)
+					for _i := int32(0); _i < _outCount3; _i++ {
+						(*scores)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*scores) = nil
+				}
+			}
 		}
 	}
 

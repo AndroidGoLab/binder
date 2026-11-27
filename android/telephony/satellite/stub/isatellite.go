@@ -127,14 +127,19 @@ func (p *SatelliteProxy) SetSatelliteListener(
 	_compiledDescs := []string{
 		"Landroid/telephony/satellite/stub/ISatelliteListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -184,6 +189,7 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 		"I",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 		_data.WriteInt32(timeout)
@@ -191,9 +197,13 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteListeningEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			case 1:
@@ -245,15 +255,20 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 		"Z",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(errorCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			case 1:
@@ -307,6 +322,7 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 		"Z",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enableSatellite)
 		_data.WriteBool(enableDemoMode)
@@ -315,9 +331,13 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enableSatellite)
 			case 1:
@@ -371,6 +391,7 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IBooleanConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -379,9 +400,13 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabled, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -433,6 +458,7 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IBooleanConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -441,9 +467,13 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteSupported, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -495,6 +525,7 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/satellite/stub/ISatelliteCapabilitiesConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -503,9 +534,13 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteCapabilities, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -555,14 +590,19 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingSatellitePointingInfo, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -608,14 +648,19 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingSatellitePointingInfo, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -665,6 +710,7 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 		"[B",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
 		_data.WriteByteArray(provisionData)
@@ -672,9 +718,13 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteProvisionSatelliteService, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(token)
 			case 1:
@@ -726,15 +776,20 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 		"Ljava/lang/String;",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteDeprovisionSatelliteService, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(token)
 			case 1:
@@ -784,6 +839,7 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IBooleanConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -792,9 +848,13 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteProvisioned, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -844,14 +904,19 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatellitePollPendingSatelliteDatagrams, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -901,6 +966,7 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 		"Z",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
@@ -911,9 +977,13 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteSendSatelliteDatagram, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
@@ -968,6 +1038,7 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -976,9 +1047,13 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteModemState, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1030,6 +1105,7 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1038,9 +1114,13 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestTimeForNextSatelliteVisibility, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1096,6 +1176,7 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 		"Ljava/util/List;",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
 		if carrierPlmnList == nil {
@@ -1118,9 +1199,13 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteSetSatellitePlmn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
@@ -1190,6 +1275,7 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 		"Z",
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
 		_data.WriteBool(satelliteEnabled)
@@ -1197,9 +1283,13 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteEnabledForCarrier, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
@@ -1253,6 +1343,7 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/IBooleanConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
@@ -1262,9 +1353,13 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabledForCarrier, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
@@ -1318,6 +1413,7 @@ func (p *SatelliteProxy) RequestSignalStrength(
 		"Landroid/telephony/IIntegerConsumer;",
 		"Landroid/telephony/satellite/stub/INtnSignalStrengthConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1326,9 +1422,13 @@ func (p *SatelliteProxy) RequestSignalStrength(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteRequestSignalStrength, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1378,14 +1478,19 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingNtnSignalStrength, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1431,14 +1536,19 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingNtnSignalStrength, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1484,14 +1594,19 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 	_compiledDescs := []string{
 		"Landroid/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatellite+"."+MethodISatelliteAbortSendingSatelliteDatagrams, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err

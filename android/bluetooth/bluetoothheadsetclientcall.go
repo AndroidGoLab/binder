@@ -18,6 +18,13 @@ type BluetoothHeadsetClientCall struct {
 
 var _ parcel.Parcelable = (*BluetoothHeadsetClientCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothHeadsetClientCall decode into BluetoothHeadsetClientCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothHeadsetClientCall]("android.bluetooth.BluetoothHeadsetClientCall")
+}
+
 func (s *BluetoothHeadsetClientCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

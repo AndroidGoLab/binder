@@ -104,12 +104,17 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(capabilities)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetCapabilitiesCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(capabilities)
 			}
@@ -159,12 +164,17 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssStatusCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(status))
 			}
@@ -214,6 +224,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 	_compiledDescs := []string{
 		"[Landroid/hardware/gnss/IGnssCallback$GnssSvInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(svInfoList)))
@@ -225,9 +236,13 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSvStatusCb, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(svInfoList)))
@@ -285,15 +300,20 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 	_compiledDescs := []string{
 		"Landroid/hardware/gnss/GnssLocation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssLocationCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := location.MarshalParcel(ctx, _data); _err != nil {
@@ -348,13 +368,18 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(timestamp)
 		_data.WriteString16(nmea)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssNmeaCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(timestamp)
 			case 1:
@@ -484,15 +509,20 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	_compiledDescs := []string{
 		"Landroid/hardware/gnss/IGnssCallback$GnssSystemInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSystemInfoCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -586,13 +616,18 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(independentFromGnss)
 		_data.WriteBool(isUserEmergency)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestLocationCb, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(independentFromGnss)
 			case 1:
@@ -644,6 +679,7 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 	_compiledDescs := []string{
 		"[Landroid/hardware/gnss/GnssSignalType;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(gnssSignalTypes)))
@@ -655,9 +691,13 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(gnssSignalTypes)))

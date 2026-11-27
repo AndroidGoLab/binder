@@ -13,6 +13,11 @@ type NdefMessage struct {
 
 var _ parcel.Parcelable = (*NdefMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.NdefMessage decode into NdefMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NdefMessage]("android.nfc.NdefMessage") }
+
 func (s *NdefMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

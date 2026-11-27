@@ -73,15 +73,17 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 			}
 		}
 	}
@@ -115,7 +117,7 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -133,6 +135,30 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 			}
 		} else {
 			(*historic) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*historic) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*historic) = nil
+				}
+			}
 		}
 	}
 
@@ -154,12 +180,17 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(minTime)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(minTime)
 			}
@@ -267,16 +298,19 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		"Z",
 		"Ljava/util/List;",
 	}
-	_sent3 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent3 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
 			case 1:
@@ -284,7 +318,6 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			case 2:
 				_data.WriteBool(doAggregate)
 			case 3:
-				_sent3 = true
 			}
 		}
 	}
@@ -318,7 +351,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent3 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -336,6 +369,30 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			}
 		} else {
 			(*committedStats) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 3:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*committedStats) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*committedStats) = nil
+				}
+			}
 		}
 	}
 
@@ -371,18 +428,19 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		"Ljava/util/List;",
 		"Lcom/android/internal/app/procstats/ProcessStats;",
 	}
-	_sent3 := true
-	_sent4 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent3 = false
-		_sent4 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(highWaterMarkMs)
 			case 1:
@@ -390,9 +448,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			case 2:
 				_data.WriteBool(doAggregate)
 			case 3:
-				_sent3 = true
 			case 4:
-				_sent4 = true
 			}
 		}
 	}
@@ -426,7 +482,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent3 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -445,8 +501,6 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		} else {
 			(*committedStats) = nil
 		}
-	}
-	if _sent4 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -455,6 +509,42 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			if _nullInd != 0 {
 				if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 3:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*committedStats) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*committedStats) = nil
+				}
+			case 4:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}

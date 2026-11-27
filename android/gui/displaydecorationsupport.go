@@ -14,6 +14,13 @@ type DisplayDecorationSupport struct {
 
 var _ parcel.Parcelable = (*DisplayDecorationSupport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayDecorationSupport decode into DisplayDecorationSupport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayDecorationSupport]("android.gui.DisplayDecorationSupport")
+}
+
 func (s *DisplayDecorationSupport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

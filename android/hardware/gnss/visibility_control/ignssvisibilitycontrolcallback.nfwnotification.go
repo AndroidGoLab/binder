@@ -20,6 +20,13 @@ type IGnssVisibilityControlCallbackNfwNotification struct {
 
 var _ parcel.Parcelable = (*IGnssVisibilityControlCallbackNfwNotification)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback$NfwNotification decode into IGnssVisibilityControlCallbackNfwNotification.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssVisibilityControlCallbackNfwNotification]("android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback$NfwNotification")
+}
+
 func (s *IGnssVisibilityControlCallbackNfwNotification) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

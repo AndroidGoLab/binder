@@ -17,6 +17,13 @@ type CaptureBundle struct {
 
 var _ parcel.Parcelable = (*CaptureBundle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.CaptureBundle decode into CaptureBundle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CaptureBundle]("android.hardware.camera2.extension.CaptureBundle")
+}
+
 func (s *CaptureBundle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

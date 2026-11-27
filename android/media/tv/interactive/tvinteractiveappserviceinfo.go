@@ -17,6 +17,13 @@ type TvInteractiveAppServiceInfo struct {
 
 var _ parcel.Parcelable = (*TvInteractiveAppServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.interactive.TvInteractiveAppServiceInfo decode into TvInteractiveAppServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TvInteractiveAppServiceInfo]("android.media.tv.interactive.TvInteractiveAppServiceInfo")
+}
+
 func (s *TvInteractiveAppServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

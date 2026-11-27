@@ -12,6 +12,11 @@ type ResultReceiver struct {
 
 var _ parcel.Parcelable = (*ResultReceiver)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ResultReceiver decode into ResultReceiver.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ResultReceiver]("android.os.ResultReceiver") }
+
 func (s *ResultReceiver) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

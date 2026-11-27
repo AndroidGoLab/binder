@@ -30,6 +30,11 @@ type MediaRoute2Info struct {
 
 var _ parcel.Parcelable = (*MediaRoute2Info)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaRoute2Info decode into MediaRoute2Info.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MediaRoute2Info]("android.media.MediaRoute2Info") }
+
 func (s *MediaRoute2Info) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -49,7 +54,7 @@ func (s *MediaRoute2Info) MarshalParcel(
 	p.WriteInt32(s.Volume)
 	p.WriteString16(s.Address)
 	p.WriteInt32(-1) // null Size()])
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.ProviderId)
@@ -145,7 +150,7 @@ func (s *MediaRoute2Info) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -14,6 +14,11 @@ type Extension struct {
 
 var _ parcel.Parcelable = (*Extension)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Extension decode into Extension.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Extension]("android.hardware.neuralnetworks.Extension") }
+
 func (s *Extension) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

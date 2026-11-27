@@ -68,6 +68,7 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -76,9 +77,13 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 		_data.WriteString16(key)
 		_data.WriteInt32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -150,6 +155,7 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 		"Landroid/net/Uri;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -157,9 +163,13 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {

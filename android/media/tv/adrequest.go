@@ -20,6 +20,11 @@ type AdRequest struct {
 
 var _ parcel.Parcelable = (*AdRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.AdRequest decode into AdRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AdRequest]("android.media.tv.AdRequest") }
+
 func (s *AdRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -31,7 +36,7 @@ func (s *AdRequest) MarshalParcel(
 	p.WriteInt64(s.StopTime)
 	p.WriteInt64(s.EchoInterval)
 	p.WriteString16(s.MediaFileType)
-	if _err := os.WriteBundle(ctx, p, s.Metadata); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Metadata); _err != nil {
 		return _err
 	}
 	return nil

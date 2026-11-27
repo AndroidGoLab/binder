@@ -14,6 +14,13 @@ type PresentFence struct {
 
 var _ parcel.Parcelable = (*PresentFence)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.PresentFence decode into PresentFence.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresentFence]("android.hardware.graphics.composer3.PresentFence")
+}
+
 func (s *PresentFence) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type FieldClassificationAlgorithmInfo struct {
 
 var _ parcel.Parcelable = (*FieldClassificationAlgorithmInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.FieldClassification$AlgorithmInfo decode into FieldClassificationAlgorithmInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FieldClassificationAlgorithmInfo]("android.service.autofill.FieldClassification$AlgorithmInfo")
+}
+
 func (s *FieldClassificationAlgorithmInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

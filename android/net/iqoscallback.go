@@ -67,6 +67,7 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 		"Landroid/net/QosSession;",
 		"Landroid/telephony/data/EpsBearerQosSessionAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -77,9 +78,13 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -128,6 +133,7 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 		"Landroid/net/QosSession;",
 		"Landroid/telephony/data/NrQosSessionAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -138,9 +144,13 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -187,15 +197,20 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	_compiledDescs := []string{
 		"Landroid/net/QosSession;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -237,12 +252,17 @@ func (p *QosCallbackProxy) OnError(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(type_)
 			}

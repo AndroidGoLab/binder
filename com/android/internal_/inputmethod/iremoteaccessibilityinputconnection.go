@@ -93,6 +93,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 		"I",
 		"Landroid/view/inputmethod/TextAttribute;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -105,9 +106,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionCommitText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -162,6 +167,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -170,9 +176,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionSetSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -226,6 +236,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -239,9 +250,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionGetSurroundingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -298,6 +313,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -306,9 +322,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionDeleteSurroundingText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -356,6 +376,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"Landroid/view/KeyEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -366,9 +387,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionSendKeyEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -417,6 +442,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -424,9 +450,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 		}
 		_data.WriteInt32(actionCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionPerformEditorAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -472,6 +502,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -479,9 +510,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 		}
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionPerformContextMenuAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -529,6 +564,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -540,9 +576,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionGetCursorCapsMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -593,6 +633,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
@@ -600,9 +641,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 		}
 		_data.WriteInt32(states)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccessibilityInputConnection+"."+MethodIRemoteAccessibilityInputConnectionClearMetaKeyStates, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := header.MarshalParcel(ctx, _data); _err != nil {

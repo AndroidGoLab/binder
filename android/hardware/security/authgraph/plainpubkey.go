@@ -13,6 +13,13 @@ type PlainPubKey struct {
 
 var _ parcel.Parcelable = (*PlainPubKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.authgraph.PlainPubKey decode into PlainPubKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlainPubKey]("android.hardware.security.authgraph.PlainPubKey")
+}
+
 func (s *PlainPubKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

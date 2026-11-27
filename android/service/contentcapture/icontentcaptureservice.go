@@ -87,6 +87,7 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
 			return _err
@@ -94,9 +95,13 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		_data.WriteBool(verbose)
 		_data.WriteBool(debug)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnConnected, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
 					return _err
@@ -182,6 +187,7 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 		"Lcom/android/internal/os/IResultReceiver;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -194,9 +200,13 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 		}
 		_data.WriteInt32(initialState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -248,12 +258,17 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			}
@@ -299,6 +314,7 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 		"I",
 		"Landroid/service/contentcapture/SnapshotData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -306,9 +322,13 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivitySnapshot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
@@ -352,15 +372,20 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	_compiledDescs := []string{
 		"Landroid/view/contentcapture/DataRemovalRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -409,6 +434,7 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 		"Landroid/view/contentcapture/DataShareRequest;",
 		"Landroid/service/contentcapture/IDataShareCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -418,9 +444,13 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataShared, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -466,15 +496,20 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 	_compiledDescs := []string{
 		"Landroid/service/contentcapture/ActivityEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {

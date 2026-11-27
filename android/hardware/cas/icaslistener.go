@@ -65,6 +65,7 @@ func (p *CasListenerProxy) OnEvent(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
@@ -74,9 +75,13 @@ func (p *CasListenerProxy) OnEvent(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(event)
 			case 1:
@@ -140,6 +145,7 @@ func (p *CasListenerProxy) OnSessionEvent(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -154,9 +160,13 @@ func (p *CasListenerProxy) OnSessionEvent(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -222,13 +232,18 @@ func (p *CasListenerProxy) OnStatusUpdate(
 		"B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(event))
 		_data.WriteInt32(number)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(event))
 			case 1:

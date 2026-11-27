@@ -163,7 +163,7 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		"Landroid/media/tv/tunerresourcemanager/IResourcesReclaimListener;",
 		"[I",
 	}
-	_sent2 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
@@ -174,10 +174,13 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		}
 		_data.WriteInt32(int32(len((*clientId))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent2 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRegisterClientProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
@@ -188,7 +191,6 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 					return _err
 				}
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(int32(len((*clientId))))
 			}
 		}
@@ -226,7 +228,7 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent2 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -244,6 +246,30 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 			}
 		} else {
 			(*clientId) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 2:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount1 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*clientId) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*clientId)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*clientId) = nil
+				}
+			}
 		}
 	}
 
@@ -265,12 +291,17 @@ func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerUnregisterClientProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(clientId)
 			}
@@ -324,14 +355,19 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(clientId)
 		_data.WriteInt32(priority)
 		_data.WriteInt32(niceValue)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerUpdateClientPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(clientId)
 			case 1:
@@ -390,12 +426,17 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerHasUnusedFrontend, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendType)
 			}
@@ -452,13 +493,18 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(clientId)
 		_data.WriteInt32(frontendType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerIsLowestPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(clientId)
 			case 1:
@@ -515,6 +561,7 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 	_compiledDescs := []string{
 		"[Landroid/media/tv/tunerresourcemanager/TunerFrontendInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if infos == nil {
 			_data.WriteInt32(-1)
@@ -528,9 +575,13 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerSetFrontendInfoList, _di, _err)
+				}
 			case 0:
 				if infos == nil {
 					_data.WriteInt32(-1)
@@ -592,13 +643,18 @@ func (p *TunerResourceManagerProxy) UpdateCasInfo(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(casSystemId)
 		_data.WriteInt32(maxSessionNum)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerUpdateCasInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(casSystemId)
 			case 1:
@@ -650,6 +706,7 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 	_compiledDescs := []string{
 		"[Landroid/media/tv/tunerresourcemanager/TunerDemuxInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if infos == nil {
 			_data.WriteInt32(-1)
@@ -663,9 +720,13 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerSetDemuxInfoList, _di, _err)
+				}
 			case 0:
 				if infos == nil {
 					_data.WriteInt32(-1)
@@ -725,6 +786,7 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if lnbIds == nil {
 			_data.WriteInt32(-1)
@@ -735,9 +797,13 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerSetLnbInfoList, _di, _err)
+				}
 			case 0:
 				if lnbIds == nil {
 					_data.WriteInt32(-1)
@@ -799,7 +865,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		"Landroid/media/tv/tunerresourcemanager/TunerFrontendRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -807,17 +873,19 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		}
 		_data.WriteInt32(int32(len((*frontendHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestFrontend, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*frontendHandle))))
 			}
 		}
@@ -852,7 +920,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -870,6 +938,30 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			}
 		} else {
 			(*frontendHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*frontendHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*frontendHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*frontendHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -893,13 +985,18 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendType)
 		_data.WriteInt32(maxNum)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerSetMaxNumberOfFrontends, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendType)
 			case 1:
@@ -956,12 +1053,17 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerGetMaxNumberOfFrontends, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendType)
 			}
@@ -1018,13 +1120,18 @@ func (p *TunerResourceManagerProxy) ShareFrontend(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(selfClientId)
 		_data.WriteInt32(targetClientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerShareFrontend, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(selfClientId)
 			case 1:
@@ -1080,14 +1187,19 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resourceType)
 		_data.WriteInt32(currentOwnerId)
 		_data.WriteInt32(newOwnerId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerTransferOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(resourceType)
 			case 1:
@@ -1151,7 +1263,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		"Landroid/media/tv/tunerresourcemanager/TunerDemuxRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1159,17 +1271,19 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		}
 		_data.WriteInt32(int32(len((*demuxHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDemux, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*demuxHandle))))
 			}
 		}
@@ -1204,7 +1318,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -1222,6 +1336,30 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			}
 		} else {
 			(*demuxHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*demuxHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*demuxHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*demuxHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -1248,7 +1386,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		"Landroid/media/tv/tunerresourcemanager/TunerDescramblerRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1256,17 +1394,19 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		}
 		_data.WriteInt32(int32(len((*descramblerHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestDescrambler, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*descramblerHandle))))
 			}
 		}
@@ -1301,7 +1441,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -1319,6 +1459,30 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			}
 		} else {
 			(*descramblerHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*descramblerHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*descramblerHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*descramblerHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -1345,7 +1509,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		"Landroid/media/tv/tunerresourcemanager/CasSessionRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1353,17 +1517,19 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		}
 		_data.WriteInt32(int32(len((*casSessionHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCasSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*casSessionHandle))))
 			}
 		}
@@ -1398,7 +1564,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -1416,6 +1582,30 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			}
 		} else {
 			(*casSessionHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*casSessionHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*casSessionHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*casSessionHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -1442,7 +1632,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		"Landroid/media/tv/tunerresourcemanager/TunerCiCamRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1450,17 +1640,19 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		}
 		_data.WriteInt32(int32(len((*ciCamHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestCiCam, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*ciCamHandle))))
 			}
 		}
@@ -1495,7 +1687,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -1513,6 +1705,30 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			}
 		} else {
 			(*ciCamHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*ciCamHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*ciCamHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*ciCamHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -1539,7 +1755,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		"Landroid/media/tv/tunerresourcemanager/TunerLnbRequest;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1547,17 +1763,19 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		}
 		_data.WriteInt32(int32(len((*lnbHandle))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRequestLnb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*lnbHandle))))
 			}
 		}
@@ -1592,7 +1810,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -1610,6 +1828,30 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			}
 		} else {
 			(*lnbHandle) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*lnbHandle) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*lnbHandle)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*lnbHandle) = nil
+				}
+			}
 		}
 	}
 
@@ -1633,13 +1875,18 @@ func (p *TunerResourceManagerProxy) ReleaseFrontend(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseFrontend, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendHandle)
 			case 1:
@@ -1693,13 +1940,18 @@ func (p *TunerResourceManagerProxy) ReleaseDemux(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(demuxHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseDemux, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(demuxHandle)
 			case 1:
@@ -1753,13 +2005,18 @@ func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(descramblerHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseDescrambler, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(descramblerHandle)
 			case 1:
@@ -1813,13 +2070,18 @@ func (p *TunerResourceManagerProxy) ReleaseCasSession(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(casSessionHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseCasSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(casSessionHandle)
 			case 1:
@@ -1873,13 +2135,18 @@ func (p *TunerResourceManagerProxy) ReleaseCiCam(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ciCamHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseCiCam, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(ciCamHandle)
 			case 1:
@@ -1933,13 +2200,18 @@ func (p *TunerResourceManagerProxy) ReleaseLnb(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(lnbHandle)
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseLnb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(lnbHandle)
 			case 1:
@@ -1993,6 +2265,7 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 		"Landroid/media/tv/tunerresourcemanager/ResourceClientProfile;",
 		"Landroid/media/tv/tunerresourcemanager/ResourceClientProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := challengerProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -2003,9 +2276,13 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerIsHigherPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := challengerProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -2068,12 +2345,17 @@ func (p *TunerResourceManagerProxy) StoreResourceMap(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resourceType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerStoreResourceMap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(resourceType)
 			}
@@ -2123,12 +2405,17 @@ func (p *TunerResourceManagerProxy) ClearResourceMap(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resourceType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerClearResourceMap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(resourceType)
 			}
@@ -2178,12 +2465,17 @@ func (p *TunerResourceManagerProxy) RestoreResourceMap(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resourceType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerRestoreResourceMap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(resourceType)
 			}
@@ -2235,13 +2527,18 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(clientId)
 		_data.WriteInt64(clientThreadId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerAcquireLock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(clientId)
 			case 1:
@@ -2298,12 +2595,17 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(clientId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerReleaseLock, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(clientId)
 			}
@@ -2360,13 +2662,18 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(useCase)
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerGetClientPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(useCase)
 			case 1:
@@ -2425,13 +2732,18 @@ func (p *TunerResourceManagerProxy) GetConfigPriority(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(useCase)
 		_data.WriteBool(isForeground)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerResourceManager+"."+MethodITunerResourceManagerGetConfigPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(useCase)
 			case 1:

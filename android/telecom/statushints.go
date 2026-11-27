@@ -14,6 +14,11 @@ type StatusHints struct {
 
 var _ parcel.Parcelable = (*StatusHints)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.StatusHints decode into StatusHints.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StatusHints]("android.telecom.StatusHints") }
+
 func (s *StatusHints) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

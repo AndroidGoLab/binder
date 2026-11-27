@@ -17,6 +17,11 @@ type FocusRequest struct {
 
 var _ parcel.Parcelable = (*FocusRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.FocusRequest decode into FocusRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FocusRequest]("android.gui.FocusRequest") }
+
 func (s *FocusRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

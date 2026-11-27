@@ -14,6 +14,13 @@ type IKeyboardBacklightState struct {
 
 var _ parcel.Parcelable = (*IKeyboardBacklightState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.IKeyboardBacklightState decode into IKeyboardBacklightState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IKeyboardBacklightState]("android.hardware.input.IKeyboardBacklightState")
+}
+
 func (s *IKeyboardBacklightState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

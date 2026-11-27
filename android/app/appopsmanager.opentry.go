@@ -12,6 +12,13 @@ type AppOpsManagerOpEntry struct {
 
 var _ parcel.Parcelable = (*AppOpsManagerOpEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AppOpsManager$OpEntry decode into AppOpsManagerOpEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppOpsManagerOpEntry]("android.app.AppOpsManager$OpEntry")
+}
+
 func (s *AppOpsManagerOpEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

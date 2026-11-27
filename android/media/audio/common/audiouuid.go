@@ -17,6 +17,11 @@ type AudioUuid struct {
 
 var _ parcel.Parcelable = (*AudioUuid)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioUuid decode into AudioUuid.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioUuid]("android.media.audio.common.AudioUuid") }
+
 func (s *AudioUuid) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

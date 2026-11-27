@@ -60,15 +60,20 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	_compiledDescs := []string{
 		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -117,6 +122,7 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 		"Landroid/view/DragEvent;",
 		"Landroid/window/IUnhandledDragCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -126,9 +132,13 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := event.MarshalParcel(ctx, _data); _err != nil {

@@ -13,6 +13,11 @@ type TransceiveResult struct {
 
 var _ parcel.Parcelable = (*TransceiveResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.TransceiveResult decode into TransceiveResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TransceiveResult]("android.nfc.TransceiveResult") }
+
 func (s *TransceiveResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

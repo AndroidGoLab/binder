@@ -15,6 +15,11 @@ type CapabilityParams struct {
 
 var _ parcel.Parcelable = (*CapabilityParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.CapabilityParams decode into CapabilityParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CapabilityParams]("android.content.pm.CapabilityParams") }
+
 func (s *CapabilityParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

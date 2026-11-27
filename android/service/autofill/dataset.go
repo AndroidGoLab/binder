@@ -16,6 +16,11 @@ type Dataset struct {
 
 var _ parcel.Parcelable = (*Dataset)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.Dataset decode into Dataset.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Dataset]("android.service.autofill.Dataset") }
+
 func (s *Dataset) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

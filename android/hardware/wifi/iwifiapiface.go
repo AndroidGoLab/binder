@@ -215,6 +215,7 @@ func (p *WifiApIfaceProxy) SetCountryCode(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if code == nil {
 			_data.WriteInt32(0)
@@ -222,9 +223,13 @@ func (p *WifiApIfaceProxy) SetCountryCode(
 			_data.WriteByteArray(code)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetCountryCode, _di, _err)
+				}
 			case 0:
 				if code == nil {
 					_data.WriteInt32(0)
@@ -317,6 +322,7 @@ func (p *WifiApIfaceProxy) SetMacAddress(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if mac == nil {
 			_data.WriteInt32(0)
@@ -324,9 +330,13 @@ func (p *WifiApIfaceProxy) SetMacAddress(
 			_data.WriteByteArray(mac)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiApIface+"."+MethodIWifiApIfaceSetMacAddress, _di, _err)
+				}
 			case 0:
 				if mac == nil {
 					_data.WriteInt32(0)

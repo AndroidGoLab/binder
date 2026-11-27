@@ -14,6 +14,11 @@ type StatsBootstrapAtom struct {
 
 var _ parcel.Parcelable = (*StatsBootstrapAtom)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.StatsBootstrapAtom decode into StatsBootstrapAtom.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StatsBootstrapAtom]("android.os.StatsBootstrapAtom") }
+
 func (s *StatsBootstrapAtom) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

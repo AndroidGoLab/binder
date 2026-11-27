@@ -21,6 +21,13 @@ type FabricatedOverlayInternalEntry struct {
 
 var _ parcel.Parcelable = (*FabricatedOverlayInternalEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.FabricatedOverlayInternalEntry decode into FabricatedOverlayInternalEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FabricatedOverlayInternalEntry]("android.os.FabricatedOverlayInternalEntry")
+}
+
 func (s *FabricatedOverlayInternalEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

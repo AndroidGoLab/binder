@@ -12,6 +12,13 @@ type ParcelableHandwritingGesture struct {
 
 var _ parcel.Parcelable = (*ParcelableHandwritingGesture)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.ParcelableHandwritingGesture decode into ParcelableHandwritingGesture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableHandwritingGesture]("android.view.inputmethod.ParcelableHandwritingGesture")
+}
+
 func (s *ParcelableHandwritingGesture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,11 @@ type GrantedUriPermission struct {
 
 var _ parcel.Parcelable = (*GrantedUriPermission)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.GrantedUriPermission decode into GrantedUriPermission.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GrantedUriPermission]("android.app.GrantedUriPermission") }
+
 func (s *GrantedUriPermission) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

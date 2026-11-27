@@ -15,6 +15,13 @@ type ExecutionResult struct {
 
 var _ parcel.Parcelable = (*ExecutionResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.ExecutionResult decode into ExecutionResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExecutionResult]("android.hardware.neuralnetworks.ExecutionResult")
+}
+
 func (s *ExecutionResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

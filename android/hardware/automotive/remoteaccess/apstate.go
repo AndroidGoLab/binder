@@ -14,6 +14,13 @@ type ApState struct {
 
 var _ parcel.Parcelable = (*ApState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.remoteaccess.ApState decode into ApState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ApState]("android.hardware.automotive.remoteaccess.ApState")
+}
+
 func (s *ApState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

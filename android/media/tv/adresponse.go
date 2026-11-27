@@ -15,6 +15,11 @@ type AdResponse struct {
 
 var _ parcel.Parcelable = (*AdResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.AdResponse decode into AdResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AdResponse]("android.media.tv.AdResponse") }
+
 func (s *AdResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

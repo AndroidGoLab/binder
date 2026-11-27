@@ -13,6 +13,11 @@ type WifiSsidPolicy struct {
 
 var _ parcel.Parcelable = (*WifiSsidPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.WifiSsidPolicy decode into WifiSsidPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WifiSsidPolicy]("android.app.admin.WifiSsidPolicy") }
+
 func (s *WifiSsidPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

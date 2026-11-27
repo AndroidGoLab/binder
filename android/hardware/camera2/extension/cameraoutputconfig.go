@@ -30,6 +30,13 @@ const (
 
 var _ parcel.Parcelable = (*CameraOutputConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.CameraOutputConfig decode into CameraOutputConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CameraOutputConfig]("android.hardware.camera2.extension.CameraOutputConfig")
+}
+
 func (s *CameraOutputConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

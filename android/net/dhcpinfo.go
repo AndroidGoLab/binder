@@ -19,6 +19,11 @@ type DhcpInfo struct {
 
 var _ parcel.Parcelable = (*DhcpInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.DhcpInfo decode into DhcpInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DhcpInfo]("android.net.DhcpInfo") }
+
 func (s *DhcpInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

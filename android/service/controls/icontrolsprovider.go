@@ -70,14 +70,19 @@ func (p *ControlsProviderProxy) Load(
 	_compiledDescs := []string{
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoad, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
 					return _err
@@ -123,14 +128,19 @@ func (p *ControlsProviderProxy) LoadSuggested(
 	_compiledDescs := []string{
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoadSuggested, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
 					return _err
@@ -178,6 +188,7 @@ func (p *ControlsProviderProxy) Subscribe(
 		"Ljava/util/List;",
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if controlIds == nil {
 			_data.WriteInt32(-1)
@@ -191,9 +202,13 @@ func (p *ControlsProviderProxy) Subscribe(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderSubscribe, _di, _err)
+				}
 			case 0:
 				if controlIds == nil {
 					_data.WriteInt32(-1)
@@ -252,6 +267,7 @@ func (p *ControlsProviderProxy) Action(
 		"Landroid/service/controls/actions/ControlActionWrapper;",
 		"Landroid/service/controls/IControlsActionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(controlId)
 		_data.WriteInt32(1)
@@ -262,9 +278,13 @@ func (p *ControlsProviderProxy) Action(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderAction, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(controlId)
 			case 1:

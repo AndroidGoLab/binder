@@ -15,6 +15,13 @@ type DownloadSubscriptionResult struct {
 
 var _ parcel.Parcelable = (*DownloadSubscriptionResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.euicc.DownloadSubscriptionResult decode into DownloadSubscriptionResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DownloadSubscriptionResult]("android.service.euicc.DownloadSubscriptionResult")
+}
+
 func (s *DownloadSubscriptionResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

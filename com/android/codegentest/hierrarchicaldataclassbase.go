@@ -13,6 +13,13 @@ type HierrarchicalDataClassBase struct {
 
 var _ parcel.Parcelable = (*HierrarchicalDataClassBase)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.codegentest.HierrarchicalDataClassBase decode into HierrarchicalDataClassBase.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HierrarchicalDataClassBase]("com.android.codegentest.HierrarchicalDataClassBase")
+}
+
 func (s *HierrarchicalDataClassBase) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

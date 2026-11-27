@@ -14,6 +14,13 @@ type LastCallFailCauseInfo struct {
 
 var _ parcel.Parcelable = (*LastCallFailCauseInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.LastCallFailCauseInfo decode into LastCallFailCauseInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LastCallFailCauseInfo]("android.hardware.radio.voice.LastCallFailCauseInfo")
+}
+
 func (s *LastCallFailCauseInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

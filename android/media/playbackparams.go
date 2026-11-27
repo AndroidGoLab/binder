@@ -17,6 +17,11 @@ type PlaybackParams struct {
 
 var _ parcel.Parcelable = (*PlaybackParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.PlaybackParams decode into PlaybackParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PlaybackParams]("android.media.PlaybackParams") }
+
 func (s *PlaybackParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

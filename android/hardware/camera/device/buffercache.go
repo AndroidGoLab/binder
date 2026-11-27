@@ -14,6 +14,13 @@ type BufferCache struct {
 
 var _ parcel.Parcelable = (*BufferCache)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.BufferCache decode into BufferCache.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferCache]("android.hardware.camera.device.BufferCache")
+}
+
 func (s *BufferCache) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

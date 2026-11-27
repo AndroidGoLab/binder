@@ -84,13 +84,18 @@ func (p *Idmap2Proxy) GetIdmapPath(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(overlayApkPath)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(overlayApkPath)
 			case 1:
@@ -149,13 +154,18 @@ func (p *Idmap2Proxy) RemoveIdmap(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(overlayApkPath)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(overlayApkPath)
 			case 1:
@@ -222,6 +232,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(targetApkPath)
 		_data.WriteString16(overlayApkPath)
@@ -230,9 +241,13 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		_data.WriteBool(enforceOverlayable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(targetApkPath)
 			case 1:
@@ -307,6 +322,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(targetApkPath)
 		_data.WriteString16(overlayApkPath)
@@ -315,9 +331,13 @@ func (p *Idmap2Proxy) CreateIdmap(
 		_data.WriteBool(enforceOverlayable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(targetApkPath)
 			case 1:
@@ -382,15 +402,20 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	_compiledDescs := []string{
 		"Landroid/os/FabricatedOverlayInternal;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
@@ -453,12 +478,17 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -557,12 +587,17 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(iteratorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(iteratorId)
 			}
@@ -612,12 +647,17 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(iteratorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(iteratorId)
 			}
@@ -690,12 +730,17 @@ func (p *Idmap2Proxy) DumpIdmap(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(overlayApkPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(overlayApkPath)
 			}

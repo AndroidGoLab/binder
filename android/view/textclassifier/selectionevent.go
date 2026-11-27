@@ -29,6 +29,13 @@ type SelectionEvent struct {
 
 var _ parcel.Parcelable = (*SelectionEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.SelectionEvent decode into SelectionEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SelectionEvent]("android.view.textclassifier.SelectionEvent")
+}
+
 func (s *SelectionEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

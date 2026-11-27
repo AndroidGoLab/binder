@@ -24,6 +24,13 @@ type QosCharacteristics struct {
 
 var _ parcel.Parcelable = (*QosCharacteristics)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.QosCharacteristics decode into QosCharacteristics.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[QosCharacteristics]("android.hardware.wifi.supplicant.QosCharacteristics")
+}
+
 func (s *QosCharacteristics) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

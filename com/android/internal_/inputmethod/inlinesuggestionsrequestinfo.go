@@ -18,6 +18,13 @@ type InlineSuggestionsRequestInfo struct {
 
 var _ parcel.Parcelable = (*InlineSuggestionsRequestInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.inputmethod.InlineSuggestionsRequestInfo decode into InlineSuggestionsRequestInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InlineSuggestionsRequestInfo]("com.android.internal.inputmethod.InlineSuggestionsRequestInfo")
+}
+
 func (s *InlineSuggestionsRequestInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -38,7 +45,7 @@ func (s *InlineSuggestionsRequestInfo) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _err := osTypes.WriteBundle(ctx, p, s.UiExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.UiExtras); _err != nil {
 		return _err
 	}
 	return nil
@@ -72,7 +79,7 @@ func (s *InlineSuggestionsRequestInfo) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*SingleSatCorrectionExcessPathInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.measurement_corrections.SingleSatCorrection$ExcessPathInfo decode into SingleSatCorrectionExcessPathInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SingleSatCorrectionExcessPathInfo]("android.hardware.gnss.measurement_corrections.SingleSatCorrection$ExcessPathInfo")
+}
+
 func (s *SingleSatCorrectionExcessPathInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

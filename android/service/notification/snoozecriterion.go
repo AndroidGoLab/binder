@@ -12,6 +12,13 @@ type SnoozeCriterion struct {
 
 var _ parcel.Parcelable = (*SnoozeCriterion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.SnoozeCriterion decode into SnoozeCriterion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SnoozeCriterion]("android.service.notification.SnoozeCriterion")
+}
+
 func (s *SnoozeCriterion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

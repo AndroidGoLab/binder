@@ -18,6 +18,13 @@ type TextSelection struct {
 
 var _ parcel.Parcelable = (*TextSelection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextSelection decode into TextSelection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextSelection]("android.view.textclassifier.TextSelection")
+}
+
 func (s *TextSelection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -26,7 +33,7 @@ func (s *TextSelection) MarshalParcel(
 	p.WriteInt32(s.EndIndex)
 	p.WriteInt32(-1) // null EntityConfidence
 	p.WriteString16(s.Id)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	if s.TextClassification != nil {

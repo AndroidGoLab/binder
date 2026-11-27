@@ -14,6 +14,11 @@ type UssdResponse struct {
 
 var _ parcel.Parcelable = (*UssdResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.UssdResponse decode into UssdResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UssdResponse]("android.telephony.UssdResponse") }
+
 func (s *UssdResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

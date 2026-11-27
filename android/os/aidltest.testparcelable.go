@@ -12,6 +12,13 @@ type AidlTestTestParcelable struct {
 
 var _ parcel.Parcelable = (*AidlTestTestParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.AidlTest$TestParcelable decode into AidlTestTestParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AidlTestTestParcelable]("android.os.AidlTest$TestParcelable")
+}
+
 func (s *AidlTestTestParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

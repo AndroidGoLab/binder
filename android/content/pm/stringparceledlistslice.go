@@ -12,6 +12,13 @@ type StringParceledListSlice struct {
 
 var _ parcel.Parcelable = (*StringParceledListSlice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.StringParceledListSlice decode into StringParceledListSlice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StringParceledListSlice]("android.content.pm.StringParceledListSlice")
+}
+
 func (s *StringParceledListSlice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

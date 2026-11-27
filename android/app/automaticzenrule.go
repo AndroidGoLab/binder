@@ -20,6 +20,11 @@ type AutomaticZenRule struct {
 
 var _ parcel.Parcelable = (*AutomaticZenRule)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AutomaticZenRule decode into AutomaticZenRule.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AutomaticZenRule]("android.app.AutomaticZenRule") }
+
 func (s *AutomaticZenRule) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

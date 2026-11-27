@@ -12,6 +12,11 @@ type LocationResult struct {
 
 var _ parcel.Parcelable = (*LocationResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.LocationResult decode into LocationResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LocationResult]("android.location.LocationResult") }
+
 func (s *LocationResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

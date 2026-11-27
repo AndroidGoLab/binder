@@ -12,6 +12,13 @@ type BluetoothDeviceBluetoothAddress struct {
 
 var _ parcel.Parcelable = (*BluetoothDeviceBluetoothAddress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothDevice$BluetoothAddress decode into BluetoothDeviceBluetoothAddress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothDeviceBluetoothAddress]("android.bluetooth.BluetoothDevice$BluetoothAddress")
+}
+
 func (s *BluetoothDeviceBluetoothAddress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

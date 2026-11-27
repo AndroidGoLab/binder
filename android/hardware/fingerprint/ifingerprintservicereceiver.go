@@ -87,6 +87,7 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 		"Landroid/hardware/fingerprint/Fingerprint;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -94,9 +95,13 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -142,13 +147,18 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(acquiredInfo)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(acquiredInfo)
 			case 1:
@@ -193,6 +203,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -201,9 +212,13 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -253,14 +268,19 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
@@ -333,13 +353,18 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(error_)
 			case 1:
@@ -382,6 +407,7 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 		"Landroid/hardware/fingerprint/Fingerprint;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -389,9 +415,13 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
@@ -439,14 +469,19 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
@@ -489,12 +524,17 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			}
@@ -533,12 +573,17 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			}

@@ -84,6 +84,7 @@ func (p *ImeTrackerProxy) OnStart(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tag)
 		_data.WriteInt32(uid)
@@ -92,9 +93,13 @@ func (p *ImeTrackerProxy) OnStart(
 		_data.WriteInt32(reason)
 		_data.WriteBool(fromUser)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(tag)
 			case 1:
@@ -171,15 +176,20 @@ func (p *ImeTrackerProxy) OnProgress(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(phase)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 					return _err
@@ -224,6 +234,7 @@ func (p *ImeTrackerProxy) OnFailed(
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
@@ -231,9 +242,13 @@ func (p *ImeTrackerProxy) OnFailed(
 		}
 		_data.WriteInt32(phase)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
@@ -279,6 +294,7 @@ func (p *ImeTrackerProxy) OnCancelled(
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
@@ -286,9 +302,13 @@ func (p *ImeTrackerProxy) OnCancelled(
 		}
 		_data.WriteInt32(phase)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
@@ -332,15 +352,20 @@ func (p *ImeTrackerProxy) OnShown(
 	_compiledDescs := []string{
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
@@ -382,15 +407,20 @@ func (p *ImeTrackerProxy) OnHidden(
 	_compiledDescs := []string{
 		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {

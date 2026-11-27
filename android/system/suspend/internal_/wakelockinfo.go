@@ -25,6 +25,13 @@ type WakeLockInfo struct {
 
 var _ parcel.Parcelable = (*WakeLockInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.suspend.internal.WakeLockInfo decode into WakeLockInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WakeLockInfo]("android.system.suspend.internal.WakeLockInfo")
+}
+
 func (s *WakeLockInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

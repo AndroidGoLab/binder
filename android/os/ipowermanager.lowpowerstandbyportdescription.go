@@ -16,6 +16,13 @@ type IPowerManagerLowPowerStandbyPortDescription struct {
 
 var _ parcel.Parcelable = (*IPowerManagerLowPowerStandbyPortDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.IPowerManager$LowPowerStandbyPortDescription decode into IPowerManagerLowPowerStandbyPortDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IPowerManagerLowPowerStandbyPortDescription]("android.os.IPowerManager$LowPowerStandbyPortDescription")
+}
+
 func (s *IPowerManagerLowPowerStandbyPortDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

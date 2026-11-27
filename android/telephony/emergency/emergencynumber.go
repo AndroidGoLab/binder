@@ -19,6 +19,13 @@ type EmergencyNumber struct {
 
 var _ parcel.Parcelable = (*EmergencyNumber)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.emergency.EmergencyNumber decode into EmergencyNumber.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EmergencyNumber]("android.telephony.emergency.EmergencyNumber")
+}
+
 func (s *EmergencyNumber) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

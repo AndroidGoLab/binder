@@ -22,6 +22,13 @@ type EmergencyRegistrationResult struct {
 
 var _ parcel.Parcelable = (*EmergencyRegistrationResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.EmergencyRegistrationResult decode into EmergencyRegistrationResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EmergencyRegistrationResult]("android.telephony.EmergencyRegistrationResult")
+}
+
 func (s *EmergencyRegistrationResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

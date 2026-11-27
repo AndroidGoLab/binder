@@ -84,6 +84,7 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 		"I",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pdu.MarshalParcel(ctx, _data); _err != nil {
@@ -96,9 +97,13 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceFilterSms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pdu.MarshalParcel(ctx, _data); _err != nil {
@@ -163,6 +168,7 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 		"I",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(text)
 		_data.WriteInt32(subId)
@@ -172,9 +178,13 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendTextSms, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(text)
 			case 1:
@@ -238,6 +248,7 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		"I",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(data)
 		_data.WriteInt32(subId)
@@ -248,9 +259,13 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendDataSms, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(data)
 			case 1:
@@ -314,6 +329,7 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		"I",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if parts == nil {
 			_data.WriteInt32(-1)
@@ -330,9 +346,13 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMultipartTextSms, _di, _err)
+				}
 			case 0:
 				if parts == nil {
 					_data.WriteInt32(-1)
@@ -399,6 +419,7 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 		"Landroid/net/Uri;",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
@@ -413,9 +434,13 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
@@ -479,6 +504,7 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 		"Landroid/net/Uri;",
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
@@ -493,9 +519,13 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceDownloadMms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {

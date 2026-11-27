@@ -14,6 +14,13 @@ type VrrConfigFrameIntervalPowerHint struct {
 
 var _ parcel.Parcelable = (*VrrConfigFrameIntervalPowerHint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.VrrConfig$FrameIntervalPowerHint decode into VrrConfigFrameIntervalPowerHint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VrrConfigFrameIntervalPowerHint]("android.hardware.graphics.composer3.VrrConfig$FrameIntervalPowerHint")
+}
+
 func (s *VrrConfigFrameIntervalPowerHint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

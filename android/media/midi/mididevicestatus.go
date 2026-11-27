@@ -12,6 +12,11 @@ type MidiDeviceStatus struct {
 
 var _ parcel.Parcelable = (*MidiDeviceStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.midi.MidiDeviceStatus decode into MidiDeviceStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MidiDeviceStatus]("android.media.midi.MidiDeviceStatus") }
+
 func (s *MidiDeviceStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

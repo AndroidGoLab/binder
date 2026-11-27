@@ -16,6 +16,13 @@ type DescriptorIdentity struct {
 
 var _ parcel.Parcelable = (*DescriptorIdentity)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Descriptor$Identity decode into DescriptorIdentity.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DescriptorIdentity]("android.hardware.audio.effect.Descriptor$Identity")
+}
+
 func (s *DescriptorIdentity) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

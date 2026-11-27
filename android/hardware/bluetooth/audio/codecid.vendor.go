@@ -14,6 +14,13 @@ type CodecIdVendor struct {
 
 var _ parcel.Parcelable = (*CodecIdVendor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.CodecId$Vendor decode into CodecIdVendor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CodecIdVendor]("android.hardware.bluetooth.audio.CodecId$Vendor")
+}
+
 func (s *CodecIdVendor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

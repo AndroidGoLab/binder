@@ -15,6 +15,11 @@ type Slice struct {
 
 var _ parcel.Parcelable = (*Slice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.slice.Slice decode into Slice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Slice]("android.app.slice.Slice") }
+
 func (s *Slice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

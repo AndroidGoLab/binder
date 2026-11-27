@@ -14,6 +14,11 @@ type FieldId struct {
 
 var _ parcel.Parcelable = (*FieldId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.FieldId decode into FieldId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FieldId]("android.hardware.media.c2.FieldId") }
+
 func (s *FieldId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

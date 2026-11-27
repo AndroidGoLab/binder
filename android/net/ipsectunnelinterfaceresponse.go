@@ -15,6 +15,13 @@ type IpSecTunnelInterfaceResponse struct {
 
 var _ parcel.Parcelable = (*IpSecTunnelInterfaceResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.IpSecTunnelInterfaceResponse decode into IpSecTunnelInterfaceResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IpSecTunnelInterfaceResponse]("android.net.IpSecTunnelInterfaceResponse")
+}
+
 func (s *IpSecTunnelInterfaceResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

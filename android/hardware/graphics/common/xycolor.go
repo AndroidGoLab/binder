@@ -14,6 +14,11 @@ type XyColor struct {
 
 var _ parcel.Parcelable = (*XyColor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.XyColor decode into XyColor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[XyColor]("android.hardware.graphics.common.XyColor") }
+
 func (s *XyColor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

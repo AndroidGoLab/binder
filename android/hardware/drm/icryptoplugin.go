@@ -70,15 +70,20 @@ func (p *CryptoPluginProxy) Decrypt(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/DecryptArgs;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -200,13 +205,18 @@ func (p *CryptoPluginProxy) NotifyResolution(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(width)
 			case 1:
@@ -258,12 +268,17 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(mime)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(mime)
 			}
@@ -318,6 +333,7 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -325,9 +341,13 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -381,15 +401,20 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/SharedBuffer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := base.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := base.MarshalParcel(ctx, _data); _err != nil {

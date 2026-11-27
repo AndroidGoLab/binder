@@ -119,6 +119,7 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		"Ljava/lang/String;",
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -129,9 +130,13 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -203,14 +208,19 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -463,6 +473,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 		"Ljava/lang/String;",
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
@@ -470,9 +481,13 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
@@ -534,6 +549,7 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 		"Ljava/lang/String;",
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
@@ -541,9 +557,13 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cameraId)
 			case 1:
@@ -826,15 +846,20 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera2/extension/Size;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
@@ -910,15 +935,20 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera2/extension/Size;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {

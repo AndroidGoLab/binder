@@ -25,6 +25,13 @@ const (
 
 var _ parcel.Parcelable = (*ImsRegistration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.ImsRegistration decode into ImsRegistration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsRegistration]("android.hardware.radio.ims.ImsRegistration")
+}
+
 func (s *ImsRegistration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

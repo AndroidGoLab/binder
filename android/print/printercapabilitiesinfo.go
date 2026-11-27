@@ -14,6 +14,13 @@ type PrinterCapabilitiesInfo struct {
 
 var _ parcel.Parcelable = (*PrinterCapabilitiesInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.print.PrinterCapabilitiesInfo decode into PrinterCapabilitiesInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PrinterCapabilitiesInfo]("android.print.PrinterCapabilitiesInfo")
+}
+
 func (s *PrinterCapabilitiesInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

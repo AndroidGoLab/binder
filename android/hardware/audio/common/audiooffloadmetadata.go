@@ -18,6 +18,13 @@ type AudioOffloadMetadata struct {
 
 var _ parcel.Parcelable = (*AudioOffloadMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.common.AudioOffloadMetadata decode into AudioOffloadMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioOffloadMetadata]("android.hardware.audio.common.AudioOffloadMetadata")
+}
+
 func (s *AudioOffloadMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

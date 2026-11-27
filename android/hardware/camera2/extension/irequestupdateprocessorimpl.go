@@ -68,6 +68,7 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 		"Landroid/view/Surface;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -75,9 +76,13 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 		}
 		_data.WriteInt32(imageFormat)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -132,15 +137,20 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera2/extension/Size;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := size.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := size.MarshalParcel(ctx, _data); _err != nil {
@@ -193,12 +203,17 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(imageFormat)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(imageFormat)
 			}
@@ -250,6 +265,7 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -257,9 +273,13 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 		}
 		_data.WriteInt32(sequenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := result.MarshalParcel(ctx, _data); _err != nil {

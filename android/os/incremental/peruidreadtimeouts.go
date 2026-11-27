@@ -16,6 +16,13 @@ type PerUidReadTimeouts struct {
 
 var _ parcel.Parcelable = (*PerUidReadTimeouts)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.incremental.PerUidReadTimeouts decode into PerUidReadTimeouts.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PerUidReadTimeouts]("android.os.incremental.PerUidReadTimeouts")
+}
+
 func (s *PerUidReadTimeouts) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

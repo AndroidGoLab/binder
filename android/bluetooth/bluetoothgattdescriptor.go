@@ -14,6 +14,13 @@ type BluetoothGattDescriptor struct {
 
 var _ parcel.Parcelable = (*BluetoothGattDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothGattDescriptor decode into BluetoothGattDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothGattDescriptor]("android.bluetooth.BluetoothGattDescriptor")
+}
+
 func (s *BluetoothGattDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

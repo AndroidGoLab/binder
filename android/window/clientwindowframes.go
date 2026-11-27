@@ -16,6 +16,11 @@ type ClientWindowFrames struct {
 
 var _ parcel.Parcelable = (*ClientWindowFrames)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.ClientWindowFrames decode into ClientWindowFrames.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ClientWindowFrames]("android.window.ClientWindowFrames") }
+
 func (s *ClientWindowFrames) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

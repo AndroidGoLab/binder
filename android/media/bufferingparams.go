@@ -14,6 +14,11 @@ type BufferingParams struct {
 
 var _ parcel.Parcelable = (*BufferingParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.BufferingParams decode into BufferingParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BufferingParams]("android.media.BufferingParams") }
+
 func (s *BufferingParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

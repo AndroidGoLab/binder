@@ -14,6 +14,13 @@ type VendorParameter struct {
 
 var _ parcel.Parcelable = (*VendorParameter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.VendorParameter decode into VendorParameter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VendorParameter]("android.hardware.audio.core.VendorParameter")
+}
+
 func (s *VendorParameter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type ScrollCaptureResponse struct {
 
 var _ parcel.Parcelable = (*ScrollCaptureResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.ScrollCaptureResponse decode into ScrollCaptureResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ScrollCaptureResponse]("android.view.ScrollCaptureResponse")
+}
+
 func (s *ScrollCaptureResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

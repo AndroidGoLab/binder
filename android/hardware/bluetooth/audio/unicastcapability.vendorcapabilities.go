@@ -13,6 +13,13 @@ type UnicastCapabilityVendorCapabilities struct {
 
 var _ parcel.Parcelable = (*UnicastCapabilityVendorCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.UnicastCapability$VendorCapabilities decode into UnicastCapabilityVendorCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UnicastCapabilityVendorCapabilities]("android.hardware.bluetooth.audio.UnicastCapability$VendorCapabilities")
+}
+
 func (s *UnicastCapabilityVendorCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

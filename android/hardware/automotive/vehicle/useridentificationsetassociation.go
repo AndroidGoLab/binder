@@ -14,6 +14,13 @@ type UserIdentificationSetAssociation struct {
 
 var _ parcel.Parcelable = (*UserIdentificationSetAssociation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.UserIdentificationSetAssociation decode into UserIdentificationSetAssociation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UserIdentificationSetAssociation]("android.hardware.automotive.vehicle.UserIdentificationSetAssociation")
+}
+
 func (s *UserIdentificationSetAssociation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

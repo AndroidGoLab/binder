@@ -13,6 +13,11 @@ type ApexStagedEvent struct {
 
 var _ parcel.Parcelable = (*ApexStagedEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ApexStagedEvent decode into ApexStagedEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApexStagedEvent]("android.content.pm.ApexStagedEvent") }
+
 func (s *ApexStagedEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

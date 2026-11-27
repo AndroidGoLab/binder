@@ -14,6 +14,13 @@ type DynamicsProcessingInputGain struct {
 
 var _ parcel.Parcelable = (*DynamicsProcessingInputGain)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.DynamicsProcessing$InputGain decode into DynamicsProcessingInputGain.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DynamicsProcessingInputGain]("android.hardware.audio.effect.DynamicsProcessing$InputGain")
+}
+
 func (s *DynamicsProcessingInputGain) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

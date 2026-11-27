@@ -14,6 +14,13 @@ type ProvideProvisionResponseResult struct {
 
 var _ parcel.Parcelable = (*ProvideProvisionResponseResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.ProvideProvisionResponseResult decode into ProvideProvisionResponseResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProvideProvisionResponseResult]("android.hardware.drm.ProvideProvisionResponseResult")
+}
+
 func (s *ProvideProvisionResponseResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type IccOpenLogicalChannelResponse struct {
 
 var _ parcel.Parcelable = (*IccOpenLogicalChannelResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.IccOpenLogicalChannelResponse decode into IccOpenLogicalChannelResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IccOpenLogicalChannelResponse]("android.telephony.IccOpenLogicalChannelResponse")
+}
+
 func (s *IccOpenLogicalChannelResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

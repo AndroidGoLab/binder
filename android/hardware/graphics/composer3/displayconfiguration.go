@@ -19,6 +19,13 @@ type DisplayConfiguration struct {
 
 var _ parcel.Parcelable = (*DisplayConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayConfiguration decode into DisplayConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayConfiguration]("android.hardware.graphics.composer3.DisplayConfiguration")
+}
+
 func (s *DisplayConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

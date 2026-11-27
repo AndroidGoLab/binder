@@ -22,6 +22,13 @@ type CursorAnchorInfo struct {
 
 var _ parcel.Parcelable = (*CursorAnchorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.CursorAnchorInfo decode into CursorAnchorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CursorAnchorInfo]("android.view.inputmethod.CursorAnchorInfo")
+}
+
 func (s *CursorAnchorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

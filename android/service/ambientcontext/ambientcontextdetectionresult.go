@@ -14,6 +14,13 @@ type AmbientContextDetectionResult struct {
 
 var _ parcel.Parcelable = (*AmbientContextDetectionResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.ambientcontext.AmbientContextDetectionResult decode into AmbientContextDetectionResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmbientContextDetectionResult]("android.service.ambientcontext.AmbientContextDetectionResult")
+}
+
 func (s *AmbientContextDetectionResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

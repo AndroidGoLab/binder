@@ -74,6 +74,7 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if networks == nil {
 			_data.WriteInt32(-1)
@@ -81,9 +82,13 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _di, _err)
+				}
 			case 0:
 				if networks == nil {
 					_data.WriteInt32(-1)
@@ -129,12 +134,17 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	_compiledDescs := []string{
 		"Landroid/net/wifi/sharedconnectivity/app/HotspotNetworkConnectionStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -176,6 +186,7 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if networks == nil {
 			_data.WriteInt32(-1)
@@ -183,9 +194,13 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _di, _err)
+				}
 			case 0:
 				if networks == nil {
 					_data.WriteInt32(-1)
@@ -231,12 +246,17 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	_compiledDescs := []string{
 		"Landroid/net/wifi/sharedconnectivity/app/KnownNetworkConnectionStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -278,12 +298,17 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	_compiledDescs := []string{
 		"Landroid/net/wifi/sharedconnectivity/app/SharedConnectivitySettingsState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}

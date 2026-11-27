@@ -17,6 +17,13 @@ type Vr2dDisplayProperties struct {
 
 var _ parcel.Parcelable = (*Vr2dDisplayProperties)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.Vr2dDisplayProperties decode into Vr2dDisplayProperties.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[Vr2dDisplayProperties]("android.app.Vr2dDisplayProperties")
+}
+
 func (s *Vr2dDisplayProperties) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

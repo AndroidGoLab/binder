@@ -63,6 +63,7 @@ func (p *HciProxyCallbacksProxy) StartStream(
 		"I",
 		"Landroid/hardware/bluetooth/offload/leaudio/StreamConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
@@ -70,9 +71,13 @@ func (p *HciProxyCallbacksProxy) StartStream(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(handle)
 			case 1:
@@ -116,12 +121,17 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(handle)
 			}
@@ -166,15 +176,20 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(sequence_number)
 		_data.WriteInt32(anchor_point_delay)
 		_data.WriteInt32(sdu_input_status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(handle)
 			case 1:

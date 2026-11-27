@@ -20,6 +20,11 @@ type ScanFilter struct {
 
 var _ parcel.Parcelable = (*ScanFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.ScanFilter decode into ScanFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ScanFilter]("android.bluetooth.le.ScanFilter") }
+
 func (s *ScanFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

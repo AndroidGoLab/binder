@@ -16,6 +16,13 @@ type DataLocation struct {
 
 var _ parcel.Parcelable = (*DataLocation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.DataLocation decode into DataLocation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataLocation]("android.hardware.neuralnetworks.DataLocation")
+}
+
 func (s *DataLocation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

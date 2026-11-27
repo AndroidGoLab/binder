@@ -12,6 +12,13 @@ type ConnectionCallFilteringCompletionInfo struct {
 
 var _ parcel.Parcelable = (*ConnectionCallFilteringCompletionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.Connection$CallFilteringCompletionInfo decode into ConnectionCallFilteringCompletionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConnectionCallFilteringCompletionInfo]("android.telecom.Connection$CallFilteringCompletionInfo")
+}
+
 func (s *ConnectionCallFilteringCompletionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

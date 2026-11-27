@@ -13,6 +13,13 @@ type SinkMetadata struct {
 
 var _ parcel.Parcelable = (*SinkMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.common.SinkMetadata decode into SinkMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SinkMetadata]("android.hardware.audio.common.SinkMetadata")
+}
+
 func (s *SinkMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

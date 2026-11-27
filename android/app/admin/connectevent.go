@@ -18,6 +18,11 @@ type ConnectEvent struct {
 
 var _ parcel.Parcelable = (*ConnectEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.ConnectEvent decode into ConnectEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ConnectEvent]("android.app.admin.ConnectEvent") }
+
 func (s *ConnectEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

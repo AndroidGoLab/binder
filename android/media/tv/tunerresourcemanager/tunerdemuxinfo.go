@@ -14,6 +14,13 @@ type TunerDemuxInfo struct {
 
 var _ parcel.Parcelable = (*TunerDemuxInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.TunerDemuxInfo decode into TunerDemuxInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TunerDemuxInfo]("android.media.tv.tunerresourcemanager.TunerDemuxInfo")
+}
+
 func (s *TunerDemuxInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

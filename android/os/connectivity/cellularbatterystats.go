@@ -23,6 +23,13 @@ type CellularBatteryStats struct {
 
 var _ parcel.Parcelable = (*CellularBatteryStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.connectivity.CellularBatteryStats decode into CellularBatteryStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CellularBatteryStats]("android.os.connectivity.CellularBatteryStats")
+}
+
 func (s *CellularBatteryStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

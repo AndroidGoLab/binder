@@ -15,6 +15,13 @@ type AptxCapabilities struct {
 
 var _ parcel.Parcelable = (*AptxCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.AptxCapabilities decode into AptxCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AptxCapabilities]("android.hardware.bluetooth.audio.AptxCapabilities")
+}
+
 func (s *AptxCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

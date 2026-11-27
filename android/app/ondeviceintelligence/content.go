@@ -14,11 +14,16 @@ type Content struct {
 
 var _ parcel.Parcelable = (*Content)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ondeviceintelligence.Content decode into Content.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Content]("android.app.ondeviceintelligence.Content") }
+
 func (s *Content) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := os.WriteBundle(ctx, p, s.Data); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Data); _err != nil {
 		return _err
 	}
 	return nil
@@ -28,7 +33,7 @@ func (s *Content) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

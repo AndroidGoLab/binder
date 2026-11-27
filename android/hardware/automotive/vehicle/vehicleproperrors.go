@@ -14,6 +14,13 @@ type VehiclePropErrors struct {
 
 var _ parcel.Parcelable = (*VehiclePropErrors)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.VehiclePropErrors decode into VehiclePropErrors.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VehiclePropErrors]("android.hardware.automotive.vehicle.VehiclePropErrors")
+}
+
 func (s *VehiclePropErrors) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -174,6 +174,7 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 		"Landroid/hardware/wifi/NanConfigRequest;",
 		"Landroid/hardware/wifi/NanConfigRequestSupplemental;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -185,9 +186,13 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceConfigRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -249,13 +254,18 @@ func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 		"C",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteString16(ifaceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceCreateDataInterfaceRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -309,13 +319,18 @@ func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 		"C",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteString16(ifaceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDeleteDataInterfaceRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -367,12 +382,17 @@ func (p *WifiNanIfaceProxy) DisableRequest(
 	_compiledDescs := []string{
 		"C",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDisableRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			}
@@ -426,6 +446,7 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 		"Landroid/hardware/wifi/NanEnableRequest;",
 		"Landroid/hardware/wifi/NanConfigRequestSupplemental;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -437,9 +458,13 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceEnableRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -499,12 +524,17 @@ func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 	_compiledDescs := []string{
 		"C",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetCapabilitiesRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			}
@@ -556,6 +586,7 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 		"C",
 		"Landroid/hardware/wifi/NanInitiateDataPathRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -563,9 +594,13 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateDataPathRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -625,14 +660,19 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/IWifiNanIfaceEventCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRegisterEventCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -694,6 +734,7 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 		"C",
 		"Landroid/hardware/wifi/NanRespondToDataPathIndicationRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -701,9 +742,13 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToDataPathIndicationRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -760,6 +805,7 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 		"C",
 		"Landroid/hardware/wifi/NanPublishRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -767,9 +813,13 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartPublishRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -826,6 +876,7 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 		"C",
 		"Landroid/hardware/wifi/NanSubscribeRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -833,9 +884,13 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartSubscribeRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -892,13 +947,18 @@ func (p *WifiNanIfaceProxy) StopPublishRequest(
 		"C",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopPublishRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -952,13 +1012,18 @@ func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 		"C",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopSubscribeRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1012,13 +1077,18 @@ func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 		"C",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(ndpInstanceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminateDataPathRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1072,13 +1142,18 @@ func (p *WifiNanIfaceProxy) SuspendRequest(
 		"C",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceSuspendRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1132,13 +1207,18 @@ func (p *WifiNanIfaceProxy) ResumeRequest(
 		"C",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceResumeRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1192,6 +1272,7 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 		"C",
 		"Landroid/hardware/wifi/NanTransmitFollowupRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -1199,9 +1280,13 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTransmitFollowupRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1258,6 +1343,7 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 		"C",
 		"Landroid/hardware/wifi/NanPairingRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -1265,9 +1351,13 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiatePairingRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1324,6 +1414,7 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 		"C",
 		"Landroid/hardware/wifi/NanRespondToPairingIndicationRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -1331,9 +1422,13 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToPairingIndicationRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1390,6 +1485,7 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 		"C",
 		"Landroid/hardware/wifi/NanBootstrappingRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -1397,9 +1493,13 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateBootstrappingRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1456,6 +1556,7 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 		"C",
 		"Landroid/hardware/wifi/NanBootstrappingResponse;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
@@ -1463,9 +1564,13 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:
@@ -1522,13 +1627,18 @@ func (p *WifiNanIfaceProxy) TerminatePairingRequest(
 		"C",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(pairingInstanceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminatePairingRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(cmdId))
 			case 1:

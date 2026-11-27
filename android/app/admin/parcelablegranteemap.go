@@ -12,6 +12,13 @@ type ParcelableGranteeMap struct {
 
 var _ parcel.Parcelable = (*ParcelableGranteeMap)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.ParcelableGranteeMap decode into ParcelableGranteeMap.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableGranteeMap]("android.app.admin.ParcelableGranteeMap")
+}
+
 func (s *ParcelableGranteeMap) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

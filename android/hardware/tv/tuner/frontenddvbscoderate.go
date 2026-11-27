@@ -16,6 +16,13 @@ type FrontendDvbsCodeRate struct {
 
 var _ parcel.Parcelable = (*FrontendDvbsCodeRate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendDvbsCodeRate decode into FrontendDvbsCodeRate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrontendDvbsCodeRate]("android.hardware.tv.tuner.FrontendDvbsCodeRate")
+}
+
 func (s *FrontendDvbsCodeRate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

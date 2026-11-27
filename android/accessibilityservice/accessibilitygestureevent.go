@@ -14,6 +14,13 @@ type AccessibilityGestureEvent struct {
 
 var _ parcel.Parcelable = (*AccessibilityGestureEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.accessibilityservice.AccessibilityGestureEvent decode into AccessibilityGestureEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityGestureEvent]("android.accessibilityservice.AccessibilityGestureEvent")
+}
+
 func (s *AccessibilityGestureEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

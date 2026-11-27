@@ -341,6 +341,7 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		"Landroid/net/wifi/nl80211/ISendMgmtFrameEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if frame == nil {
 			_data.WriteInt32(0)
@@ -352,9 +353,13 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		}
 		_data.WriteInt32(mcs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _di, _err)
+				}
 			case 0:
 				if frame == nil {
 					_data.WriteInt32(0)

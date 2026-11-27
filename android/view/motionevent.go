@@ -13,6 +13,11 @@ type MotionEvent struct {
 
 var _ parcel.Parcelable = (*MotionEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.MotionEvent decode into MotionEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MotionEvent]("android.view.MotionEvent") }
+
 func (s *MotionEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

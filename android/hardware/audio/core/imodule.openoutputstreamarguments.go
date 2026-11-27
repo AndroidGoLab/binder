@@ -21,6 +21,13 @@ type IModuleOpenOutputStreamArguments struct {
 
 var _ parcel.Parcelable = (*IModuleOpenOutputStreamArguments)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.IModule$OpenOutputStreamArguments decode into IModuleOpenOutputStreamArguments.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IModuleOpenOutputStreamArguments]("android.hardware.audio.core.IModule$OpenOutputStreamArguments")
+}
+
 func (s *IModuleOpenOutputStreamArguments) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

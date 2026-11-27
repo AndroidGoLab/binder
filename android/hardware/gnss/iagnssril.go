@@ -77,14 +77,19 @@ func (p *AGnssRilProxy) SetCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/gnss/IAGnssRilCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -144,15 +149,20 @@ func (p *AGnssRilProxy) SetRefLocation(
 	_compiledDescs := []string{
 		"Landroid/hardware/gnss/IAGnssRil$AGnssRefLocation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := agnssReflocation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := agnssReflocation.MarshalParcel(ctx, _data); _err != nil {
@@ -207,13 +217,18 @@ func (p *AGnssRilProxy) SetSetId(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(setid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:
@@ -265,15 +280,20 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	_compiledDescs := []string{
 		"Landroid/hardware/gnss/IAGnssRil$NetworkAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
@@ -328,6 +348,7 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if msgData == nil {
 			_data.WriteInt32(0)
@@ -336,9 +357,13 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		}
 		_data.WriteInt32(slotIndex)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _di, _err)
+				}
 			case 0:
 				if msgData == nil {
 					_data.WriteInt32(0)

@@ -14,6 +14,13 @@ type LockscreenCredential struct {
 
 var _ parcel.Parcelable = (*LockscreenCredential)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.widget.LockscreenCredential decode into LockscreenCredential.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LockscreenCredential]("com.android.internal.widget.LockscreenCredential")
+}
+
 func (s *LockscreenCredential) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

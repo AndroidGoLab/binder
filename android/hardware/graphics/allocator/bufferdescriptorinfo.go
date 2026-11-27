@@ -21,6 +21,13 @@ type BufferDescriptorInfo struct {
 
 var _ parcel.Parcelable = (*BufferDescriptorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.allocator.BufferDescriptorInfo decode into BufferDescriptorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferDescriptorInfo]("android.hardware.graphics.allocator.BufferDescriptorInfo")
+}
+
 func (s *BufferDescriptorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

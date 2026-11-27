@@ -42,6 +42,11 @@ const (
 
 var _ parcel.Parcelable = (*HealthInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.health.HealthInfo decode into HealthInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[HealthInfo]("android.hardware.health.HealthInfo") }
+
 func (s *HealthInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

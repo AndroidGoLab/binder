@@ -112,6 +112,7 @@ func (p *TextToSpeechServiceProxy) Speak(
 		"Landroid/os/Bundle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -124,9 +125,13 @@ func (p *TextToSpeechServiceProxy) Speak(
 		}
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -215,6 +220,7 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		"Landroid/os/Bundle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -227,9 +233,13 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		}
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -318,6 +328,7 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		"Landroid/os/Bundle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -333,9 +344,13 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		}
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -425,6 +440,7 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -433,9 +449,13 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		_data.WriteInt32(queueMode)
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -555,14 +575,19 @@ func (p *TextToSpeechServiceProxy) Stop(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -745,14 +770,19 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lang)
 		_data.WriteString16(country)
 		_data.WriteString16(variant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(lang)
 			case 1:
@@ -815,14 +845,19 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lang)
 		_data.WriteString16(country)
 		_data.WriteString16(variant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(lang)
 			case 1:
@@ -905,6 +940,7 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -913,9 +949,13 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		_data.WriteString16(country)
 		_data.WriteString16(variant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -993,6 +1033,7 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		"Landroid/os/IBinder;",
 		"Landroid/speech/tts/ITextToSpeechCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1001,9 +1042,13 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1136,15 +1181,20 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		"Landroid/os/IBinder;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(voiceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1215,14 +1265,19 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lang)
 		_data.WriteString16(country)
 		_data.WriteString16(variant)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(lang)
 			case 1:

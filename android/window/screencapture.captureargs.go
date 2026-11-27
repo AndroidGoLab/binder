@@ -12,6 +12,13 @@ type ScreenCaptureCaptureArgs struct {
 
 var _ parcel.Parcelable = (*ScreenCaptureCaptureArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.ScreenCapture$CaptureArgs decode into ScreenCaptureCaptureArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ScreenCaptureCaptureArgs]("android.window.ScreenCapture$CaptureArgs")
+}
+
 func (s *ScreenCaptureCaptureArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

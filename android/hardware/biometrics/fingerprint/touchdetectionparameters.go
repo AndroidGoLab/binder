@@ -14,6 +14,13 @@ type TouchDetectionParameters struct {
 
 var _ parcel.Parcelable = (*TouchDetectionParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.fingerprint.TouchDetectionParameters decode into TouchDetectionParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TouchDetectionParameters]("android.hardware.biometrics.fingerprint.TouchDetectionParameters")
+}
+
 func (s *TouchDetectionParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

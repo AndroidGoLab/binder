@@ -12,6 +12,11 @@ type OverlayProperties struct {
 
 var _ parcel.Parcelable = (*OverlayProperties)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.OverlayProperties decode into OverlayProperties.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OverlayProperties]("android.hardware.OverlayProperties") }
+
 func (s *OverlayProperties) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

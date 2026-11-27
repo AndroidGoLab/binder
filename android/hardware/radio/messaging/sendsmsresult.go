@@ -15,6 +15,13 @@ type SendSmsResult struct {
 
 var _ parcel.Parcelable = (*SendSmsResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.messaging.SendSmsResult decode into SendSmsResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SendSmsResult]("android.hardware.radio.messaging.SendSmsResult")
+}
+
 func (s *SendSmsResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

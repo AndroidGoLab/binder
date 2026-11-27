@@ -19,6 +19,13 @@ type ImsStreamMediaProfile struct {
 
 var _ parcel.Parcelable = (*ImsStreamMediaProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.ImsStreamMediaProfile decode into ImsStreamMediaProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsStreamMediaProfile]("android.telephony.ims.ImsStreamMediaProfile")
+}
+
 func (s *ImsStreamMediaProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

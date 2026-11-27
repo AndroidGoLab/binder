@@ -15,6 +15,11 @@ type AudioRoute struct {
 
 var _ parcel.Parcelable = (*AudioRoute)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioRoute decode into AudioRoute.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioRoute]("android.media.AudioRoute") }
+
 func (s *AudioRoute) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

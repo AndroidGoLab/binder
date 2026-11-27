@@ -14,6 +14,13 @@ type PerFrameMetadata struct {
 
 var _ parcel.Parcelable = (*PerFrameMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.PerFrameMetadata decode into PerFrameMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PerFrameMetadata]("android.hardware.graphics.composer3.PerFrameMetadata")
+}
+
 func (s *PerFrameMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

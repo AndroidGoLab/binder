@@ -17,6 +17,13 @@ type OpenOptions struct {
 
 var _ parcel.Parcelable = (*OpenOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.see.storage.OpenOptions decode into OpenOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OpenOptions]("android.hardware.security.see.storage.OpenOptions")
+}
+
 func (s *OpenOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

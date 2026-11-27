@@ -20,6 +20,13 @@ type TranscodingVideoTrackFormat struct {
 
 var _ parcel.Parcelable = (*TranscodingVideoTrackFormat)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.TranscodingVideoTrackFormat decode into TranscodingVideoTrackFormat.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TranscodingVideoTrackFormat]("android.media.TranscodingVideoTrackFormat")
+}
+
 func (s *TranscodingVideoTrackFormat) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

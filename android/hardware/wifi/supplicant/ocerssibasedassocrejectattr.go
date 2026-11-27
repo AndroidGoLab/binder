@@ -14,6 +14,13 @@ type OceRssiBasedAssocRejectAttr struct {
 
 var _ parcel.Parcelable = (*OceRssiBasedAssocRejectAttr)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.OceRssiBasedAssocRejectAttr decode into OceRssiBasedAssocRejectAttr.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OceRssiBasedAssocRejectAttr]("android.hardware.wifi.supplicant.OceRssiBasedAssocRejectAttr")
+}
+
 func (s *OceRssiBasedAssocRejectAttr) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

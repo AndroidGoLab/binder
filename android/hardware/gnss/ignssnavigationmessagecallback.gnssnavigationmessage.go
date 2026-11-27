@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*IGnssNavigationMessageCallbackGnssNavigationMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssNavigationMessageCallback$GnssNavigationMessage decode into IGnssNavigationMessageCallbackGnssNavigationMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssNavigationMessageCallbackGnssNavigationMessage]("android.hardware.gnss.IGnssNavigationMessageCallback$GnssNavigationMessage")
+}
+
 func (s *IGnssNavigationMessageCallbackGnssNavigationMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

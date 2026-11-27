@@ -22,6 +22,11 @@ type PlaybackState struct {
 
 var _ parcel.Parcelable = (*PlaybackState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.session.PlaybackState decode into PlaybackState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PlaybackState]("android.media.session.PlaybackState") }
+
 func (s *PlaybackState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -35,7 +40,7 @@ func (s *PlaybackState) MarshalParcel(
 	p.WriteInt32(-1) // null CustomActions
 	p.WriteInt64(s.ActiveItemId)
 	parcel.WritePlainCharSequence(p, s.ErrorMessage)
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil

@@ -18,6 +18,13 @@ type AptxSinkBuffering struct {
 
 var _ parcel.Parcelable = (*AptxSinkBuffering)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.AptxSinkBuffering decode into AptxSinkBuffering.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AptxSinkBuffering]("android.hardware.bluetooth.audio.AptxSinkBuffering")
+}
+
 func (s *AptxSinkBuffering) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

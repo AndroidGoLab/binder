@@ -14,6 +14,13 @@ type DisplayConfigurationDpi struct {
 
 var _ parcel.Parcelable = (*DisplayConfigurationDpi)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayConfiguration$Dpi decode into DisplayConfigurationDpi.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayConfigurationDpi]("android.hardware.graphics.composer3.DisplayConfiguration$Dpi")
+}
+
 func (s *DisplayConfigurationDpi) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

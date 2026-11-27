@@ -23,6 +23,11 @@ const (
 
 var _ parcel.Parcelable = (*UserInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.UserInfo decode into UserInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UserInfo]("android.hardware.automotive.vehicle.UserInfo") }
+
 func (s *UserInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

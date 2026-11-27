@@ -236,14 +236,19 @@ func (p *AppOpsServiceProxy) CheckOperation(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -314,6 +319,7 @@ func (p *AppOpsServiceProxy) NoteOperation(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
@@ -323,9 +329,13 @@ func (p *AppOpsServiceProxy) NoteOperation(
 		_data.WriteString16(message)
 		_data.WriteBool(shouldCollectMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -422,6 +432,7 @@ func (p *AppOpsServiceProxy) StartOperation(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -437,9 +448,13 @@ func (p *AppOpsServiceProxy) StartOperation(
 		_data.WriteInt32(attributionFlags)
 		_data.WriteInt32(attributionChainId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -542,6 +557,7 @@ func (p *AppOpsServiceProxy) FinishOperation(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _err
@@ -551,9 +567,13 @@ func (p *AppOpsServiceProxy) FinishOperation(
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _err
@@ -630,6 +650,7 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/app/IAppOpsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(op)
 		_data.WriteString16(packageName)
@@ -637,9 +658,13 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(op)
 			case 1:
@@ -708,14 +733,19 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	_compiledDescs := []string{
 		"Lcom/android/internal/app/IAppOpsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingMode, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -775,12 +805,17 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(permission)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(permission)
 			}
@@ -841,15 +876,20 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(usage)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -910,12 +950,17 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(opCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(opCode)
 			}
@@ -970,12 +1015,17 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mode)
 			}
@@ -1036,6 +1086,7 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 		"I",
 		"Lcom/android/internal/app/IAppOpsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(op)
 		_data.WriteString16(packageName)
@@ -1044,9 +1095,13 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingModeWithFlags, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(op)
 			case 1:
@@ -1127,6 +1182,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
@@ -1138,9 +1194,13 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		_data.WriteBool(shouldCollectMessage)
 		_data.WriteBool(skipProxyOperation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -1246,6 +1306,7 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1264,9 +1325,13 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 		_data.WriteInt32(proxiedAttributionFlags)
 		_data.WriteInt32(attributionChainId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1370,6 +1435,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 		"Landroid/content/AttributionSource;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1381,9 +1447,13 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 		}
 		_data.WriteBool(skipProxyOperation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperation, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1454,13 +1524,18 @@ func (p *AppOpsServiceProxy) CheckPackage(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1570,6 +1645,7 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		"Landroid/app/SyncNotedAppOp;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1578,9 +1654,13 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		}
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1652,6 +1732,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ops == nil {
 			_data.WriteInt32(-1)
@@ -1662,9 +1743,13 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _di, _err)
+				}
 			case 0:
 				if ops == nil {
 					_data.WriteInt32(-1)
@@ -1761,6 +1846,7 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 		"Ljava/lang/String;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
@@ -1773,9 +1859,13 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -1890,6 +1980,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 		"I",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
@@ -1912,9 +2003,13 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOps, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2023,6 +2118,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 		"I",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
@@ -2045,9 +2141,13 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2133,12 +2233,17 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(duration)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(duration)
 			}
@@ -2192,14 +2297,19 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 		_data.WriteInt64(baseSnapshotInterval)
 		_data.WriteInt32(compressionStep)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mode)
 			case 1:
@@ -2253,15 +2363,20 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	_compiledDescs := []string{
 		"Landroid/app/AppOpsManager$HistoricalOps;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ops.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ops.MarshalParcel(ctx, _data); _err != nil {
@@ -2353,12 +2468,17 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -2447,12 +2567,17 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(offlineDurationMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(offlineDurationMillis)
 			}
@@ -2509,6 +2634,7 @@ func (p *AppOpsServiceProxy) GetUidOps(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		if ops == nil {
@@ -2520,9 +2646,13 @@ func (p *AppOpsServiceProxy) GetUidOps(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
@@ -2616,14 +2746,19 @@ func (p *AppOpsServiceProxy) SetUidMode(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -2683,15 +2818,20 @@ func (p *AppOpsServiceProxy) SetMode(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -2749,13 +2889,18 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reqUserId)
 		_data.WriteString16(reqPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reqUserId)
 			case 1:
@@ -2815,6 +2960,7 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 		"I",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(usage)
@@ -2829,9 +2975,13 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -2905,6 +3055,7 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 		"Landroid/os/IBinder;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
@@ -2915,9 +3066,13 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestrictions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
@@ -2997,6 +3152,7 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 		"I",
 		"Landroid/os/PackageTagsList;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteBool(restricted)
@@ -3009,9 +3165,13 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestriction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -3082,12 +3242,17 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -3144,6 +3309,7 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 		"[I",
 		"Lcom/android/internal/app/IAppOpsActiveCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ops == nil {
 			_data.WriteInt32(-1)
@@ -3157,9 +3323,13 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingActive, _di, _err)
+				}
 			case 0:
 				if ops == nil {
 					_data.WriteInt32(-1)
@@ -3233,14 +3403,19 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	_compiledDescs := []string{
 		"Lcom/android/internal/app/IAppOpsActiveCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingActive, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3304,14 +3479,19 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -3378,6 +3558,7 @@ func (p *AppOpsServiceProxy) IsProxying(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(op)
 		_data.WriteString16(proxyPackageName)
@@ -3385,9 +3566,13 @@ func (p *AppOpsServiceProxy) IsProxying(
 		_data.WriteInt32(proxiedUid)
 		_data.WriteString16(proxiedPackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(op)
 			case 1:
@@ -3457,6 +3642,7 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 		"[I",
 		"Lcom/android/internal/app/IAppOpsStartedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ops == nil {
 			_data.WriteInt32(-1)
@@ -3470,9 +3656,13 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingStarted, _di, _err)
+				}
 			case 0:
 				if ops == nil {
 					_data.WriteInt32(-1)
@@ -3546,14 +3736,19 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	_compiledDescs := []string{
 		"Lcom/android/internal/app/IAppOpsStartedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingStarted, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3620,6 +3815,7 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 		"[I",
 		"Lcom/android/internal/app/IAppOpsNotedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ops == nil {
 			_data.WriteInt32(-1)
@@ -3633,9 +3829,13 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingNoted, _di, _err)
+				}
 			case 0:
 				if ops == nil {
 					_data.WriteInt32(-1)
@@ -3709,14 +3909,19 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	_compiledDescs := []string{
 		"Lcom/android/internal/app/IAppOpsNotedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingNoted, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3783,15 +3988,20 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/app/IAppOpsAsyncNotedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingAsyncNoted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3860,15 +4070,20 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/app/IAppOpsAsyncNotedCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingAsyncNoted, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3930,12 +4145,17 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -4014,15 +4234,20 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -4128,15 +4353,20 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(stackTrace)
 		_data.WriteInt32(op)
 		_data.WriteString16(packageName)
 		_data.WriteInt64(version)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(stackTrace)
 			case 1:
@@ -4207,6 +4437,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
@@ -4218,9 +4449,13 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		_data.WriteBool(shouldCollectMessage)
 		_data.WriteBool(skipProxyOperation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -4326,6 +4561,7 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -4344,9 +4580,13 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 		_data.WriteInt32(proxiedAttributionFlags)
 		_data.WriteInt32(attributionChainId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -4450,6 +4690,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 		"Landroid/content/AttributionSourceState;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _err
@@ -4461,9 +4702,13 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 		}
 		_data.WriteBool(skipProxyOperation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperationWithState, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _err
@@ -4540,6 +4785,7 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
@@ -4547,9 +4793,13 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(virtualDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -4618,15 +4868,20 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(virtualDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -4701,6 +4956,7 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(uid)
@@ -4711,9 +4967,13 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 		_data.WriteString16(message)
 		_data.WriteBool(shouldCollectMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
@@ -4814,6 +5074,7 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -4830,9 +5091,13 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 		_data.WriteInt32(attributionFlags)
 		_data.WriteInt32(attributionChainId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -4939,6 +5204,7 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 			return _err
@@ -4949,9 +5215,13 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(virtualDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperationForDevice, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientId, p.Remote.Transport()); _err != nil {
 					return _err
@@ -5028,6 +5298,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		"[I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ops == nil {
 			_data.WriteInt32(-1)
@@ -5039,9 +5310,13 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		}
 		_data.WriteString16(persistentDeviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _di, _err)
+				}
 			case 0:
 				if ops == nil {
 					_data.WriteInt32(-1)

@@ -18,6 +18,13 @@ type DuckingInfo struct {
 
 var _ parcel.Parcelable = (*DuckingInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.audiocontrol.DuckingInfo decode into DuckingInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DuckingInfo]("android.hardware.automotive.audiocontrol.DuckingInfo")
+}
+
 func (s *DuckingInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

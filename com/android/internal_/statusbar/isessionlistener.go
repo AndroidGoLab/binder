@@ -61,6 +61,7 @@ func (p *SessionListenerProxy) OnSessionStarted(
 		"I",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionType)
 		_data.WriteInt32(1)
@@ -68,9 +69,13 @@ func (p *SessionListenerProxy) OnSessionStarted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionListener+"."+MethodISessionListenerOnSessionStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionType)
 			case 1:
@@ -116,6 +121,7 @@ func (p *SessionListenerProxy) OnSessionEnded(
 		"I",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionType)
 		_data.WriteInt32(1)
@@ -123,9 +129,13 @@ func (p *SessionListenerProxy) OnSessionEnded(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionListener+"."+MethodISessionListenerOnSessionEnded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionType)
 			case 1:

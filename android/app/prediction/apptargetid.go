@@ -13,6 +13,11 @@ type AppTargetId struct {
 
 var _ parcel.Parcelable = (*AppTargetId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.prediction.AppTargetId decode into AppTargetId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AppTargetId]("android.app.prediction.AppTargetId") }
+
 func (s *AppTargetId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

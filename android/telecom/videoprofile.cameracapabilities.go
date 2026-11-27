@@ -12,6 +12,13 @@ type VideoProfileCameraCapabilities struct {
 
 var _ parcel.Parcelable = (*VideoProfileCameraCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.VideoProfile$CameraCapabilities decode into VideoProfileCameraCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VideoProfileCameraCapabilities]("android.telecom.VideoProfile$CameraCapabilities")
+}
+
 func (s *VideoProfileCameraCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

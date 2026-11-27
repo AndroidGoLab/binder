@@ -13,6 +13,13 @@ type ActivityChangedEvent struct {
 
 var _ parcel.Parcelable = (*ActivityChangedEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.ActivityChangedEvent decode into ActivityChangedEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityChangedEvent]("android.hardware.location.ActivityChangedEvent")
+}
+
 func (s *ActivityChangedEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

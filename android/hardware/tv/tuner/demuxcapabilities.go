@@ -25,6 +25,13 @@ type DemuxCapabilities struct {
 
 var _ parcel.Parcelable = (*DemuxCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.DemuxCapabilities decode into DemuxCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DemuxCapabilities]("android.hardware.tv.tuner.DemuxCapabilities")
+}
+
 func (s *DemuxCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

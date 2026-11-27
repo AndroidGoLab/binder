@@ -77,6 +77,7 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 		"Landroid/hardware/camera2/extension/OutputConfigId;",
 		"Landroid/hardware/camera2/extension/IImageProcessorImpl;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := outputConfigId.MarshalParcel(ctx, _data); _err != nil {
@@ -86,9 +87,13 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetImageProcessor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := outputConfigId.MarshalParcel(ctx, _data); _err != nil {
@@ -160,6 +165,7 @@ func (p *RequestProcessorImplProxy) Submit(
 		"Landroid/hardware/camera2/extension/Request;",
 		"Landroid/hardware/camera2/extension/IRequestCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -169,9 +175,13 @@ func (p *RequestProcessorImplProxy) Submit(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmit, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -248,6 +258,7 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 		"Ljava/util/List;",
 		"Landroid/hardware/camera2/extension/IRequestCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if requests == nil {
 			_data.WriteInt32(-1)
@@ -264,9 +275,13 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmitBurst, _di, _err)
+				}
 			case 0:
 				if requests == nil {
 					_data.WriteInt32(-1)
@@ -350,6 +365,7 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 		"Landroid/hardware/camera2/extension/Request;",
 		"Landroid/hardware/camera2/extension/IRequestCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -359,9 +375,13 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetRepeating, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {

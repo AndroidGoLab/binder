@@ -110,12 +110,17 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	_compiledDescs := []string{
 		"Landroid/net/NetworkCapabilities;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -157,12 +162,17 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	_compiledDescs := []string{
 		"Landroid/net/LinkProperties;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -204,12 +214,17 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	_compiledDescs := []string{
 		"Landroid/net/NetworkInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -251,12 +266,17 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	_compiledDescs := []string{
 		"Landroid/net/LocalNetworkConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -295,15 +315,20 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 	_compiledDescs := []string{
 		"Landroid/net/NetworkScore;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := score.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := score.MarshalParcel(ctx, _data); _err != nil {
@@ -347,13 +372,18 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(explicitlySelected)
 		_data.WriteBool(acceptPartial)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(explicitlySelected)
 			case 1:
@@ -396,13 +426,18 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slot)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slot)
 			case 1:
@@ -443,6 +478,7 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if networks == nil {
 			_data.WriteInt32(-1)
@@ -456,9 +492,13 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, _di, _err)
+				}
 			case 0:
 				if networks == nil {
 					_data.WriteInt32(-1)
@@ -511,6 +551,7 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 		"Landroid/net/QosSession;",
 		"Landroid/telephony/data/EpsBearerQosSessionAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callbackId)
 		_data.WriteInt32(1)
@@ -522,9 +563,13 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(callbackId)
 			case 1:
@@ -577,6 +622,7 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 		"Landroid/net/QosSession;",
 		"Landroid/telephony/data/NrQosSessionAttributes;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callbackId)
 		_data.WriteInt32(1)
@@ -588,9 +634,13 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(callbackId)
 			case 1:
@@ -641,6 +691,7 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 		"I",
 		"Landroid/net/QosSession;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(qosCallbackId)
 		_data.WriteInt32(1)
@@ -648,9 +699,13 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(qosCallbackId)
 			case 1:
@@ -696,13 +751,18 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(qosCallbackId)
 		_data.WriteInt32(exceptionType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(qosCallbackId)
 			case 1:
@@ -743,12 +803,17 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(teardownDelayMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(teardownDelayMs)
 			}
@@ -787,12 +852,17 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(durationMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(durationMs)
 			}
@@ -834,12 +904,17 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	_compiledDescs := []string{
 		"Landroid/net/DscpPolicy;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -878,12 +953,17 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(policyId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(policyId)
 			}
@@ -950,12 +1030,17 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(timeoutMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(timeoutMillis)
 			}

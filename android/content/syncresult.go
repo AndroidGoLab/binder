@@ -21,6 +21,11 @@ type SyncResult struct {
 
 var _ parcel.Parcelable = (*SyncResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.SyncResult decode into SyncResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SyncResult]("android.content.SyncResult") }
+
 func (s *SyncResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

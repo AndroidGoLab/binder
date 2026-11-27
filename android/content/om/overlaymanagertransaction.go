@@ -19,6 +19,13 @@ type OverlayManagerTransaction struct {
 
 var _ parcel.Parcelable = (*OverlayManagerTransaction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.om.OverlayManagerTransaction decode into OverlayManagerTransaction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OverlayManagerTransaction]("android.content.om.OverlayManagerTransaction")
+}
+
 func (s *OverlayManagerTransaction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

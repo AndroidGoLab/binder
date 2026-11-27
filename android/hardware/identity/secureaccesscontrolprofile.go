@@ -18,6 +18,13 @@ type SecureAccessControlProfile struct {
 
 var _ parcel.Parcelable = (*SecureAccessControlProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.identity.SecureAccessControlProfile decode into SecureAccessControlProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SecureAccessControlProfile]("android.hardware.identity.SecureAccessControlProfile")
+}
+
 func (s *SecureAccessControlProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

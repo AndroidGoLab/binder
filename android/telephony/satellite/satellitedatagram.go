@@ -12,6 +12,13 @@ type SatelliteDatagram struct {
 
 var _ parcel.Parcelable = (*SatelliteDatagram)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.satellite.SatelliteDatagram decode into SatelliteDatagram.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SatelliteDatagram]("android.telephony.satellite.SatelliteDatagram")
+}
+
 func (s *SatelliteDatagram) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

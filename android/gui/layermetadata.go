@@ -12,6 +12,11 @@ type LayerMetadata struct {
 
 var _ parcel.Parcelable = (*LayerMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.LayerMetadata decode into LayerMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LayerMetadata]("android.gui.LayerMetadata") }
+
 func (s *LayerMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type IpSecTransformResponse struct {
 
 var _ parcel.Parcelable = (*IpSecTransformResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.IpSecTransformResponse decode into IpSecTransformResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IpSecTransformResponse]("android.net.IpSecTransformResponse")
+}
+
 func (s *IpSecTransformResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

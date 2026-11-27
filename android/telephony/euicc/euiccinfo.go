@@ -13,6 +13,11 @@ type EuiccInfo struct {
 
 var _ parcel.Parcelable = (*EuiccInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.euicc.EuiccInfo decode into EuiccInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EuiccInfo]("android.telephony.euicc.EuiccInfo") }
+
 func (s *EuiccInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

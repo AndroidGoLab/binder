@@ -17,6 +17,11 @@ type UsageEventsQuery struct {
 
 var _ parcel.Parcelable = (*UsageEventsQuery)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.usage.UsageEventsQuery decode into UsageEventsQuery.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UsageEventsQuery]("android.app.usage.UsageEventsQuery") }
+
 func (s *UsageEventsQuery) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

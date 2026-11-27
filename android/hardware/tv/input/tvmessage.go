@@ -19,6 +19,11 @@ const (
 
 var _ parcel.Parcelable = (*TvMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.input.TvMessage decode into TvMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvMessage]("android.hardware.tv.input.TvMessage") }
+
 func (s *TvMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

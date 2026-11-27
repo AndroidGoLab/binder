@@ -21,6 +21,11 @@ type DynamicDisplayInfo struct {
 
 var _ parcel.Parcelable = (*DynamicDisplayInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DynamicDisplayInfo decode into DynamicDisplayInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DynamicDisplayInfo]("android.gui.DynamicDisplayInfo") }
+
 func (s *DynamicDisplayInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

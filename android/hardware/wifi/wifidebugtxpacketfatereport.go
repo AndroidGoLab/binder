@@ -14,6 +14,13 @@ type WifiDebugTxPacketFateReport struct {
 
 var _ parcel.Parcelable = (*WifiDebugTxPacketFateReport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.WifiDebugTxPacketFateReport decode into WifiDebugTxPacketFateReport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WifiDebugTxPacketFateReport]("android.hardware.wifi.WifiDebugTxPacketFateReport")
+}
+
 func (s *WifiDebugTxPacketFateReport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

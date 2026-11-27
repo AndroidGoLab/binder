@@ -14,6 +14,11 @@ type AudioTimestamp struct {
 
 var _ parcel.Parcelable = (*AudioTimestamp)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioTimestamp decode into AudioTimestamp.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioTimestamp]("android.media.AudioTimestamp") }
+
 func (s *AudioTimestamp) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

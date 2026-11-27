@@ -61,6 +61,7 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 		"Landroid/telephony/ims/RcsContactUceCapability;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ownCapabilities.MarshalParcel(ctx, _data); _err != nil {
@@ -68,9 +69,13 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 		}
 		_data.WriteBool(isBlocked)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ownCapabilities.MarshalParcel(ctx, _data); _err != nil {
@@ -116,13 +121,18 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:

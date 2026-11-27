@@ -12,6 +12,13 @@ type VoiceInteractorPickOptionRequestOption struct {
 
 var _ parcel.Parcelable = (*VoiceInteractorPickOptionRequestOption)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.VoiceInteractor$PickOptionRequest$Option decode into VoiceInteractorPickOptionRequestOption.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VoiceInteractorPickOptionRequestOption]("android.app.VoiceInteractor$PickOptionRequest$Option")
+}
+
 func (s *VoiceInteractorPickOptionRequestOption) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

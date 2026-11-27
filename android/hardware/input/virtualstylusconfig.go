@@ -12,6 +12,13 @@ type VirtualStylusConfig struct {
 
 var _ parcel.Parcelable = (*VirtualStylusConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualStylusConfig decode into VirtualStylusConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualStylusConfig]("android.hardware.input.VirtualStylusConfig")
+}
+
 func (s *VirtualStylusConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

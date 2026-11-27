@@ -14,6 +14,13 @@ type CarPowerPolicyFilter struct {
 
 var _ parcel.Parcelable = (*CarPowerPolicyFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.automotive.powerpolicy.CarPowerPolicyFilter decode into CarPowerPolicyFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CarPowerPolicyFilter]("android.frameworks.automotive.powerpolicy.CarPowerPolicyFilter")
+}
+
 func (s *CarPowerPolicyFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

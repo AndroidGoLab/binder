@@ -15,6 +15,13 @@ type SmartspaceSessionId struct {
 
 var _ parcel.Parcelable = (*SmartspaceSessionId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.smartspace.SmartspaceSessionId decode into SmartspaceSessionId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SmartspaceSessionId]("android.app.smartspace.SmartspaceSessionId")
+}
+
 func (s *SmartspaceSessionId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

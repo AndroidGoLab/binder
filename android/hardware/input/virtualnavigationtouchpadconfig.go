@@ -14,6 +14,13 @@ type VirtualNavigationTouchpadConfig struct {
 
 var _ parcel.Parcelable = (*VirtualNavigationTouchpadConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualNavigationTouchpadConfig decode into VirtualNavigationTouchpadConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualNavigationTouchpadConfig]("android.hardware.input.VirtualNavigationTouchpadConfig")
+}
+
 func (s *VirtualNavigationTouchpadConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

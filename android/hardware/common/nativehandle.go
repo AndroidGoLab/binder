@@ -14,6 +14,11 @@ type NativeHandle struct {
 
 var _ parcel.Parcelable = (*NativeHandle)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.common.NativeHandle decode into NativeHandle.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NativeHandle]("android.hardware.common.NativeHandle") }
+
 func (s *NativeHandle) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

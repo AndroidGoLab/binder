@@ -72,6 +72,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 		"I",
 		"Landroid/bluetooth/BluetoothLeAudioCodecStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(1)
@@ -79,9 +80,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(groupId)
 			case 1:
@@ -127,6 +132,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -134,9 +140,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 		}
 		_data.WriteInt32(groupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -182,6 +192,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -189,9 +200,13 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 		}
 		_data.WriteInt32(groupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -237,13 +252,18 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(groupStatus)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(groupId)
 			case 1:
@@ -286,13 +306,18 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(groupStreamStatus)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(groupId)
 			case 1:
@@ -333,12 +358,17 @@ func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(groupId)
 			}

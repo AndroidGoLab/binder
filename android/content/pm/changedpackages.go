@@ -14,6 +14,11 @@ type ChangedPackages struct {
 
 var _ parcel.Parcelable = (*ChangedPackages)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ChangedPackages decode into ChangedPackages.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ChangedPackages]("android.content.pm.ChangedPackages") }
+
 func (s *ChangedPackages) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

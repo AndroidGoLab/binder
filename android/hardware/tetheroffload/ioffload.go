@@ -89,6 +89,7 @@ func (p *OffloadProxy) InitOffload(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/hardware/tetheroffload/ITetheringOffloadCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd1)
 		_data.WriteParcelFileDescriptor(fd2)
@@ -96,9 +97,13 @@ func (p *OffloadProxy) InitOffload(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadInitOffload, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(fd1)
 			case 1:
@@ -201,6 +206,7 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(prefixes)))
@@ -209,9 +215,13 @@ func (p *OffloadProxy) SetLocalPrefixes(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(prefixes)))
@@ -266,12 +276,17 @@ func (p *OffloadProxy) GetForwardedStats(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(upstream)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(upstream)
 			}
@@ -335,14 +350,19 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(upstream)
 		_data.WriteInt64(warningBytes)
 		_data.WriteInt64(limitBytes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(upstream)
 			case 1:
@@ -402,6 +422,7 @@ func (p *OffloadProxy) SetUpstreamParameters(
 		"Ljava/lang/String;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteString16(v4Addr)
@@ -413,9 +434,13 @@ func (p *OffloadProxy) SetUpstreamParameters(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -478,13 +503,18 @@ func (p *OffloadProxy) AddDownstream(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadAddDownstream, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -538,13 +568,18 @@ func (p *OffloadProxy) RemoveDownstream(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:

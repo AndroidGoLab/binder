@@ -12,6 +12,13 @@ type ActivityOptionsSceneTransitionInfo struct {
 
 var _ parcel.Parcelable = (*ActivityOptionsSceneTransitionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityOptions$SceneTransitionInfo decode into ActivityOptionsSceneTransitionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityOptionsSceneTransitionInfo]("android.app.ActivityOptions$SceneTransitionInfo")
+}
+
 func (s *ActivityOptionsSceneTransitionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

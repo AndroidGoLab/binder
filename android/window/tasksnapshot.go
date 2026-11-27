@@ -23,6 +23,11 @@ type TaskSnapshot struct {
 
 var _ parcel.Parcelable = (*TaskSnapshot)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TaskSnapshot decode into TaskSnapshot.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TaskSnapshot]("android.window.TaskSnapshot") }
+
 func (s *TaskSnapshot) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

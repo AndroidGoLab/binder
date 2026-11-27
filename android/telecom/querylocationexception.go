@@ -14,6 +14,13 @@ type QueryLocationException struct {
 
 var _ parcel.Parcelable = (*QueryLocationException)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.QueryLocationException decode into QueryLocationException.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[QueryLocationException]("android.telecom.QueryLocationException")
+}
+
 func (s *QueryLocationException) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

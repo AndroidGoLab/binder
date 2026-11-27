@@ -21,6 +21,13 @@ type ProtocolDiscoveryConfig struct {
 
 var _ parcel.Parcelable = (*ProtocolDiscoveryConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.nfc.ProtocolDiscoveryConfig decode into ProtocolDiscoveryConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProtocolDiscoveryConfig]("android.hardware.nfc.ProtocolDiscoveryConfig")
+}
+
 func (s *ProtocolDiscoveryConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -83,6 +83,7 @@ func (p *MediaBrowserServiceProxy) Connect(
 		"Landroid/os/Bundle;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
@@ -93,9 +94,13 @@ func (p *MediaBrowserServiceProxy) Connect(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceConnect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -148,14 +153,19 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	_compiledDescs := []string{
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceDisconnect, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 					return _err
@@ -203,15 +213,20 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 		"Ljava/lang/String;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscriptionDeprecated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -261,15 +276,20 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 		"Ljava/lang/String;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -321,6 +341,7 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 		"Landroid/os/ResultReceiver;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
@@ -331,9 +352,13 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceGetMediaItem, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -392,6 +417,7 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 		"Landroid/os/Bundle;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -405,9 +431,13 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
@@ -468,6 +498,7 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 		"Landroid/os/IBinder;",
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -477,9 +508,13 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscription, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(uri)
 			case 1:

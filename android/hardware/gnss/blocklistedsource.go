@@ -14,6 +14,13 @@ type BlocklistedSource struct {
 
 var _ parcel.Parcelable = (*BlocklistedSource)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.BlocklistedSource decode into BlocklistedSource.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BlocklistedSource]("android.hardware.gnss.BlocklistedSource")
+}
+
 func (s *BlocklistedSource) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

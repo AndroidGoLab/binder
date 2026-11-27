@@ -28,6 +28,11 @@ type WindowConfiguration struct {
 // Example: Configuration can delegate to this shared codec.
 var _ parcel.Parcelable = (*WindowConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.WindowConfiguration decode into WindowConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WindowConfiguration]("android.app.WindowConfiguration") }
+
 // MarshalParcel writes the Android Parcelable body without a size header.
 //
 // Example: a typed object marker is written by the caller, not by this method.

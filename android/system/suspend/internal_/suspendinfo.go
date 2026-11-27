@@ -22,6 +22,13 @@ type SuspendInfo struct {
 
 var _ parcel.Parcelable = (*SuspendInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.suspend.internal.SuspendInfo decode into SuspendInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SuspendInfo]("android.system.suspend.internal.SuspendInfo")
+}
+
 func (s *SuspendInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

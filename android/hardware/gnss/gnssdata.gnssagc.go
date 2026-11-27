@@ -15,6 +15,13 @@ type GnssDataGnssAgc struct {
 
 var _ parcel.Parcelable = (*GnssDataGnssAgc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.GnssData$GnssAgc decode into GnssDataGnssAgc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GnssDataGnssAgc]("android.hardware.gnss.GnssData$GnssAgc")
+}
+
 func (s *GnssDataGnssAgc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

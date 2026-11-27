@@ -13,6 +13,13 @@ type SetEnabledProvidersRequest struct {
 
 var _ parcel.Parcelable = (*SetEnabledProvidersRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.SetEnabledProvidersRequest decode into SetEnabledProvidersRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SetEnabledProvidersRequest]("android.credentials.SetEnabledProvidersRequest")
+}
+
 func (s *SetEnabledProvidersRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

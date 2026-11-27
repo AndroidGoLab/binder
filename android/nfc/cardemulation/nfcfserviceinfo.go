@@ -19,6 +19,13 @@ type NfcFServiceInfo struct {
 
 var _ parcel.Parcelable = (*NfcFServiceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.cardemulation.NfcFServiceInfo decode into NfcFServiceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NfcFServiceInfo]("android.nfc.cardemulation.NfcFServiceInfo")
+}
+
 func (s *NfcFServiceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

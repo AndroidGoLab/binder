@@ -13,6 +13,13 @@ type GetDownloadableSubscriptionMetadataResult struct {
 
 var _ parcel.Parcelable = (*GetDownloadableSubscriptionMetadataResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.euicc.GetDownloadableSubscriptionMetadataResult decode into GetDownloadableSubscriptionMetadataResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetDownloadableSubscriptionMetadataResult]("android.service.euicc.GetDownloadableSubscriptionMetadataResult")
+}
+
 func (s *GetDownloadableSubscriptionMetadataResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

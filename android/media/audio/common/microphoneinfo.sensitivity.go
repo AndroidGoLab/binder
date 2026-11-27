@@ -15,6 +15,13 @@ type MicrophoneInfoSensitivity struct {
 
 var _ parcel.Parcelable = (*MicrophoneInfoSensitivity)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.MicrophoneInfo$Sensitivity decode into MicrophoneInfoSensitivity.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MicrophoneInfoSensitivity]("android.media.audio.common.MicrophoneInfo$Sensitivity")
+}
+
 func (s *MicrophoneInfoSensitivity) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

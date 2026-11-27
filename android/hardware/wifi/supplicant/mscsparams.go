@@ -16,6 +16,13 @@ type MscsParams struct {
 
 var _ parcel.Parcelable = (*MscsParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.MscsParams decode into MscsParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MscsParams]("android.hardware.wifi.supplicant.MscsParams")
+}
+
 func (s *MscsParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

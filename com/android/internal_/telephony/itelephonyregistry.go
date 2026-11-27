@@ -226,6 +226,7 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/IOnSubscriptionsChangedListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(featureId)
@@ -233,9 +234,13 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnSubscriptionsChangedListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -308,6 +313,7 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/IOnSubscriptionsChangedListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteString16(featureId)
@@ -315,9 +321,13 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -388,15 +398,20 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telephony/IOnSubscriptionsChangedListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
@@ -477,6 +492,7 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 		"[I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(renounceFineLocationAccess)
 		_data.WriteBool(renounceCoarseLocationAccess)
@@ -496,9 +512,13 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 		}
 		_data.WriteBool(notifyNow)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryListenWithEventList, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(renounceFineLocationAccess)
 			case 1:
@@ -581,13 +601,18 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 		_data.WriteString16(incomingNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallStateForAllSubs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			case 1:
@@ -645,15 +670,20 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(state)
 		_data.WriteString16(incomingNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -713,6 +743,7 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 		"I",
 		"Landroid/telephony/ServiceState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -721,9 +752,13 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyServiceStateForPhoneId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -784,6 +819,7 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 		"I",
 		"Landroid/telephony/SignalStrength;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -792,9 +828,13 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySignalStrengthForPhoneId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -855,14 +895,19 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteBool(mwi)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -916,12 +961,17 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(cfi)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(cfi)
 			}
@@ -973,13 +1023,18 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(cfi)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1033,13 +1088,18 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1095,14 +1155,19 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1160,6 +1225,7 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 		"I",
 		"Landroid/telephony/PreciseDataConnectionState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -1168,9 +1234,13 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataConnectionForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1229,6 +1299,7 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 		"I",
 		"Landroid/telephony/CellIdentity;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
@@ -1236,9 +1307,13 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellLocationForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1293,6 +1368,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if cellInfo == nil {
 			_data.WriteInt32(-1)
@@ -1306,9 +1382,13 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfo, _di, _err)
+				}
 			case 0:
 				if cellInfo == nil {
 					_data.WriteInt32(-1)
@@ -1378,6 +1458,7 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 		"[I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -1414,9 +1495,13 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPreciseCallState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1510,15 +1595,20 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(disconnectCause)
 		_data.WriteInt32(preciseDisconnectCause)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisconnectCause, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1576,6 +1666,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		if cellInfo == nil {
@@ -1590,9 +1681,13 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCellInfoForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1656,13 +1751,18 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(lteState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySrvccStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -1720,15 +1820,20 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(activationState)
 		_data.WriteInt32(activationType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1788,14 +1893,19 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteByteArray(rawData)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -1927,12 +2037,17 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(active)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChange, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(active)
 			}
@@ -1984,13 +2099,18 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(active)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2046,14 +2166,19 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteBool(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2111,6 +2236,7 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 		"I",
 		"Landroid/telephony/TelephonyDisplayInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotIndex)
 		_data.WriteInt32(subId)
@@ -2119,9 +2245,13 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDisplayInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotIndex)
 			case 1:
@@ -2178,15 +2308,20 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/PhoneCapability;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := capability.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhoneCapabilityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := capability.MarshalParcel(ctx, _data); _err != nil {
@@ -2239,12 +2374,17 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(activeDataSubId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyActiveDataSubIdChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(activeDataSubId)
 			}
@@ -2298,14 +2438,19 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRadioPowerStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2361,13 +2506,18 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyEmergencyNumberList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2423,6 +2573,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 		"I",
 		"Landroid/telephony/emergency/EmergencyNumber;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -2431,9 +2582,13 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencyCall, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2494,6 +2649,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 		"I",
 		"Landroid/telephony/emergency/EmergencyNumber;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -2502,9 +2658,13 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyOutgoingEmergencySms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2567,6 +2727,7 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
@@ -2576,9 +2737,13 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 		_data.WriteInt32(subId)
 		_data.WriteInt32(callNetworkType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallQualityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
@@ -2641,6 +2806,7 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 		"I",
 		"Landroid/telephony/ims/MediaQualityStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -2649,9 +2815,13 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyMediaQualityStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -2710,6 +2880,7 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 		"I",
 		"Landroid/telephony/ims/ImsReasonInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
@@ -2717,9 +2888,13 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyImsDisconnectCause, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
@@ -2786,6 +2961,7 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotIndex)
 		_data.WriteInt32(subId)
@@ -2798,9 +2974,13 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 		_data.WriteInt32(causeCode)
 		_data.WriteInt32(additionalCauseCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyRegistrationFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotIndex)
 			case 1:
@@ -2869,6 +3049,7 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 		"I",
 		"Landroid/telephony/BarringInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotIndex)
 		_data.WriteInt32(subId)
@@ -2877,9 +3058,13 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyBarringInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(slotIndex)
 			case 1:
@@ -2940,6 +3125,7 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -2955,9 +3141,13 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3027,15 +3217,20 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteBool(enabled)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyDataEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3097,15 +3292,20 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(reason)
 		_data.WriteInt64(allowedNetworkType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3165,6 +3365,7 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 		"I",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
@@ -3180,9 +3381,13 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3246,6 +3451,7 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if subIds == nil {
 			_data.WriteInt32(-1)
@@ -3256,9 +3462,13 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged, _di, _err)
+				}
 			case 0:
 				if subIds == nil {
 					_data.WriteInt32(-1)
@@ -3326,6 +3536,7 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -3334,9 +3545,13 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 		_data.WriteString16(pkg)
 		_data.WriteString16(featureId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierPrivilegesCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3409,15 +3624,20 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 		"Lcom/android/internal/telephony/ICarrierPrivilegesCallback;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierPrivilegesCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3483,6 +3703,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 		"Ljava/util/List;",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		if privilegedPackageNames == nil {
@@ -3502,9 +3723,13 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierPrivilegesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3576,14 +3801,19 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierServiceChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3646,6 +3876,7 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3653,9 +3884,13 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 		_data.WriteString16(pkg)
 		_data.WriteString16(featureId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryAddCarrierConfigChangeListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3726,15 +3961,20 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 		"Lcom/android/internal/telephony/ICarrierConfigChangeListener;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryRemoveCarrierConfigChangeListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3802,15 +4042,20 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(carrierId)
 		_data.WriteInt32(specificCarrierId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierConfigChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3870,14 +4115,19 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -3937,15 +4187,20 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(type_)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCallbackModeStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -4003,13 +4258,18 @@ func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(active)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephonyRegistry+"."+MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:

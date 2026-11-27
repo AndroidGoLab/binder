@@ -14,6 +14,11 @@ type PointF struct {
 
 var _ parcel.Parcelable = (*PointF)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.PointF decode into PointF.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PointF]("android.graphics.PointF") }
+
 func (s *PointF) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

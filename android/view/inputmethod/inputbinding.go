@@ -14,6 +14,11 @@ type InputBinding struct {
 
 var _ parcel.Parcelable = (*InputBinding)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InputBinding decode into InputBinding.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputBinding]("android.view.inputmethod.InputBinding") }
+
 func (s *InputBinding) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

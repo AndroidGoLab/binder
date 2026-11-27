@@ -13,6 +13,11 @@ type CameraIdRemapping struct {
 
 var _ parcel.Parcelable = (*CameraIdRemapping)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.CameraIdRemapping decode into CameraIdRemapping.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CameraIdRemapping]("android.hardware.CameraIdRemapping") }
+
 func (s *CameraIdRemapping) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -169,6 +169,7 @@ func (p *DrmPluginProxy) CloseSession(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -176,9 +177,13 @@ func (p *DrmPluginProxy) CloseSession(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -238,6 +243,7 @@ func (p *DrmPluginProxy) Decrypt(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -260,9 +266,13 @@ func (p *DrmPluginProxy) Decrypt(
 			_data.WriteByteArray(iv)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -345,6 +355,7 @@ func (p *DrmPluginProxy) Encrypt(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -367,9 +378,13 @@ func (p *DrmPluginProxy) Encrypt(
 			_data.WriteByteArray(iv)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -503,6 +518,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 		"I",
 		"[Landroid/hardware/drm/KeyValue;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if scope == nil {
 			_data.WriteInt32(0)
@@ -526,9 +542,13 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _di, _err)
+				}
 			case 0:
 				if scope == nil {
 					_data.WriteInt32(0)
@@ -847,15 +867,20 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/KeySetId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
@@ -914,12 +939,17 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(propertyName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(propertyName)
 			}
@@ -974,12 +1004,17 @@ func (p *DrmPluginProxy) GetPropertyString(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(propertyName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(propertyName)
 			}
@@ -1036,13 +1071,18 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(certificateType)
 		_data.WriteString16(certificateAuthority)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(certificateType)
 			case 1:
@@ -1104,15 +1144,20 @@ func (p *DrmPluginProxy) GetSecureStop(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/SecureStopId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
@@ -1299,6 +1344,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -1306,9 +1352,13 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -1368,12 +1418,17 @@ func (p *DrmPluginProxy) OpenSession(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(securityLevel))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(securityLevel))
 			}
@@ -1430,6 +1485,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if scope == nil {
 			_data.WriteInt32(0)
@@ -1442,9 +1498,13 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			_data.WriteByteArray(response)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _di, _err)
+				}
 			case 0:
 				if scope == nil {
 					_data.WriteInt32(0)
@@ -1514,6 +1574,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if response == nil {
 			_data.WriteInt32(0)
@@ -1521,9 +1582,13 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 			_data.WriteByteArray(response)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _di, _err)
+				}
 			case 0:
 				if response == nil {
 					_data.WriteInt32(0)
@@ -1587,6 +1652,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -1594,9 +1660,13 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -1712,15 +1782,20 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/SecureStopId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
@@ -1773,15 +1848,20 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/OpaqueData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ssRelease.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ssRelease.MarshalParcel(ctx, _data); _err != nil {
@@ -1873,6 +1953,7 @@ func (p *DrmPluginProxy) RemoveKeys(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -1880,9 +1961,13 @@ func (p *DrmPluginProxy) RemoveKeys(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -1936,15 +2021,20 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/KeySetId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
@@ -1997,15 +2087,20 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/SecureStopId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
@@ -2060,13 +2155,18 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(mime)
 		_data.WriteInt32(int32(level))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(mime)
 			case 1:
@@ -2125,6 +2225,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 		"[B",
 		"Landroid/hardware/drm/KeySetId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2136,9 +2237,13 @@ func (p *DrmPluginProxy) RestoreKeys(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2199,6 +2304,7 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		"[B",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2207,9 +2313,13 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		}
 		_data.WriteString16(algorithm)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2270,14 +2380,19 @@ func (p *DrmPluginProxy) SetListener(
 	_compiledDescs := []string{
 		"Landroid/hardware/drm/IDrmPluginListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2339,6 +2454,7 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		"[B",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2347,9 +2463,13 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		}
 		_data.WriteString16(algorithm)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2407,6 +2527,7 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		"[B",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2415,9 +2536,13 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		}
 		_data.WriteString16(playbackId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2475,6 +2600,7 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(propertyName)
 		if value == nil {
@@ -2483,9 +2609,13 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 			_data.WriteByteArray(value)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(propertyName)
 			case 1:
@@ -2543,13 +2673,18 @@ func (p *DrmPluginProxy) SetPropertyString(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(propertyName)
 		_data.WriteString16(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(propertyName)
 			case 1:
@@ -2605,6 +2740,7 @@ func (p *DrmPluginProxy) Sign(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2622,9 +2758,13 @@ func (p *DrmPluginProxy) Sign(
 			_data.WriteByteArray(message)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2701,6 +2841,7 @@ func (p *DrmPluginProxy) SignRSA(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2719,9 +2860,13 @@ func (p *DrmPluginProxy) SignRSA(
 			_data.WriteByteArray(wrappedkey)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)
@@ -2800,6 +2945,7 @@ func (p *DrmPluginProxy) Verify(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -2822,9 +2968,13 @@ func (p *DrmPluginProxy) Verify(
 			_data.WriteByteArray(signature)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)

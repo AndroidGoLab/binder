@@ -12,6 +12,13 @@ type NotificationManagerPolicy struct {
 
 var _ parcel.Parcelable = (*NotificationManagerPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.NotificationManager$Policy decode into NotificationManagerPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NotificationManagerPolicy]("android.app.NotificationManager$Policy")
+}
+
 func (s *NotificationManagerPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

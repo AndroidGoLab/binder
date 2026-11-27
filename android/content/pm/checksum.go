@@ -13,6 +13,11 @@ type Checksum struct {
 
 var _ parcel.Parcelable = (*Checksum)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.Checksum decode into Checksum.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Checksum]("android.content.pm.Checksum") }
+
 func (s *Checksum) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

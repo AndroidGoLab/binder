@@ -13,6 +13,11 @@ type PrintJobId struct {
 
 var _ parcel.Parcelable = (*PrintJobId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.print.PrintJobId decode into PrintJobId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PrintJobId]("android.print.PrintJobId") }
+
 func (s *PrintJobId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

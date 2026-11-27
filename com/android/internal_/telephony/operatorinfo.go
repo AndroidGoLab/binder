@@ -16,6 +16,13 @@ type OperatorInfo struct {
 
 var _ parcel.Parcelable = (*OperatorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.telephony.OperatorInfo decode into OperatorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OperatorInfo]("com.android.internal.telephony.OperatorInfo")
+}
+
 func (s *OperatorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

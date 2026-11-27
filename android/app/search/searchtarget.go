@@ -25,6 +25,11 @@ type SearchTarget struct {
 
 var _ parcel.Parcelable = (*SearchTarget)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.search.SearchTarget decode into SearchTarget.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SearchTarget]("android.app.search.SearchTarget") }
+
 func (s *SearchTarget) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -55,7 +60,7 @@ func (s *SearchTarget) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(0) // null SliceUri
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -139,7 +144,7 @@ func (s *SearchTarget) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

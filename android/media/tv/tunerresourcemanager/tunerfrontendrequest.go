@@ -19,6 +19,13 @@ const (
 
 var _ parcel.Parcelable = (*TunerFrontendRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.TunerFrontendRequest decode into TunerFrontendRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TunerFrontendRequest]("android.media.tv.tunerresourcemanager.TunerFrontendRequest")
+}
+
 func (s *TunerFrontendRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -19,6 +19,11 @@ type KeyMetadata struct {
 
 var _ parcel.Parcelable = (*KeyMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.KeyMetadata decode into KeyMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeyMetadata]("android.system.keystore2.KeyMetadata") }
+
 func (s *KeyMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

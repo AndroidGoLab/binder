@@ -58,12 +58,17 @@ func (p *EventQueueProxy) DisableSensor(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEventQueue+"."+MethodIEventQueueDisableSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			}
@@ -117,14 +122,19 @@ func (p *EventQueueProxy) EnableSensor(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorHandle)
 		_data.WriteInt32(samplingPeriodUs)
 		_data.WriteInt64(maxBatchReportLatencyUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEventQueue+"."+MethodIEventQueueEnableSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorHandle)
 			case 1:

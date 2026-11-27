@@ -14,6 +14,13 @@ type TrackSecondaryOutputInfo struct {
 
 var _ parcel.Parcelable = (*TrackSecondaryOutputInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.TrackSecondaryOutputInfo decode into TrackSecondaryOutputInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TrackSecondaryOutputInfo]("android.media.TrackSecondaryOutputInfo")
+}
+
 func (s *TrackSecondaryOutputInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

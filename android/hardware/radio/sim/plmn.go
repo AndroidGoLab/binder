@@ -14,6 +14,11 @@ type Plmn struct {
 
 var _ parcel.Parcelable = (*Plmn)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.sim.Plmn decode into Plmn.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Plmn]("android.hardware.radio.sim.Plmn") }
+
 func (s *Plmn) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type NanSessionStateUpdate struct {
 
 var _ parcel.Parcelable = (*NanSessionStateUpdate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.contexthub.NanSessionStateUpdate decode into NanSessionStateUpdate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanSessionStateUpdate]("android.hardware.contexthub.NanSessionStateUpdate")
+}
+
 func (s *NanSessionStateUpdate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

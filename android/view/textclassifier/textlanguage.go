@@ -15,13 +15,18 @@ type TextLanguage struct {
 
 var _ parcel.Parcelable = (*TextLanguage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextLanguage decode into TextLanguage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TextLanguage]("android.view.textclassifier.TextLanguage") }
+
 func (s *TextLanguage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
 	p.WriteInt32(-1) // null EntityConfidence
-	if _err := os.WriteBundle(ctx, p, s.Bundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Bundle); _err != nil {
 		return _err
 	}
 	return nil

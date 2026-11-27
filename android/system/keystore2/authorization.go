@@ -15,6 +15,11 @@ type Authorization struct {
 
 var _ parcel.Parcelable = (*Authorization)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.Authorization decode into Authorization.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Authorization]("android.system.keystore2.Authorization") }
+
 func (s *Authorization) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

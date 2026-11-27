@@ -15,6 +15,11 @@ type InsetsState struct {
 
 var _ parcel.Parcelable = (*InsetsState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.InsetsState decode into InsetsState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InsetsState]("android.view.InsetsState") }
+
 func (s *InsetsState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

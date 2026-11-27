@@ -12,6 +12,13 @@ type VirtualDpadConfig struct {
 
 var _ parcel.Parcelable = (*VirtualDpadConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualDpadConfig decode into VirtualDpadConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualDpadConfig]("android.hardware.input.VirtualDpadConfig")
+}
+
 func (s *VirtualDpadConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

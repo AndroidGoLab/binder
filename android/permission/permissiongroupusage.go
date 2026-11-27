@@ -18,6 +18,13 @@ type PermissionGroupUsage struct {
 
 var _ parcel.Parcelable = (*PermissionGroupUsage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.permission.PermissionGroupUsage decode into PermissionGroupUsage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PermissionGroupUsage]("android.permission.PermissionGroupUsage")
+}
+
 func (s *PermissionGroupUsage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

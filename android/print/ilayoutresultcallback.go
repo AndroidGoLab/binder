@@ -72,15 +72,20 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 		"Landroid/os/ICancellationSignal;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutStarted, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
 					return _err
@@ -127,6 +132,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -135,9 +141,13 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 		_data.WriteBool(changed)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -190,13 +200,18 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 		"Ljava/lang/CharSequence;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(error_)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(error_)
 			case 1:
@@ -237,12 +252,17 @@ func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILayoutResultCallback+"."+MethodILayoutResultCallbackOnLayoutCanceled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sequence)
 			}

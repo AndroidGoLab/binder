@@ -15,6 +15,11 @@ type LogMessage struct {
 
 var _ parcel.Parcelable = (*LogMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.LogMessage decode into LogMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LogMessage]("android.hardware.drm.LogMessage") }
+
 func (s *LogMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type VerificationToken struct {
 
 var _ parcel.Parcelable = (*VerificationToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.keymaster.VerificationToken decode into VerificationToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VerificationToken]("android.hardware.keymaster.VerificationToken")
+}
+
 func (s *VerificationToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

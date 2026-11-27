@@ -14,6 +14,13 @@ type DomainVerificationUserState struct {
 
 var _ parcel.Parcelable = (*DomainVerificationUserState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.verify.domain.DomainVerificationUserState decode into DomainVerificationUserState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DomainVerificationUserState]("android.content.pm.verify.domain.DomainVerificationUserState")
+}
+
 func (s *DomainVerificationUserState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

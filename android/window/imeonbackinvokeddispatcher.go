@@ -14,6 +14,13 @@ type ImeOnBackInvokedDispatcher struct {
 
 var _ parcel.Parcelable = (*ImeOnBackInvokedDispatcher)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.ImeOnBackInvokedDispatcher decode into ImeOnBackInvokedDispatcher.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImeOnBackInvokedDispatcher]("android.window.ImeOnBackInvokedDispatcher")
+}
+
 func (s *ImeOnBackInvokedDispatcher) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

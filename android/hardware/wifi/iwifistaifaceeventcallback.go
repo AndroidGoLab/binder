@@ -89,6 +89,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 		"I",
 		"Landroid/hardware/wifi/StaScanResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(bucketsScanned)
@@ -97,9 +98,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnBackgroundFullScanResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -145,12 +150,17 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanFailure(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnBackgroundScanFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			}
@@ -191,6 +201,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 		"I",
 		"[Landroid/hardware/wifi/StaScanData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		{
@@ -203,9 +214,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnBackgroundScanResults, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -258,6 +273,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnRssiThresholdBreached(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		if currBssid == nil {
@@ -267,9 +283,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnRssiThresholdBreached(
 		}
 		_data.WriteInt32(currRssi)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnRssiThresholdBreached, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -318,13 +338,18 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtFailure(
 		"I",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WritePaddedByte(byte(error_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -367,6 +392,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 		"I",
 		"Landroid/hardware/wifi/TwtSession;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
@@ -374,9 +400,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionCreate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -422,6 +452,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 		"I",
 		"Landroid/hardware/wifi/TwtSession;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
@@ -429,9 +460,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -479,14 +514,19 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionTeardown(
 		"I",
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(twtSessionId)
 		_data.WritePaddedByte(byte(reasonCode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionTeardown, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -533,6 +573,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 		"I",
 		"Landroid/hardware/wifi/TwtSessionStats;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(twtSessionId)
@@ -541,9 +582,13 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -591,13 +636,18 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionSuspend(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(twtSessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionSuspend, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -640,13 +690,18 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionResume(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(twtSessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIfaceEventCallback+"."+MethodIWifiStaIfaceEventCallbackOnTwtSessionResume, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:

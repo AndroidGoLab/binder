@@ -15,6 +15,11 @@ type WorkOrdinal struct {
 
 var _ parcel.Parcelable = (*WorkOrdinal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.WorkOrdinal decode into WorkOrdinal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WorkOrdinal]("android.hardware.media.c2.WorkOrdinal") }
+
 func (s *WorkOrdinal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

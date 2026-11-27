@@ -12,6 +12,13 @@ type FaceSensorConfigurations struct {
 
 var _ parcel.Parcelable = (*FaceSensorConfigurations)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.face.FaceSensorConfigurations decode into FaceSensorConfigurations.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FaceSensorConfigurations]("android.hardware.face.FaceSensorConfigurations")
+}
+
 func (s *FaceSensorConfigurations) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type BackupRestoreEventLoggerDataTypeResult struct {
 
 var _ parcel.Parcelable = (*BackupRestoreEventLoggerDataTypeResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.backup.BackupRestoreEventLogger$DataTypeResult decode into BackupRestoreEventLoggerDataTypeResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BackupRestoreEventLoggerDataTypeResult]("android.app.backup.BackupRestoreEventLogger$DataTypeResult")
+}
+
 func (s *BackupRestoreEventLoggerDataTypeResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

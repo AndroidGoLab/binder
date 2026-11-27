@@ -23,6 +23,11 @@ type BufferDesc struct {
 
 var _ parcel.Parcelable = (*BufferDesc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.BufferDesc decode into BufferDesc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BufferDesc]("android.hardware.automotive.evs.BufferDesc") }
+
 func (s *BufferDesc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

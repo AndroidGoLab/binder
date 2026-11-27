@@ -31,6 +31,11 @@ type NanMatchInd struct {
 
 var _ parcel.Parcelable = (*NanMatchInd)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanMatchInd decode into NanMatchInd.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NanMatchInd]("android.hardware.wifi.NanMatchInd") }
+
 func (s *NanMatchInd) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

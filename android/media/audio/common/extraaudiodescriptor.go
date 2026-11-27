@@ -15,6 +15,13 @@ type ExtraAudioDescriptor struct {
 
 var _ parcel.Parcelable = (*ExtraAudioDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.ExtraAudioDescriptor decode into ExtraAudioDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExtraAudioDescriptor]("android.media.audio.common.ExtraAudioDescriptor")
+}
+
 func (s *ExtraAudioDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

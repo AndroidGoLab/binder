@@ -14,6 +14,11 @@ type SchedulingPolicy struct {
 
 var _ parcel.Parcelable = (*SchedulingPolicy)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.SchedulingPolicy decode into SchedulingPolicy.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SchedulingPolicy]("android.gui.SchedulingPolicy") }
+
 func (s *SchedulingPolicy) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

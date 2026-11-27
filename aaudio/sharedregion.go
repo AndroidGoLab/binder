@@ -15,6 +15,11 @@ type SharedRegion struct {
 
 var _ parcel.Parcelable = (*SharedRegion)(nil)
 
+// init makes Parcel.writeValue values of Java class aaudio.SharedRegion decode into SharedRegion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SharedRegion]("aaudio.SharedRegion") }
+
 func (s *SharedRegion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

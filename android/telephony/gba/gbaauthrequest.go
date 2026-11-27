@@ -17,6 +17,11 @@ type GbaAuthRequest struct {
 
 var _ parcel.Parcelable = (*GbaAuthRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.gba.GbaAuthRequest decode into GbaAuthRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GbaAuthRequest]("android.telephony.gba.GbaAuthRequest") }
+
 func (s *GbaAuthRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

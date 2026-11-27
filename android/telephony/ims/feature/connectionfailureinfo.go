@@ -15,6 +15,13 @@ type ConnectionFailureInfo struct {
 
 var _ parcel.Parcelable = (*ConnectionFailureInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.feature.ConnectionFailureInfo decode into ConnectionFailureInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConnectionFailureInfo]("android.telephony.ims.feature.ConnectionFailureInfo")
+}
+
 func (s *ConnectionFailureInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

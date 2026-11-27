@@ -67,12 +67,17 @@ func (p *DescramblerProxy) SetDemuxSource(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(demuxId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetDemuxSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(demuxId)
 			}
@@ -122,6 +127,7 @@ func (p *DescramblerProxy) SetKeyToken(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyToken == nil {
 			_data.WriteInt32(0)
@@ -129,9 +135,13 @@ func (p *DescramblerProxy) SetKeyToken(
 			_data.WriteByteArray(keyToken)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetKeyToken, _di, _err)
+				}
 			case 0:
 				if keyToken == nil {
 					_data.WriteInt32(0)
@@ -192,6 +202,7 @@ func (p *DescramblerProxy) AddPid(
 		"Landroid/hardware/tv/tuner/DemuxPid;",
 		"Landroid/hardware/tv/tuner/IFilter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pid.MarshalParcel(ctx, _data); _err != nil {
@@ -201,9 +212,13 @@ func (p *DescramblerProxy) AddPid(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerAddPid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pid.MarshalParcel(ctx, _data); _err != nil {
@@ -275,6 +290,7 @@ func (p *DescramblerProxy) RemovePid(
 		"Landroid/hardware/tv/tuner/DemuxPid;",
 		"Landroid/hardware/tv/tuner/IFilter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pid.MarshalParcel(ctx, _data); _err != nil {
@@ -284,9 +300,13 @@ func (p *DescramblerProxy) RemovePid(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerRemovePid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pid.MarshalParcel(ctx, _data); _err != nil {

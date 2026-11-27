@@ -15,6 +15,11 @@ type ApfCapabilities struct {
 
 var _ parcel.Parcelable = (*ApfCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.apf.ApfCapabilities decode into ApfCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApfCapabilities]("android.net.apf.ApfCapabilities") }
+
 func (s *ApfCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

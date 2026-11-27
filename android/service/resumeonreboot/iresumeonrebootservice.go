@@ -68,6 +68,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		"J",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(unwrappedBlob)
 		_data.WriteInt64(lifeTimeInMillis)
@@ -76,9 +77,13 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(unwrappedBlob)
 			case 1:
@@ -131,6 +136,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 		"[B",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(wrappedBlob)
 		_data.WriteInt32(1)
@@ -138,9 +144,13 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(wrappedBlob)
 			case 1:

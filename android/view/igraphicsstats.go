@@ -62,15 +62,20 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 		"Ljava/lang/String;",
 		"Landroid/view/IGraphicsStatsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

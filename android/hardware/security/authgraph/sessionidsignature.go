@@ -13,6 +13,13 @@ type SessionIdSignature struct {
 
 var _ parcel.Parcelable = (*SessionIdSignature)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.authgraph.SessionIdSignature decode into SessionIdSignature.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SessionIdSignature]("android.hardware.security.authgraph.SessionIdSignature")
+}
+
 func (s *SessionIdSignature) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

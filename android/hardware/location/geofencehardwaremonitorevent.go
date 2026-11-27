@@ -17,6 +17,13 @@ type GeofenceHardwareMonitorEvent struct {
 
 var _ parcel.Parcelable = (*GeofenceHardwareMonitorEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.GeofenceHardwareMonitorEvent decode into GeofenceHardwareMonitorEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GeofenceHardwareMonitorEvent]("android.hardware.location.GeofenceHardwareMonitorEvent")
+}
+
 func (s *GeofenceHardwareMonitorEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

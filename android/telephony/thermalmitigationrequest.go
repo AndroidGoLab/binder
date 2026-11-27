@@ -14,6 +14,13 @@ type ThermalMitigationRequest struct {
 
 var _ parcel.Parcelable = (*ThermalMitigationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ThermalMitigationRequest decode into ThermalMitigationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ThermalMitigationRequest]("android.telephony.ThermalMitigationRequest")
+}
+
 func (s *ThermalMitigationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

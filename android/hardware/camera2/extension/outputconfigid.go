@@ -13,6 +13,13 @@ type OutputConfigId struct {
 
 var _ parcel.Parcelable = (*OutputConfigId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.OutputConfigId decode into OutputConfigId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OutputConfigId]("android.hardware.camera2.extension.OutputConfigId")
+}
+
 func (s *OutputConfigId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

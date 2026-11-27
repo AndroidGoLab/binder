@@ -15,6 +15,13 @@ type OverrideAllowedState struct {
 
 var _ parcel.Parcelable = (*OverrideAllowedState)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.compat.OverrideAllowedState decode into OverrideAllowedState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OverrideAllowedState]("com.android.internal.compat.OverrideAllowedState")
+}
+
 func (s *OverrideAllowedState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

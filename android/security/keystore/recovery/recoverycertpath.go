@@ -12,6 +12,13 @@ type RecoveryCertPath struct {
 
 var _ parcel.Parcelable = (*RecoveryCertPath)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.recovery.RecoveryCertPath decode into RecoveryCertPath.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RecoveryCertPath]("android.security.keystore.recovery.RecoveryCertPath")
+}
+
 func (s *RecoveryCertPath) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

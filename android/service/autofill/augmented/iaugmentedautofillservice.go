@@ -69,13 +69,18 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(debug)
 		_data.WriteBool(verbose)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(debug)
 			case 1:
@@ -165,6 +170,7 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 		"Landroid/view/inputmethod/InlineSuggestionsRequest;",
 		"Landroid/service/autofill/augmented/IFillCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport()); _err != nil {
@@ -192,9 +198,13 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:

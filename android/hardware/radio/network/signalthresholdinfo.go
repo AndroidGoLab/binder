@@ -31,6 +31,13 @@ const (
 
 var _ parcel.Parcelable = (*SignalThresholdInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.SignalThresholdInfo decode into SignalThresholdInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SignalThresholdInfo]("android.hardware.radio.network.SignalThresholdInfo")
+}
+
 func (s *SignalThresholdInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

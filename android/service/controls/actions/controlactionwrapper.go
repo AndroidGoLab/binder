@@ -12,6 +12,13 @@ type ControlActionWrapper struct {
 
 var _ parcel.Parcelable = (*ControlActionWrapper)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.controls.actions.ControlActionWrapper decode into ControlActionWrapper.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ControlActionWrapper]("android.service.controls.actions.ControlActionWrapper")
+}
+
 func (s *ControlActionWrapper) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

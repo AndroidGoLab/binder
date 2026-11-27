@@ -64,6 +64,7 @@ func (p *KeystoreOperationProxy) UpdateAad(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if aadInput == nil {
 			_data.WriteInt32(0)
@@ -71,9 +72,13 @@ func (p *KeystoreOperationProxy) UpdateAad(
 			_data.WriteByteArray(aadInput)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, _di, _err)
+				}
 			case 0:
 				if aadInput == nil {
 					_data.WriteInt32(0)
@@ -127,6 +132,7 @@ func (p *KeystoreOperationProxy) Update(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if input == nil {
 			_data.WriteInt32(0)
@@ -134,9 +140,13 @@ func (p *KeystoreOperationProxy) Update(
 			_data.WriteByteArray(input)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, _di, _err)
+				}
 			case 0:
 				if input == nil {
 					_data.WriteInt32(0)
@@ -197,13 +207,18 @@ func (p *KeystoreOperationProxy) Finish(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(input)
 		_data.WriteByteArray(signature)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(input)
 			case 1:

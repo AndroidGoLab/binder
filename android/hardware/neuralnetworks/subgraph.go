@@ -16,6 +16,11 @@ type Subgraph struct {
 
 var _ parcel.Parcelable = (*Subgraph)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.Subgraph decode into Subgraph.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Subgraph]("android.hardware.neuralnetworks.Subgraph") }
+
 func (s *Subgraph) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

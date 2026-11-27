@@ -15,6 +15,11 @@ type AudioHalVersion struct {
 
 var _ parcel.Parcelable = (*AudioHalVersion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioHalVersion decode into AudioHalVersion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioHalVersion]("android.media.AudioHalVersion") }
+
 func (s *AudioHalVersion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -96,6 +96,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
 		"Landroid/service/voice/HotwordDetectedResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
@@ -106,9 +107,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
@@ -155,15 +160,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	_compiledDescs := []string{
 		"Landroid/service/voice/HotwordDetectedResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -205,15 +215,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	_compiledDescs := []string{
 		"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
@@ -255,15 +270,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	_compiledDescs := []string{
 		"Landroid/service/voice/HotwordRejectedResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := result.MarshalParcel(ctx, _data); _err != nil {
@@ -305,15 +325,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	_compiledDescs := []string{
 		"Landroid/service/voice/HotwordDetectionServiceFailure;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
@@ -355,15 +380,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	_compiledDescs := []string{
 		"Landroid/service/voice/VisualQueryDetectionServiceFailure;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
@@ -405,15 +435,20 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	_compiledDescs := []string{
 		"Landroid/service/voice/SoundTriggerFailure;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := soundTriggerFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := soundTriggerFailure.MarshalParcel(ctx, _data); _err != nil {
@@ -455,12 +490,17 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(errorMessage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(errorMessage)
 			}
@@ -555,12 +595,17 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			}
@@ -629,6 +674,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filename)
 		_data.WriteInt32(1)
@@ -636,9 +682,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(filename)
 			case 1:

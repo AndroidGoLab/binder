@@ -79,12 +79,17 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(targetDurationNanos)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(targetDurationNanos)
 			}
@@ -123,6 +128,7 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	_compiledDescs := []string{
 		"[Landroid/hardware/power/WorkDuration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(durations)))
@@ -134,9 +140,13 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(durations)))
@@ -267,12 +277,17 @@ func (p *PowerHintSessionProxy) SendHint(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(hint))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(hint))
 			}
@@ -311,6 +326,7 @@ func (p *PowerHintSessionProxy) SetThreads(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(threadIds)))
@@ -319,9 +335,13 @@ func (p *PowerHintSessionProxy) SetThreads(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(threadIds)))
@@ -378,13 +398,18 @@ func (p *PowerHintSessionProxy) SetMode(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			case 1:

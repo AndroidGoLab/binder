@@ -17,6 +17,13 @@ type ISensorsSharedMemInfo struct {
 
 var _ parcel.Parcelable = (*ISensorsSharedMemInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.ISensors$SharedMemInfo decode into ISensorsSharedMemInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ISensorsSharedMemInfo]("android.hardware.sensors.ISensors$SharedMemInfo")
+}
+
 func (s *ISensorsSharedMemInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

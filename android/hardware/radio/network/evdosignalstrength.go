@@ -15,6 +15,13 @@ type EvdoSignalStrength struct {
 
 var _ parcel.Parcelable = (*EvdoSignalStrength)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.EvdoSignalStrength decode into EvdoSignalStrength.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EvdoSignalStrength]("android.hardware.radio.network.EvdoSignalStrength")
+}
+
 func (s *EvdoSignalStrength) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

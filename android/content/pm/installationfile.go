@@ -12,6 +12,11 @@ type InstallationFile struct {
 
 var _ parcel.Parcelable = (*InstallationFile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.InstallationFile decode into InstallationFile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InstallationFile]("android.content.pm.InstallationFile") }
+
 func (s *InstallationFile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

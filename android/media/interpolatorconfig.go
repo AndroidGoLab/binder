@@ -16,6 +16,11 @@ type InterpolatorConfig struct {
 
 var _ parcel.Parcelable = (*InterpolatorConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.InterpolatorConfig decode into InterpolatorConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InterpolatorConfig]("android.media.InterpolatorConfig") }
+
 func (s *InterpolatorConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

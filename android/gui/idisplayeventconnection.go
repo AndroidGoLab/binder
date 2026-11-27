@@ -70,15 +70,17 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	_compiledDescs := []string{
 		"Landroid/gui/BitTube;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 			}
 		}
 	}
@@ -107,7 +109,7 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -116,6 +118,23 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 			if _nullInd != 0 {
 				if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
 					return _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -139,12 +158,17 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(count)
 			}

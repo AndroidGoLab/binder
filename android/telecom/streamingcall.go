@@ -19,6 +19,11 @@ type StreamingCall struct {
 
 var _ parcel.Parcelable = (*StreamingCall)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.StreamingCall decode into StreamingCall.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StreamingCall]("android.telecom.StreamingCall") }
+
 func (s *StreamingCall) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -40,7 +45,7 @@ func (s *StreamingCall) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.State)

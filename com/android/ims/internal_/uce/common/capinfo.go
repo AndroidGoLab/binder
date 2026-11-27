@@ -44,6 +44,11 @@ type CapInfo struct {
 
 var _ parcel.Parcelable = (*CapInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.common.CapInfo decode into CapInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CapInfo]("com.android.ims.internal.uce.common.CapInfo") }
+
 func (s *CapInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -79,7 +84,7 @@ func (s *CapInfo) MarshalParcel(
 	p.WriteBool(s.RcsIpVideoOnlyCallSupported)
 	p.WriteInt32(-1) // null Exts
 	p.WriteInt64(s.CapTimestamp)
-	if _err := os.WriteBundle(ctx, p, s.CapInfoBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.CapInfoBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -221,7 +226,7 @@ func (s *CapInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

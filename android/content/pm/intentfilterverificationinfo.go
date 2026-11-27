@@ -14,6 +14,13 @@ type IntentFilterVerificationInfo struct {
 
 var _ parcel.Parcelable = (*IntentFilterVerificationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.IntentFilterVerificationInfo decode into IntentFilterVerificationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IntentFilterVerificationInfo]("android.content.pm.IntentFilterVerificationInfo")
+}
+
 func (s *IntentFilterVerificationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

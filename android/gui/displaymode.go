@@ -23,6 +23,11 @@ type DisplayMode struct {
 
 var _ parcel.Parcelable = (*DisplayMode)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayMode decode into DisplayMode.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayMode]("android.gui.DisplayMode") }
+
 func (s *DisplayMode) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

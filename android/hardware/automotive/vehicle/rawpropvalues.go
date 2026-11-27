@@ -17,6 +17,13 @@ type RawPropValues struct {
 
 var _ parcel.Parcelable = (*RawPropValues)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.RawPropValues decode into RawPropValues.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RawPropValues]("android.hardware.automotive.vehicle.RawPropValues")
+}
+
 func (s *RawPropValues) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

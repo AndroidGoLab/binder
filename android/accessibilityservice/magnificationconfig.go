@@ -17,6 +17,13 @@ type MagnificationConfig struct {
 
 var _ parcel.Parcelable = (*MagnificationConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.accessibilityservice.MagnificationConfig decode into MagnificationConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MagnificationConfig]("android.accessibilityservice.MagnificationConfig")
+}
+
 func (s *MagnificationConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

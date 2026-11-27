@@ -16,6 +16,13 @@ type CommonProps struct {
 
 var _ parcel.Parcelable = (*CommonProps)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.common.CommonProps decode into CommonProps.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CommonProps]("android.hardware.biometrics.common.CommonProps")
+}
+
 func (s *CommonProps) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

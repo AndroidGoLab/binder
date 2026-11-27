@@ -12,6 +12,13 @@ type StatusBarNotificationList struct {
 
 var _ parcel.Parcelable = (*StatusBarNotificationList)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.statusbar.StatusBarNotificationList decode into StatusBarNotificationList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StatusBarNotificationList]("com.android.internal.statusbar.StatusBarNotificationList")
+}
+
 func (s *StatusBarNotificationList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

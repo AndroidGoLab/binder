@@ -94,6 +94,7 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(message)
 		_data.WriteInt64(durationMs)
@@ -103,9 +104,13 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(message)
 			case 1:
@@ -209,12 +214,17 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(managingTrust)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(managingTrust)
 			}
@@ -260,15 +270,20 @@ func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 		"Z",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(result)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(result)
 			case 1:
@@ -313,13 +328,18 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(token)
 			case 1:
@@ -362,13 +382,18 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(handle)
 			case 1:
@@ -411,13 +436,18 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(handle)
 			case 1:
@@ -462,14 +492,19 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(handle)
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(handle)
 			case 1:
@@ -517,12 +552,17 @@ func (p *TrustAgentServiceCallbackProxy) ShowKeyguardErrorMessage(
 	_compiledDescs := []string{
 		"Ljava/lang/CharSequence;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(message)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(message)
 			}

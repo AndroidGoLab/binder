@@ -18,6 +18,13 @@ type IBinaryTransparencyServiceApexInfo struct {
 
 var _ parcel.Parcelable = (*IBinaryTransparencyServiceApexInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.os.IBinaryTransparencyService$ApexInfo decode into IBinaryTransparencyServiceApexInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IBinaryTransparencyServiceApexInfo]("com.android.internal.os.IBinaryTransparencyService$ApexInfo")
+}
+
 func (s *IBinaryTransparencyServiceApexInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

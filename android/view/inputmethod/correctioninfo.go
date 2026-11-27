@@ -15,6 +15,13 @@ type CorrectionInfo struct {
 
 var _ parcel.Parcelable = (*CorrectionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.CorrectionInfo decode into CorrectionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CorrectionInfo]("android.view.inputmethod.CorrectionInfo")
+}
+
 func (s *CorrectionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

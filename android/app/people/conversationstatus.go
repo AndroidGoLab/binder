@@ -19,6 +19,13 @@ type ConversationStatus struct {
 
 var _ parcel.Parcelable = (*ConversationStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.people.ConversationStatus decode into ConversationStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConversationStatus]("android.app.people.ConversationStatus")
+}
+
 func (s *ConversationStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

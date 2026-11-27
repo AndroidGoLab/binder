@@ -16,6 +16,11 @@ type GraphicBuffer struct {
 
 var _ parcel.Parcelable = (*GraphicBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.GraphicBuffer decode into GraphicBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GraphicBuffer]("android.graphics.GraphicBuffer") }
+
 func (s *GraphicBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

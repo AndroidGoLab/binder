@@ -13,6 +13,11 @@ type SmsRawData struct {
 
 var _ parcel.Parcelable = (*SmsRawData)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.telephony.SmsRawData decode into SmsRawData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SmsRawData]("com.android.internal.telephony.SmsRawData") }
+
 func (s *SmsRawData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

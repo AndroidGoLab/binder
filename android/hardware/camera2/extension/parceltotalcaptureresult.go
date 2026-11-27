@@ -22,6 +22,13 @@ type ParcelTotalCaptureResult struct {
 
 var _ parcel.Parcelable = (*ParcelTotalCaptureResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.ParcelTotalCaptureResult decode into ParcelTotalCaptureResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelTotalCaptureResult]("android.hardware.camera2.extension.ParcelTotalCaptureResult")
+}
+
 func (s *ParcelTotalCaptureResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type ShortcutQueryWrapper struct {
 
 var _ parcel.Parcelable = (*ShortcutQueryWrapper)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ShortcutQueryWrapper decode into ShortcutQueryWrapper.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ShortcutQueryWrapper]("android.content.pm.ShortcutQueryWrapper")
+}
+
 func (s *ShortcutQueryWrapper) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

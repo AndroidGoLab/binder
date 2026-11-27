@@ -16,6 +16,13 @@ type RouteSelectionDescriptor struct {
 
 var _ parcel.Parcelable = (*RouteSelectionDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.RouteSelectionDescriptor decode into RouteSelectionDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RouteSelectionDescriptor]("android.telephony.data.RouteSelectionDescriptor")
+}
+
 func (s *RouteSelectionDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

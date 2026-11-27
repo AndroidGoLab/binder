@@ -72,13 +72,18 @@ func (p *AudioRecordProxy) Start(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(triggerSession)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordStart, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(event)
 			case 1:
@@ -172,16 +177,18 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 	_compiledDescs := []string{
 		"[Landroid/media/MicrophoneInfoFw;",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(len((*activeMicrophones))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordGetActiveMicrophones, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 				_data.WriteInt32(int32(len((*activeMicrophones))))
 			}
 		}
@@ -211,7 +218,7 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -231,6 +238,32 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 			}
 		} else {
 			(*activeMicrophones) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount1 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*activeMicrophones) = make([]MicrophoneInfoFw, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						if _, _err = _reply.ReadInt32(); _err != nil {
+							return _err
+						}
+						if _err = (*activeMicrophones)[_i].UnmarshalParcel(_reply); _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*activeMicrophones) = nil
+				}
+			}
 		}
 	}
 
@@ -252,12 +285,17 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(direction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneDirection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(direction)
 			}
@@ -307,12 +345,17 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(zoom)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordSetPreferredMicrophoneFieldDimension, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(zoom)
 			}
@@ -364,13 +407,18 @@ func (p *AudioRecordProxy) ShareAudioHistory(
 		"Ljava/lang/String;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sharedAudioPackageName)
 		_data.WriteInt64(sharedAudioStartMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioRecord+"."+MethodIAudioRecordShareAudioHistory, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sharedAudioPackageName)
 			case 1:

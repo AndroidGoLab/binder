@@ -16,6 +16,13 @@ type EmbeddedData struct {
 
 var _ parcel.Parcelable = (*EmbeddedData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.EmbeddedData decode into EmbeddedData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EmbeddedData]("android.hardware.automotive.evs.EmbeddedData")
+}
+
 func (s *EmbeddedData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

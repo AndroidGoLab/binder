@@ -17,6 +17,11 @@ type IfaceParams struct {
 
 var _ parcel.Parcelable = (*IfaceParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.hostapd.IfaceParams decode into IfaceParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[IfaceParams]("android.hardware.wifi.hostapd.IfaceParams") }
+
 func (s *IfaceParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

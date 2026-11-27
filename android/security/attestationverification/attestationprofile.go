@@ -14,6 +14,13 @@ type AttestationProfile struct {
 
 var _ parcel.Parcelable = (*AttestationProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.attestationverification.AttestationProfile decode into AttestationProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AttestationProfile]("android.security.attestationverification.AttestationProfile")
+}
+
 func (s *AttestationProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

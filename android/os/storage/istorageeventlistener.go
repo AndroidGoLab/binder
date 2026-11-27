@@ -73,12 +73,17 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(connected)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(connected)
 			}
@@ -121,14 +126,19 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteString16(oldState)
 		_data.WriteString16(newState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:
@@ -175,6 +185,7 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
@@ -183,9 +194,13 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 		_data.WriteInt32(oldState)
 		_data.WriteInt32(newState)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := vol.MarshalParcel(ctx, _data); _err != nil {
@@ -231,15 +246,20 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	_compiledDescs := []string{
 		"Landroid/os/storage/VolumeRecord;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := rec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := rec.MarshalParcel(ctx, _data); _err != nil {
@@ -281,12 +301,17 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(fsUuid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(fsUuid)
 			}
@@ -327,6 +352,7 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 		"Landroid/os/storage/DiskInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := disk.MarshalParcel(ctx, _data); _err != nil {
@@ -334,9 +360,13 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 		}
 		_data.WriteInt32(volumeCount)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := disk.MarshalParcel(ctx, _data); _err != nil {
@@ -380,15 +410,20 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	_compiledDescs := []string{
 		"Landroid/os/storage/DiskInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := disk.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := disk.MarshalParcel(ctx, _data); _err != nil {

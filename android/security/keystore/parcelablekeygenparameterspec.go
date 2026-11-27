@@ -12,6 +12,13 @@ type ParcelableKeyGenParameterSpec struct {
 
 var _ parcel.Parcelable = (*ParcelableKeyGenParameterSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.ParcelableKeyGenParameterSpec decode into ParcelableKeyGenParameterSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableKeyGenParameterSpec]("android.security.keystore.ParcelableKeyGenParameterSpec")
+}
+
 func (s *ParcelableKeyGenParameterSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

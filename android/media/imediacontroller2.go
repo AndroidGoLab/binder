@@ -75,6 +75,7 @@ func (p *MediaController2Proxy) NotifyConnected(
 		"I",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 		_data.WriteInt32(1)
@@ -82,9 +83,13 @@ func (p *MediaController2Proxy) NotifyConnected(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyConnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			case 1:
@@ -128,12 +133,17 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -174,13 +184,18 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 		_data.WriteBool(playbackActive)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			case 1:
@@ -235,6 +250,7 @@ func (p *MediaController2Proxy) SendSessionCommand(
 		"Landroid/os/Bundle;",
 		"Landroid/os/ResultReceiver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 		_data.WriteInt32(0)
@@ -247,9 +263,13 @@ func (p *MediaController2Proxy) SendSessionCommand(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaController2+"."+MethodIMediaController2SendSessionCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			case 1:
@@ -300,12 +320,17 @@ func (p *MediaController2Proxy) CancelSessionCommand(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}

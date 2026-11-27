@@ -13,6 +13,11 @@ type InstanceId struct {
 
 var _ parcel.Parcelable = (*InstanceId)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.logging.InstanceId decode into InstanceId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InstanceId]("com.android.internal.logging.InstanceId") }
+
 func (s *InstanceId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

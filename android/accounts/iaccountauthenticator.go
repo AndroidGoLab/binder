@@ -108,6 +108,7 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		"[Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -127,9 +128,13 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -197,6 +202,7 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 		"Landroid/accounts/Account;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -210,9 +216,13 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -274,6 +284,7 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -288,9 +299,13 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -350,15 +365,20 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 		"Landroid/accounts/IAccountAuthenticatorResponse;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -412,6 +432,7 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -426,9 +447,13 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -488,15 +513,20 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 		"Landroid/accounts/IAccountAuthenticatorResponse;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(accountType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -548,6 +578,7 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		"Landroid/accounts/Account;",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -565,9 +596,13 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -629,6 +664,7 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 		"Landroid/accounts/IAccountAuthenticatorResponse;",
 		"Landroid/accounts/Account;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -638,9 +674,13 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -693,6 +733,7 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 		"Landroid/accounts/IAccountAuthenticatorResponse;",
 		"Landroid/accounts/Account;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -702,9 +743,13 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -759,6 +804,7 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 		"Landroid/accounts/Account;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -772,9 +818,13 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -838,6 +888,7 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		"[Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -857,9 +908,13 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -929,6 +984,7 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -943,9 +999,13 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1007,6 +1067,7 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1017,9 +1078,13 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1076,6 +1141,7 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		"Landroid/accounts/Account;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1086,9 +1152,13 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		}
 		_data.WriteString16(statusToken)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 					return _err

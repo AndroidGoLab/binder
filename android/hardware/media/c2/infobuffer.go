@@ -14,6 +14,11 @@ type InfoBuffer struct {
 
 var _ parcel.Parcelable = (*InfoBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.InfoBuffer decode into InfoBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InfoBuffer]("android.hardware.media.c2.InfoBuffer") }
+
 func (s *InfoBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -23,6 +23,11 @@ type Flags struct {
 
 var _ parcel.Parcelable = (*Flags)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Flags decode into Flags.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Flags]("android.hardware.audio.effect.Flags") }
+
 func (s *Flags) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

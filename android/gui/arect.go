@@ -16,6 +16,11 @@ type ARect struct {
 
 var _ parcel.Parcelable = (*ARect)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.ARect decode into ARect.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ARect]("android.gui.ARect") }
+
 func (s *ARect) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

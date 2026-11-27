@@ -78,12 +78,17 @@ func (p *DumpstateProxy) PreDumpUiData(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -151,6 +156,7 @@ func (p *DumpstateProxy) StartBugreport(
 		"Landroid/os/IDumpstateListener;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 		_data.WriteString16(_identity.PackageName)
@@ -163,9 +169,13 @@ func (p *DumpstateProxy) StartBugreport(
 		}
 		_data.WriteBool(isScreenshotRequested)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstate+"."+MethodIDumpstateStartBugreport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UID)
 			case 1:
@@ -240,13 +250,18 @@ func (p *DumpstateProxy) CancelBugreport(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UID)
 			case 1:
@@ -313,6 +328,7 @@ func (p *DumpstateProxy) RetrieveBugreport(
 		"Z",
 		"Landroid/os/IDumpstateListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 		_data.WriteString16(_identity.PackageName)
@@ -324,9 +340,13 @@ func (p *DumpstateProxy) RetrieveBugreport(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstate+"."+MethodIDumpstateRetrieveBugreport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UID)
 			case 1:

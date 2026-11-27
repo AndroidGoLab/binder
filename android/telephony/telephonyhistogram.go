@@ -19,6 +19,13 @@ type TelephonyHistogram struct {
 
 var _ parcel.Parcelable = (*TelephonyHistogram)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.TelephonyHistogram decode into TelephonyHistogram.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TelephonyHistogram]("android.telephony.TelephonyHistogram")
+}
+
 func (s *TelephonyHistogram) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

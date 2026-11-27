@@ -13,6 +13,13 @@ type InputConnectionCommandHeader struct {
 
 var _ parcel.Parcelable = (*InputConnectionCommandHeader)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.inputmethod.InputConnectionCommandHeader decode into InputConnectionCommandHeader.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputConnectionCommandHeader]("com.android.internal.inputmethod.InputConnectionCommandHeader")
+}
+
 func (s *InputConnectionCommandHeader) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

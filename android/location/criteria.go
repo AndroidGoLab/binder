@@ -21,6 +21,11 @@ type Criteria struct {
 
 var _ parcel.Parcelable = (*Criteria)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.Criteria decode into Criteria.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Criteria]("android.location.Criteria") }
+
 func (s *Criteria) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

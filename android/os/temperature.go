@@ -16,6 +16,11 @@ type Temperature struct {
 
 var _ parcel.Parcelable = (*Temperature)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.Temperature decode into Temperature.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Temperature]("android.os.Temperature") }
+
 func (s *Temperature) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -18,6 +18,13 @@ type IGnssAntennaInfoCallbackGnssAntennaInfo struct {
 
 var _ parcel.Parcelable = (*IGnssAntennaInfoCallbackGnssAntennaInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssAntennaInfoCallback$GnssAntennaInfo decode into IGnssAntennaInfoCallbackGnssAntennaInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssAntennaInfoCallbackGnssAntennaInfo]("android.hardware.gnss.IGnssAntennaInfoCallback$GnssAntennaInfo")
+}
+
 func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

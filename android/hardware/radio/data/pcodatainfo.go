@@ -16,6 +16,11 @@ type PcoDataInfo struct {
 
 var _ parcel.Parcelable = (*PcoDataInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.PcoDataInfo decode into PcoDataInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PcoDataInfo]("android.hardware.radio.data.PcoDataInfo") }
+
 func (s *PcoDataInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

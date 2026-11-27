@@ -17,6 +17,13 @@ type FileSystemControlParcel struct {
 
 var _ parcel.Parcelable = (*FileSystemControlParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.FileSystemControlParcel decode into FileSystemControlParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FileSystemControlParcel]("android.content.pm.FileSystemControlParcel")
+}
+
 func (s *FileSystemControlParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

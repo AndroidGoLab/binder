@@ -14,6 +14,13 @@ type RangeDynamicsProcessingRange struct {
 
 var _ parcel.Parcelable = (*RangeDynamicsProcessingRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$DynamicsProcessingRange decode into RangeDynamicsProcessingRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeDynamicsProcessingRange]("android.hardware.audio.effect.Range$DynamicsProcessingRange")
+}
+
 func (s *RangeDynamicsProcessingRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

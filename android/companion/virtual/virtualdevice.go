@@ -15,6 +15,11 @@ type VirtualDevice struct {
 
 var _ parcel.Parcelable = (*VirtualDevice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.virtual.VirtualDevice decode into VirtualDevice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VirtualDevice]("android.companion.virtual.VirtualDevice") }
+
 func (s *VirtualDevice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

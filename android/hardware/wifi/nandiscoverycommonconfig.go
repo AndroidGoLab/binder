@@ -33,6 +33,13 @@ type NanDiscoveryCommonConfig struct {
 
 var _ parcel.Parcelable = (*NanDiscoveryCommonConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanDiscoveryCommonConfig decode into NanDiscoveryCommonConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanDiscoveryCommonConfig]("android.hardware.wifi.NanDiscoveryCommonConfig")
+}
+
 func (s *NanDiscoveryCommonConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

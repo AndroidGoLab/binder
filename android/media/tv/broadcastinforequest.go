@@ -15,6 +15,13 @@ type BroadcastInfoRequest struct {
 
 var _ parcel.Parcelable = (*BroadcastInfoRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.BroadcastInfoRequest decode into BroadcastInfoRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BroadcastInfoRequest]("android.media.tv.BroadcastInfoRequest")
+}
+
 func (s *BroadcastInfoRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

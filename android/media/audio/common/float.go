@@ -13,6 +13,11 @@ type Float struct {
 
 var _ parcel.Parcelable = (*Float)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.Float decode into Float.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Float]("android.media.audio.common.Float") }
+
 func (s *Float) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

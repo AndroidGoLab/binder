@@ -14,6 +14,11 @@ type ServiceDebugInfo struct {
 
 var _ parcel.Parcelable = (*ServiceDebugInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ServiceDebugInfo decode into ServiceDebugInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ServiceDebugInfo]("android.os.ServiceDebugInfo") }
+
 func (s *ServiceDebugInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

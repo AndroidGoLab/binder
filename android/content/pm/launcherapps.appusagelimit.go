@@ -12,6 +12,13 @@ type LauncherAppsAppUsageLimit struct {
 
 var _ parcel.Parcelable = (*LauncherAppsAppUsageLimit)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.LauncherApps$AppUsageLimit decode into LauncherAppsAppUsageLimit.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LauncherAppsAppUsageLimit]("android.content.pm.LauncherApps$AppUsageLimit")
+}
+
 func (s *LauncherAppsAppUsageLimit) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -18,6 +18,11 @@ type AdBuffer struct {
 
 var _ parcel.Parcelable = (*AdBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.AdBuffer decode into AdBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AdBuffer]("android.media.tv.AdBuffer") }
+
 func (s *AdBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,13 @@ type SlcanInterface struct {
 
 var _ parcel.Parcelable = (*SlcanInterface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.can.SlcanInterface decode into SlcanInterface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SlcanInterface]("android.hardware.automotive.can.SlcanInterface")
+}
+
 func (s *SlcanInterface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

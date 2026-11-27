@@ -13,6 +13,13 @@ type EventEventPayloadMetaData struct {
 
 var _ parcel.Parcelable = (*EventEventPayloadMetaData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.Event$EventPayload$MetaData decode into EventEventPayloadMetaData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EventEventPayloadMetaData]("android.hardware.sensors.Event$EventPayload$MetaData")
+}
+
 func (s *EventEventPayloadMetaData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

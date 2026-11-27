@@ -15,6 +15,13 @@ type StorageHealthCheckParams struct {
 
 var _ parcel.Parcelable = (*StorageHealthCheckParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.incremental.StorageHealthCheckParams decode into StorageHealthCheckParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StorageHealthCheckParams]("android.os.incremental.StorageHealthCheckParams")
+}
+
 func (s *StorageHealthCheckParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

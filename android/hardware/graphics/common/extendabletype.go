@@ -14,6 +14,13 @@ type ExtendableType struct {
 
 var _ parcel.Parcelable = (*ExtendableType)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.ExtendableType decode into ExtendableType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExtendableType]("android.hardware.graphics.common.ExtendableType")
+}
+
 func (s *ExtendableType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

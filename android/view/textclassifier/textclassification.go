@@ -16,6 +16,13 @@ type TextClassification struct {
 
 var _ parcel.Parcelable = (*TextClassification)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextClassification decode into TextClassification.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextClassification]("android.view.textclassifier.TextClassification")
+}
+
 func (s *TextClassification) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -24,7 +31,7 @@ func (s *TextClassification) MarshalParcel(
 	p.WriteInt32(-1) // null Actions
 	p.WriteInt32(-1) // null EntityConfidence
 	p.WriteString16(s.Id)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil

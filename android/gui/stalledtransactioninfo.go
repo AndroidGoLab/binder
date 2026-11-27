@@ -15,6 +15,13 @@ type StalledTransactionInfo struct {
 
 var _ parcel.Parcelable = (*StalledTransactionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.StalledTransactionInfo decode into StalledTransactionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StalledTransactionInfo]("android.gui.StalledTransactionInfo")
+}
+
 func (s *StalledTransactionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

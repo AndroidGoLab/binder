@@ -68,6 +68,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		"B",
 		"C",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := timestamp.MarshalParcel(ctx, _data); _err != nil {
@@ -83,9 +84,13 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		_data.WritePaddedByte(byte(lmpEventId))
 		_data.WriteInt32(int32(connEventCounter))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := timestamp.MarshalParcel(ctx, _data); _err != nil {
@@ -152,12 +157,17 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(status)
 			}

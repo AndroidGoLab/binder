@@ -64,12 +64,17 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(recorderAddress)
 			}
@@ -126,13 +131,18 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(recorderAddress)
 			case 1:
@@ -186,13 +196,18 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(recorderAddress)
 			case 1:
@@ -246,13 +261,18 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(recorderAddress)
 			case 1:

@@ -12,6 +12,13 @@ type WindowManagerLayoutParams struct {
 
 var _ parcel.Parcelable = (*WindowManagerLayoutParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.WindowManager$LayoutParams decode into WindowManagerLayoutParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowManagerLayoutParams]("android.view.WindowManager$LayoutParams")
+}
+
 func (s *WindowManagerLayoutParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

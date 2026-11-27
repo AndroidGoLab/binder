@@ -14,6 +14,13 @@ type DomainOwner struct {
 
 var _ parcel.Parcelable = (*DomainOwner)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.verify.domain.DomainOwner decode into DomainOwner.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DomainOwner]("android.content.pm.verify.domain.DomainOwner")
+}
+
 func (s *DomainOwner) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

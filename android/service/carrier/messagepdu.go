@@ -12,6 +12,11 @@ type MessagePdu struct {
 
 var _ parcel.Parcelable = (*MessagePdu)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.carrier.MessagePdu decode into MessagePdu.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MessagePdu]("android.service.carrier.MessagePdu") }
+
 func (s *MessagePdu) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

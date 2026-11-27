@@ -14,6 +14,11 @@ type UnixEpochTime struct {
 
 var _ parcel.Parcelable = (*UnixEpochTime)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.time.UnixEpochTime decode into UnixEpochTime.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UnixEpochTime]("android.app.time.UnixEpochTime") }
+
 func (s *UnixEpochTime) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

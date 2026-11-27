@@ -78,6 +78,7 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 		"Landroid/hardware/radio/ims/media/RtpConfig;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -85,9 +86,13 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 		}
 		_data.WriteInt32(int32(error_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnModifySessionResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -131,15 +136,20 @@ func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ims/media/RtpConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnFirstMediaPacketReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -181,6 +191,7 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(extensions)))
@@ -192,9 +203,13 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnHeaderExtensionReceived, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(extensions)))
@@ -241,15 +256,20 @@ func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ims/media/MediaQualityStatus;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := quality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyMediaQualityStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := quality.MarshalParcel(ctx, _data); _err != nil {
@@ -291,15 +311,20 @@ func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ims/media/RtpConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerTriggerAnbrQuery, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -343,13 +368,18 @@ func (p *ImsMediaSessionListenerProxy) OnDtmfReceived(
 		"C",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(dtmfDigit))
 		_data.WriteInt32(durationMs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnDtmfReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(dtmfDigit))
 			case 1:
@@ -390,15 +420,20 @@ func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ims/media/CallQuality;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnCallQualityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
@@ -440,15 +475,20 @@ func (p *ImsMediaSessionListenerProxy) NotifyRtpReceptionStats(
 	_compiledDescs := []string{
 		"Landroid/hardware/radio/ims/media/RtpReceptionStats;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyRtpReceptionStats, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := stats.MarshalParcel(ctx, _data); _err != nil {

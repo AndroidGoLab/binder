@@ -150,12 +150,17 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			}
@@ -214,6 +219,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		"Landroid/content/pm/DataLoaderParamsParcel;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteInt32(1)
@@ -222,9 +228,13 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 		_data.WriteInt32(createMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:
@@ -290,14 +300,19 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteInt32(otherStorageId)
 		_data.WriteInt32(createMode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:
@@ -371,6 +386,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 		"Landroid/os/incremental/IStorageHealthListener;",
 		"[Landroid/os/incremental/PerUidReadTimeouts;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteInt32(1)
@@ -399,9 +415,13 @@ func (p *IncrementalServiceProxy) StartLoading(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -494,12 +514,17 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -555,15 +580,20 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(sourcePath)
 		_data.WriteString16(targetFullPath)
 		_data.WriteInt32(bindType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -626,13 +656,18 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(targetFullPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -691,13 +726,18 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -756,13 +796,18 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -827,6 +872,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 		"Landroid/os/incremental/IncrementalNewFileParams;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
@@ -837,9 +883,13 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 		_data.WriteByteArray(content)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -913,6 +963,7 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(targetPath)
@@ -920,9 +971,13 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -991,15 +1046,20 @@ func (p *IncrementalServiceProxy) MakeLink(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sourceStorageId)
 		_data.WriteString16(sourcePath)
 		_data.WriteInt32(destStorageId)
 		_data.WriteString16(destPath)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sourceStorageId)
 			case 1:
@@ -1062,13 +1122,18 @@ func (p *IncrementalServiceProxy) Unlink(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1127,13 +1192,18 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1190,12 +1260,17 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1250,12 +1325,17 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1312,13 +1392,18 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1377,13 +1462,18 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteByteArray(fileId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1440,12 +1530,17 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1495,12 +1590,17 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1558,6 +1658,7 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(apkFullPath)
@@ -1565,9 +1666,13 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		_data.WriteString16(abi)
 		_data.WriteBool(extractNativeLibs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1630,12 +1735,17 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1697,15 +1807,20 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 		"I",
 		"Landroid/os/incremental/IStorageLoadingProgressListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
@@ -1772,12 +1887,17 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}
@@ -1832,12 +1952,17 @@ func (p *IncrementalServiceProxy) GetMetrics(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(storageId)
 			}

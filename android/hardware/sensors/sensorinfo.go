@@ -49,6 +49,11 @@ const (
 
 var _ parcel.Parcelable = (*SensorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.SensorInfo decode into SensorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SensorInfo]("android.hardware.sensors.SensorInfo") }
+
 func (s *SensorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

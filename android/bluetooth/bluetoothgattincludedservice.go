@@ -14,6 +14,13 @@ type BluetoothGattIncludedService struct {
 
 var _ parcel.Parcelable = (*BluetoothGattIncludedService)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothGattIncludedService decode into BluetoothGattIncludedService.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothGattIncludedService]("android.bluetooth.BluetoothGattIncludedService")
+}
+
 func (s *BluetoothGattIncludedService) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

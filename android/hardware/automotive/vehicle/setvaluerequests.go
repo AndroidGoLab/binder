@@ -14,6 +14,13 @@ type SetValueRequests struct {
 
 var _ parcel.Parcelable = (*SetValueRequests)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.SetValueRequests decode into SetValueRequests.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SetValueRequests]("android.hardware.automotive.vehicle.SetValueRequests")
+}
+
 func (s *SetValueRequests) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

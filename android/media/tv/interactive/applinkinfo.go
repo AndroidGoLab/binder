@@ -15,6 +15,11 @@ type AppLinkInfo struct {
 
 var _ parcel.Parcelable = (*AppLinkInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.interactive.AppLinkInfo decode into AppLinkInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AppLinkInfo]("android.media.tv.interactive.AppLinkInfo") }
+
 func (s *AppLinkInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

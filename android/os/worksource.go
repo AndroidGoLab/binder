@@ -13,6 +13,11 @@ type WorkSource struct {
 
 var _ parcel.Parcelable = (*WorkSource)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.WorkSource decode into WorkSource.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WorkSource]("android.os.WorkSource") }
+
 func (s *WorkSource) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

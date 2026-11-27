@@ -78,6 +78,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(syncHandle)
 		_data.WriteInt32(1)
@@ -89,9 +90,13 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 		_data.WriteInt32(timeout)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(syncHandle)
 			case 1:
@@ -143,15 +148,20 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	_compiledDescs := []string{
 		"Landroid/bluetooth/le/PeriodicAdvertisingReport;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := report.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := report.MarshalParcel(ctx, _data); _err != nil {
@@ -193,12 +203,17 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(syncHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(syncHandle)
 			}
@@ -239,6 +254,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -246,9 +262,13 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 		}
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -294,13 +314,18 @@ func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(syncHandle)
 		_data.WriteBool(encrypted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(syncHandle)
 			case 1:

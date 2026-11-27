@@ -16,6 +16,13 @@ type SatelliteVelocityEcef struct {
 
 var _ parcel.Parcelable = (*SatelliteVelocityEcef)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.SatelliteVelocityEcef decode into SatelliteVelocityEcef.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SatelliteVelocityEcef]("android.hardware.gnss.SatelliteVelocityEcef")
+}
+
 func (s *SatelliteVelocityEcef) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

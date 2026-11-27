@@ -65,6 +65,7 @@ func (p *ResourcesManagerProxy) DumpResources(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(process)
 		_data.WriteParcelFileDescriptor(fd)
@@ -73,9 +74,13 @@ func (p *ResourcesManagerProxy) DumpResources(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourcesManager+"."+MethodIResourcesManagerDumpResources, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(process)
 			case 1:

@@ -12,6 +12,11 @@ type MediaThreshold struct {
 
 var _ parcel.Parcelable = (*MediaThreshold)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.MediaThreshold decode into MediaThreshold.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MediaThreshold]("android.telephony.ims.MediaThreshold") }
+
 func (s *MediaThreshold) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

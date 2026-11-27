@@ -25,6 +25,13 @@ type P2pGroupStartedEventParams struct {
 
 var _ parcel.Parcelable = (*P2pGroupStartedEventParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pGroupStartedEventParams decode into P2pGroupStartedEventParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pGroupStartedEventParams]("android.hardware.wifi.supplicant.P2pGroupStartedEventParams")
+}
+
 func (s *P2pGroupStartedEventParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -67,12 +67,17 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(requestReason)
 			}
@@ -141,13 +146,18 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(requestReason)
 			case 1:
@@ -190,13 +200,18 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(requestReason)
 			case 1:
@@ -241,6 +256,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := biometricSourceType.MarshalParcel(ctx, _data); _err != nil {
@@ -249,9 +265,13 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(acquiredInfo)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := biometricSourceType.MarshalParcel(ctx, _data); _err != nil {

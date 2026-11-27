@@ -13,6 +13,11 @@ type LocaleList struct {
 
 var _ parcel.Parcelable = (*LocaleList)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.LocaleList decode into LocaleList.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LocaleList]("android.os.LocaleList") }
+
 func (s *LocaleList) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

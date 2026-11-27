@@ -15,6 +15,13 @@ type FrontendDvbcCapabilities struct {
 
 var _ parcel.Parcelable = (*FrontendDvbcCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendDvbcCapabilities decode into FrontendDvbcCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FrontendDvbcCapabilities]("android.hardware.tv.tuner.FrontendDvbcCapabilities")
+}
+
 func (s *FrontendDvbcCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

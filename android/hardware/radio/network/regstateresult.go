@@ -19,6 +19,13 @@ type RegStateResult struct {
 
 var _ parcel.Parcelable = (*RegStateResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.RegStateResult decode into RegStateResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RegStateResult]("android.hardware.radio.network.RegStateResult")
+}
+
 func (s *RegStateResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

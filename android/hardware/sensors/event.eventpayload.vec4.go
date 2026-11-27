@@ -16,6 +16,13 @@ type EventEventPayloadVec4 struct {
 
 var _ parcel.Parcelable = (*EventEventPayloadVec4)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.sensors.Event$EventPayload$Vec4 decode into EventEventPayloadVec4.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EventEventPayloadVec4]("android.hardware.sensors.Event$EventPayload$Vec4")
+}
+
 func (s *EventEventPayloadVec4) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

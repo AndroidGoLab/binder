@@ -12,6 +12,13 @@ type PackageInstallerPreapprovalDetails struct {
 
 var _ parcel.Parcelable = (*PackageInstallerPreapprovalDetails)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageInstaller$PreapprovalDetails decode into PackageInstallerPreapprovalDetails.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageInstallerPreapprovalDetails]("android.content.pm.PackageInstaller$PreapprovalDetails")
+}
+
 func (s *PackageInstallerPreapprovalDetails) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

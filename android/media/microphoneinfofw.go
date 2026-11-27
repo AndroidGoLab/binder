@@ -16,6 +16,11 @@ type MicrophoneInfoFw struct {
 
 var _ parcel.Parcelable = (*MicrophoneInfoFw)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MicrophoneInfoFw decode into MicrophoneInfoFw.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MicrophoneInfoFw]("android.media.MicrophoneInfoFw") }
+
 func (s *MicrophoneInfoFw) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

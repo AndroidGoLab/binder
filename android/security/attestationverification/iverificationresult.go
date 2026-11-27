@@ -14,6 +14,13 @@ type IVerificationResult struct {
 
 var _ parcel.Parcelable = (*IVerificationResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.attestationverification.IVerificationResult decode into IVerificationResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IVerificationResult]("android.security.attestationverification.IVerificationResult")
+}
+
 func (s *IVerificationResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

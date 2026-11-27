@@ -20,6 +20,13 @@ type SbcConfiguration struct {
 
 var _ parcel.Parcelable = (*SbcConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.SbcConfiguration decode into SbcConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SbcConfiguration]("android.hardware.bluetooth.audio.SbcConfiguration")
+}
+
 func (s *SbcConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

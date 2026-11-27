@@ -19,6 +19,11 @@ type VerifiedMotionEvent struct {
 
 var _ parcel.Parcelable = (*VerifiedMotionEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.VerifiedMotionEvent decode into VerifiedMotionEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VerifiedMotionEvent]("android.view.VerifiedMotionEvent") }
+
 func (s *VerifiedMotionEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

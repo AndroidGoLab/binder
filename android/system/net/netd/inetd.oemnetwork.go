@@ -14,6 +14,13 @@ type INetdOemNetwork struct {
 
 var _ parcel.Parcelable = (*INetdOemNetwork)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.net.netd.INetd$OemNetwork decode into INetdOemNetwork.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[INetdOemNetwork]("android.system.net.netd.INetd$OemNetwork")
+}
+
 func (s *INetdOemNetwork) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

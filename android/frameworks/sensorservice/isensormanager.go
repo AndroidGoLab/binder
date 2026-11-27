@@ -86,6 +86,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 		"Landroid/hardware/common/Ashmem;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
@@ -93,9 +94,13 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 		}
 		_data.WriteInt64(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
@@ -171,14 +176,19 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	_compiledDescs := []string{
 		"Landroid/frameworks/sensorservice/IEventQueueCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -253,13 +263,18 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 		"Landroid/os/ParcelFileDescriptor;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(buffer)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(buffer)
 			case 1:
@@ -327,12 +342,17 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(type_))
 			}

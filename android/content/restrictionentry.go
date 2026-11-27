@@ -17,6 +17,11 @@ type RestrictionEntry struct {
 
 var _ parcel.Parcelable = (*RestrictionEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.RestrictionEntry decode into RestrictionEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RestrictionEntry]("android.content.RestrictionEntry") }
+
 func (s *RestrictionEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

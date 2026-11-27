@@ -27,6 +27,13 @@ const (
 
 var _ parcel.Parcelable = (*MicrophoneInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.MicrophoneInfo decode into MicrophoneInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MicrophoneInfo]("android.media.audio.common.MicrophoneInfo")
+}
+
 func (s *MicrophoneInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type BeginGetCredentialRequest struct {
 
 var _ parcel.Parcelable = (*BeginGetCredentialRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.credentials.BeginGetCredentialRequest decode into BeginGetCredentialRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BeginGetCredentialRequest]("android.service.credentials.BeginGetCredentialRequest")
+}
+
 func (s *BeginGetCredentialRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

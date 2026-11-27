@@ -14,11 +14,16 @@ type RadioMetadata struct {
 
 var _ parcel.Parcelable = (*RadioMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.RadioMetadata decode into RadioMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RadioMetadata]("android.hardware.radio.RadioMetadata") }
+
 func (s *RadioMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := types.WriteBundle(ctx, p, s.Bundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Bundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -28,7 +33,7 @@ func (s *RadioMetadata) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

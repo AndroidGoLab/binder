@@ -62,6 +62,7 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 	_compiledDescs := []string{
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if contactCapabilities == nil {
 			_data.WriteInt32(-1)
@@ -75,9 +76,13 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsUceControllerCallback+"."+MethodIRcsUceControllerCallbackOnCapabilitiesReceived, _di, _err)
+				}
 			case 0:
 				if contactCapabilities == nil {
 					_data.WriteInt32(-1)
@@ -126,15 +131,20 @@ func (p *RcsUceControllerCallbackProxy) OnComplete(
 	_compiledDescs := []string{
 		"Landroid/telephony/ims/SipDetails;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsUceControllerCallback+"."+MethodIRcsUceControllerCallbackOnComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := details.MarshalParcel(ctx, _data); _err != nil {
@@ -180,6 +190,7 @@ func (p *RcsUceControllerCallbackProxy) OnError(
 		"J",
 		"Landroid/telephony/ims/SipDetails;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		_data.WriteInt64(retryAfterMilliseconds)
@@ -188,9 +199,13 @@ func (p *RcsUceControllerCallbackProxy) OnError(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsUceControllerCallback+"."+MethodIRcsUceControllerCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			case 1:

@@ -15,6 +15,13 @@ type OptionsCmdStatus struct {
 
 var _ parcel.Parcelable = (*OptionsCmdStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.options.OptionsCmdStatus decode into OptionsCmdStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OptionsCmdStatus]("com.android.ims.internal.uce.options.OptionsCmdStatus")
+}
+
 func (s *OptionsCmdStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

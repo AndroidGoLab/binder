@@ -85,6 +85,7 @@ func (p *PermissionCheckerProxy) CheckPermission(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(permission)
 		_data.WriteInt32(1)
@@ -97,9 +98,13 @@ func (p *PermissionCheckerProxy) CheckPermission(
 		_data.WriteBool(fromDatasource)
 		_data.WriteInt32(attributedOp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(permission)
 			case 1:
@@ -186,6 +191,7 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 		"Landroid/content/AttributionSourceState;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(op)
 		_data.WriteInt32(1)
@@ -194,9 +200,13 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 		}
 		_data.WriteBool(fromDatasource)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(op)
 			case 1:
@@ -274,6 +284,7 @@ func (p *PermissionCheckerProxy) CheckOp(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(op)
 		_data.WriteInt32(1)
@@ -284,9 +295,13 @@ func (p *PermissionCheckerProxy) CheckOp(
 		_data.WriteBool(forDataDelivery)
 		_data.WriteBool(startDataDelivery)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(op)
 			case 1:

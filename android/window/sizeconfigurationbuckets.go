@@ -13,6 +13,13 @@ type SizeConfigurationBuckets struct {
 
 var _ parcel.Parcelable = (*SizeConfigurationBuckets)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.SizeConfigurationBuckets decode into SizeConfigurationBuckets.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SizeConfigurationBuckets]("android.window.SizeConfigurationBuckets")
+}
+
 func (s *SizeConfigurationBuckets) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

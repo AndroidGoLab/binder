@@ -15,6 +15,11 @@ type ImeiInfo struct {
 
 var _ parcel.Parcelable = (*ImeiInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.modem.ImeiInfo decode into ImeiInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ImeiInfo]("android.hardware.radio.modem.ImeiInfo") }
+
 func (s *ImeiInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

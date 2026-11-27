@@ -74,15 +74,20 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 	_compiledDescs := []string{
 		"Landroid/telecom/VideoProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := videoProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := videoProfile.MarshalParcel(ctx, _data); _err != nil {
@@ -128,6 +133,7 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 		"Landroid/telecom/VideoProfile;",
 		"Landroid/telecom/VideoProfile;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(1)
@@ -139,9 +145,13 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackReceiveSessionModifyResponse, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -190,12 +200,17 @@ func (p *VideoCallbackProxy) HandleCallSessionEvent(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackHandleCallSessionEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(event)
 			}
@@ -236,13 +251,18 @@ func (p *VideoCallbackProxy) ChangePeerDimensions(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackChangePeerDimensions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(width)
 			case 1:
@@ -283,12 +303,17 @@ func (p *VideoCallbackProxy) ChangeCallDataUsage(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(dataUsage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCallDataUsage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(dataUsage)
 			}
@@ -327,15 +352,20 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 	_compiledDescs := []string{
 		"Landroid/telecom/VideoProfile$CameraCapabilities;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := cameraCapabilities.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeCameraCapabilities, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := cameraCapabilities.MarshalParcel(ctx, _data); _err != nil {
@@ -377,12 +407,17 @@ func (p *VideoCallbackProxy) ChangeVideoQuality(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(videoQuality)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoCallback+"."+MethodIVideoCallbackChangeVideoQuality, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(videoQuality)
 			}

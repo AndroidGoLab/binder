@@ -15,6 +15,11 @@ type BufferRole struct {
 
 var _ parcel.Parcelable = (*BufferRole)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.BufferRole decode into BufferRole.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BufferRole]("android.hardware.neuralnetworks.BufferRole") }
+
 func (s *BufferRole) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

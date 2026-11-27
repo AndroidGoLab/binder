@@ -22,6 +22,13 @@ type VehicleAreaConfig struct {
 
 var _ parcel.Parcelable = (*VehicleAreaConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.VehicleAreaConfig decode into VehicleAreaConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VehicleAreaConfig]("android.hardware.automotive.vehicle.VehicleAreaConfig")
+}
+
 func (s *VehicleAreaConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

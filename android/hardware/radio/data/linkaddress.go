@@ -21,6 +21,11 @@ const (
 
 var _ parcel.Parcelable = (*LinkAddress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.LinkAddress decode into LinkAddress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LinkAddress]("android.hardware.radio.data.LinkAddress") }
+
 func (s *LinkAddress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

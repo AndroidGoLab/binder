@@ -13,6 +13,13 @@ type CodecSpecificConfigurationLtvCodecFrameBlocksPerSDU struct {
 
 var _ parcel.Parcelable = (*CodecSpecificConfigurationLtvCodecFrameBlocksPerSDU)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv$CodecFrameBlocksPerSDU decode into CodecSpecificConfigurationLtvCodecFrameBlocksPerSDU.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CodecSpecificConfigurationLtvCodecFrameBlocksPerSDU]("android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv$CodecFrameBlocksPerSDU")
+}
+
 func (s *CodecSpecificConfigurationLtvCodecFrameBlocksPerSDU) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

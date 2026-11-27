@@ -14,6 +14,13 @@ type StateResidencyResult struct {
 
 var _ parcel.Parcelable = (*StateResidencyResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.stats.StateResidencyResult decode into StateResidencyResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StateResidencyResult]("android.hardware.power.stats.StateResidencyResult")
+}
+
 func (s *StateResidencyResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -63,13 +63,18 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandStatus(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ocf)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciVendorSpecificCallback+"."+MethodIBluetoothHciVendorSpecificCallbackOnCommandStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(ocf)
 			case 1:
@@ -112,13 +117,18 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandComplete(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ocf)
 		_data.WriteByteArray(returnParameters)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciVendorSpecificCallback+"."+MethodIBluetoothHciVendorSpecificCallbackOnCommandComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(ocf)
 			case 1:
@@ -161,13 +171,18 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnEvent(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteByteArray(data)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciVendorSpecificCallback+"."+MethodIBluetoothHciVendorSpecificCallbackOnEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(code)
 			case 1:

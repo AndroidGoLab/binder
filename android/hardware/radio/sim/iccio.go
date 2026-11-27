@@ -21,6 +21,11 @@ type IccIo struct {
 
 var _ parcel.Parcelable = (*IccIo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.sim.IccIo decode into IccIo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[IccIo]("android.hardware.radio.sim.IccIo") }
+
 func (s *IccIo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

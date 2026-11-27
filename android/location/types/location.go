@@ -70,7 +70,7 @@ func (s *Location) MarshalParcel(
 	if s.FieldsMask&1024 != 0 {
 		p.WriteFloat32(s.MslAltitudeAccuracyMeters)
 	}
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -165,7 +165,7 @@ func (s *Location) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -15,6 +15,13 @@ type EmergencyNetworkScanTrigger struct {
 
 var _ parcel.Parcelable = (*EmergencyNetworkScanTrigger)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.EmergencyNetworkScanTrigger decode into EmergencyNetworkScanTrigger.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EmergencyNetworkScanTrigger]("android.hardware.radio.network.EmergencyNetworkScanTrigger")
+}
+
 func (s *EmergencyNetworkScanTrigger) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type SecureStop struct {
 
 var _ parcel.Parcelable = (*SecureStop)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.SecureStop decode into SecureStop.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SecureStop]("android.hardware.drm.SecureStop") }
+
 func (s *SecureStop) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

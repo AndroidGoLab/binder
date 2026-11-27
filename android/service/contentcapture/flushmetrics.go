@@ -17,6 +17,13 @@ type FlushMetrics struct {
 
 var _ parcel.Parcelable = (*FlushMetrics)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.contentcapture.FlushMetrics decode into FlushMetrics.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FlushMetrics]("android.service.contentcapture.FlushMetrics")
+}
+
 func (s *FlushMetrics) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type SensorPropertiesInternal struct {
 
 var _ parcel.Parcelable = (*SensorPropertiesInternal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.SensorPropertiesInternal decode into SensorPropertiesInternal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SensorPropertiesInternal]("android.hardware.biometrics.SensorPropertiesInternal")
+}
+
 func (s *SensorPropertiesInternal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type BasicActivityInfo struct {
 
 var _ parcel.Parcelable = (*BasicActivityInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.BasicActivityInfo decode into BasicActivityInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BasicActivityInfo]("android.content.pm.BasicActivityInfo")
+}
+
 func (s *BasicActivityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type ProgramIdentifier struct {
 
 var _ parcel.Parcelable = (*ProgramIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.ProgramIdentifier decode into ProgramIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProgramIdentifier]("android.hardware.broadcastradio.ProgramIdentifier")
+}
+
 func (s *ProgramIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

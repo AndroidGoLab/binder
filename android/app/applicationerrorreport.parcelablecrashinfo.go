@@ -12,6 +12,13 @@ type ApplicationErrorReportParcelableCrashInfo struct {
 
 var _ parcel.Parcelable = (*ApplicationErrorReportParcelableCrashInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ApplicationErrorReport$ParcelableCrashInfo decode into ApplicationErrorReportParcelableCrashInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ApplicationErrorReportParcelableCrashInfo]("android.app.ApplicationErrorReport$ParcelableCrashInfo")
+}
+
 func (s *ApplicationErrorReportParcelableCrashInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

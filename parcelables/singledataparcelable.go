@@ -13,6 +13,11 @@ type SingleDataParcelable struct {
 
 var _ parcel.Parcelable = (*SingleDataParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class parcelables.SingleDataParcelable decode into SingleDataParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SingleDataParcelable]("parcelables.SingleDataParcelable") }
+
 func (s *SingleDataParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -19,6 +19,11 @@ const (
 
 var _ parcel.Parcelable = (*CecMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.hdmi.cec.CecMessage decode into CecMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CecMessage]("android.hardware.tv.hdmi.cec.CecMessage") }
+
 func (s *CecMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

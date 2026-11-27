@@ -62,12 +62,17 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(model)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(model)
 			}
@@ -119,6 +124,7 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 		"I",
 		"Landroid/media/soundtrigger/PhraseRecognitionEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(model)
 		_data.WriteInt32(1)
@@ -126,9 +132,13 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(model)
 			case 1:
@@ -185,6 +195,7 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 		"I",
 		"Landroid/media/soundtrigger/RecognitionEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(model)
 		_data.WriteInt32(1)
@@ -192,9 +203,13 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(model)
 			case 1:

@@ -15,6 +15,13 @@ type VirtualizerSpeakerAnglesPayload struct {
 
 var _ parcel.Parcelable = (*VirtualizerSpeakerAnglesPayload)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Virtualizer$SpeakerAnglesPayload decode into VirtualizerSpeakerAnglesPayload.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualizerSpeakerAnglesPayload]("android.hardware.audio.effect.Virtualizer$SpeakerAnglesPayload")
+}
+
 func (s *VirtualizerSpeakerAnglesPayload) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

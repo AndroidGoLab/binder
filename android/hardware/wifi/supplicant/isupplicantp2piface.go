@@ -258,6 +258,7 @@ func (p *SupplicantP2pIfaceProxy) AddBonjourService(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if query == nil {
 			_data.WriteInt32(0)
@@ -270,9 +271,13 @@ func (p *SupplicantP2pIfaceProxy) AddBonjourService(
 			_data.WriteByteArray(response)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceAddBonjourService, _di, _err)
+				}
 			case 0:
 				if query == nil {
 					_data.WriteInt32(0)
@@ -334,13 +339,18 @@ func (p *SupplicantP2pIfaceProxy) AddGroup(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(persistent)
 		_data.WriteInt32(persistentNetworkId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceAddGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(persistent)
 			case 1:
@@ -402,6 +412,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfig(
 		"[B",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if ssid == nil {
 			_data.WriteInt32(0)
@@ -418,9 +429,13 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfig(
 		}
 		_data.WriteBool(joinExistingGroup)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceAddGroupWithConfig, _di, _err)
+				}
 			case 0:
 				if ssid == nil {
 					_data.WriteInt32(0)
@@ -550,13 +565,18 @@ func (p *SupplicantP2pIfaceProxy) AddUpnpService(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(version)
 		_data.WriteString16(serviceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceAddUpnpService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(version)
 			case 1:
@@ -647,12 +667,17 @@ func (p *SupplicantP2pIfaceProxy) CancelServiceDiscovery(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(identifier)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceCancelServiceDiscovery, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(identifier)
 			}
@@ -702,12 +727,17 @@ func (p *SupplicantP2pIfaceProxy) CancelWps(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceCancelWps, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			}
@@ -759,13 +789,18 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListen(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(periodInMillis)
 		_data.WriteInt32(intervalInMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceConfigureExtListen, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(periodInMillis)
 			case 1:
@@ -827,6 +862,7 @@ func (p *SupplicantP2pIfaceProxy) Connect(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -839,9 +875,13 @@ func (p *SupplicantP2pIfaceProxy) Connect(
 		_data.WriteBool(persistent)
 		_data.WriteInt32(goIntent)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceConnect, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -998,12 +1038,17 @@ func (p *SupplicantP2pIfaceProxy) EnableWfd(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceEnableWfd, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -1053,12 +1098,17 @@ func (p *SupplicantP2pIfaceProxy) Find(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(timeoutInSec)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceFind, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(timeoutInSec)
 			}
@@ -1274,6 +1324,7 @@ func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -1281,9 +1332,13 @@ func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 			_data.WriteByteArray(peerAddress)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceGetGroupCapability, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -1392,12 +1447,17 @@ func (p *SupplicantP2pIfaceProxy) GetNetwork(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceGetNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -1463,6 +1523,7 @@ func (p *SupplicantP2pIfaceProxy) GetSsid(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -1470,9 +1531,13 @@ func (p *SupplicantP2pIfaceProxy) GetSsid(
 			_data.WriteByteArray(peerAddress)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceGetSsid, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -1580,6 +1645,7 @@ func (p *SupplicantP2pIfaceProxy) Invite(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		if goDeviceAddress == nil {
@@ -1593,9 +1659,13 @@ func (p *SupplicantP2pIfaceProxy) Invite(
 			_data.WriteByteArray(peerAddress)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceInvite, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -1716,6 +1786,7 @@ func (p *SupplicantP2pIfaceProxy) ProvisionDiscovery(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -1724,9 +1795,13 @@ func (p *SupplicantP2pIfaceProxy) ProvisionDiscovery(
 		}
 		_data.WriteInt32(int32(provisionMethod))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceProvisionDiscovery, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -1787,14 +1862,19 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/ISupplicantP2pIfaceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRegisterCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1856,6 +1936,7 @@ func (p *SupplicantP2pIfaceProxy) Reinvoke(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(persistentNetworkId)
 		if peerAddress == nil {
@@ -1864,9 +1945,13 @@ func (p *SupplicantP2pIfaceProxy) Reinvoke(
 			_data.WriteByteArray(peerAddress)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceReinvoke, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(persistentNetworkId)
 			case 1:
@@ -1922,6 +2007,7 @@ func (p *SupplicantP2pIfaceProxy) Reject(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -1929,9 +2015,13 @@ func (p *SupplicantP2pIfaceProxy) Reject(
 			_data.WriteByteArray(peerAddress)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceReject, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -1985,6 +2075,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveBonjourService(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if query == nil {
 			_data.WriteInt32(0)
@@ -1992,9 +2083,13 @@ func (p *SupplicantP2pIfaceProxy) RemoveBonjourService(
 			_data.WriteByteArray(query)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRemoveBonjourService, _di, _err)
+				}
 			case 0:
 				if query == nil {
 					_data.WriteInt32(0)
@@ -2048,12 +2143,17 @@ func (p *SupplicantP2pIfaceProxy) RemoveGroup(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRemoveGroup, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			}
@@ -2103,12 +2203,17 @@ func (p *SupplicantP2pIfaceProxy) RemoveNetwork(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRemoveNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			}
@@ -2160,13 +2265,18 @@ func (p *SupplicantP2pIfaceProxy) RemoveUpnpService(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(version)
 		_data.WriteString16(serviceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRemoveUpnpService, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(version)
 			case 1:
@@ -2218,6 +2328,7 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverInitiation(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if select_ == nil {
 			_data.WriteInt32(0)
@@ -2225,9 +2336,13 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverInitiation(
 			_data.WriteByteArray(select_)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceReportNfcHandoverInitiation, _di, _err)
+				}
 			case 0:
 				if select_ == nil {
 					_data.WriteInt32(0)
@@ -2281,6 +2396,7 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverResponse(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if request == nil {
 			_data.WriteInt32(0)
@@ -2288,9 +2404,13 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverResponse(
 			_data.WriteByteArray(request)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceReportNfcHandoverResponse, _di, _err)
+				}
 			case 0:
 				if request == nil {
 					_data.WriteInt32(0)
@@ -2346,6 +2466,7 @@ func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -2358,9 +2479,13 @@ func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 			_data.WriteByteArray(query)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRequestServiceDiscovery, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -2464,6 +2589,7 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/supplicant/FreqRange;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(ranges)))
@@ -2475,9 +2601,13 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetDisallowedFrequencies, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(ranges)))
@@ -2535,12 +2665,17 @@ func (p *SupplicantP2pIfaceProxy) SetEdmg(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetEdmg, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -2592,13 +2727,18 @@ func (p *SupplicantP2pIfaceProxy) SetGroupIdle(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		_data.WriteInt32(timeoutInSec)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetGroupIdle, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -2652,13 +2792,18 @@ func (p *SupplicantP2pIfaceProxy) SetListenChannel(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channel)
 		_data.WriteInt32(operatingClass)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetListenChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(channel)
 			case 1:
@@ -2710,12 +2855,17 @@ func (p *SupplicantP2pIfaceProxy) SetMacRandomization(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetMacRandomization, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}
@@ -2765,12 +2915,17 @@ func (p *SupplicantP2pIfaceProxy) SetMiracastMode(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetMiracastMode, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(mode))
 			}
@@ -2822,13 +2977,18 @@ func (p *SupplicantP2pIfaceProxy) SetPowerSave(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetPowerSave, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -2880,6 +3040,7 @@ func (p *SupplicantP2pIfaceProxy) SetSsidPostfix(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if postfix == nil {
 			_data.WriteInt32(0)
@@ -2887,9 +3048,13 @@ func (p *SupplicantP2pIfaceProxy) SetSsidPostfix(
 			_data.WriteByteArray(postfix)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetSsidPostfix, _di, _err)
+				}
 			case 0:
 				if postfix == nil {
 					_data.WriteInt32(0)
@@ -2943,6 +3108,7 @@ func (p *SupplicantP2pIfaceProxy) SetWfdDeviceInfo(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if info == nil {
 			_data.WriteInt32(0)
@@ -2950,9 +3116,13 @@ func (p *SupplicantP2pIfaceProxy) SetWfdDeviceInfo(
 			_data.WriteByteArray(info)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWfdDeviceInfo, _di, _err)
+				}
 			case 0:
 				if info == nil {
 					_data.WriteInt32(0)
@@ -3006,6 +3176,7 @@ func (p *SupplicantP2pIfaceProxy) SetWfdR2DeviceInfo(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if info == nil {
 			_data.WriteInt32(0)
@@ -3013,9 +3184,13 @@ func (p *SupplicantP2pIfaceProxy) SetWfdR2DeviceInfo(
 			_data.WriteByteArray(info)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWfdR2DeviceInfo, _di, _err)
+				}
 			case 0:
 				if info == nil {
 					_data.WriteInt32(0)
@@ -3071,6 +3246,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveClient(
 		"[B",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if peerAddress == nil {
 			_data.WriteInt32(0)
@@ -3079,9 +3255,13 @@ func (p *SupplicantP2pIfaceProxy) RemoveClient(
 		}
 		_data.WriteBool(isLegacyClient)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceRemoveClient, _di, _err)
+				}
 			case 0:
 				if peerAddress == nil {
 					_data.WriteInt32(0)
@@ -3137,12 +3317,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsConfigMethods(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(configMethods))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsConfigMethods, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(configMethods))
 			}
@@ -3192,12 +3377,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceName(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsDeviceName, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(name)
 			}
@@ -3247,6 +3437,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceType(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if type_ == nil {
 			_data.WriteInt32(0)
@@ -3254,9 +3445,13 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceType(
 			_data.WriteByteArray(type_)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsDeviceType, _di, _err)
+				}
 			case 0:
 				if type_ == nil {
 					_data.WriteInt32(0)
@@ -3310,12 +3505,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsManufacturer(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(manufacturer)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsManufacturer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(manufacturer)
 			}
@@ -3365,12 +3565,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelName(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(modelName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsModelName, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(modelName)
 			}
@@ -3420,12 +3625,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelNumber(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(modelNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsModelNumber, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(modelNumber)
 			}
@@ -3475,12 +3685,17 @@ func (p *SupplicantP2pIfaceProxy) SetWpsSerialNumber(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(serialNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetWpsSerialNumber, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(serialNumber)
 			}
@@ -3532,6 +3747,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPbc(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		if bssid == nil {
@@ -3540,9 +3756,13 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPbc(
 			_data.WriteByteArray(bssid)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceStartWpsPbc, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -3600,6 +3820,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		if bssid == nil {
@@ -3608,9 +3829,13 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 			_data.WriteByteArray(bssid)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceStartWpsPinDisplay, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -3673,13 +3898,18 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinKeypad(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(groupIfName)
 		_data.WriteString16(pin)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceStartWpsPinKeypad, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(groupIfName)
 			case 1:
@@ -3770,12 +4000,17 @@ func (p *SupplicantP2pIfaceProxy) FindOnSocialChannels(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(timeoutInSec)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceFindOnSocialChannels, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(timeoutInSec)
 			}
@@ -3827,13 +4062,18 @@ func (p *SupplicantP2pIfaceProxy) FindOnSpecificFrequency(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(freqInHz)
 		_data.WriteInt32(timeoutInSec)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceFindOnSpecificFrequency, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(freqInHz)
 			case 1:
@@ -3887,6 +4127,7 @@ func (p *SupplicantP2pIfaceProxy) SetVendorElements(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(frameTypeMask))
 		if vendorElemBytes == nil {
@@ -3895,9 +4136,13 @@ func (p *SupplicantP2pIfaceProxy) SetVendorElements(
 			_data.WriteByteArray(vendorElemBytes)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceSetVendorElements, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(frameTypeMask))
 			case 1:
@@ -3959,15 +4204,20 @@ func (p *SupplicantP2pIfaceProxy) ConfigureEapolIpAddressAllocationParams(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ipAddressGo)
 		_data.WriteInt32(ipAddressMask)
 		_data.WriteInt32(ipAddressStart)
 		_data.WriteInt32(ipAddressEnd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(ipAddressGo)
 			case 1:
@@ -4023,15 +4273,20 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/P2pConnectInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := connectInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceConnectWithParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := connectInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -4089,15 +4344,20 @@ func (p *SupplicantP2pIfaceProxy) FindWithParams(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/P2pDiscoveryInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := discoveryInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceFindWithParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := discoveryInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -4150,15 +4410,20 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/P2pExtListenInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := extListenInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceConfigureExtListenWithParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := extListenInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -4211,15 +4476,20 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/P2pAddGroupConfigurationParams;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := groupConfigurationParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceAddGroupWithConfigurationParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := groupConfigurationParams.MarshalParcel(ctx, _data); _err != nil {
@@ -4272,15 +4542,20 @@ func (p *SupplicantP2pIfaceProxy) CreateGroupOwner(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/supplicant/P2pCreateGroupOwnerInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := groupOwnerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIface+"."+MethodISupplicantP2pIfaceCreateGroupOwner, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := groupOwnerInfo.MarshalParcel(ctx, _data); _err != nil {

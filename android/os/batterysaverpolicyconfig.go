@@ -31,6 +31,13 @@ type BatterySaverPolicyConfig struct {
 
 var _ parcel.Parcelable = (*BatterySaverPolicyConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.BatterySaverPolicyConfig decode into BatterySaverPolicyConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BatterySaverPolicyConfig]("android.os.BatterySaverPolicyConfig")
+}
+
 func (s *BatterySaverPolicyConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

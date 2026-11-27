@@ -16,6 +16,13 @@ type A2dpStreamConfiguration struct {
 
 var _ parcel.Parcelable = (*A2dpStreamConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.A2dpStreamConfiguration decode into A2dpStreamConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[A2dpStreamConfiguration]("android.hardware.bluetooth.audio.A2dpStreamConfiguration")
+}
+
 func (s *A2dpStreamConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -82,12 +82,17 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerDisableResponder, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			}
@@ -143,6 +148,7 @@ func (p *WifiRttControllerProxy) EnableResponder(
 		"I",
 		"Landroid/hardware/wifi/RttResponder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
@@ -155,9 +161,13 @@ func (p *WifiRttControllerProxy) EnableResponder(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerEnableResponder, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -379,6 +389,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 		"I",
 		"[Landroid/hardware/wifi/MacAddress;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		{
@@ -391,9 +402,13 @@ func (p *WifiRttControllerProxy) RangeCancel(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeCancel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -455,6 +470,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 		"I",
 		"[Landroid/hardware/wifi/RttConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		{
@@ -467,9 +483,13 @@ func (p *WifiRttControllerProxy) RangeRequest(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRangeRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -534,14 +554,19 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/IWifiRttControllerEventCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerRegisterEventCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -603,6 +628,7 @@ func (p *WifiRttControllerProxy) SetLci(
 		"I",
 		"Landroid/hardware/wifi/RttLciInformation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
@@ -610,9 +636,13 @@ func (p *WifiRttControllerProxy) SetLci(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLci, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:
@@ -669,6 +699,7 @@ func (p *WifiRttControllerProxy) SetLcr(
 		"I",
 		"Landroid/hardware/wifi/RttLcrInformation;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
@@ -676,9 +707,13 @@ func (p *WifiRttControllerProxy) SetLcr(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiRttController+"."+MethodIWifiRttControllerSetLcr, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(cmdId)
 			case 1:

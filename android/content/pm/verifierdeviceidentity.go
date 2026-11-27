@@ -13,6 +13,13 @@ type VerifierDeviceIdentity struct {
 
 var _ parcel.Parcelable = (*VerifierDeviceIdentity)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.VerifierDeviceIdentity decode into VerifierDeviceIdentity.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VerifierDeviceIdentity]("android.content.pm.VerifierDeviceIdentity")
+}
+
 func (s *VerifierDeviceIdentity) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

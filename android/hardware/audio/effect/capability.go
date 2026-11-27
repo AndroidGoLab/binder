@@ -14,6 +14,11 @@ type Capability struct {
 
 var _ parcel.Parcelable = (*Capability)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Capability decode into Capability.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Capability]("android.hardware.audio.effect.Capability") }
+
 func (s *Capability) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

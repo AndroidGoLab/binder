@@ -18,11 +18,16 @@ type SyncRequest struct {
 
 var _ parcel.Parcelable = (*SyncRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.SyncRequest decode into SyncRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SyncRequest]("android.content.SyncRequest") }
+
 func (s *SyncRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.SyncFlexTimeSecs)
@@ -42,7 +47,7 @@ func (s *SyncRequest) UnmarshalParcel(
 ) error {
 	var _err error
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

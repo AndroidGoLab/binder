@@ -18,6 +18,11 @@ type EvsParams struct {
 
 var _ parcel.Parcelable = (*EvsParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.EvsParams decode into EvsParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EvsParams]("android.hardware.radio.ims.media.EvsParams") }
+
 func (s *EvsParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

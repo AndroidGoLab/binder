@@ -17,6 +17,13 @@ type ContentCaptureEvent struct {
 
 var _ parcel.Parcelable = (*ContentCaptureEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.contentcapture.ContentCaptureEvent decode into ContentCaptureEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentCaptureEvent]("android.view.contentcapture.ContentCaptureEvent")
+}
+
 func (s *ContentCaptureEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

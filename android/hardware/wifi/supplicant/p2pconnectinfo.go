@@ -20,6 +20,13 @@ type P2pConnectInfo struct {
 
 var _ parcel.Parcelable = (*P2pConnectInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pConnectInfo decode into P2pConnectInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pConnectInfo]("android.hardware.wifi.supplicant.P2pConnectInfo")
+}
+
 func (s *P2pConnectInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

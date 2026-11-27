@@ -35,6 +35,13 @@ const (
 
 var _ parcel.Parcelable = (*CdmaInformationRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.CdmaInformationRecord decode into CdmaInformationRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CdmaInformationRecord]("android.hardware.radio.voice.CdmaInformationRecord")
+}
+
 func (s *CdmaInformationRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

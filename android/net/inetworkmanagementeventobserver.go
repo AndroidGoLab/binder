@@ -87,13 +87,18 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteBool(up)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -136,13 +141,18 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteBool(up)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -183,12 +193,17 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			}
@@ -227,12 +242,17 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			}
@@ -276,13 +296,18 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 		"Ljava/lang/String;",
 		"Landroid/net/LinkAddress;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -328,13 +353,18 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 		"Ljava/lang/String;",
 		"Landroid/net/LinkAddress;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -377,13 +407,18 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(limitName)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(limitName)
 			case 1:
@@ -430,15 +465,20 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(label)
 		_data.WriteBool(active)
 		_data.WriteInt64(tsNanos)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(label)
 			case 1:
@@ -487,6 +527,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 		"J",
 		"[Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt64(lifetime)
@@ -499,9 +540,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
@@ -554,12 +599,17 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	_compiledDescs := []string{
 		"Landroid/net/RouteInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}
@@ -601,12 +651,17 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	_compiledDescs := []string{
 		"Landroid/net/RouteInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(0)
 			}

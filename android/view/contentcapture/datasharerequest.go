@@ -17,6 +17,13 @@ type DataShareRequest struct {
 
 var _ parcel.Parcelable = (*DataShareRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.contentcapture.DataShareRequest decode into DataShareRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataShareRequest]("android.view.contentcapture.DataShareRequest")
+}
+
 func (s *DataShareRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

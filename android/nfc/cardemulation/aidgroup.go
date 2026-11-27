@@ -14,6 +14,11 @@ type AidGroup struct {
 
 var _ parcel.Parcelable = (*AidGroup)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.cardemulation.AidGroup decode into AidGroup.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AidGroup]("android.nfc.cardemulation.AidGroup") }
+
 func (s *AidGroup) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

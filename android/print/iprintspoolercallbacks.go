@@ -79,6 +79,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 		"Ljava/util/List;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if printJob == nil {
 			_data.WriteInt32(-1)
@@ -93,9 +94,13 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnGetPrintJobInfosResult, _di, _err)
+				}
 			case 0:
 				if printJob == nil {
 					_data.WriteInt32(-1)
@@ -148,13 +153,18 @@ func (p *PrintSpoolerCallbacksProxy) OnCancelPrintJobResult(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(canceled)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnCancelPrintJobResult, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(canceled)
 			case 1:
@@ -197,13 +207,18 @@ func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobStateResult(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnSetPrintJobStateResult, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(success)
 			case 1:
@@ -246,13 +261,18 @@ func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobTagResult(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnSetPrintJobTagResult, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(success)
 			case 1:
@@ -295,6 +315,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 		"Landroid/print/PrintJobInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
@@ -302,9 +323,13 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnGetPrintJobInfoResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
@@ -350,6 +375,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 		"Landroid/graphics/drawable/Icon;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
@@ -357,9 +383,13 @@ func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnGetCustomPrinterIconResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
@@ -403,12 +433,17 @@ func (p *PrintSpoolerCallbacksProxy) OnCustomPrinterIconCached(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksOnCustomPrinterIconCached, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sequence)
 			}
@@ -447,12 +482,17 @@ func (p *PrintSpoolerCallbacksProxy) CustomPrinterIconCacheCleared(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerCallbacks+"."+MethodIPrintSpoolerCallbacksCustomPrinterIconCacheCleared, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sequence)
 			}

@@ -14,6 +14,13 @@ type SoundTriggerFailure struct {
 
 var _ parcel.Parcelable = (*SoundTriggerFailure)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.SoundTriggerFailure decode into SoundTriggerFailure.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerFailure]("android.service.voice.SoundTriggerFailure")
+}
+
 func (s *SoundTriggerFailure) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

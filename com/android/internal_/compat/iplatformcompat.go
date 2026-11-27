@@ -121,6 +121,7 @@ func (p *PlatformCompatProxy) ReportChange(
 		"J",
 		"Landroid/content/pm/ApplicationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(1)
@@ -128,9 +129,13 @@ func (p *PlatformCompatProxy) ReportChange(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -189,14 +194,19 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -252,13 +262,18 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -312,6 +327,7 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 		"J",
 		"Landroid/content/pm/ApplicationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(1)
@@ -319,9 +335,13 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -385,14 +405,19 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -453,13 +478,18 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 		"J",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -518,6 +548,7 @@ func (p *PlatformCompatProxy) SetOverrides(
 		"Lcom/android/internal/compat/CompatibilityChangeConfig;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -525,9 +556,13 @@ func (p *PlatformCompatProxy) SetOverrides(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -582,15 +617,20 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	_compiledDescs := []string{
 		"Lcom/android/internal/compat/CompatibilityOverridesByPackageConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overridesByPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overridesByPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -645,6 +685,7 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		"Lcom/android/internal/compat/CompatibilityOverrideConfig;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -652,9 +693,13 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -711,6 +756,7 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		"Lcom/android/internal/compat/CompatibilityChangeConfig;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -718,9 +764,13 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -777,13 +827,18 @@ func (p *PlatformCompatProxy) ClearOverride(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -842,13 +897,18 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(changeId)
 			case 1:
@@ -905,15 +965,20 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	_compiledDescs := []string{
 		"Lcom/android/internal/compat/CompatibilityOverridesToRemoveByPackageConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overridesToRemoveByPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overridesToRemoveByPackage.MarshalParcel(ctx, _data); _err != nil {
@@ -968,6 +1033,7 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		"Lcom/android/internal/compat/CompatibilityOverridesToRemoveConfig;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := overridesToRemove.MarshalParcel(ctx, _data); _err != nil {
@@ -975,9 +1041,13 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := overridesToRemove.MarshalParcel(ctx, _data); _err != nil {
@@ -1034,13 +1104,18 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1099,13 +1174,18 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -1162,12 +1242,17 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -1217,12 +1302,17 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -1272,15 +1362,20 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	_compiledDescs := []string{
 		"Landroid/content/pm/ApplicationInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {

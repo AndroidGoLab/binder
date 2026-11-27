@@ -79,13 +79,18 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 		_data.WriteInt64(timestamp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			case 1:
@@ -137,12 +142,17 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			}
@@ -192,12 +202,17 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			}
@@ -247,12 +262,17 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			}
@@ -302,12 +322,17 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			}
@@ -361,6 +386,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 		"I",
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(shutterTimestamp)
 		_data.WriteInt32(requestId)
@@ -369,9 +395,13 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(shutterTimestamp)
 			case 1:
@@ -428,12 +458,17 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(progress)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(progress)
 			}
@@ -485,13 +520,18 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(captureSequenceId)
 		_data.WriteInt32(captureFailureReason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(captureSequenceId)
 			case 1:

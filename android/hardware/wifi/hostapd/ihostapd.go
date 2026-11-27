@@ -72,6 +72,7 @@ func (p *HostapdProxy) AddAccessPoint(
 		"Landroid/hardware/wifi/hostapd/IfaceParams;",
 		"Landroid/hardware/wifi/hostapd/NetworkParams;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ifaceParams.MarshalParcel(ctx, _data); _err != nil {
@@ -82,9 +83,13 @@ func (p *HostapdProxy) AddAccessPoint(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ifaceParams.MarshalParcel(ctx, _data); _err != nil {
@@ -146,6 +151,7 @@ func (p *HostapdProxy) ForceClientDisconnect(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(ifaceName)
 		if clientAddress == nil {
@@ -155,9 +161,13 @@ func (p *HostapdProxy) ForceClientDisconnect(
 		}
 		_data.WriteInt32(int32(reasonCode))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(ifaceName)
 			case 1:
@@ -220,14 +230,19 @@ func (p *HostapdProxy) RegisterCallback(
 	_compiledDescs := []string{
 		"Landroid/hardware/wifi/hostapd/IHostapdCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapd+"."+MethodIHostapdRegisterCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -287,12 +302,17 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(ifaceName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(ifaceName)
 			}
@@ -342,12 +362,17 @@ func (p *HostapdProxy) SetDebugParams(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(level))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(level))
 			}

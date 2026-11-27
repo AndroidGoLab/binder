@@ -14,6 +14,11 @@ type Cta861_3 struct {
 
 var _ parcel.Parcelable = (*Cta861_3)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.Cta861_3 decode into Cta861_3.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Cta861_3]("android.hardware.graphics.common.Cta861_3") }
+
 func (s *Cta861_3) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

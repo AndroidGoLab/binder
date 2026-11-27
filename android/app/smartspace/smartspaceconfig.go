@@ -17,6 +17,13 @@ type SmartspaceConfig struct {
 
 var _ parcel.Parcelable = (*SmartspaceConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.smartspace.SmartspaceConfig decode into SmartspaceConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SmartspaceConfig]("android.app.smartspace.SmartspaceConfig")
+}
+
 func (s *SmartspaceConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -24,7 +31,7 @@ func (s *SmartspaceConfig) MarshalParcel(
 	p.WriteString16(s.UiSurface)
 	p.WriteInt32(s.SmartspaceTargetCount)
 	p.WriteString16(s.PackageName)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -47,7 +54,7 @@ func (s *SmartspaceConfig) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -20,6 +20,11 @@ type MediaDescription struct {
 
 var _ parcel.Parcelable = (*MediaDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaDescription decode into MediaDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MediaDescription]("android.media.MediaDescription") }
+
 func (s *MediaDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -37,7 +42,7 @@ func (s *MediaDescription) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(0) // null IconUri
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // null MediaUri
@@ -95,7 +100,7 @@ func (s *MediaDescription) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

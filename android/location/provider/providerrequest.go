@@ -15,6 +15,13 @@ type ProviderRequest struct {
 
 var _ parcel.Parcelable = (*ProviderRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.provider.ProviderRequest decode into ProviderRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProviderRequest]("android.location.provider.ProviderRequest")
+}
+
 func (s *ProviderRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

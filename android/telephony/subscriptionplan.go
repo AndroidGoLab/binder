@@ -16,6 +16,11 @@ type SubscriptionPlan struct {
 
 var _ parcel.Parcelable = (*SubscriptionPlan)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.SubscriptionPlan decode into SubscriptionPlan.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SubscriptionPlan]("android.telephony.SubscriptionPlan") }
+
 func (s *SubscriptionPlan) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

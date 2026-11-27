@@ -15,6 +15,13 @@ type CarrierRestrictionRules struct {
 
 var _ parcel.Parcelable = (*CarrierRestrictionRules)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.CarrierRestrictionRules decode into CarrierRestrictionRules.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CarrierRestrictionRules]("android.telephony.CarrierRestrictionRules")
+}
+
 func (s *CarrierRestrictionRules) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

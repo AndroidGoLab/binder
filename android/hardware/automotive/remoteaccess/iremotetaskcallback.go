@@ -57,6 +57,7 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(clientId)
 		if data == nil {
@@ -65,9 +66,13 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteTaskCallback+"."+MethodIRemoteTaskCallbackOnRemoteTaskRequested, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(clientId)
 			case 1:

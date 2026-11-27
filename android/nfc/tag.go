@@ -16,6 +16,11 @@ type Tag struct {
 
 var _ parcel.Parcelable = (*Tag)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.Tag decode into Tag.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Tag]("android.nfc.Tag") }
+
 func (s *Tag) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

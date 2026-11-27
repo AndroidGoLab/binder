@@ -17,6 +17,13 @@ type DisplayContentSample struct {
 
 var _ parcel.Parcelable = (*DisplayContentSample)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayContentSample decode into DisplayContentSample.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayContentSample]("android.hardware.graphics.composer3.DisplayContentSample")
+}
+
 func (s *DisplayContentSample) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

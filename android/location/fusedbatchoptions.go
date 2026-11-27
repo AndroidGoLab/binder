@@ -17,6 +17,11 @@ type FusedBatchOptions struct {
 
 var _ parcel.Parcelable = (*FusedBatchOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.FusedBatchOptions decode into FusedBatchOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FusedBatchOptions]("android.location.FusedBatchOptions") }
+
 func (s *FusedBatchOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

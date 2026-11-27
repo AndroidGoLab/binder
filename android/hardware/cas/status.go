@@ -37,6 +37,11 @@ const (
 
 var _ parcel.Parcelable = (*Status)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.cas.Status decode into Status.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Status]("android.hardware.cas.Status") }
+
 func (s *Status) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type SuppSvcNotification struct {
 
 var _ parcel.Parcelable = (*SuppSvcNotification)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.SuppSvcNotification decode into SuppSvcNotification.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SuppSvcNotification]("android.hardware.radio.network.SuppSvcNotification")
+}
+
 func (s *SuppSvcNotification) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

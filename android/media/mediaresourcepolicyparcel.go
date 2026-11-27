@@ -14,6 +14,13 @@ type MediaResourcePolicyParcel struct {
 
 var _ parcel.Parcelable = (*MediaResourcePolicyParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaResourcePolicyParcel decode into MediaResourcePolicyParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaResourcePolicyParcel]("android.media.MediaResourcePolicyParcel")
+}
+
 func (s *MediaResourcePolicyParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

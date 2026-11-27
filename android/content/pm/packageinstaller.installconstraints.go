@@ -12,6 +12,13 @@ type PackageInstallerInstallConstraints struct {
 
 var _ parcel.Parcelable = (*PackageInstallerInstallConstraints)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.PackageInstaller$InstallConstraints decode into PackageInstallerInstallConstraints.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PackageInstallerInstallConstraints]("android.content.pm.PackageInstaller$InstallConstraints")
+}
+
 func (s *PackageInstallerInstallConstraints) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

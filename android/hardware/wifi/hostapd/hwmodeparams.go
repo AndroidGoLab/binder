@@ -23,6 +23,13 @@ type HwModeParams struct {
 
 var _ parcel.Parcelable = (*HwModeParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.hostapd.HwModeParams decode into HwModeParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HwModeParams]("android.hardware.wifi.hostapd.HwModeParams")
+}
+
 func (s *HwModeParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

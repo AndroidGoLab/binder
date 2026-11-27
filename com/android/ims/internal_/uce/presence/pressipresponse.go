@@ -17,6 +17,13 @@ type PresSipResponse struct {
 
 var _ parcel.Parcelable = (*PresSipResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresSipResponse decode into PresSipResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresSipResponse]("com.android.ims.internal.uce.presence.PresSipResponse")
+}
+
 func (s *PresSipResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

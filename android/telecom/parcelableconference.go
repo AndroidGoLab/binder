@@ -30,6 +30,13 @@ type ParcelableConference struct {
 
 var _ parcel.Parcelable = (*ParcelableConference)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ParcelableConference decode into ParcelableConference.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableConference]("android.telecom.ParcelableConference")
+}
+
 func (s *ParcelableConference) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -58,7 +65,7 @@ func (s *ParcelableConference) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ConnectionProperties)
@@ -138,7 +145,7 @@ func (s *ParcelableConference) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

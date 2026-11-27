@@ -13,6 +13,13 @@ type OverlayIdentifier struct {
 
 var _ parcel.Parcelable = (*OverlayIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.om.OverlayIdentifier decode into OverlayIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OverlayIdentifier]("android.content.om.OverlayIdentifier")
+}
+
 func (s *OverlayIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

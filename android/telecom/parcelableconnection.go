@@ -33,6 +33,13 @@ type ParcelableConnection struct {
 
 var _ parcel.Parcelable = (*ParcelableConnection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ParcelableConnection decode into ParcelableConnection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableConnection]("android.telecom.ParcelableConnection")
+}
+
 func (s *ParcelableConnection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -82,7 +89,7 @@ func (s *ParcelableConnection) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteStringList(s.ConferenceableConnectionIds)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ConnectionProperties)
@@ -191,7 +198,7 @@ func (s *ParcelableConnection) UnmarshalParcel(
 		s.ConferenceableConnectionIds = _sl
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

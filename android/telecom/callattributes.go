@@ -18,6 +18,11 @@ type CallAttributes struct {
 
 var _ parcel.Parcelable = (*CallAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.CallAttributes decode into CallAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CallAttributes]("android.telecom.CallAttributes") }
+
 func (s *CallAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type IPv4AddrPortPair struct {
 
 var _ parcel.Parcelable = (*IPv4AddrPortPair)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tetheroffload.IPv4AddrPortPair decode into IPv4AddrPortPair.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IPv4AddrPortPair]("android.hardware.tetheroffload.IPv4AddrPortPair")
+}
+
 func (s *IPv4AddrPortPair) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

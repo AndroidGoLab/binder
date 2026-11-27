@@ -12,6 +12,13 @@ type VoiceInteractorPrompt struct {
 
 var _ parcel.Parcelable = (*VoiceInteractorPrompt)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.VoiceInteractor$Prompt decode into VoiceInteractorPrompt.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VoiceInteractorPrompt]("android.app.VoiceInteractor$Prompt")
+}
+
 func (s *VoiceInteractorPrompt) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

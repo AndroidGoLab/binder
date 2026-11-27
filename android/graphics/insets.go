@@ -16,6 +16,11 @@ type Insets struct {
 
 var _ parcel.Parcelable = (*Insets)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.Insets decode into Insets.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Insets]("android.graphics.Insets") }
+
 func (s *Insets) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

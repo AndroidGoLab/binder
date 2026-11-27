@@ -12,6 +12,13 @@ type AssistStructureViewNodeParcelable struct {
 
 var _ parcel.Parcelable = (*AssistStructureViewNodeParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.assist.AssistStructure$ViewNodeParcelable decode into AssistStructureViewNodeParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AssistStructureViewNodeParcelable]("android.app.assist.AssistStructure$ViewNodeParcelable")
+}
+
 func (s *AssistStructureViewNodeParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

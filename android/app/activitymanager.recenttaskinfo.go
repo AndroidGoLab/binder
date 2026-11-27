@@ -12,6 +12,13 @@ type ActivityManagerRecentTaskInfo struct {
 
 var _ parcel.Parcelable = (*ActivityManagerRecentTaskInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityManager$RecentTaskInfo decode into ActivityManagerRecentTaskInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityManagerRecentTaskInfo]("android.app.ActivityManager$RecentTaskInfo")
+}
+
 func (s *ActivityManagerRecentTaskInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -63,6 +63,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filePath)
 		_data.WriteInt32(1)
@@ -70,9 +71,13 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(filePath)
 			case 1:
@@ -123,6 +128,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 		"Landroid/app/ondeviceintelligence/Feature;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -133,9 +139,13 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {

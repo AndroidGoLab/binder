@@ -184,14 +184,19 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	_compiledDescs := []string{
 		"Landroid/database/IContentObserver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 					return _err
@@ -264,6 +269,7 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -276,9 +282,13 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -365,6 +375,7 @@ func (p *ContentServiceProxy) NotifyChange(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if uris == nil {
 			_data.WriteInt32(-1)
@@ -386,9 +397,13 @@ func (p *ContentServiceProxy) NotifyChange(
 		_data.WriteInt32(targetSdkVersion)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _di, _err)
+				}
 			case 0:
 				if uris == nil {
 					_data.WriteInt32(-1)
@@ -481,6 +496,7 @@ func (p *ContentServiceProxy) RequestSync(
 		"Landroid/os/Bundle;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -493,9 +509,13 @@ func (p *ContentServiceProxy) RequestSync(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -567,6 +587,7 @@ func (p *ContentServiceProxy) Sync(
 		"Landroid/content/SyncRequest;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -574,9 +595,13 @@ func (p *ContentServiceProxy) Sync(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -634,6 +659,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -642,9 +668,13 @@ func (p *ContentServiceProxy) SyncAsUser(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -705,6 +735,7 @@ func (p *ContentServiceProxy) CancelSync(
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -716,9 +747,13 @@ func (p *ContentServiceProxy) CancelSync(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -784,6 +819,7 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -796,9 +832,13 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -860,15 +900,20 @@ func (p *ContentServiceProxy) CancelRequest(
 	_compiledDescs := []string{
 		"Landroid/content/SyncRequest;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -923,6 +968,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		"Landroid/accounts/Account;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -930,9 +976,13 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		}
 		_data.WriteString16(providerName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -996,6 +1046,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1004,9 +1055,13 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1072,6 +1127,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1080,9 +1136,13 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		_data.WriteString16(providerName)
 		_data.WriteBool(sync)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1145,6 +1205,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1154,9 +1215,13 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		_data.WriteBool(sync)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1219,6 +1284,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1230,9 +1296,13 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1326,6 +1396,7 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		"Landroid/os/Bundle;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1338,9 +1409,13 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		}
 		_data.WriteInt64(pollFrequency)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1419,6 +1494,7 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1430,9 +1506,13 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1502,6 +1582,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		"Landroid/accounts/Account;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1509,9 +1590,13 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		}
 		_data.WriteString16(providerName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1575,6 +1660,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1583,9 +1669,13 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1651,6 +1741,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1659,9 +1750,13 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(syncable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1724,6 +1819,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1733,9 +1829,13 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		_data.WriteInt32(syncable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -1794,12 +1894,17 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(flag)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(flag)
 			}
@@ -1851,13 +1956,18 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(flag)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(flag)
 			case 1:
@@ -1953,12 +2063,17 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2075,12 +2190,17 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2215,12 +2335,17 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2295,13 +2420,18 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(authority)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(authority)
 			case 1:
@@ -2375,14 +2505,19 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(accountType)
 		_data.WriteString16(authority)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(accountType)
 			case 1:
@@ -2445,6 +2580,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2456,9 +2592,13 @@ func (p *ContentServiceProxy) IsSyncActive(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2527,6 +2667,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2538,9 +2679,13 @@ func (p *ContentServiceProxy) GetSyncStatus(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2616,6 +2761,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2628,9 +2774,13 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2706,6 +2856,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2717,9 +2868,13 @@ func (p *ContentServiceProxy) IsSyncPending(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2790,6 +2945,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		"Landroid/content/ComponentName;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2802,9 +2958,13 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := account.MarshalParcel(ctx, _data); _err != nil {
@@ -2878,15 +3038,20 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 		"I",
 		"Landroid/content/ISyncStatusObserver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mask)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mask)
 			case 1:
@@ -2953,14 +3118,19 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	_compiledDescs := []string{
 		"Landroid/content/ISyncStatusObserver;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3031,6 +3201,7 @@ func (p *ContentServiceProxy) PutCache(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -3043,9 +3214,13 @@ func (p *ContentServiceProxy) PutCache(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3124,6 +3299,7 @@ func (p *ContentServiceProxy) GetCache(
 		"Landroid/net/Uri;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -3132,9 +3308,13 @@ func (p *ContentServiceProxy) GetCache(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -3252,14 +3432,19 @@ func (p *ContentServiceProxy) OnDbCorruption(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tag)
 		_data.WriteString16(message)
 		_data.WriteString16(stacktrace)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(tag)
 			case 1:

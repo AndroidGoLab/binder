@@ -13,6 +13,13 @@ type AppTransitionAnimationSpec struct {
 
 var _ parcel.Parcelable = (*AppTransitionAnimationSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.AppTransitionAnimationSpec decode into AppTransitionAnimationSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppTransitionAnimationSpec]("android.view.AppTransitionAnimationSpec")
+}
+
 func (s *AppTransitionAnimationSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

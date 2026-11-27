@@ -18,6 +18,13 @@ type HardwareConfigModem struct {
 
 var _ parcel.Parcelable = (*HardwareConfigModem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.modem.HardwareConfigModem decode into HardwareConfigModem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HardwareConfigModem]("android.hardware.radio.modem.HardwareConfigModem")
+}
+
 func (s *HardwareConfigModem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type VirtualCameraConfiguration struct {
 
 var _ parcel.Parcelable = (*VirtualCameraConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.virtualcamera.VirtualCameraConfiguration decode into VirtualCameraConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualCameraConfiguration]("android.companion.virtualcamera.VirtualCameraConfiguration")
+}
+
 func (s *VirtualCameraConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

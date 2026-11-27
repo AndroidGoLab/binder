@@ -18,6 +18,13 @@ type InputContentInfo struct {
 
 var _ parcel.Parcelable = (*InputContentInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InputContentInfo decode into InputContentInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputContentInfo]("android.view.inputmethod.InputContentInfo")
+}
+
 func (s *InputContentInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

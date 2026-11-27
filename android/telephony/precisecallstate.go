@@ -17,6 +17,11 @@ type PreciseCallState struct {
 
 var _ parcel.Parcelable = (*PreciseCallState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.PreciseCallState decode into PreciseCallState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PreciseCallState]("android.telephony.PreciseCallState") }
+
 func (s *PreciseCallState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

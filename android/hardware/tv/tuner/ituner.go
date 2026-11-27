@@ -162,12 +162,17 @@ func (p *TunerProxy) OpenFrontendById(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenFrontendById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendId)
 			}
@@ -241,16 +246,18 @@ func (p *TunerProxy) OpenDemux(
 	_compiledDescs := []string{
 		"[I",
 	}
-	_sent0 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(len((*demuxId))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent0 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenDemux, _di, _err)
+				}
 			case 0:
-				_sent0 = true
 				_data.WriteInt32(int32(len((*demuxId))))
 			}
 		}
@@ -296,7 +303,7 @@ func (p *TunerProxy) OpenDemux(
 	if _binder != nil {
 		_result = NewDemuxProxy(_binder)
 	}
-	if _sent0 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -314,6 +321,30 @@ func (p *TunerProxy) OpenDemux(
 			}
 		} else {
 			(*demuxId) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*demuxId) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*demuxId)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*demuxId) = nil
+				}
+			}
 		}
 	}
 
@@ -444,12 +475,17 @@ func (p *TunerProxy) GetFrontendInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(frontendId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerGetFrontendInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(frontendId)
 			}
@@ -571,12 +607,17 @@ func (p *TunerProxy) OpenLnbById(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(lnbId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenLnbById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(lnbId)
 			}
@@ -652,19 +693,21 @@ func (p *TunerProxy) OpenLnbByName(
 		"Ljava/lang/String;",
 		"[I",
 	}
-	_sent1 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lnbName)
 		_data.WriteInt32(int32(len((*lnbId))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent1 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenLnbByName, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(lnbName)
 			case 1:
-				_sent1 = true
 				_data.WriteInt32(int32(len((*lnbId))))
 			}
 		}
@@ -710,7 +753,7 @@ func (p *TunerProxy) OpenLnbByName(
 	if _binder != nil {
 		_result = NewLnbProxy(_binder)
 	}
-	if _sent1 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -728,6 +771,30 @@ func (p *TunerProxy) OpenLnbByName(
 			}
 		} else {
 			(*lnbId) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 1:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*lnbId) = make([]int32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*lnbId)[_i], _err = _reply.ReadInt32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*lnbId) = nil
+				}
+			}
 		}
 	}
 
@@ -749,12 +816,17 @@ func (p *TunerProxy) SetLna(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(bEnable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetLna, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(bEnable)
 			}
@@ -806,13 +878,18 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(frontendType))
 		_data.WriteInt32(maxNumber)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerSetMaxNumberOfFrontends, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(frontendType))
 			case 1:
@@ -864,12 +941,17 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(frontendType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerGetMaxNumberOfFrontends, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(frontendType))
 			}
@@ -1030,12 +1112,17 @@ func (p *TunerProxy) OpenDemuxById(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(demuxId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerOpenDemuxById, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(demuxId)
 			}
@@ -1101,12 +1188,17 @@ func (p *TunerProxy) GetDemuxInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(demuxId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITuner+"."+MethodITunerGetDemuxInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(demuxId)
 			}

@@ -53,7 +53,7 @@ func (s *Address) MarshalParcel(
 	p.WriteInt32(0) // null Longitude
 	p.WriteString16(s.Phone)
 	p.WriteString16(s.Url)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -151,7 +151,7 @@ func (s *Address) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

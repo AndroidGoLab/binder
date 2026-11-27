@@ -23,6 +23,13 @@ const (
 
 var _ parcel.Parcelable = (*ConfigurationFlags)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.ConfigurationFlags decode into ConfigurationFlags.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConfigurationFlags]("android.hardware.bluetooth.audio.ConfigurationFlags")
+}
+
 func (s *ConfigurationFlags) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

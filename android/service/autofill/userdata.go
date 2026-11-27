@@ -16,6 +16,11 @@ type UserData struct {
 
 var _ parcel.Parcelable = (*UserData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.UserData decode into UserData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UserData]("android.service.autofill.UserData") }
+
 func (s *UserData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -24,7 +29,7 @@ func (s *UserData) MarshalParcel(
 	p.WriteInt32(-1) // null CategoryIds
 	p.WriteInt32(-1) // null Values
 	p.WriteString16(s.DefaultAlgorithm)
-	if _err := types.WriteBundle(ctx, p, s.DefaultArgs); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.DefaultArgs); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null CategoryAlgorithms
@@ -67,7 +72,7 @@ func (s *UserData) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

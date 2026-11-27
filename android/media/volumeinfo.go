@@ -19,6 +19,11 @@ type VolumeInfo struct {
 
 var _ parcel.Parcelable = (*VolumeInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.VolumeInfo decode into VolumeInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VolumeInfo]("android.media.VolumeInfo") }
+
 func (s *VolumeInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

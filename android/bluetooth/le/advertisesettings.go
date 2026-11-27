@@ -18,6 +18,13 @@ type AdvertiseSettings struct {
 
 var _ parcel.Parcelable = (*AdvertiseSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.AdvertiseSettings decode into AdvertiseSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AdvertiseSettings]("android.bluetooth.le.AdvertiseSettings")
+}
+
 func (s *AdvertiseSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

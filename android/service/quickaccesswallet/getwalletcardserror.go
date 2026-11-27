@@ -13,6 +13,13 @@ type GetWalletCardsError struct {
 
 var _ parcel.Parcelable = (*GetWalletCardsError)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.quickaccesswallet.GetWalletCardsError decode into GetWalletCardsError.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetWalletCardsError]("android.service.quickaccesswallet.GetWalletCardsError")
+}
+
 func (s *GetWalletCardsError) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

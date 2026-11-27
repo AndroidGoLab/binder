@@ -15,6 +15,13 @@ type AuthenticatorSpec struct {
 
 var _ parcel.Parcelable = (*AuthenticatorSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.system.keystore2.AuthenticatorSpec decode into AuthenticatorSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AuthenticatorSpec]("android.system.keystore2.AuthenticatorSpec")
+}
+
 func (s *AuthenticatorSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

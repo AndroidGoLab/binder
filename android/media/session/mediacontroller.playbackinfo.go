@@ -12,6 +12,13 @@ type MediaControllerPlaybackInfo struct {
 
 var _ parcel.Parcelable = (*MediaControllerPlaybackInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.session.MediaController$PlaybackInfo decode into MediaControllerPlaybackInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaControllerPlaybackInfo]("android.media.session.MediaController$PlaybackInfo")
+}
+
 func (s *MediaControllerPlaybackInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

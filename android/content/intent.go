@@ -28,6 +28,11 @@ type Intent struct {
 
 var _ parcel.Parcelable = (*Intent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.Intent decode into Intent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Intent]("android.content.Intent") }
+
 func (s *Intent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -67,7 +72,7 @@ func (s *Intent) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.ContentUserHint)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	if s.OriginalIntent != nil {

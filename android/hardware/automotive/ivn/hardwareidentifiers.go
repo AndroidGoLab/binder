@@ -18,6 +18,13 @@ type HardwareIdentifiers struct {
 
 var _ parcel.Parcelable = (*HardwareIdentifiers)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.ivn.HardwareIdentifiers decode into HardwareIdentifiers.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HardwareIdentifiers]("android.hardware.automotive.ivn.HardwareIdentifiers")
+}
+
 func (s *HardwareIdentifiers) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

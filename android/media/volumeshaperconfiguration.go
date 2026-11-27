@@ -17,6 +17,13 @@ type VolumeShaperConfiguration struct {
 
 var _ parcel.Parcelable = (*VolumeShaperConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.VolumeShaperConfiguration decode into VolumeShaperConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VolumeShaperConfiguration]("android.media.VolumeShaperConfiguration")
+}
+
 func (s *VolumeShaperConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

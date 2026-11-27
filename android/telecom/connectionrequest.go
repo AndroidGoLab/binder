@@ -18,6 +18,11 @@ type ConnectionRequest struct {
 
 var _ parcel.Parcelable = (*ConnectionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.ConnectionRequest decode into ConnectionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ConnectionRequest]("android.telecom.ConnectionRequest") }
+
 func (s *ConnectionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

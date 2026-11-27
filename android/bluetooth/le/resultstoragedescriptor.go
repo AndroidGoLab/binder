@@ -15,6 +15,13 @@ type ResultStorageDescriptor struct {
 
 var _ parcel.Parcelable = (*ResultStorageDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.ResultStorageDescriptor decode into ResultStorageDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ResultStorageDescriptor]("android.bluetooth.le.ResultStorageDescriptor")
+}
+
 func (s *ResultStorageDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type NetworkSlicingConfig struct {
 
 var _ parcel.Parcelable = (*NetworkSlicingConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.NetworkSlicingConfig decode into NetworkSlicingConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkSlicingConfig]("android.telephony.data.NetworkSlicingConfig")
+}
+
 func (s *NetworkSlicingConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

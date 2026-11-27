@@ -14,6 +14,11 @@ type NotificationHistory struct {
 
 var _ parcel.Parcelable = (*NotificationHistory)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.NotificationHistory decode into NotificationHistory.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NotificationHistory]("android.app.NotificationHistory") }
+
 func (s *NotificationHistory) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

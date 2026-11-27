@@ -18,6 +18,11 @@ type DragEvent struct {
 
 var _ parcel.Parcelable = (*DragEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.DragEvent decode into DragEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DragEvent]("android.view.DragEvent") }
+
 func (s *DragEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

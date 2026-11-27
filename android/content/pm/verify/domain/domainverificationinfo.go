@@ -13,6 +13,13 @@ type DomainVerificationInfo struct {
 
 var _ parcel.Parcelable = (*DomainVerificationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.verify.domain.DomainVerificationInfo decode into DomainVerificationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DomainVerificationInfo]("android.content.pm.verify.domain.DomainVerificationInfo")
+}
+
 func (s *DomainVerificationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

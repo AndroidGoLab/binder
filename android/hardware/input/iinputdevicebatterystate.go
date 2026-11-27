@@ -17,6 +17,13 @@ type IInputDeviceBatteryState struct {
 
 var _ parcel.Parcelable = (*IInputDeviceBatteryState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.IInputDeviceBatteryState decode into IInputDeviceBatteryState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IInputDeviceBatteryState]("android.hardware.input.IInputDeviceBatteryState")
+}
+
 func (s *IInputDeviceBatteryState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

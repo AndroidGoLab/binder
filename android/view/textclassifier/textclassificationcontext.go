@@ -15,6 +15,13 @@ type TextClassificationContext struct {
 
 var _ parcel.Parcelable = (*TextClassificationContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextClassificationContext decode into TextClassificationContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextClassificationContext]("android.view.textclassifier.TextClassificationContext")
+}
+
 func (s *TextClassificationContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

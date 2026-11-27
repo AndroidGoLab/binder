@@ -75,6 +75,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		"Landroid/graphics/Rect;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(animateSmartspace)
 		_data.WriteInt32(1)
@@ -83,9 +84,13 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 		_data.WriteInt32(selectedPage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(animateSmartspace)
 			case 1:
@@ -144,13 +149,18 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 		"F",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(amount)
 		_data.WriteBool(forceIfAnimating)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(amount)
 			case 1:
@@ -195,14 +205,19 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(unlocked)
 		_data.WriteInt64(duration)
 		_data.WriteInt64(startDelay)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(unlocked)
 			case 1:
@@ -245,12 +260,17 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(selectedPage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(selectedPage)
 			}
@@ -289,12 +309,17 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(visibility)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(visibility)
 			}

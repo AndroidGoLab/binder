@@ -12,6 +12,13 @@ type UnregisterCredentialDescriptionRequest struct {
 
 var _ parcel.Parcelable = (*UnregisterCredentialDescriptionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.UnregisterCredentialDescriptionRequest decode into UnregisterCredentialDescriptionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UnregisterCredentialDescriptionRequest]("android.credentials.UnregisterCredentialDescriptionRequest")
+}
+
 func (s *UnregisterCredentialDescriptionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

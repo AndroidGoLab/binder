@@ -14,6 +14,13 @@ type AudioMMapPolicyInfo struct {
 
 var _ parcel.Parcelable = (*AudioMMapPolicyInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioMMapPolicyInfo decode into AudioMMapPolicyInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioMMapPolicyInfo]("android.media.audio.common.AudioMMapPolicyInfo")
+}
+
 func (s *AudioMMapPolicyInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type RenderPosition struct {
 
 var _ parcel.Parcelable = (*RenderPosition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.RenderPosition decode into RenderPosition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RenderPosition]("android.media.RenderPosition") }
+
 func (s *RenderPosition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

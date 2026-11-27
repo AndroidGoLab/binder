@@ -23,6 +23,13 @@ type NanoAppInstanceInfo struct {
 
 var _ parcel.Parcelable = (*NanoAppInstanceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.NanoAppInstanceInfo decode into NanoAppInstanceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanoAppInstanceInfo]("android.hardware.location.NanoAppInstanceInfo")
+}
+
 func (s *NanoAppInstanceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

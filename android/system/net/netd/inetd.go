@@ -86,13 +86,18 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(networkHandle)
 			case 1:
@@ -150,15 +155,20 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 		_data.WriteString16(destination)
 		_data.WriteString16(nexthop)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(networkHandle)
 			case 1:
@@ -263,12 +273,17 @@ func (p *NetdProxy) DestroyOemNetwork(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(networkHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdDestroyOemNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(networkHandle)
 			}
@@ -320,13 +335,18 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(networkHandle)
 			case 1:
@@ -384,15 +404,20 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 		_data.WriteString16(destination)
 		_data.WriteString16(nexthop)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(networkHandle)
 			case 1:
@@ -452,14 +477,19 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(inputIfName)
 		_data.WriteString16(outputIfName)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(inputIfName)
 			case 1:
@@ -513,12 +543,17 @@ func (p *NetdProxy) SetIpForwardEnable(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdSetIpForwardEnable, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			}

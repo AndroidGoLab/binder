@@ -28,6 +28,13 @@ type InputSensorInfo struct {
 
 var _ parcel.Parcelable = (*InputSensorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.InputSensorInfo decode into InputSensorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputSensorInfo]("android.hardware.input.InputSensorInfo")
+}
+
 func (s *InputSensorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

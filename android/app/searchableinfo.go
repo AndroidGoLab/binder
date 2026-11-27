@@ -37,6 +37,11 @@ type SearchableInfo struct {
 
 var _ parcel.Parcelable = (*SearchableInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.SearchableInfo decode into SearchableInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SearchableInfo]("android.app.SearchableInfo") }
+
 func (s *SearchableInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

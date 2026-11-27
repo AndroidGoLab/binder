@@ -14,6 +14,11 @@ type TvInputEvent struct {
 
 var _ parcel.Parcelable = (*TvInputEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.input.TvInputEvent decode into TvInputEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvInputEvent]("android.hardware.tv.input.TvInputEvent") }
+
 func (s *TvInputEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

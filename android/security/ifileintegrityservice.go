@@ -111,13 +111,18 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 		"[B",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(certificateBytes)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, _di, _err)
+				}
 			case 0:
 				_data.WriteByteArray(certificateBytes)
 			case 1:
@@ -179,12 +184,17 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(authFd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(authFd)
 			}
@@ -259,6 +269,7 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -266,9 +277,13 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		_data.WriteString16(filePath)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
 					return _result, _err

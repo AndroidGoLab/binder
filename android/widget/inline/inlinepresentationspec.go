@@ -14,13 +14,20 @@ type InlinePresentationSpec struct {
 
 var _ parcel.Parcelable = (*InlinePresentationSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.widget.inline.InlinePresentationSpec decode into InlinePresentationSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InlinePresentationSpec]("android.widget.inline.InlinePresentationSpec")
+}
+
 func (s *InlinePresentationSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null MinSize
 	p.WriteInt32(-1) // null MaxSize
-	if _err := types.WriteBundle(ctx, p, s.Style); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Style); _err != nil {
 		return _err
 	}
 	return nil

@@ -12,6 +12,11 @@ type IntentSender struct {
 
 var _ parcel.Parcelable = (*IntentSender)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.IntentSender decode into IntentSender.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[IntentSender]("android.content.IntentSender") }
+
 func (s *IntentSender) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

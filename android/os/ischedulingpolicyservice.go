@@ -64,15 +64,20 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(pid)
 		_data.WriteInt32(tid)
 		_data.WriteInt32(prio)
 		_data.WriteBool(isForApp)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(pid)
 			case 1:
@@ -140,15 +145,20 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 		"Z",
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 		if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enable)
 			case 1:

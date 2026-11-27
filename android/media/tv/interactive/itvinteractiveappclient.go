@@ -164,6 +164,7 @@ func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 		"Landroid/view/InputChannel;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iAppServiceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -175,9 +176,13 @@ func (p *TvInteractiveAppClientProxy) OnSessionCreated(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iAppServiceId)
 			case 1:
@@ -227,12 +232,17 @@ func (p *TvInteractiveAppClientProxy) OnSessionReleased(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionReleased, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -279,6 +289,7 @@ func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(left)
 		_data.WriteInt32(top)
@@ -286,9 +297,13 @@ func (p *TvInteractiveAppClientProxy) OnLayoutSurface(
 		_data.WriteInt32(bottom)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnLayoutSurface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(left)
 			case 1:
@@ -337,6 +352,7 @@ func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 		"Landroid/media/tv/BroadcastInfoRequest;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -344,9 +360,13 @@ func (p *TvInteractiveAppClientProxy) OnBroadcastInfoRequest(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBroadcastInfoRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -392,13 +412,18 @@ func (p *TvInteractiveAppClientProxy) OnRemoveBroadcastInfo(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRemoveBroadcastInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
@@ -443,14 +468,19 @@ func (p *TvInteractiveAppClientProxy) OnSessionStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 		_data.WriteInt32(err)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSessionStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			case 1:
@@ -502,6 +532,7 @@ func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := biIAppUri.MarshalParcel(ctx, _data); _err != nil {
@@ -510,9 +541,13 @@ func (p *TvInteractiveAppClientProxy) OnBiInteractiveAppCreated(
 		_data.WriteString16(biIAppId)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnBiInteractiveAppCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := biIAppUri.MarshalParcel(ctx, _data); _err != nil {
@@ -560,13 +595,18 @@ func (p *TvInteractiveAppClientProxy) OnTeletextAppStateChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTeletextAppStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			case 1:
@@ -609,6 +649,7 @@ func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 		"Landroid/media/tv/AdBuffer;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
@@ -616,9 +657,13 @@ func (p *TvInteractiveAppClientProxy) OnAdBufferReady(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdBufferReady, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
@@ -671,6 +716,7 @@ func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cmdType)
 		_data.WriteInt32(1)
@@ -679,9 +725,13 @@ func (p *TvInteractiveAppClientProxy) OnCommandRequest(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnCommandRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cmdType)
 			case 1:
@@ -736,6 +786,7 @@ func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cmdType)
 		_data.WriteInt32(1)
@@ -744,9 +795,13 @@ func (p *TvInteractiveAppClientProxy) OnTimeShiftCommandRequest(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnTimeShiftCommandRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(cmdType)
 			case 1:
@@ -794,6 +849,7 @@ func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 		"Landroid/graphics/Rect;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := rect.MarshalParcel(ctx, _data); _err != nil {
@@ -801,9 +857,13 @@ func (p *TvInteractiveAppClientProxy) OnSetVideoBounds(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetVideoBounds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := rect.MarshalParcel(ctx, _data); _err != nil {
@@ -847,12 +907,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentVideoBounds(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentVideoBounds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -891,12 +956,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelUri(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelUri, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -935,12 +1005,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentChannelLcn(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentChannelLcn, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -979,12 +1054,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestStreamVolume(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStreamVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1023,12 +1103,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestTrackInfoList(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTrackInfoList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1067,12 +1152,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestSelectedTrackInfo(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSelectedTrackInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1111,12 +1201,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestCurrentTvInputId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCurrentTvInputId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1155,12 +1250,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestTimeShiftMode(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTimeShiftMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1199,12 +1299,17 @@ func (p *TvInteractiveAppClientProxy) OnRequestAvailableSpeeds(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestAvailableSpeeds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(seq)
 			}
@@ -1252,6 +1357,7 @@ func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 		"Landroid/net/Uri;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
@@ -1260,9 +1366,13 @@ func (p *TvInteractiveAppClientProxy) OnRequestStartRecording(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStartRecording, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(requestId)
 			case 1:
@@ -1310,13 +1420,18 @@ func (p *TvInteractiveAppClientProxy) OnRequestStopRecording(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestStopRecording, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(recordingId)
 			case 1:
@@ -1372,6 +1487,7 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(requestId)
 		_data.WriteString16(inputId)
@@ -1389,9 +1505,13 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(requestId)
 			case 1:
@@ -1468,6 +1588,7 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 		"Landroid/os/Bundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(requestId)
 		_data.WriteString16(inputId)
@@ -1484,9 +1605,13 @@ func (p *TvInteractiveAppClientProxy) OnRequestScheduleRecording2(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestScheduleRecording2, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(requestId)
 			case 1:
@@ -1549,6 +1674,7 @@ func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 		"Landroid/media/tv/TvRecordingInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(1)
@@ -1557,9 +1683,13 @@ func (p *TvInteractiveAppClientProxy) OnSetTvRecordingInfo(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnSetTvRecordingInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(recordingId)
 			case 1:
@@ -1607,13 +1737,18 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfo(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(recordingId)
 			case 1:
@@ -1656,13 +1791,18 @@ func (p *TvInteractiveAppClientProxy) OnRequestTvRecordingInfoList(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(type_)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestTvRecordingInfoList, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(type_)
 			case 1:
@@ -1711,6 +1851,7 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteString16(algorithm)
@@ -1718,9 +1859,13 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning(
 		_data.WriteByteArray(data)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -1777,6 +1922,7 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteString16(algorithm)
@@ -1785,9 +1931,13 @@ func (p *TvInteractiveAppClientProxy) OnRequestSigning2(
 		_data.WriteByteArray(data)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestSigning2, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(id)
 			case 1:
@@ -1840,14 +1990,19 @@ func (p *TvInteractiveAppClientProxy) OnRequestCertificate(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(host)
 		_data.WriteInt32(port)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnRequestCertificate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(host)
 			case 1:
@@ -1892,6 +2047,7 @@ func (p *TvInteractiveAppClientProxy) OnAdRequest(
 		"Landroid/media/tv/AdRequest;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1899,9 +2055,13 @@ func (p *TvInteractiveAppClientProxy) OnAdRequest(
 		}
 		_data.WriteInt32(Seq)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppClient+"."+MethodITvInteractiveAppClientOnAdRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {

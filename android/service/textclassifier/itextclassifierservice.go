@@ -92,6 +92,7 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 		"Landroid/view/textclassifier/TextSelection$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -105,9 +106,13 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -167,6 +172,7 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 		"Landroid/view/textclassifier/TextClassification$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -180,9 +186,13 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnClassifyText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -242,6 +252,7 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 		"Landroid/view/textclassifier/TextLinks$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -255,9 +266,13 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnGenerateLinks, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -315,6 +330,7 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
 		"Landroid/view/textclassifier/SelectionEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -325,9 +341,13 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSelectionEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -381,6 +401,7 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
 		"Landroid/view/textclassifier/TextClassifierEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -391,9 +412,13 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnTextClassifierEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -447,6 +472,7 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 		"Landroid/view/textclassifier/TextClassificationContext;",
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -457,9 +483,13 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnCreateTextClassificationSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -511,15 +541,20 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDestroyTextClassificationSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -570,6 +605,7 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 		"Landroid/view/textclassifier/TextLanguage$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -583,9 +619,13 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnDetectLanguage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -645,6 +685,7 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 		"Landroid/view/textclassifier/ConversationActions$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -658,9 +699,13 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnSuggestConversationActions, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -711,12 +756,17 @@ func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(connected)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextClassifierService+"."+MethodITextClassifierServiceOnConnectedStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(connected)
 			}

@@ -497,6 +497,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 	_compiledDescs := []string{
 		"[Landroid/hardware/wifi/supplicant/MacAddress;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(clients)))
@@ -508,9 +509,13 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(clients)))

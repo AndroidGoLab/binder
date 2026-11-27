@@ -19,6 +19,11 @@ type VibratorInfo struct {
 
 var _ parcel.Parcelable = (*VibratorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.VibratorInfo decode into VibratorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VibratorInfo]("android.os.VibratorInfo") }
+
 func (s *VibratorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

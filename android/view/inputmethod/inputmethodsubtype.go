@@ -26,6 +26,13 @@ type InputMethodSubtype struct {
 
 var _ parcel.Parcelable = (*InputMethodSubtype)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InputMethodSubtype decode into InputMethodSubtype.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputMethodSubtype]("android.view.inputmethod.InputMethodSubtype")
+}
+
 func (s *InputMethodSubtype) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

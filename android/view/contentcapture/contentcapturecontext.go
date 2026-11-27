@@ -17,13 +17,20 @@ type ContentCaptureContext struct {
 
 var _ parcel.Parcelable = (*ContentCaptureContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.contentcapture.ContentCaptureContext decode into ContentCaptureContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ContentCaptureContext]("android.view.contentcapture.ContentCaptureContext")
+}
+
 func (s *ContentCaptureContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HasClientContext)
 	p.WriteInt32(0) // null Id
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	if s.ComponentName != nil {
@@ -61,7 +68,7 @@ func (s *ContentCaptureContext) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

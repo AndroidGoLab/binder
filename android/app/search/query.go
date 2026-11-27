@@ -16,13 +16,18 @@ type Query struct {
 
 var _ parcel.Parcelable = (*Query)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.search.Query decode into Query.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Query]("android.app.search.Query") }
+
 func (s *Query) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Input)
 	p.WriteInt64(s.TimestampMillis)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -41,7 +46,7 @@ func (s *Query) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -73,12 +73,17 @@ func (p *TextToSpeechCallbackProxy) OnStart(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			}
@@ -117,12 +122,17 @@ func (p *TextToSpeechCallbackProxy) OnSuccess(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			}
@@ -163,13 +173,18 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 		"Ljava/lang/String;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 		_data.WriteBool(isStarted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
@@ -212,13 +227,18 @@ func (p *TextToSpeechCallbackProxy) OnError(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
@@ -265,15 +285,20 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 		_data.WriteInt32(sampleRateInHz)
 		_data.WriteInt32(audioFormat)
 		_data.WriteInt32(channelCount)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
@@ -320,13 +345,18 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 		"Ljava/lang/String;",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 		_data.WriteByteArray(audio)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
@@ -373,15 +403,20 @@ func (p *TextToSpeechCallbackProxy) OnRangeStart(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 		_data.WriteInt32(frame)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:

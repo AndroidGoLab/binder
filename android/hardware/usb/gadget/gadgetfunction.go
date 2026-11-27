@@ -25,6 +25,13 @@ const (
 
 var _ parcel.Parcelable = (*GadgetFunction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.usb.gadget.GadgetFunction decode into GadgetFunction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GadgetFunction]("android.hardware.usb.gadget.GadgetFunction")
+}
+
 func (s *GadgetFunction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

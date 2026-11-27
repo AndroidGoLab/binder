@@ -26,6 +26,11 @@ type RttCapabilities struct {
 
 var _ parcel.Parcelable = (*RttCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.RttCapabilities decode into RttCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RttCapabilities]("android.hardware.wifi.RttCapabilities") }
+
 func (s *RttCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

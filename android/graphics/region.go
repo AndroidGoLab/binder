@@ -12,6 +12,11 @@ type Region struct {
 
 var _ parcel.Parcelable = (*Region)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.Region decode into Region.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Region]("android.graphics.Region") }
+
 func (s *Region) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

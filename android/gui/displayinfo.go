@@ -12,6 +12,11 @@ type DisplayInfo struct {
 
 var _ parcel.Parcelable = (*DisplayInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayInfo decode into DisplayInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayInfo]("android.gui.DisplayInfo") }
+
 func (s *DisplayInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

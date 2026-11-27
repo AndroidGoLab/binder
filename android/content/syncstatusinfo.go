@@ -33,6 +33,11 @@ type SyncStatusInfo struct {
 
 var _ parcel.Parcelable = (*SyncStatusInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.SyncStatusInfo decode into SyncStatusInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SyncStatusInfo]("android.content.SyncStatusInfo") }
+
 func (s *SyncStatusInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

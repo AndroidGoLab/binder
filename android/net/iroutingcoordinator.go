@@ -78,13 +78,18 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 		"I",
 		"Landroid/net/RouteInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -141,13 +146,18 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 		"I",
 		"Landroid/net/RouteInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -204,13 +214,18 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 		"I",
 		"Landroid/net/RouteInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -264,13 +279,18 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -324,13 +344,18 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(netId)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(netId)
 			case 1:
@@ -384,13 +409,18 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(fromIface)
 		_data.WriteString16(toIface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(fromIface)
 			case 1:
@@ -444,13 +474,18 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(fromIface)
 		_data.WriteString16(toIface)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(fromIface)
 			case 1:

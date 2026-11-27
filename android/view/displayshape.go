@@ -20,6 +20,11 @@ type DisplayShape struct {
 
 var _ parcel.Parcelable = (*DisplayShape)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.DisplayShape decode into DisplayShape.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayShape]("android.view.DisplayShape") }
+
 func (s *DisplayShape) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

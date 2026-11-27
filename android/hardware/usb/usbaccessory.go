@@ -17,6 +17,11 @@ type UsbAccessory struct {
 
 var _ parcel.Parcelable = (*UsbAccessory)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.usb.UsbAccessory decode into UsbAccessory.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UsbAccessory]("android.hardware.usb.UsbAccessory") }
+
 func (s *UsbAccessory) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

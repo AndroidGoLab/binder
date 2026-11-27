@@ -13,6 +13,13 @@ type DisplayHashParams struct {
 
 var _ parcel.Parcelable = (*DisplayHashParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.displayhash.DisplayHashParams decode into DisplayHashParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayHashParams]("android.service.displayhash.DisplayHashParams")
+}
+
 func (s *DisplayHashParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

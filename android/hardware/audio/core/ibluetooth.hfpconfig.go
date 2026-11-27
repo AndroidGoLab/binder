@@ -21,6 +21,13 @@ const (
 
 var _ parcel.Parcelable = (*IBluetoothHfpConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.IBluetooth$HfpConfig decode into IBluetoothHfpConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IBluetoothHfpConfig]("android.hardware.audio.core.IBluetooth$HfpConfig")
+}
+
 func (s *IBluetoothHfpConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

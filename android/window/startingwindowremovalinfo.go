@@ -18,6 +18,13 @@ type StartingWindowRemovalInfo struct {
 
 var _ parcel.Parcelable = (*StartingWindowRemovalInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.StartingWindowRemovalInfo decode into StartingWindowRemovalInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StartingWindowRemovalInfo]("android.window.StartingWindowRemovalInfo")
+}
+
 func (s *StartingWindowRemovalInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

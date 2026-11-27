@@ -71,6 +71,7 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 		"I",
 		"Landroid/widget/RemoteViews;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
@@ -78,9 +79,13 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appWidgetId)
 			case 1:
@@ -126,6 +131,7 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 		"I",
 		"Landroid/appwidget/AppWidgetProviderInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
@@ -133,9 +139,13 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appWidgetId)
 			case 1:
@@ -209,13 +219,18 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(viewId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appWidgetId)
 			case 1:
@@ -256,12 +271,17 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(appWidgetId)
 			}

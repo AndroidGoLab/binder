@@ -20,6 +20,13 @@ type TextClassifierEvent struct {
 
 var _ parcel.Parcelable = (*TextClassifierEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextClassifierEvent decode into TextClassifierEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextClassifierEvent]("android.view.textclassifier.TextClassifierEvent")
+}
+
 func (s *TextClassifierEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -36,7 +43,7 @@ func (s *TextClassifierEvent) MarshalParcel(
 	p.WriteString16(s.ModelName)
 	p.WriteInt32(-1)   // null ActionIndices
 	p.WriteBool(false) // placeholder Locale==null
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil

@@ -13,6 +13,13 @@ type GetDefaultDownloadableSubscriptionListResult struct {
 
 var _ parcel.Parcelable = (*GetDefaultDownloadableSubscriptionListResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.euicc.GetDefaultDownloadableSubscriptionListResult decode into GetDefaultDownloadableSubscriptionListResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetDefaultDownloadableSubscriptionListResult]("android.service.euicc.GetDefaultDownloadableSubscriptionListResult")
+}
+
 func (s *GetDefaultDownloadableSubscriptionListResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -23,6 +23,13 @@ type RangingResult struct {
 
 var _ parcel.Parcelable = (*RangingResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.RangingResult decode into RangingResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangingResult]("android.hardware.bluetooth.ranging.RangingResult")
+}
+
 func (s *RangingResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

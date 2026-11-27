@@ -12,6 +12,11 @@ type AssistContent struct {
 
 var _ parcel.Parcelable = (*AssistContent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.assist.AssistContent decode into AssistContent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AssistContent]("android.app.assist.AssistContent") }
+
 func (s *AssistContent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

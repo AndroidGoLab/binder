@@ -14,6 +14,11 @@ type SubSample struct {
 
 var _ parcel.Parcelable = (*SubSample)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.cas.SubSample decode into SubSample.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SubSample]("android.hardware.cas.SubSample") }
+
 func (s *SubSample) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

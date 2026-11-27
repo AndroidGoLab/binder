@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*RpcHardwareInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.RpcHardwareInfo decode into RpcHardwareInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RpcHardwareInfo]("android.hardware.security.keymint.RpcHardwareInfo")
+}
+
 func (s *RpcHardwareInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

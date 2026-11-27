@@ -12,6 +12,13 @@ type MediaRouterClientState struct {
 
 var _ parcel.Parcelable = (*MediaRouterClientState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaRouterClientState decode into MediaRouterClientState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaRouterClientState]("android.media.MediaRouterClientState")
+}
+
 func (s *MediaRouterClientState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type DisplayDesc struct {
 
 var _ parcel.Parcelable = (*DisplayDesc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.automotive.display.DisplayDesc decode into DisplayDesc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayDesc]("android.frameworks.automotive.display.DisplayDesc")
+}
+
 func (s *DisplayDesc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

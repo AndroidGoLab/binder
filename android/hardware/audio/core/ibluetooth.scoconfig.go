@@ -17,6 +17,13 @@ type IBluetoothScoConfig struct {
 
 var _ parcel.Parcelable = (*IBluetoothScoConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.core.IBluetooth$ScoConfig decode into IBluetoothScoConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IBluetoothScoConfig]("android.hardware.audio.core.IBluetooth$ScoConfig")
+}
+
 func (s *IBluetoothScoConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

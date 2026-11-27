@@ -14,6 +14,13 @@ type ChannelMessageChannelMessageContentsSessionModeSetter struct {
 
 var _ parcel.Parcelable = (*ChannelMessageChannelMessageContentsSessionModeSetter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.ChannelMessage$ChannelMessageContents$SessionModeSetter decode into ChannelMessageChannelMessageContentsSessionModeSetter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ChannelMessageChannelMessageContentsSessionModeSetter]("android.hardware.power.ChannelMessage$ChannelMessageContents$SessionModeSetter")
+}
+
 func (s *ChannelMessageChannelMessageContentsSessionModeSetter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

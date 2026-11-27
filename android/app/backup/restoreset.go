@@ -16,6 +16,11 @@ type RestoreSet struct {
 
 var _ parcel.Parcelable = (*RestoreSet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.backup.RestoreSet decode into RestoreSet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RestoreSet]("android.app.backup.RestoreSet") }
+
 func (s *RestoreSet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

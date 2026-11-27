@@ -13,6 +13,13 @@ type WalletServiceEvent struct {
 
 var _ parcel.Parcelable = (*WalletServiceEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.quickaccesswallet.WalletServiceEvent decode into WalletServiceEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WalletServiceEvent]("android.service.quickaccesswallet.WalletServiceEvent")
+}
+
 func (s *WalletServiceEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type MediaSessionQueueItem struct {
 
 var _ parcel.Parcelable = (*MediaSessionQueueItem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.session.MediaSession$QueueItem decode into MediaSessionQueueItem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaSessionQueueItem]("android.media.session.MediaSession$QueueItem")
+}
+
 func (s *MediaSessionQueueItem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

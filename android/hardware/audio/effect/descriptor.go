@@ -33,6 +33,11 @@ const (
 
 var _ parcel.Parcelable = (*Descriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Descriptor decode into Descriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Descriptor]("android.hardware.audio.effect.Descriptor") }
+
 func (s *Descriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

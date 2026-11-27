@@ -91,12 +91,17 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStarted(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -146,12 +151,17 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStartFailed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStartFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -201,12 +211,17 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopped(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopped, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -256,12 +271,17 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSearchStopFailed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSearchStopFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(reason)
 			}
@@ -311,15 +331,20 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	_compiledDescs := []string{
 		"Landroid/bluetooth/BluetoothLeBroadcastMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceFound, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := source.MarshalParcel(ctx, _data); _err != nil {
@@ -376,6 +401,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -384,9 +410,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -447,6 +477,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 		"Landroid/bluetooth/BluetoothLeBroadcastMetadata;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -458,9 +489,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceAddFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -524,6 +559,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -532,9 +568,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModified, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -595,6 +635,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -603,9 +644,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceModifyFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -666,6 +711,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -674,9 +720,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -737,6 +787,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -745,9 +796,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceRemoveFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -808,6 +863,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 		"I",
 		"Landroid/bluetooth/BluetoothLeBroadcastReceiveState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -819,9 +875,13 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnReceiveStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
@@ -881,12 +941,17 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceLost(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastAssistantCallback+"."+MethodIBluetoothLeBroadcastAssistantCallbackOnSourceLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(broadcastId)
 			}

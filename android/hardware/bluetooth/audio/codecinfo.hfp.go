@@ -15,6 +15,13 @@ type CodecInfoHfp struct {
 
 var _ parcel.Parcelable = (*CodecInfoHfp)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.CodecInfo$Hfp decode into CodecInfoHfp.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CodecInfoHfp]("android.hardware.bluetooth.audio.CodecInfo$Hfp")
+}
+
 func (s *CodecInfoHfp) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

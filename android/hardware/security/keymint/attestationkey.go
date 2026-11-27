@@ -15,6 +15,13 @@ type AttestationKey struct {
 
 var _ parcel.Parcelable = (*AttestationKey)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.AttestationKey decode into AttestationKey.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AttestationKey]("android.hardware.security.keymint.AttestationKey")
+}
+
 func (s *AttestationKey) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

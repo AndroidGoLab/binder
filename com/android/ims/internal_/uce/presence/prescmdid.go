@@ -12,6 +12,13 @@ type PresCmdID struct {
 
 var _ parcel.Parcelable = (*PresCmdID)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresCmdID decode into PresCmdID.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresCmdID]("com.android.ims.internal.uce.presence.PresCmdID")
+}
+
 func (s *PresCmdID) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

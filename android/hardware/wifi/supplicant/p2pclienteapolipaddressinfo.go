@@ -15,6 +15,13 @@ type P2pClientEapolIpAddressInfo struct {
 
 var _ parcel.Parcelable = (*P2pClientEapolIpAddressInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pClientEapolIpAddressInfo decode into P2pClientEapolIpAddressInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pClientEapolIpAddressInfo]("android.hardware.wifi.supplicant.P2pClientEapolIpAddressInfo")
+}
+
 func (s *P2pClientEapolIpAddressInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

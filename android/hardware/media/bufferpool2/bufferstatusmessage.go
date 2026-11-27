@@ -18,6 +18,13 @@ type BufferStatusMessage struct {
 
 var _ parcel.Parcelable = (*BufferStatusMessage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.bufferpool2.BufferStatusMessage decode into BufferStatusMessage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferStatusMessage]("android.hardware.media.bufferpool2.BufferStatusMessage")
+}
+
 func (s *BufferStatusMessage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

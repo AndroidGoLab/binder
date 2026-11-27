@@ -15,6 +15,13 @@ type AssociationRequest struct {
 
 var _ parcel.Parcelable = (*AssociationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.AssociationRequest decode into AssociationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AssociationRequest]("android.companion.AssociationRequest")
+}
+
 func (s *AssociationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

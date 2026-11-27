@@ -15,6 +15,13 @@ type OptionsCapInfo struct {
 
 var _ parcel.Parcelable = (*OptionsCapInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.options.OptionsCapInfo decode into OptionsCapInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OptionsCapInfo]("com.android.ims.internal.uce.options.OptionsCapInfo")
+}
+
 func (s *OptionsCapInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

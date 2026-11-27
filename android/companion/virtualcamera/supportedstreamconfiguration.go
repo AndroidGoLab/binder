@@ -16,6 +16,13 @@ type SupportedStreamConfiguration struct {
 
 var _ parcel.Parcelable = (*SupportedStreamConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.virtualcamera.SupportedStreamConfiguration decode into SupportedStreamConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SupportedStreamConfiguration]("android.companion.virtualcamera.SupportedStreamConfiguration")
+}
+
 func (s *SupportedStreamConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

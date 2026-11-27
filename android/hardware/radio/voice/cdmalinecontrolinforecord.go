@@ -16,6 +16,13 @@ type CdmaLineControlInfoRecord struct {
 
 var _ parcel.Parcelable = (*CdmaLineControlInfoRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.CdmaLineControlInfoRecord decode into CdmaLineControlInfoRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CdmaLineControlInfoRecord]("android.hardware.radio.voice.CdmaLineControlInfoRecord")
+}
+
 func (s *CdmaLineControlInfoRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

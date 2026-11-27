@@ -68,14 +68,19 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(functions)
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(functions)
 			case 1:
@@ -122,14 +127,19 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(functions)
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(functions)
 			case 1:
@@ -174,13 +184,18 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(speed))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(speed))
 			case 1:
@@ -223,13 +238,18 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(status))
 			case 1:

@@ -24,6 +24,13 @@ const (
 
 var _ parcel.Parcelable = (*NanoappBinary)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.contexthub.NanoappBinary decode into NanoappBinary.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanoappBinary]("android.hardware.contexthub.NanoappBinary")
+}
+
 func (s *NanoappBinary) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

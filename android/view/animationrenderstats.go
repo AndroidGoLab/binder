@@ -12,6 +12,13 @@ type AnimationRenderStats struct {
 
 var _ parcel.Parcelable = (*AnimationRenderStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.AnimationRenderStats decode into AnimationRenderStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AnimationRenderStats]("android.view.AnimationRenderStats")
+}
+
 func (s *AnimationRenderStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

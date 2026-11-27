@@ -13,6 +13,13 @@ type AppearanceRegion struct {
 
 var _ parcel.Parcelable = (*AppearanceRegion)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.view.AppearanceRegion decode into AppearanceRegion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppearanceRegion]("com.android.internal.view.AppearanceRegion")
+}
+
 func (s *AppearanceRegion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

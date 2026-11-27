@@ -13,6 +13,13 @@ type SipDelegateImsConfiguration struct {
 
 var _ parcel.Parcelable = (*SipDelegateImsConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.SipDelegateImsConfiguration decode into SipDelegateImsConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SipDelegateImsConfiguration]("android.telephony.ims.SipDelegateImsConfiguration")
+}
+
 func (s *SipDelegateImsConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

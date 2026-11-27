@@ -15,6 +15,13 @@ type GnssAutomaticGainControl struct {
 
 var _ parcel.Parcelable = (*GnssAutomaticGainControl)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.GnssAutomaticGainControl decode into GnssAutomaticGainControl.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GnssAutomaticGainControl]("android.location.GnssAutomaticGainControl")
+}
+
 func (s *GnssAutomaticGainControl) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

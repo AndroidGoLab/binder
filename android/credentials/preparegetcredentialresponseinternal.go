@@ -17,6 +17,13 @@ type PrepareGetCredentialResponseInternal struct {
 
 var _ parcel.Parcelable = (*PrepareGetCredentialResponseInternal)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.PrepareGetCredentialResponseInternal decode into PrepareGetCredentialResponseInternal.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PrepareGetCredentialResponseInternal]("android.credentials.PrepareGetCredentialResponseInternal")
+}
+
 func (s *PrepareGetCredentialResponseInternal) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

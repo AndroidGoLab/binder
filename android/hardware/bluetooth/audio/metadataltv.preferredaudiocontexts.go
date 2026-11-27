@@ -13,6 +13,13 @@ type MetadataLtvPreferredAudioContexts struct {
 
 var _ parcel.Parcelable = (*MetadataLtvPreferredAudioContexts)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.MetadataLtv$PreferredAudioContexts decode into MetadataLtvPreferredAudioContexts.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MetadataLtvPreferredAudioContexts]("android.hardware.bluetooth.audio.MetadataLtv$PreferredAudioContexts")
+}
+
 func (s *MetadataLtvPreferredAudioContexts) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

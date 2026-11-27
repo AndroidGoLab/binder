@@ -16,6 +16,13 @@ type CompositionPreference struct {
 
 var _ parcel.Parcelable = (*CompositionPreference)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.CompositionPreference decode into CompositionPreference.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompositionPreference]("android.gui.CompositionPreference")
+}
+
 func (s *CompositionPreference) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

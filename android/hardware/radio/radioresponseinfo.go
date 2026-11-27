@@ -15,6 +15,13 @@ type RadioResponseInfo struct {
 
 var _ parcel.Parcelable = (*RadioResponseInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.RadioResponseInfo decode into RadioResponseInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RadioResponseInfo]("android.hardware.radio.RadioResponseInfo")
+}
+
 func (s *RadioResponseInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

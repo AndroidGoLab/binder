@@ -18,6 +18,13 @@ type IComponentStoreComponentTraits struct {
 
 var _ parcel.Parcelable = (*IComponentStoreComponentTraits)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IComponentStore$ComponentTraits decode into IComponentStoreComponentTraits.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IComponentStoreComponentTraits]("android.hardware.media.c2.IComponentStore$ComponentTraits")
+}
+
 func (s *IComponentStoreComponentTraits) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

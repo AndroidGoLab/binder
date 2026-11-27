@@ -14,6 +14,13 @@ type BufferRequest struct {
 
 var _ parcel.Parcelable = (*BufferRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.BufferRequest decode into BufferRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BufferRequest]("android.hardware.camera.device.BufferRequest")
+}
+
 func (s *BufferRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

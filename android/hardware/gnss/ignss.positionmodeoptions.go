@@ -18,6 +18,13 @@ type IGnssPositionModeOptions struct {
 
 var _ parcel.Parcelable = (*IGnssPositionModeOptions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnss$PositionModeOptions decode into IGnssPositionModeOptions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssPositionModeOptions]("android.hardware.gnss.IGnss$PositionModeOptions")
+}
+
 func (s *IGnssPositionModeOptions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

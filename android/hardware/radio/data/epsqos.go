@@ -15,6 +15,11 @@ type EpsQos struct {
 
 var _ parcel.Parcelable = (*EpsQos)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.EpsQos decode into EpsQos.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EpsQos]("android.hardware.radio.data.EpsQos") }
+
 func (s *EpsQos) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -26,6 +26,13 @@ type DataCallResponse struct {
 
 var _ parcel.Parcelable = (*DataCallResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.DataCallResponse decode into DataCallResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataCallResponse]("android.telephony.data.DataCallResponse")
+}
+
 func (s *DataCallResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

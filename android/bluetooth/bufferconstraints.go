@@ -12,6 +12,11 @@ type BufferConstraints struct {
 
 var _ parcel.Parcelable = (*BufferConstraints)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BufferConstraints decode into BufferConstraints.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BufferConstraints]("android.bluetooth.BufferConstraints") }
+
 func (s *BufferConstraints) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

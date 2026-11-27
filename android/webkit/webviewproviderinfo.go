@@ -16,6 +16,13 @@ type WebViewProviderInfo struct {
 
 var _ parcel.Parcelable = (*WebViewProviderInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.webkit.WebViewProviderInfo decode into WebViewProviderInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WebViewProviderInfo]("android.webkit.WebViewProviderInfo")
+}
+
 func (s *WebViewProviderInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

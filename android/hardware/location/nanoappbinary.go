@@ -13,6 +13,11 @@ type NanoAppBinary struct {
 
 var _ parcel.Parcelable = (*NanoAppBinary)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.location.NanoAppBinary decode into NanoAppBinary.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NanoAppBinary]("android.hardware.location.NanoAppBinary") }
+
 func (s *NanoAppBinary) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

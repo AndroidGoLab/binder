@@ -155,6 +155,7 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if publicKey == nil {
 			_data.WriteInt32(0)
@@ -162,9 +163,13 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 			_data.WriteByteArray(publicKey)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _di, _err)
+				}
 			case 0:
 				if publicKey == nil {
 					_data.WriteInt32(0)
@@ -218,6 +223,7 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionTranscript == nil {
 			_data.WriteInt32(0)
@@ -225,9 +231,13 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 			_data.WriteByteArray(sessionTranscript)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _di, _err)
+				}
 			case 0:
 				if sessionTranscript == nil {
 					_data.WriteInt32(0)
@@ -286,6 +296,7 @@ func (p *PresentationSessionProxy) GetCredential(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if credentialData == nil {
 			_data.WriteInt32(0)
@@ -293,9 +304,13 @@ func (p *PresentationSessionProxy) GetCredential(
 			_data.WriteByteArray(credentialData)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _di, _err)
+				}
 			case 0:
 				if credentialData == nil {
 					_data.WriteInt32(0)

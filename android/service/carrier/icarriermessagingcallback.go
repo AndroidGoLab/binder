@@ -67,12 +67,17 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}
@@ -113,13 +118,18 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		_data.WriteInt32(messageRef)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
@@ -162,6 +172,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		if messageRefs == nil {
@@ -173,9 +184,13 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
@@ -225,13 +240,18 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		_data.WriteByteArray(sendConfPdu)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
@@ -272,12 +292,17 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(result)
 			}

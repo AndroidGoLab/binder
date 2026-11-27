@@ -21,6 +21,13 @@ type ForwardGeocodeRequest struct {
 
 var _ parcel.Parcelable = (*ForwardGeocodeRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.provider.ForwardGeocodeRequest decode into ForwardGeocodeRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ForwardGeocodeRequest]("android.location.provider.ForwardGeocodeRequest")
+}
+
 func (s *ForwardGeocodeRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

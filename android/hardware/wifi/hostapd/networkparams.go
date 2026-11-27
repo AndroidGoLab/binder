@@ -18,6 +18,13 @@ type NetworkParams struct {
 
 var _ parcel.Parcelable = (*NetworkParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.hostapd.NetworkParams decode into NetworkParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkParams]("android.hardware.wifi.hostapd.NetworkParams")
+}
+
 func (s *NetworkParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

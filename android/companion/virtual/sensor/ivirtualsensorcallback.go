@@ -76,6 +76,7 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
@@ -85,9 +86,13 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		_data.WriteInt32(samplingPeriodMicros)
 		_data.WriteInt32(batchReportLatencyMicros)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
@@ -137,6 +142,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 		"I",
 		"Landroid/os/SharedMemory;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
@@ -144,9 +150,13 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(channelHandle)
 			case 1:
@@ -190,12 +200,17 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(channelHandle)
 			}
@@ -245,6 +260,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
@@ -254,9 +270,13 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		_data.WriteInt32(rateLevel)
 		_data.WriteInt32(reportToken)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(channelHandle)
 			case 1:

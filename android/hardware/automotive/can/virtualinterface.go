@@ -13,6 +13,13 @@ type VirtualInterface struct {
 
 var _ parcel.Parcelable = (*VirtualInterface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.can.VirtualInterface decode into VirtualInterface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualInterface]("android.hardware.automotive.can.VirtualInterface")
+}
+
 func (s *VirtualInterface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type RangeVendorExtensionRange struct {
 
 var _ parcel.Parcelable = (*RangeVendorExtensionRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$VendorExtensionRange decode into RangeVendorExtensionRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeVendorExtensionRange]("android.hardware.audio.effect.Range$VendorExtensionRange")
+}
+
 func (s *RangeVendorExtensionRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

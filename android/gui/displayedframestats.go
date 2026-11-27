@@ -17,6 +17,11 @@ type DisplayedFrameStats struct {
 
 var _ parcel.Parcelable = (*DisplayedFrameStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.DisplayedFrameStats decode into DisplayedFrameStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DisplayedFrameStats]("android.gui.DisplayedFrameStats") }
+
 func (s *DisplayedFrameStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

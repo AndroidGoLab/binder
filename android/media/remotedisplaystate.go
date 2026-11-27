@@ -12,6 +12,11 @@ type RemoteDisplayState struct {
 
 var _ parcel.Parcelable = (*RemoteDisplayState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.RemoteDisplayState decode into RemoteDisplayState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RemoteDisplayState]("android.media.RemoteDisplayState") }
+
 func (s *RemoteDisplayState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type LastLocationRequest struct {
 
 var _ parcel.Parcelable = (*LastLocationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.LastLocationRequest decode into LastLocationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LastLocationRequest]("android.location.LastLocationRequest")
+}
+
 func (s *LastLocationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

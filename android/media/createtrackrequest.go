@@ -27,6 +27,11 @@ type CreateTrackRequest struct {
 
 var _ parcel.Parcelable = (*CreateTrackRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.CreateTrackRequest decode into CreateTrackRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CreateTrackRequest]("android.media.CreateTrackRequest") }
+
 func (s *CreateTrackRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

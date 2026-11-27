@@ -65,15 +65,20 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 		"Ljava/lang/String;",
 		"Lcom/android/systemui/shared/system/smartspace/ILauncherUnlockAnimationController;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(activityClass)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(activityClass)
 			case 1:
@@ -116,15 +121,20 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 	_compiledDescs := []string{
 		"Lcom/android/systemui/shared/system/smartspace/SmartspaceState;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := state.MarshalParcel(ctx, _data); _err != nil {

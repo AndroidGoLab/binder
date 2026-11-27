@@ -14,6 +14,11 @@ type Surface struct {
 
 var _ parcel.Parcelable = (*Surface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.Surface decode into Surface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Surface]("android.view.Surface") }
+
 func (s *Surface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

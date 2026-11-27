@@ -17,6 +17,13 @@ type RtpReceptionStats struct {
 
 var _ parcel.Parcelable = (*RtpReceptionStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ims.media.RtpReceptionStats decode into RtpReceptionStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RtpReceptionStats]("android.hardware.radio.ims.media.RtpReceptionStats")
+}
+
 func (s *RtpReceptionStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

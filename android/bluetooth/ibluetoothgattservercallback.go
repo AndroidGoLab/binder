@@ -96,13 +96,18 @@ func (p *BluetoothGattServerCallbackProxy) OnServerRegistered(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(serverIf)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnServerRegistered, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -153,6 +158,7 @@ func (p *BluetoothGattServerCallbackProxy) OnServerConnectionState(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(serverIf)
@@ -164,9 +170,13 @@ func (p *BluetoothGattServerCallbackProxy) OnServerConnectionState(
 		}
 		_data.WriteString16(address)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnServerConnectionState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -220,6 +230,7 @@ func (p *BluetoothGattServerCallbackProxy) OnServiceAdded(
 		"I",
 		"Landroid/bluetooth/BluetoothGattService;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(1)
@@ -227,9 +238,13 @@ func (p *BluetoothGattServerCallbackProxy) OnServiceAdded(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnServiceAdded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(status)
 			case 1:
@@ -283,6 +298,7 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicReadRequest(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -294,9 +310,13 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicReadRequest(
 		_data.WriteBool(isLong)
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnCharacteristicReadRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -358,6 +378,7 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorReadRequest(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -369,9 +390,13 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorReadRequest(
 		_data.WriteBool(isLong)
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnDescriptorReadRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -439,6 +464,7 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicWriteRequest(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -453,9 +479,13 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicWriteRequest(
 		_data.WriteInt32(handle)
 		_data.WriteByteArray(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnCharacteristicWriteRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -529,6 +559,7 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorWriteRequest(
 		"I",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -543,9 +574,13 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorWriteRequest(
 		_data.WriteInt32(handle)
 		_data.WriteByteArray(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnDescriptorWriteRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -609,6 +644,7 @@ func (p *BluetoothGattServerCallbackProxy) OnExecuteWrite(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -618,9 +654,13 @@ func (p *BluetoothGattServerCallbackProxy) OnExecuteWrite(
 		_data.WriteInt32(transId)
 		_data.WriteBool(execWrite)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnExecuteWrite, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -672,6 +712,7 @@ func (p *BluetoothGattServerCallbackProxy) OnNotificationSent(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -680,9 +721,13 @@ func (p *BluetoothGattServerCallbackProxy) OnNotificationSent(
 		}
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnNotificationSent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -732,6 +777,7 @@ func (p *BluetoothGattServerCallbackProxy) OnMtuChanged(
 		"Landroid/bluetooth/BluetoothDevice;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -740,9 +786,13 @@ func (p *BluetoothGattServerCallbackProxy) OnMtuChanged(
 		}
 		_data.WriteInt32(mtu)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnMtuChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -796,6 +846,7 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyUpdate(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -806,9 +857,13 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyUpdate(
 		_data.WriteInt32(rxPhy)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnPhyUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -866,6 +921,7 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyRead(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -876,9 +932,13 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyRead(
 		_data.WriteInt32(rxPhy)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnPhyRead, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -938,6 +998,7 @@ func (p *BluetoothGattServerCallbackProxy) OnConnectionUpdated(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -949,9 +1010,13 @@ func (p *BluetoothGattServerCallbackProxy) OnConnectionUpdated(
 		_data.WriteInt32(timeout)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnConnectionUpdated, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:
@@ -1015,6 +1080,7 @@ func (p *BluetoothGattServerCallbackProxy) OnSubrateChange(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
@@ -1027,9 +1093,13 @@ func (p *BluetoothGattServerCallbackProxy) OnSubrateChange(
 		_data.WriteInt32(timeout)
 		_data.WriteInt32(status_untilAPI35)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothGattServerCallback+"."+MethodIBluetoothGattServerCallbackOnSubrateChange, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(address)
 			case 1:

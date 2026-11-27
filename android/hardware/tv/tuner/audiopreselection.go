@@ -19,6 +19,13 @@ type AudioPreselection struct {
 
 var _ parcel.Parcelable = (*AudioPreselection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.AudioPreselection decode into AudioPreselection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioPreselection]("android.hardware.tv.tuner.AudioPreselection")
+}
+
 func (s *AudioPreselection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

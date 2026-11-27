@@ -25,6 +25,13 @@ type OutputConfiguration struct {
 
 var _ parcel.Parcelable = (*OutputConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.params.OutputConfiguration decode into OutputConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OutputConfiguration]("android.hardware.camera2.params.OutputConfiguration")
+}
+
 func (s *OutputConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

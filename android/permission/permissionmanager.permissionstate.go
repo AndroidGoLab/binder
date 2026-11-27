@@ -12,6 +12,13 @@ type PermissionManagerPermissionState struct {
 
 var _ parcel.Parcelable = (*PermissionManagerPermissionState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.permission.PermissionManager$PermissionState decode into PermissionManagerPermissionState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PermissionManagerPermissionState]("android.permission.PermissionManager$PermissionState")
+}
+
 func (s *PermissionManagerPermissionState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

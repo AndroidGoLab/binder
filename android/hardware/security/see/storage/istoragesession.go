@@ -155,6 +155,7 @@ func (p *StorageSessionProxy) OpenFile(
 		"Ljava/lang/String;",
 		"Landroid/hardware/security/see/storage/OpenOptions;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filePath)
 		_data.WriteInt32(1)
@@ -162,9 +163,13 @@ func (p *StorageSessionProxy) OpenFile(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(filePath)
 			case 1:
@@ -237,6 +242,7 @@ func (p *StorageSessionProxy) DeleteFile(
 		"Ljava/lang/String;",
 		"Landroid/hardware/security/see/storage/DeleteOptions;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filePath)
 		_data.WriteInt32(1)
@@ -244,9 +250,13 @@ func (p *StorageSessionProxy) DeleteFile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(filePath)
 			case 1:
@@ -305,6 +315,7 @@ func (p *StorageSessionProxy) RenameFile(
 		"Ljava/lang/String;",
 		"Landroid/hardware/security/see/storage/RenameOptions;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(currentPath)
 		_data.WriteString16(destPath)
@@ -313,9 +324,13 @@ func (p *StorageSessionProxy) RenameFile(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(currentPath)
 			case 1:
@@ -379,13 +394,18 @@ func (p *StorageSessionProxy) OpenDir(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteInt32(int32(readIntegrity))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(path)
 			case 1:

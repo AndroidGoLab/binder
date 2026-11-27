@@ -60,6 +60,7 @@ func (p *BluetoothOobDataCallbackProxy) OnOobData(
 		"I",
 		"Landroid/bluetooth/OobData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(transport)
 		_data.WriteInt32(1)
@@ -67,9 +68,13 @@ func (p *BluetoothOobDataCallbackProxy) OnOobData(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnOobData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(transport)
 			case 1:
@@ -113,12 +118,17 @@ func (p *BluetoothOobDataCallbackProxy) OnError(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(errorCode)
 			}

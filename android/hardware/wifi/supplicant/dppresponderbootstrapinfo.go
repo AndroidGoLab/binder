@@ -15,6 +15,13 @@ type DppResponderBootstrapInfo struct {
 
 var _ parcel.Parcelable = (*DppResponderBootstrapInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.DppResponderBootstrapInfo decode into DppResponderBootstrapInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DppResponderBootstrapInfo]("android.hardware.wifi.supplicant.DppResponderBootstrapInfo")
+}
+
 func (s *DppResponderBootstrapInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

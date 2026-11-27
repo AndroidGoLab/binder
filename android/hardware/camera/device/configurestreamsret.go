@@ -13,6 +13,13 @@ type ConfigureStreamsRet struct {
 
 var _ parcel.Parcelable = (*ConfigureStreamsRet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.ConfigureStreamsRet decode into ConfigureStreamsRet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConfigureStreamsRet]("android.hardware.camera.device.ConfigureStreamsRet")
+}
+
 func (s *ConfigureStreamsRet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

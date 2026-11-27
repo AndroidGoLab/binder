@@ -23,6 +23,13 @@ type IGnssDebugPositionDebug struct {
 
 var _ parcel.Parcelable = (*IGnssDebugPositionDebug)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.IGnssDebug$PositionDebug decode into IGnssDebugPositionDebug.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IGnssDebugPositionDebug]("android.hardware.gnss.IGnssDebug$PositionDebug")
+}
+
 func (s *IGnssDebugPositionDebug) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

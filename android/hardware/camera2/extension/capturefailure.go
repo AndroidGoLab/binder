@@ -19,6 +19,13 @@ type CaptureFailure struct {
 
 var _ parcel.Parcelable = (*CaptureFailure)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.CaptureFailure decode into CaptureFailure.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CaptureFailure]("android.hardware.camera2.extension.CaptureFailure")
+}
+
 func (s *CaptureFailure) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

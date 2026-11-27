@@ -20,6 +20,11 @@ type MidiDeviceInfo struct {
 
 var _ parcel.Parcelable = (*MidiDeviceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.midi.MidiDeviceInfo decode into MidiDeviceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MidiDeviceInfo]("android.media.midi.MidiDeviceInfo") }
+
 func (s *MidiDeviceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -33,7 +38,7 @@ func (s *MidiDeviceInfo) MarshalParcel(
 	p.WriteBool(s.IsPrivate)
 	p.WriteInt32(s.DefaultProtocol)
 	p.WriteInt32(-1) // null GetBasicProperties(newString[]{PROPERTY_NAME,PROPERTY_MANUFACTURER,PROPERTY_PRODUCT,PROPERTY_VERSION,PROPERTY_SERIAL_NUMBER,PROPERTY_ALSA_CARD,PROPERTY_ALSA_DEVICE})
-	if _err := os.WriteBundle(ctx, p, s.Properties); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Properties); _err != nil {
 		return _err
 	}
 	return nil
@@ -99,7 +104,7 @@ func (s *MidiDeviceInfo) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

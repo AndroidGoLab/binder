@@ -15,6 +15,13 @@ type FencedExecutionResult struct {
 
 var _ parcel.Parcelable = (*FencedExecutionResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.FencedExecutionResult decode into FencedExecutionResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[FencedExecutionResult]("android.hardware.neuralnetworks.FencedExecutionResult")
+}
+
 func (s *FencedExecutionResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

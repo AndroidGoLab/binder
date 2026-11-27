@@ -15,6 +15,13 @@ type LinkCapacityEstimate struct {
 
 var _ parcel.Parcelable = (*LinkCapacityEstimate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.LinkCapacityEstimate decode into LinkCapacityEstimate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LinkCapacityEstimate]("android.telephony.LinkCapacityEstimate")
+}
+
 func (s *LinkCapacityEstimate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

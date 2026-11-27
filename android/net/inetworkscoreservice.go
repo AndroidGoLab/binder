@@ -85,6 +85,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	_compiledDescs := []string{
 		"[Landroid/net/ScoredNetwork;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if networks == nil {
 			_data.WriteInt32(-1)
@@ -98,9 +99,13 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, _di, _err)
+				}
 			case 0:
 				if networks == nil {
 					_data.WriteInt32(-1)
@@ -209,12 +214,17 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			}
@@ -317,6 +327,7 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		"Landroid/net/INetworkScoreCache;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
@@ -324,9 +335,13 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		}
 		_data.WriteInt32(filterType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(networkType)
 			case 1:
@@ -397,15 +412,20 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 		"I",
 		"Landroid/net/INetworkScoreCache;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(networkType)
 			case 1:
@@ -467,6 +487,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	_compiledDescs := []string{
 		"[Landroid/net/NetworkKey;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if networks == nil {
 			_data.WriteInt32(-1)
@@ -480,9 +501,13 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, _di, _err)
+				}
 			case 0:
 				if networks == nil {
 					_data.WriteInt32(-1)
@@ -547,12 +572,17 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UID)
 			}

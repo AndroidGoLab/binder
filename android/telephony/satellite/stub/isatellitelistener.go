@@ -76,12 +76,17 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(provisioned)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(provisioned)
 			}
@@ -122,6 +127,7 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 		"Landroid/telephony/satellite/stub/SatelliteDatagram;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
@@ -129,9 +135,13 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 		}
 		_data.WriteInt32(pendingCount)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
@@ -203,15 +213,20 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/satellite/stub/PointingInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pointingInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pointingInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -253,12 +268,17 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(state))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(state))
 			}
@@ -297,15 +317,20 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/satellite/stub/NtnSignalStrength;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := ntnSignalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := ntnSignalStrength.MarshalParcel(ctx, _data); _err != nil {
@@ -347,15 +372,20 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	_compiledDescs := []string{
 		"Landroid/telephony/satellite/stub/SatelliteCapabilities;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
@@ -397,12 +427,17 @@ func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(supported)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(supported)
 			}

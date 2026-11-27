@@ -14,6 +14,11 @@ type KeyStatus struct {
 
 var _ parcel.Parcelable = (*KeyStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.KeyStatus decode into KeyStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeyStatus]("android.hardware.drm.KeyStatus") }
+
 func (s *KeyStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

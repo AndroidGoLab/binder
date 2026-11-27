@@ -16,6 +16,13 @@ type ParcelableResource struct {
 
 var _ parcel.Parcelable = (*ParcelableResource)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.admin.ParcelableResource decode into ParcelableResource.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParcelableResource]("android.app.admin.ParcelableResource")
+}
+
 func (s *ParcelableResource) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

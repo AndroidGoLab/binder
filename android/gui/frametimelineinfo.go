@@ -22,6 +22,11 @@ const (
 
 var _ parcel.Parcelable = (*FrameTimelineInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.FrameTimelineInfo decode into FrameTimelineInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FrameTimelineInfo]("android.gui.FrameTimelineInfo") }
+
 func (s *FrameTimelineInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type InstallSourceInfo struct {
 
 var _ parcel.Parcelable = (*InstallSourceInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.InstallSourceInfo decode into InstallSourceInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InstallSourceInfo]("android.content.pm.InstallSourceInfo")
+}
+
 func (s *InstallSourceInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

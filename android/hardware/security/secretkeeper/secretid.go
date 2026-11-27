@@ -13,6 +13,13 @@ type SecretId struct {
 
 var _ parcel.Parcelable = (*SecretId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.secretkeeper.SecretId decode into SecretId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SecretId]("android.hardware.security.secretkeeper.SecretId")
+}
+
 func (s *SecretId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

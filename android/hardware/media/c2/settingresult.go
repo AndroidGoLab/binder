@@ -15,6 +15,11 @@ type SettingResult struct {
 
 var _ parcel.Parcelable = (*SettingResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.SettingResult decode into SettingResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SettingResult]("android.hardware.media.c2.SettingResult") }
+
 func (s *SettingResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

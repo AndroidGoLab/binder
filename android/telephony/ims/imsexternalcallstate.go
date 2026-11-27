@@ -19,6 +19,13 @@ type ImsExternalCallState struct {
 
 var _ parcel.Parcelable = (*ImsExternalCallState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.ImsExternalCallState decode into ImsExternalCallState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsExternalCallState]("android.telephony.ims.ImsExternalCallState")
+}
+
 func (s *ImsExternalCallState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

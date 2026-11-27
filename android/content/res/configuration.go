@@ -45,6 +45,11 @@ type Configuration struct {
 
 var _ parcel.Parcelable = (*Configuration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.res.Configuration decode into Configuration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Configuration]("android.content.res.Configuration") }
+
 // MarshalParcel writes the Android Parcelable body without a size header.
 //
 // Example: a typed object marker is written by the caller, not by this method.

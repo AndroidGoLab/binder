@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*AudioHalVolumeGroup)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioHalVolumeGroup decode into AudioHalVolumeGroup.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioHalVolumeGroup]("android.media.audio.common.AudioHalVolumeGroup")
+}
+
 func (s *AudioHalVolumeGroup) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

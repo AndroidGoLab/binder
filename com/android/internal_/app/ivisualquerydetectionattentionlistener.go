@@ -59,15 +59,20 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	_compiledDescs := []string{
 		"Landroid/service/voice/VisualQueryAttentionResult;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := attentionResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := attentionResult.MarshalParcel(ctx, _data); _err != nil {
@@ -109,12 +114,17 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(interactionIntention)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionAttentionListener+"."+MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(interactionIntention)
 			}

@@ -12,6 +12,13 @@ type DomainSelectionServiceSelectionAttributes struct {
 
 var _ parcel.Parcelable = (*DomainSelectionServiceSelectionAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.DomainSelectionService$SelectionAttributes decode into DomainSelectionServiceSelectionAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DomainSelectionServiceSelectionAttributes]("android.telephony.DomainSelectionService$SelectionAttributes")
+}
+
 func (s *DomainSelectionServiceSelectionAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

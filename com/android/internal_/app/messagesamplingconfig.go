@@ -15,6 +15,13 @@ type MessageSamplingConfig struct {
 
 var _ parcel.Parcelable = (*MessageSamplingConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.app.MessageSamplingConfig decode into MessageSamplingConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MessageSamplingConfig]("com.android.internal.app.MessageSamplingConfig")
+}
+
 func (s *MessageSamplingConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

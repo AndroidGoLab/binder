@@ -15,6 +15,11 @@ type Voice struct {
 
 var _ parcel.Parcelable = (*Voice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.speech.tts.Voice decode into Voice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Voice]("android.speech.tts.Voice") }
+
 func (s *Voice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

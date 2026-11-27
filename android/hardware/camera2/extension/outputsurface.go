@@ -18,6 +18,13 @@ type OutputSurface struct {
 
 var _ parcel.Parcelable = (*OutputSurface)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.OutputSurface decode into OutputSurface.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OutputSurface]("android.hardware.camera2.extension.OutputSurface")
+}
+
 func (s *OutputSurface) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

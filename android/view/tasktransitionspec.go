@@ -13,6 +13,11 @@ type TaskTransitionSpec struct {
 
 var _ parcel.Parcelable = (*TaskTransitionSpec)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.TaskTransitionSpec decode into TaskTransitionSpec.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TaskTransitionSpec]("android.view.TaskTransitionSpec") }
+
 func (s *TaskTransitionSpec) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

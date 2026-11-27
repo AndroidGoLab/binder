@@ -75,6 +75,7 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(oldSelStart)
 		_data.WriteInt32(oldSelEnd)
@@ -83,9 +84,13 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 		_data.WriteInt32(candidatesStart)
 		_data.WriteInt32(candidatesEnd)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(oldSelStart)
 			case 1:
@@ -199,6 +204,7 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 		"Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -209,9 +215,13 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 		}
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionInvalidateInput, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {

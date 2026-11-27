@@ -14,6 +14,11 @@ type TimeState struct {
 
 var _ parcel.Parcelable = (*TimeState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.time.TimeState decode into TimeState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TimeState]("android.app.time.TimeState") }
+
 func (s *TimeState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

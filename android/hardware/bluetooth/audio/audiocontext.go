@@ -28,6 +28,13 @@ const (
 
 var _ parcel.Parcelable = (*AudioContext)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.AudioContext decode into AudioContext.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioContext]("android.hardware.bluetooth.audio.AudioContext")
+}
+
 func (s *AudioContext) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

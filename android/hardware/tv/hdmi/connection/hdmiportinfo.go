@@ -18,6 +18,13 @@ type HdmiPortInfo struct {
 
 var _ parcel.Parcelable = (*HdmiPortInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.hdmi.connection.HdmiPortInfo decode into HdmiPortInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HdmiPortInfo]("android.hardware.tv.hdmi.connection.HdmiPortInfo")
+}
+
 func (s *HdmiPortInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

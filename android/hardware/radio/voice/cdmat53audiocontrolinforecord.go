@@ -14,6 +14,13 @@ type CdmaT53AudioControlInfoRecord struct {
 
 var _ parcel.Parcelable = (*CdmaT53AudioControlInfoRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.CdmaT53AudioControlInfoRecord decode into CdmaT53AudioControlInfoRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CdmaT53AudioControlInfoRecord]("android.hardware.radio.voice.CdmaT53AudioControlInfoRecord")
+}
+
 func (s *CdmaT53AudioControlInfoRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

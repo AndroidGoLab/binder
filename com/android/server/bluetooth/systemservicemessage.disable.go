@@ -17,6 +17,13 @@ type SystemServiceMessageDisable struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageDisable)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$Disable decode into SystemServiceMessageDisable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageDisable]("com.android.server.bluetooth.SystemServiceMessage$Disable")
+}
+
 func (s *SystemServiceMessageDisable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

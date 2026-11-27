@@ -16,6 +16,13 @@ type CellularIdentifierDisclosure struct {
 
 var _ parcel.Parcelable = (*CellularIdentifierDisclosure)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.CellularIdentifierDisclosure decode into CellularIdentifierDisclosure.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CellularIdentifierDisclosure]("android.hardware.radio.network.CellularIdentifierDisclosure")
+}
+
 func (s *CellularIdentifierDisclosure) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

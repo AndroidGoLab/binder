@@ -14,6 +14,13 @@ type RangeEqualizerRange struct {
 
 var _ parcel.Parcelable = (*RangeEqualizerRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$EqualizerRange decode into RangeEqualizerRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeEqualizerRange]("android.hardware.audio.effect.Range$EqualizerRange")
+}
+
 func (s *RangeEqualizerRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

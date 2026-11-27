@@ -20,6 +20,11 @@ type AudioFocusInfo struct {
 
 var _ parcel.Parcelable = (*AudioFocusInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.AudioFocusInfo decode into AudioFocusInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AudioFocusInfo]("android.media.AudioFocusInfo") }
+
 func (s *AudioFocusInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

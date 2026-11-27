@@ -15,6 +15,11 @@ type ErrorMsg struct {
 
 var _ parcel.Parcelable = (*ErrorMsg)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.ErrorMsg decode into ErrorMsg.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ErrorMsg]("android.hardware.camera.device.ErrorMsg") }
+
 func (s *ErrorMsg) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

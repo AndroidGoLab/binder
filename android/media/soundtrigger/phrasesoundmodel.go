@@ -14,6 +14,13 @@ type PhraseSoundModel struct {
 
 var _ parcel.Parcelable = (*PhraseSoundModel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.soundtrigger.PhraseSoundModel decode into PhraseSoundModel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhraseSoundModel]("android.media.soundtrigger.PhraseSoundModel")
+}
+
 func (s *PhraseSoundModel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

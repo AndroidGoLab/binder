@@ -20,6 +20,13 @@ type VirtualStylusMotionEvent struct {
 
 var _ parcel.Parcelable = (*VirtualStylusMotionEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualStylusMotionEvent decode into VirtualStylusMotionEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualStylusMotionEvent]("android.hardware.input.VirtualStylusMotionEvent")
+}
+
 func (s *VirtualStylusMotionEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

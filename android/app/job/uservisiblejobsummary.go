@@ -18,6 +18,13 @@ type UserVisibleJobSummary struct {
 
 var _ parcel.Parcelable = (*UserVisibleJobSummary)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.job.UserVisibleJobSummary decode into UserVisibleJobSummary.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UserVisibleJobSummary]("android.app.job.UserVisibleJobSummary")
+}
+
 func (s *UserVisibleJobSummary) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

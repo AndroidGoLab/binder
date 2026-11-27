@@ -22,6 +22,11 @@ type LinkQualityInfo struct {
 
 var _ parcel.Parcelable = (*LinkQualityInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.LinkQualityInfo decode into LinkQualityInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LinkQualityInfo]("android.net.LinkQualityInfo") }
+
 func (s *LinkQualityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

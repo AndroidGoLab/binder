@@ -12,6 +12,13 @@ type WindowManagerTaskSnapshot struct {
 
 var _ parcel.Parcelable = (*WindowManagerTaskSnapshot)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.WindowManager$TaskSnapshot decode into WindowManagerTaskSnapshot.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[WindowManagerTaskSnapshot]("android.view.WindowManager$TaskSnapshot")
+}
+
 func (s *WindowManagerTaskSnapshot) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

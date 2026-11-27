@@ -83,6 +83,7 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
@@ -90,9 +91,13 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 			case 1:
@@ -162,6 +167,7 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 		"Landroid/os/ParcelFileDescriptor;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
@@ -169,9 +175,13 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _di, _err)
+				}
 			case 0:
 				_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 			case 1:
@@ -243,6 +253,7 @@ func (p *WearableSensingManagerProxy) ProvideData(
 		"Landroid/os/SharedMemory;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -257,9 +268,13 @@ func (p *WearableSensingManagerProxy) ProvideData(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -339,6 +354,7 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 		"Landroid/app/PendingIntent;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
@@ -350,9 +366,13 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(dataType)
 			case 1:
@@ -429,6 +449,7 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 		"Landroid/app/PendingIntent;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
@@ -440,9 +461,13 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(dataType)
 			case 1:
@@ -517,6 +542,7 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 		"Landroid/content/ComponentName;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := targetVisComponentName.MarshalParcel(ctx, _data); _err != nil {
@@ -527,9 +553,13 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := targetVisComponentName.MarshalParcel(ctx, _data); _err != nil {
@@ -600,15 +630,20 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {

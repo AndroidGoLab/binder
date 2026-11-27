@@ -19,6 +19,11 @@ type Network struct {
 // Example: a VPN Network array delegates each present element to this codec.
 var _ parcel.Parcelable = (*Network)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.Network decode into Network.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Network]("android.net.Network") }
+
 // MarshalParcel writes the Android Parcelable body without a size header.
 //
 // Example: a typed object marker is written by the caller, not by this method.

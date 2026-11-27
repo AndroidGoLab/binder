@@ -20,6 +20,11 @@ type CreateAppDataArgs struct {
 
 var _ parcel.Parcelable = (*CreateAppDataArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.CreateAppDataArgs decode into CreateAppDataArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CreateAppDataArgs]("android.os.CreateAppDataArgs") }
+
 func (s *CreateAppDataArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

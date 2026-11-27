@@ -18,6 +18,13 @@ type NetworkScanRequest struct {
 
 var _ parcel.Parcelable = (*NetworkScanRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.NetworkScanRequest decode into NetworkScanRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NetworkScanRequest]("android.telephony.NetworkScanRequest")
+}
+
 func (s *NetworkScanRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

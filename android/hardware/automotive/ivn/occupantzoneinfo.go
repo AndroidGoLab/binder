@@ -15,6 +15,13 @@ type OccupantZoneInfo struct {
 
 var _ parcel.Parcelable = (*OccupantZoneInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.ivn.OccupantZoneInfo decode into OccupantZoneInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OccupantZoneInfo]("android.hardware.automotive.ivn.OccupantZoneInfo")
+}
+
 func (s *OccupantZoneInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

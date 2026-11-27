@@ -14,6 +14,13 @@ type GetGeoidHeightRequest struct {
 
 var _ parcel.Parcelable = (*GetGeoidHeightRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.location.altitude.GetGeoidHeightRequest decode into GetGeoidHeightRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetGeoidHeightRequest]("android.frameworks.location.altitude.GetGeoidHeightRequest")
+}
+
 func (s *GetGeoidHeightRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

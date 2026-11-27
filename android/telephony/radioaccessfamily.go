@@ -14,6 +14,11 @@ type RadioAccessFamily struct {
 
 var _ parcel.Parcelable = (*RadioAccessFamily)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.RadioAccessFamily decode into RadioAccessFamily.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RadioAccessFamily]("android.telephony.RadioAccessFamily") }
+
 func (s *RadioAccessFamily) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

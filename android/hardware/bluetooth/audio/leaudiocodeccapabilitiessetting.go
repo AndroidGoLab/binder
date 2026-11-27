@@ -15,6 +15,13 @@ type LeAudioCodecCapabilitiesSetting struct {
 
 var _ parcel.Parcelable = (*LeAudioCodecCapabilitiesSetting)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.LeAudioCodecCapabilitiesSetting decode into LeAudioCodecCapabilitiesSetting.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LeAudioCodecCapabilitiesSetting]("android.hardware.bluetooth.audio.LeAudioCodecCapabilitiesSetting")
+}
+
 func (s *LeAudioCodecCapabilitiesSetting) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

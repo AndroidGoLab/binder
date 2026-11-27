@@ -32,6 +32,11 @@ type TvInputInfo struct {
 
 var _ parcel.Parcelable = (*TvInputInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.TvInputInfo decode into TvInputInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvInputInfo]("android.media.tv.TvInputInfo") }
+
 func (s *TvInputInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -70,7 +75,7 @@ func (s *TvInputInfo) MarshalParcel(
 	p.WriteBool(s.IsConnectedToHdmiSwitch)
 	p.WriteInt32(s.HdmiConnectionRelativePosition)
 	p.WriteString16(s.ParentId)
-	if _err := os.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -186,7 +191,7 @@ func (s *TvInputInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

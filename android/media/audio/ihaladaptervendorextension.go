@@ -70,13 +70,18 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
 		_data.WriteString16(rawKeys)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:
@@ -158,28 +163,27 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		"[Landroid/hardware/audio/core/VendorParameter;",
 		"[Landroid/hardware/audio/core/VendorParameter;",
 	}
-	_sent2 := true
-	_sent3 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
 		_data.WriteString16(rawKeysAndValues)
 		_data.WriteInt32(int32(len((*syncParameters))))
 		_data.WriteInt32(int32(len((*asyncParameters))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent2 = false
-		_sent3 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:
 				_data.WriteString16(rawKeysAndValues)
 			case 2:
-				_sent2 = true
 				_data.WriteInt32(int32(len((*syncParameters))))
 			case 3:
-				_sent3 = true
 				_data.WriteInt32(int32(len((*asyncParameters))))
 			}
 		}
@@ -209,7 +213,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent2 {
+	if _paramMap == nil {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -230,8 +234,6 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		} else {
 			(*syncParameters) = nil
 		}
-	}
-	if _sent3 {
 		_outCount1, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
@@ -251,6 +253,53 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			}
 		} else {
 			(*asyncParameters) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 2:
+				_outCount2, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount2 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount2)
+				}
+				if _outCount2 >= 0 {
+					(*syncParameters) = make([]core.VendorParameter, _outCount2)
+					for _i := int32(0); _i < _outCount2; _i++ {
+						if _, _err = _reply.ReadInt32(); _err != nil {
+							return _err
+						}
+						if _err = (*syncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*syncParameters) = nil
+				}
+			case 3:
+				_outCount3, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
+				if _outCount3 > 1000000 {
+					return fmt.Errorf("array count too large: %d", _outCount3)
+				}
+				if _outCount3 >= 0 {
+					(*asyncParameters) = make([]core.VendorParameter, _outCount3)
+					for _i := int32(0); _i < _outCount3; _i++ {
+						if _, _err = _reply.ReadInt32(); _err != nil {
+							return _err
+						}
+						if _err = (*asyncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
+							return _err
+						}
+					}
+				} else {
+					(*asyncParameters) = nil
+				}
+			}
 		}
 	}
 
@@ -272,12 +321,17 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(rawValue)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(rawValue)
 			}
@@ -350,12 +404,17 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(rawValue)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(rawValue)
 			}
@@ -430,6 +489,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 		"I",
 		"[Landroid/hardware/audio/core/VendorParameter;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
 		{
@@ -442,9 +502,13 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:

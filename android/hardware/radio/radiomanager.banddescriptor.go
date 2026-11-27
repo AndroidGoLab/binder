@@ -12,6 +12,13 @@ type RadioManagerBandDescriptor struct {
 
 var _ parcel.Parcelable = (*RadioManagerBandDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.RadioManager$BandDescriptor decode into RadioManagerBandDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RadioManagerBandDescriptor]("android.hardware.radio.RadioManager$BandDescriptor")
+}
+
 func (s *RadioManagerBandDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

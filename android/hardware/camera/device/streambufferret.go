@@ -14,6 +14,13 @@ type StreamBufferRet struct {
 
 var _ parcel.Parcelable = (*StreamBufferRet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.StreamBufferRet decode into StreamBufferRet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StreamBufferRet]("android.hardware.camera.device.StreamBufferRet")
+}
+
 func (s *StreamBufferRet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

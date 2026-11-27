@@ -58,12 +58,17 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(state)
 			}
@@ -111,15 +116,20 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 		"I",
 		"Landroid/net/IpConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt32(state)
 		_data.WriteInt32(role)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(iface)
 			case 1:

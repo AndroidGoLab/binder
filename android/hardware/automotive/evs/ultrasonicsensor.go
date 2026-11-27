@@ -15,6 +15,13 @@ type UltrasonicSensor struct {
 
 var _ parcel.Parcelable = (*UltrasonicSensor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.UltrasonicSensor decode into UltrasonicSensor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UltrasonicSensor]("android.hardware.automotive.evs.UltrasonicSensor")
+}
+
 func (s *UltrasonicSensor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

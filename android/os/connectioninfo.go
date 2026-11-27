@@ -14,6 +14,11 @@ type ConnectionInfo struct {
 
 var _ parcel.Parcelable = (*ConnectionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ConnectionInfo decode into ConnectionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ConnectionInfo]("android.os.ConnectionInfo") }
+
 func (s *ConnectionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

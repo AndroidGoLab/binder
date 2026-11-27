@@ -15,6 +15,11 @@ type Frame struct {
 
 var _ parcel.Parcelable = (*Frame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.graphics.bufferstreams.Frame decode into Frame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Frame]("android.graphics.bufferstreams.Frame") }
+
 func (s *Frame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

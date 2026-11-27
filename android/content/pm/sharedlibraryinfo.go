@@ -18,6 +18,13 @@ type SharedLibraryInfo struct {
 
 var _ parcel.Parcelable = (*SharedLibraryInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.SharedLibraryInfo decode into SharedLibraryInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SharedLibraryInfo]("android.content.pm.SharedLibraryInfo")
+}
+
 func (s *SharedLibraryInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

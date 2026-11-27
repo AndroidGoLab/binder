@@ -15,6 +15,13 @@ type IComponentBlockPoolAllocator struct {
 
 var _ parcel.Parcelable = (*IComponentBlockPoolAllocator)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IComponent$BlockPoolAllocator decode into IComponentBlockPoolAllocator.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IComponentBlockPoolAllocator]("android.hardware.media.c2.IComponent$BlockPoolAllocator")
+}
+
 func (s *IComponentBlockPoolAllocator) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

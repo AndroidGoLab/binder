@@ -64,6 +64,7 @@ func (p *TvInputHardwareProxy) SetSurface(
 		"Landroid/view/Surface;",
 		"Landroid/media/tv/TvStreamConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -74,9 +75,13 @@ func (p *TvInputHardwareProxy) SetSurface(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputHardware+"."+MethodITvInputHardwareSetSurface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -139,12 +144,17 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(volume)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputHardware+"."+MethodITvInputHardwareSetStreamVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(volume)
 			}
@@ -202,6 +212,7 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(audioType)
 		_data.WriteString16(audioAddress)
@@ -209,9 +220,13 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 		_data.WriteInt32(channelMask)
 		_data.WriteInt32(format)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputHardware+"."+MethodITvInputHardwareOverrideAudioSink, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(audioType)
 			case 1:

@@ -13,6 +13,13 @@ type ReferrerIntent struct {
 
 var _ parcel.Parcelable = (*ReferrerIntent)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.content.ReferrerIntent decode into ReferrerIntent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ReferrerIntent]("com.android.internal.content.ReferrerIntent")
+}
+
 func (s *ReferrerIntent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

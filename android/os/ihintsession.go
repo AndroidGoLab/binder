@@ -70,12 +70,17 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(targetDurationNanos)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(targetDurationNanos)
 			}
@@ -116,6 +121,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		"[J",
 		"[J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if actualDurationNanos == nil {
 			_data.WriteInt32(-1)
@@ -134,9 +140,13 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, _di, _err)
+				}
 			case 0:
 				if actualDurationNanos == nil {
 					_data.WriteInt32(-1)
@@ -219,12 +229,17 @@ func (p *HintSessionProxy) SendHint(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(hint)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionSendHint, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(hint)
 			}
@@ -265,13 +280,18 @@ func (p *HintSessionProxy) SetMode(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionSetMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(mode)
 			case 1:
@@ -312,6 +332,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 	_compiledDescs := []string{
 		"[Landroid/os/WorkDuration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if workDurations == nil {
 			_data.WriteInt32(-1)
@@ -325,9 +346,13 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, _di, _err)
+				}
 			case 0:
 				if workDurations == nil {
 					_data.WriteInt32(-1)

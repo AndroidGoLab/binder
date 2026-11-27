@@ -15,6 +15,13 @@ type RemoteAnimationAdapter struct {
 
 var _ parcel.Parcelable = (*RemoteAnimationAdapter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.RemoteAnimationAdapter decode into RemoteAnimationAdapter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemoteAnimationAdapter]("android.view.RemoteAnimationAdapter")
+}
+
 func (s *RemoteAnimationAdapter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

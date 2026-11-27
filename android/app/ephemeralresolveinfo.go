@@ -12,6 +12,11 @@ type EphemeralResolveInfo struct {
 
 var _ parcel.Parcelable = (*EphemeralResolveInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.EphemeralResolveInfo decode into EphemeralResolveInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EphemeralResolveInfo]("android.app.EphemeralResolveInfo") }
+
 func (s *EphemeralResolveInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

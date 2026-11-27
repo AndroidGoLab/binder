@@ -14,6 +14,13 @@ type KeInitResult struct {
 
 var _ parcel.Parcelable = (*KeInitResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.authgraph.KeInitResult decode into KeInitResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeInitResult]("android.hardware.security.authgraph.KeInitResult")
+}
+
 func (s *KeInitResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

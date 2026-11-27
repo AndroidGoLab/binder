@@ -14,6 +14,13 @@ type VirtualSensorEvent struct {
 
 var _ parcel.Parcelable = (*VirtualSensorEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.virtual.sensor.VirtualSensorEvent decode into VirtualSensorEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualSensorEvent]("android.companion.virtual.sensor.VirtualSensorEvent")
+}
+
 func (s *VirtualSensorEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

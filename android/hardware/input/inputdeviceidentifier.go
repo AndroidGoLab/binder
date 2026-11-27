@@ -15,6 +15,13 @@ type InputDeviceIdentifier struct {
 
 var _ parcel.Parcelable = (*InputDeviceIdentifier)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.InputDeviceIdentifier decode into InputDeviceIdentifier.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputDeviceIdentifier]("android.hardware.input.InputDeviceIdentifier")
+}
+
 func (s *InputDeviceIdentifier) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

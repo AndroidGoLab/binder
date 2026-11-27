@@ -35,6 +35,11 @@ type ShortcutInfo struct {
 
 var _ parcel.Parcelable = (*ShortcutInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ShortcutInfo decode into ShortcutInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ShortcutInfo]("android.content.pm.ShortcutInfo") }
+
 func (s *ShortcutInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

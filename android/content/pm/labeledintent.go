@@ -16,6 +16,11 @@ type LabeledIntent struct {
 
 var _ parcel.Parcelable = (*LabeledIntent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.LabeledIntent decode into LabeledIntent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LabeledIntent]("android.content.pm.LabeledIntent") }
+
 func (s *LabeledIntent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

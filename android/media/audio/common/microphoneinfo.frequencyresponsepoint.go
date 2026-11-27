@@ -14,6 +14,13 @@ type MicrophoneInfoFrequencyResponsePoint struct {
 
 var _ parcel.Parcelable = (*MicrophoneInfoFrequencyResponsePoint)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.MicrophoneInfo$FrequencyResponsePoint decode into MicrophoneInfoFrequencyResponsePoint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MicrophoneInfoFrequencyResponsePoint]("android.media.audio.common.MicrophoneInfo$FrequencyResponsePoint")
+}
+
 func (s *MicrophoneInfoFrequencyResponsePoint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

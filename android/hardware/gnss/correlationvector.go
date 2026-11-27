@@ -16,6 +16,13 @@ type CorrelationVector struct {
 
 var _ parcel.Parcelable = (*CorrelationVector)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.CorrelationVector decode into CorrelationVector.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CorrelationVector]("android.hardware.gnss.CorrelationVector")
+}
+
 func (s *CorrelationVector) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

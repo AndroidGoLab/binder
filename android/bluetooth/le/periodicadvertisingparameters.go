@@ -14,6 +14,13 @@ type PeriodicAdvertisingParameters struct {
 
 var _ parcel.Parcelable = (*PeriodicAdvertisingParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.le.PeriodicAdvertisingParameters decode into PeriodicAdvertisingParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PeriodicAdvertisingParameters]("android.bluetooth.le.PeriodicAdvertisingParameters")
+}
+
 func (s *PeriodicAdvertisingParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

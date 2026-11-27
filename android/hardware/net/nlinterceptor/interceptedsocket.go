@@ -14,6 +14,13 @@ type InterceptedSocket struct {
 
 var _ parcel.Parcelable = (*InterceptedSocket)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.net.nlinterceptor.InterceptedSocket decode into InterceptedSocket.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InterceptedSocket]("android.hardware.net.nlinterceptor.InterceptedSocket")
+}
+
 func (s *InterceptedSocket) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

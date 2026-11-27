@@ -15,6 +15,11 @@ type BusConfig struct {
 
 var _ parcel.Parcelable = (*BusConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.can.BusConfig decode into BusConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BusConfig]("android.hardware.automotive.can.BusConfig") }
+
 func (s *BusConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

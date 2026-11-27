@@ -13,6 +13,11 @@ type LocusId struct {
 
 var _ parcel.Parcelable = (*LocusId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.LocusId decode into LocusId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LocusId]("android.content.LocusId") }
+
 func (s *LocusId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

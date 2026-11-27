@@ -12,6 +12,11 @@ type TelecomAnalytics struct {
 
 var _ parcel.Parcelable = (*TelecomAnalytics)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.TelecomAnalytics decode into TelecomAnalytics.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TelecomAnalytics]("android.telecom.TelecomAnalytics") }
+
 func (s *TelecomAnalytics) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

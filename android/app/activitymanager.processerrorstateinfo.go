@@ -12,6 +12,13 @@ type ActivityManagerProcessErrorStateInfo struct {
 
 var _ parcel.Parcelable = (*ActivityManagerProcessErrorStateInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityManager$ProcessErrorStateInfo decode into ActivityManagerProcessErrorStateInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityManagerProcessErrorStateInfo]("android.app.ActivityManager$ProcessErrorStateInfo")
+}
+
 func (s *ActivityManagerProcessErrorStateInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

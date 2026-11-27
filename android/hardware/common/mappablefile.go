@@ -16,6 +16,11 @@ type MappableFile struct {
 
 var _ parcel.Parcelable = (*MappableFile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.common.MappableFile decode into MappableFile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MappableFile]("android.hardware.common.MappableFile") }
+
 func (s *MappableFile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

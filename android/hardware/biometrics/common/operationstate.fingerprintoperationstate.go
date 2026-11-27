@@ -14,6 +14,13 @@ type OperationStateFingerprintOperationState struct {
 
 var _ parcel.Parcelable = (*OperationStateFingerprintOperationState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.common.OperationState$FingerprintOperationState decode into OperationStateFingerprintOperationState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OperationStateFingerprintOperationState]("android.hardware.biometrics.common.OperationState$FingerprintOperationState")
+}
+
 func (s *OperationStateFingerprintOperationState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

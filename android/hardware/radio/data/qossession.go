@@ -15,6 +15,11 @@ type QosSession struct {
 
 var _ parcel.Parcelable = (*QosSession)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.QosSession decode into QosSession.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[QosSession]("android.hardware.radio.data.QosSession") }
+
 func (s *QosSession) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

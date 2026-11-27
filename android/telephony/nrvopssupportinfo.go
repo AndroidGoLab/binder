@@ -15,6 +15,11 @@ type NrVopsSupportInfo struct {
 
 var _ parcel.Parcelable = (*NrVopsSupportInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.NrVopsSupportInfo decode into NrVopsSupportInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NrVopsSupportInfo]("android.telephony.NrVopsSupportInfo") }
+
 func (s *NrVopsSupportInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -15,6 +15,13 @@ type PictureInPictureParams struct {
 
 var _ parcel.Parcelable = (*PictureInPictureParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.PictureInPictureParams decode into PictureInPictureParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PictureInPictureParams]("android.app.PictureInPictureParams")
+}
+
 func (s *PictureInPictureParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

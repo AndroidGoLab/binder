@@ -65,12 +65,17 @@ func (p *DownloadCallbackProxy) OnDownloadStarted(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(bytesToDownload)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadStarted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(bytesToDownload)
 			}
@@ -109,12 +114,17 @@ func (p *DownloadCallbackProxy) OnDownloadProgress(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(bytesDownloaded)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadProgress, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(bytesDownloaded)
 			}
@@ -157,6 +167,7 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 		"Ljava/lang/String;",
 		"Landroid/os/PersistableBundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(failureStatus)
 		_data.WriteString16(errorMessage)
@@ -165,9 +176,13 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadFailed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(failureStatus)
 			case 1:
@@ -213,15 +228,20 @@ func (p *DownloadCallbackProxy) OnDownloadCompleted(
 	_compiledDescs := []string{
 		"Landroid/os/PersistableBundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := downloadParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDownloadCallback+"."+MethodIDownloadCallbackOnDownloadCompleted, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := downloadParams.MarshalParcel(ctx, _data); _err != nil {

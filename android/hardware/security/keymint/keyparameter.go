@@ -14,6 +14,13 @@ type KeyParameter struct {
 
 var _ parcel.Parcelable = (*KeyParameter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.KeyParameter decode into KeyParameter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyParameter]("android.hardware.security.keymint.KeyParameter")
+}
+
 func (s *KeyParameter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

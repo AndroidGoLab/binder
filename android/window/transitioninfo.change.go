@@ -12,6 +12,13 @@ type TransitionInfoChange struct {
 
 var _ parcel.Parcelable = (*TransitionInfoChange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TransitionInfo$Change decode into TransitionInfoChange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TransitionInfoChange]("android.window.TransitionInfo$Change")
+}
+
 func (s *TransitionInfoChange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

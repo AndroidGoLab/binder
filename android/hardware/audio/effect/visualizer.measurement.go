@@ -14,6 +14,13 @@ type VisualizerMeasurement struct {
 
 var _ parcel.Parcelable = (*VisualizerMeasurement)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Visualizer$Measurement decode into VisualizerMeasurement.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisualizerMeasurement]("android.hardware.audio.effect.Visualizer$Measurement")
+}
+
 func (s *VisualizerMeasurement) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type LatencyRange struct {
 
 var _ parcel.Parcelable = (*LatencyRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.extension.LatencyRange decode into LatencyRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LatencyRange]("android.hardware.camera2.extension.LatencyRange")
+}
+
 func (s *LatencyRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

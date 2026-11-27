@@ -12,6 +12,13 @@ type SurfaceControlTransaction struct {
 
 var _ parcel.Parcelable = (*SurfaceControlTransaction)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.SurfaceControl$Transaction decode into SurfaceControlTransaction.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SurfaceControlTransaction]("android.view.SurfaceControl$Transaction")
+}
+
 func (s *SurfaceControlTransaction) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

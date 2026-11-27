@@ -18,6 +18,13 @@ type SatelliteCapabilities struct {
 
 var _ parcel.Parcelable = (*SatelliteCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.satellite.stub.SatelliteCapabilities decode into SatelliteCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SatelliteCapabilities]("android.telephony.satellite.stub.SatelliteCapabilities")
+}
+
 func (s *SatelliteCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

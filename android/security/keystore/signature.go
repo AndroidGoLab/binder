@@ -13,6 +13,11 @@ type Signature struct {
 
 var _ parcel.Parcelable = (*Signature)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.Signature decode into Signature.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Signature]("android.security.keystore.Signature") }
+
 func (s *Signature) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

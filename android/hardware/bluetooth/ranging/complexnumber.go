@@ -14,6 +14,13 @@ type ComplexNumber struct {
 
 var _ parcel.Parcelable = (*ComplexNumber)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.ComplexNumber decode into ComplexNumber.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ComplexNumber]("android.hardware.bluetooth.ranging.ComplexNumber")
+}
+
 func (s *ComplexNumber) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

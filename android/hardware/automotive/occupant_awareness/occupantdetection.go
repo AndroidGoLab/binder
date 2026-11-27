@@ -16,6 +16,13 @@ type OccupantDetection struct {
 
 var _ parcel.Parcelable = (*OccupantDetection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.occupant_awareness.OccupantDetection decode into OccupantDetection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OccupantDetection]("android.hardware.automotive.occupant_awareness.OccupantDetection")
+}
+
 func (s *OccupantDetection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

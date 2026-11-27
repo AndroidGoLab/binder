@@ -14,6 +14,13 @@ type OfflineRequest struct {
 
 var _ parcel.Parcelable = (*OfflineRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.OfflineRequest decode into OfflineRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OfflineRequest]("android.hardware.camera.device.OfflineRequest")
+}
+
 func (s *OfflineRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

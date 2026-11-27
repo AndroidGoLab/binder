@@ -61,12 +61,17 @@ func (p *BluetoothAudioProviderFactoryProxy) GetProviderCapabilities(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(sessionType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProviderFactory+"."+MethodIBluetoothAudioProviderFactoryGetProviderCapabilities, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(sessionType))
 			}
@@ -144,12 +149,17 @@ func (p *BluetoothAudioProviderFactoryProxy) OpenProvider(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(sessionType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProviderFactory+"."+MethodIBluetoothAudioProviderFactoryOpenProvider, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(sessionType))
 			}
@@ -215,12 +225,17 @@ func (p *BluetoothAudioProviderFactoryProxy) GetProviderInfo(
 	_compiledDescs := []string{
 		"B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(sessionType))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAudioProviderFactory+"."+MethodIBluetoothAudioProviderFactoryGetProviderInfo, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(sessionType))
 			}

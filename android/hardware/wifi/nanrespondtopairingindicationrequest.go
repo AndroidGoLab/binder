@@ -20,6 +20,13 @@ type NanRespondToPairingIndicationRequest struct {
 
 var _ parcel.Parcelable = (*NanRespondToPairingIndicationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanRespondToPairingIndicationRequest decode into NanRespondToPairingIndicationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanRespondToPairingIndicationRequest]("android.hardware.wifi.NanRespondToPairingIndicationRequest")
+}
+
 func (s *NanRespondToPairingIndicationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type OpaqueData struct {
 
 var _ parcel.Parcelable = (*OpaqueData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.OpaqueData decode into OpaqueData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[OpaqueData]("android.hardware.drm.OpaqueData") }
+
 func (s *OpaqueData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

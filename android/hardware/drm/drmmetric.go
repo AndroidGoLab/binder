@@ -15,6 +15,11 @@ type DrmMetric struct {
 
 var _ parcel.Parcelable = (*DrmMetric)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.DrmMetric decode into DrmMetric.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DrmMetric]("android.hardware.drm.DrmMetric") }
+
 func (s *DrmMetric) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

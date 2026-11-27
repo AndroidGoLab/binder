@@ -15,6 +15,13 @@ type VolumeShaperOperation struct {
 
 var _ parcel.Parcelable = (*VolumeShaperOperation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.VolumeShaperOperation decode into VolumeShaperOperation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VolumeShaperOperation]("android.media.VolumeShaperOperation")
+}
+
 func (s *VolumeShaperOperation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

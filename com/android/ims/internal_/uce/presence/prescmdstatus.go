@@ -14,6 +14,13 @@ type PresCmdStatus struct {
 
 var _ parcel.Parcelable = (*PresCmdStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresCmdStatus decode into PresCmdStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresCmdStatus]("com.android.ims.internal.uce.presence.PresCmdStatus")
+}
+
 func (s *PresCmdStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

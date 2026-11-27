@@ -24,6 +24,11 @@ type CreateEffectRequest struct {
 
 var _ parcel.Parcelable = (*CreateEffectRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.CreateEffectRequest decode into CreateEffectRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CreateEffectRequest]("android.media.CreateEffectRequest") }
+
 func (s *CreateEffectRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

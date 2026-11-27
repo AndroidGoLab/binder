@@ -15,6 +15,11 @@ type PcoData struct {
 
 var _ parcel.Parcelable = (*PcoData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.PcoData decode into PcoData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PcoData]("android.telephony.PcoData") }
+
 func (s *PcoData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

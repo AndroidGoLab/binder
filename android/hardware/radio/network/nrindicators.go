@@ -15,6 +15,13 @@ type NrIndicators struct {
 
 var _ parcel.Parcelable = (*NrIndicators)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.NrIndicators decode into NrIndicators.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NrIndicators]("android.hardware.radio.network.NrIndicators")
+}
+
 func (s *NrIndicators) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

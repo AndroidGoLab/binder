@@ -18,6 +18,13 @@ type EpsBearerQosSessionAttributes struct {
 
 var _ parcel.Parcelable = (*EpsBearerQosSessionAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.EpsBearerQosSessionAttributes decode into EpsBearerQosSessionAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EpsBearerQosSessionAttributes]("android.telephony.data.EpsBearerQosSessionAttributes")
+}
+
 func (s *EpsBearerQosSessionAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

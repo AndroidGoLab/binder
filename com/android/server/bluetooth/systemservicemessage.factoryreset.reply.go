@@ -13,6 +13,13 @@ type SystemServiceMessageFactoryResetReply struct {
 
 var _ parcel.Parcelable = (*SystemServiceMessageFactoryResetReply)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.bluetooth.SystemServiceMessage$FactoryReset$Reply decode into SystemServiceMessageFactoryResetReply.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SystemServiceMessageFactoryResetReply]("com.android.server.bluetooth.SystemServiceMessage$FactoryReset$Reply")
+}
+
 func (s *SystemServiceMessageFactoryResetReply) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

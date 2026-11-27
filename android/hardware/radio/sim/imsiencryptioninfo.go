@@ -23,6 +23,13 @@ const (
 
 var _ parcel.Parcelable = (*ImsiEncryptionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.sim.ImsiEncryptionInfo decode into ImsiEncryptionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsiEncryptionInfo]("android.hardware.radio.sim.ImsiEncryptionInfo")
+}
+
 func (s *ImsiEncryptionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

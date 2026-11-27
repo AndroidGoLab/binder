@@ -66,6 +66,7 @@ func (p *AllocatorProxy) Allocate(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if descriptor == nil {
 			_data.WriteInt32(0)
@@ -74,9 +75,13 @@ func (p *AllocatorProxy) Allocate(
 		}
 		_data.WriteInt32(count)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _di, _err)
+				}
 			case 0:
 				if descriptor == nil {
 					_data.WriteInt32(0)
@@ -144,6 +149,7 @@ func (p *AllocatorProxy) Allocate2(
 		"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
@@ -151,9 +157,13 @@ func (p *AllocatorProxy) Allocate2(
 		}
 		_data.WriteInt32(count)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
@@ -218,15 +228,20 @@ func (p *AllocatorProxy) IsSupported(
 	_compiledDescs := []string{
 		"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorIsSupported, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {

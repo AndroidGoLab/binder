@@ -24,6 +24,11 @@ type IntentFilter struct {
 
 var _ parcel.Parcelable = (*IntentFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.IntentFilter decode into IntentFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[IntentFilter]("android.content.IntentFilter") }
+
 func (s *IntentFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

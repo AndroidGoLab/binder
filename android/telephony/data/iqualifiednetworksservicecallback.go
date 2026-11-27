@@ -64,6 +64,7 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 		"I",
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(apnTypes)
 		if qualifiedNetworkTypes == nil {
@@ -75,9 +76,13 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(apnTypes)
 			case 1:
@@ -132,15 +137,20 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 		"I",
 		"Lcom/android/internal/telephony/IIntegerConsumer;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkCapability)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(networkCapability)
 			case 1:
@@ -185,13 +195,18 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(apnTypes)
 		_data.WriteInt32(qualifiedNetworkType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksServiceCallback+"."+MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(apnTypes)
 			case 1:

@@ -15,6 +15,13 @@ type NanDataPathScheduleUpdateInd struct {
 
 var _ parcel.Parcelable = (*NanDataPathScheduleUpdateInd)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanDataPathScheduleUpdateInd decode into NanDataPathScheduleUpdateInd.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanDataPathScheduleUpdateInd]("android.hardware.wifi.NanDataPathScheduleUpdateInd")
+}
+
 func (s *NanDataPathScheduleUpdateInd) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

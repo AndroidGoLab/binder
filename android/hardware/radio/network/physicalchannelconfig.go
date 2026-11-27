@@ -22,6 +22,13 @@ type PhysicalChannelConfig struct {
 
 var _ parcel.Parcelable = (*PhysicalChannelConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.PhysicalChannelConfig decode into PhysicalChannelConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PhysicalChannelConfig]("android.hardware.radio.network.PhysicalChannelConfig")
+}
+
 func (s *PhysicalChannelConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

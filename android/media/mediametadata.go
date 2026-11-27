@@ -15,11 +15,16 @@ type MediaMetadata struct {
 
 var _ parcel.Parcelable = (*MediaMetadata)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaMetadata decode into MediaMetadata.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MediaMetadata]("android.media.MediaMetadata") }
+
 func (s *MediaMetadata) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := types.WriteBundle(ctx, p, s.Bundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Bundle); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.BitmapDimensionLimit)
@@ -31,7 +36,7 @@ func (s *MediaMetadata) UnmarshalParcel(
 ) error {
 	var _err error
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

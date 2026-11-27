@@ -17,6 +17,13 @@ type SatelliteSessionStats struct {
 
 var _ parcel.Parcelable = (*SatelliteSessionStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.satellite.SatelliteSessionStats decode into SatelliteSessionStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SatelliteSessionStats]("android.telephony.satellite.SatelliteSessionStats")
+}
+
 func (s *SatelliteSessionStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

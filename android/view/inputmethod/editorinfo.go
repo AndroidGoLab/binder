@@ -36,6 +36,11 @@ type EditorInfo struct {
 
 var _ parcel.Parcelable = (*EditorInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.EditorInfo decode into EditorInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[EditorInfo]("android.view.inputmethod.EditorInfo") }
+
 func (s *EditorInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -63,7 +68,7 @@ func (s *EditorInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.FieldId)
 	p.WriteString16(s.FieldName)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SupportedHandwritingGestureTypes)
@@ -169,7 +174,7 @@ func (s *EditorInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

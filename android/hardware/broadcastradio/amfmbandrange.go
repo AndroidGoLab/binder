@@ -16,6 +16,13 @@ type AmFmBandRange struct {
 
 var _ parcel.Parcelable = (*AmFmBandRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.AmFmBandRange decode into AmFmBandRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmFmBandRange]("android.hardware.broadcastradio.AmFmBandRange")
+}
+
 func (s *AmFmBandRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

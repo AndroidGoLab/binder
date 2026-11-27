@@ -12,6 +12,13 @@ type SoundTriggerKeyphrase struct {
 
 var _ parcel.Parcelable = (*SoundTriggerKeyphrase)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.soundtrigger.SoundTrigger$Keyphrase decode into SoundTriggerKeyphrase.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SoundTriggerKeyphrase]("android.hardware.soundtrigger.SoundTrigger$Keyphrase")
+}
+
 func (s *SoundTriggerKeyphrase) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

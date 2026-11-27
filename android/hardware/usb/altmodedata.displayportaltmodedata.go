@@ -17,6 +17,13 @@ type AltModeDataDisplayPortAltModeData struct {
 
 var _ parcel.Parcelable = (*AltModeDataDisplayPortAltModeData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.usb.AltModeData$DisplayPortAltModeData decode into AltModeDataDisplayPortAltModeData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AltModeDataDisplayPortAltModeData]("android.hardware.usb.AltModeData$DisplayPortAltModeData")
+}
+
 func (s *AltModeDataDisplayPortAltModeData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

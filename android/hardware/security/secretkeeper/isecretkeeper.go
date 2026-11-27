@@ -131,6 +131,7 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if request == nil {
 			_data.WriteInt32(0)
@@ -138,9 +139,13 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 			_data.WriteByteArray(request)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _di, _err)
+				}
 			case 0:
 				if request == nil {
 					_data.WriteInt32(0)
@@ -199,6 +204,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 	_compiledDescs := []string{
 		"[Landroid/hardware/security/secretkeeper/SecretId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(ids)))
@@ -210,9 +216,13 @@ func (p *SecretkeeperProxy) DeleteIds(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(ids)))

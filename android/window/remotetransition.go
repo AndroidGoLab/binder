@@ -13,6 +13,11 @@ type RemoteTransition struct {
 
 var _ parcel.Parcelable = (*RemoteTransition)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.RemoteTransition decode into RemoteTransition.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RemoteTransition]("android.window.RemoteTransition") }
+
 func (s *RemoteTransition) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

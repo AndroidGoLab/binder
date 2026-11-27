@@ -18,6 +18,11 @@ type WifiDisplay struct {
 
 var _ parcel.Parcelable = (*WifiDisplay)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.display.WifiDisplay decode into WifiDisplay.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WifiDisplay]("android.hardware.display.WifiDisplay") }
+
 func (s *WifiDisplay) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

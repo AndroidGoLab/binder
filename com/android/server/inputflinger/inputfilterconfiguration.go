@@ -15,6 +15,13 @@ type InputFilterConfiguration struct {
 
 var _ parcel.Parcelable = (*InputFilterConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.server.inputflinger.InputFilterConfiguration decode into InputFilterConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputFilterConfiguration]("com.android.server.inputflinger.InputFilterConfiguration")
+}
+
 func (s *InputFilterConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

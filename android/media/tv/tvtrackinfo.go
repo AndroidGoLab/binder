@@ -29,6 +29,11 @@ type TvTrackInfo struct {
 
 var _ parcel.Parcelable = (*TvTrackInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.TvTrackInfo decode into TvTrackInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TvTrackInfo]("android.media.tv.TvTrackInfo") }
+
 func (s *TvTrackInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -49,7 +54,7 @@ func (s *TvTrackInfo) MarshalParcel(
 	p.WriteFloat32(s.VideoFrameRate)
 	p.WriteFloat32(s.VideoPixelAspectRatio)
 	p.WriteInt32(s.VideoActiveFormatDescription)
-	if _err := os.WriteBundle(ctx, p, s.Extra); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extra); _err != nil {
 		return _err
 	}
 	return nil
@@ -123,7 +128,7 @@ func (s *TvTrackInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

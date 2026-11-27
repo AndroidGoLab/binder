@@ -15,6 +15,13 @@ type TrustedPresentationThresholds struct {
 
 var _ parcel.Parcelable = (*TrustedPresentationThresholds)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.TrustedPresentationThresholds decode into TrustedPresentationThresholds.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TrustedPresentationThresholds]("android.gui.TrustedPresentationThresholds")
+}
+
 func (s *TrustedPresentationThresholds) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

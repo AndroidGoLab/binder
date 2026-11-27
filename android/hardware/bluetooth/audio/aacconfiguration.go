@@ -18,6 +18,13 @@ type AacConfiguration struct {
 
 var _ parcel.Parcelable = (*AacConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.AacConfiguration decode into AacConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AacConfiguration]("android.hardware.bluetooth.audio.AacConfiguration")
+}
+
 func (s *AacConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

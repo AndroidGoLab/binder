@@ -69,6 +69,7 @@ func (p *FactoryProxy) QueryEffects(
 		"Landroid/media/audio/common/AudioUuid;",
 		"Landroid/media/audio/common/AudioUuid;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if type_ != nil {
 			_data.WriteInt32(1)
@@ -95,9 +96,13 @@ func (p *FactoryProxy) QueryEffects(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _di, _err)
+				}
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
@@ -195,6 +200,7 @@ func (p *FactoryProxy) QueryProcessing(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/effect/Processing$Type;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if type_ != nil {
 			_data.WriteInt32(1)
@@ -205,9 +211,13 @@ func (p *FactoryProxy) QueryProcessing(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _di, _err)
+				}
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
@@ -292,15 +302,20 @@ func (p *FactoryProxy) CreateEffect(
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/AudioUuid;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
@@ -374,14 +389,19 @@ func (p *FactoryProxy) DestroyEffect(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handle), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFactory+"."+MethodIFactoryDestroyEffect, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handle), p.Remote.Transport()); _err != nil {
 					return _err

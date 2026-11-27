@@ -13,6 +13,13 @@ type RemoveSpaceGesture struct {
 
 var _ parcel.Parcelable = (*RemoveSpaceGesture)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.RemoveSpaceGesture decode into RemoveSpaceGesture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RemoveSpaceGesture]("android.view.inputmethod.RemoveSpaceGesture")
+}
+
 func (s *RemoveSpaceGesture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type GnssMeasurementsEvent struct {
 
 var _ parcel.Parcelable = (*GnssMeasurementsEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.GnssMeasurementsEvent decode into GnssMeasurementsEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GnssMeasurementsEvent]("android.location.GnssMeasurementsEvent")
+}
+
 func (s *GnssMeasurementsEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

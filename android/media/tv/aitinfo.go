@@ -14,6 +14,11 @@ type AitInfo struct {
 
 var _ parcel.Parcelable = (*AitInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.AitInfo decode into AitInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AitInfo]("android.media.tv.AitInfo") }
+
 func (s *AitInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

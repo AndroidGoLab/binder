@@ -14,6 +14,13 @@ type MetadataLtvVendorSpecific struct {
 
 var _ parcel.Parcelable = (*MetadataLtvVendorSpecific)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.MetadataLtv$VendorSpecific decode into MetadataLtvVendorSpecific.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MetadataLtvVendorSpecific]("android.hardware.bluetooth.audio.MetadataLtv$VendorSpecific")
+}
+
 func (s *MetadataLtvVendorSpecific) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

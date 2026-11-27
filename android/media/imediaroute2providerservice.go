@@ -85,14 +85,19 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	_compiledDescs := []string{
 		"Landroid/media/IMediaRoute2ProviderServiceCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetCallback, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -133,15 +138,20 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 	_compiledDescs := []string{
 		"Landroid/media/RouteDiscoveryPreference;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceUpdateDiscoveryPreference, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
@@ -187,14 +197,19 @@ func (p *MediaRoute2ProviderServiceProxy) SetRouteVolume(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(routeId)
 		_data.WriteInt32(volume)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetRouteVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -248,6 +263,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(packageName)
@@ -261,9 +277,13 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceRequestCreateSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -319,14 +339,19 @@ func (p *MediaRoute2ProviderServiceProxy) SelectRoute(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteString16(routeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSelectRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -373,14 +398,19 @@ func (p *MediaRoute2ProviderServiceProxy) DeselectRoute(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteString16(routeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceDeselectRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -427,14 +457,19 @@ func (p *MediaRoute2ProviderServiceProxy) TransferToRoute(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteString16(routeId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceTransferToRoute, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -481,14 +516,19 @@ func (p *MediaRoute2ProviderServiceProxy) SetSessionVolume(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(volume)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceSetSessionVolume, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:
@@ -533,13 +573,18 @@ func (p *MediaRoute2ProviderServiceProxy) ReleaseSession(
 		"J",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteString16(sessionId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRoute2ProviderService+"."+MethodIMediaRoute2ProviderServiceReleaseSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(requestId)
 			case 1:

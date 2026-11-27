@@ -58,12 +58,17 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(deadlineNs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteSynchronously, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(deadlineNs)
 			}
@@ -132,6 +137,7 @@ func (p *ExecutionProxy) ExecuteFenced(
 		"J",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(waitFor)))
@@ -142,9 +148,13 @@ func (p *ExecutionProxy) ExecuteFenced(
 		_data.WriteInt64(deadlineNs)
 		_data.WriteInt64(durationNs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIExecution+"."+MethodIExecutionExecuteFenced, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(waitFor)))

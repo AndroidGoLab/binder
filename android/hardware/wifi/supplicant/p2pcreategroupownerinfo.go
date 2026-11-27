@@ -16,6 +16,13 @@ type P2pCreateGroupOwnerInfo struct {
 
 var _ parcel.Parcelable = (*P2pCreateGroupOwnerInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.P2pCreateGroupOwnerInfo decode into P2pCreateGroupOwnerInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[P2pCreateGroupOwnerInfo]("android.hardware.wifi.supplicant.P2pCreateGroupOwnerInfo")
+}
+
 func (s *P2pCreateGroupOwnerInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

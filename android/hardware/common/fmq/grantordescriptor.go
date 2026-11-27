@@ -15,6 +15,13 @@ type GrantorDescriptor struct {
 
 var _ parcel.Parcelable = (*GrantorDescriptor)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.common.fmq.GrantorDescriptor decode into GrantorDescriptor.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GrantorDescriptor]("android.hardware.common.fmq.GrantorDescriptor")
+}
+
 func (s *GrantorDescriptor) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

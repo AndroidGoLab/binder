@@ -96,6 +96,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 		"Landroid/media/metrics/PlaybackMetrics;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -104,9 +105,13 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -163,12 +168,17 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -223,12 +233,17 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -287,6 +302,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 		"Landroid/media/metrics/NetworkEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -295,9 +311,13 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -358,6 +378,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 		"Landroid/media/metrics/PlaybackErrorEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -366,9 +387,13 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -429,6 +454,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 		"Landroid/media/metrics/PlaybackStateEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -437,9 +463,13 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -500,6 +530,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 		"Landroid/media/metrics/TrackChangeEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -508,9 +539,13 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -571,6 +606,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 		"Landroid/media/metrics/EditingEndedEvent;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -579,9 +615,13 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -638,12 +678,17 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -698,12 +743,17 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -758,12 +808,17 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -822,6 +877,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 		"Landroid/os/PersistableBundle;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
@@ -830,9 +886,13 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
@@ -891,13 +951,18 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 		"Ljava/lang/String;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:

@@ -17,6 +17,13 @@ type ComponentInfo struct {
 
 var _ parcel.Parcelable = (*ComponentInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.common.ComponentInfo decode into ComponentInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ComponentInfo]("android.hardware.biometrics.common.ComponentInfo")
+}
+
 func (s *ComponentInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

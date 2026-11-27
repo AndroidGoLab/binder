@@ -21,6 +21,13 @@ type ChannelSoundingSingleSideData struct {
 
 var _ parcel.Parcelable = (*ChannelSoundingSingleSideData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.ChannelSoundingSingleSideData decode into ChannelSoundingSingleSideData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ChannelSoundingSingleSideData]("android.hardware.bluetooth.ranging.ChannelSoundingSingleSideData")
+}
+
 func (s *ChannelSoundingSingleSideData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

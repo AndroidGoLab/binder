@@ -18,6 +18,11 @@ type ThrottleStatus struct {
 
 var _ parcel.Parcelable = (*ThrottleStatus)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.data.ThrottleStatus decode into ThrottleStatus.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ThrottleStatus]("android.telephony.data.ThrottleStatus") }
+
 func (s *ThrottleStatus) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

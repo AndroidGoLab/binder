@@ -15,6 +15,13 @@ type RequestDataItem struct {
 
 var _ parcel.Parcelable = (*RequestDataItem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.identity.RequestDataItem decode into RequestDataItem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RequestDataItem]("android.hardware.identity.RequestDataItem")
+}
+
 func (s *RequestDataItem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -19,6 +19,13 @@ type IAccessorConnectionInfo struct {
 
 var _ parcel.Parcelable = (*IAccessorConnectionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.bufferpool2.IAccessor$ConnectionInfo decode into IAccessorConnectionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IAccessorConnectionInfo]("android.hardware.media.bufferpool2.IAccessor$ConnectionInfo")
+}
+
 func (s *IAccessorConnectionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

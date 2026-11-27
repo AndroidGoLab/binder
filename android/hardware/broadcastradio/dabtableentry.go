@@ -14,6 +14,13 @@ type DabTableEntry struct {
 
 var _ parcel.Parcelable = (*DabTableEntry)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.DabTableEntry decode into DabTableEntry.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DabTableEntry]("android.hardware.broadcastradio.DabTableEntry")
+}
+
 func (s *DabTableEntry) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -27,7 +27,7 @@ func (s *InlineSuggestionsRequest) MarshalParcel(
 	p.WriteInt32(-1) // null InlinePresentationSpecs
 	p.WriteString16(s.HostPackageName)
 	p.WriteInt32(0) // null SupportedLocales
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.HostDisplayId)

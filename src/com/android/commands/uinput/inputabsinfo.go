@@ -18,6 +18,13 @@ type InputAbsInfo struct {
 
 var _ parcel.Parcelable = (*InputAbsInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class src.com.android.commands.uinput.InputAbsInfo decode into InputAbsInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputAbsInfo]("src.com.android.commands.uinput.InputAbsInfo")
+}
+
 func (s *InputAbsInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

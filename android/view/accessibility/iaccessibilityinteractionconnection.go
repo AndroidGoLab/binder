@@ -109,6 +109,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 		"[F",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(1)
@@ -139,9 +140,13 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -239,6 +244,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 		"Landroid/view/MagnificationSpec;",
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteString16(viewId)
@@ -266,9 +272,13 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -363,6 +373,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 		"Landroid/view/MagnificationSpec;",
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteString16(text)
@@ -390,9 +401,13 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -487,6 +502,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 		"Landroid/view/MagnificationSpec;",
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(focusType)
@@ -514,9 +530,13 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFindFocus, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -611,6 +631,7 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 		"Landroid/view/MagnificationSpec;",
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(direction)
@@ -638,9 +659,13 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionFocusSearch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -731,6 +756,7 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(action)
@@ -746,9 +772,13 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionPerformAccessibilityAction, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
@@ -871,6 +901,7 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(interactionId)
 		_data.WriteInt32(1)
@@ -881,9 +912,13 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(interactionId)
 			case 1:
@@ -940,6 +975,7 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 		"I",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sc.MarshalParcel(ctx, _data); _err != nil {
@@ -950,9 +986,13 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityInteractionConnection+"."+MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sc.MarshalParcel(ctx, _data); _err != nil {

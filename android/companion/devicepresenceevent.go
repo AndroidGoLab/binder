@@ -14,6 +14,13 @@ type DevicePresenceEvent struct {
 
 var _ parcel.Parcelable = (*DevicePresenceEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.companion.DevicePresenceEvent decode into DevicePresenceEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DevicePresenceEvent]("android.companion.DevicePresenceEvent")
+}
+
 func (s *DevicePresenceEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

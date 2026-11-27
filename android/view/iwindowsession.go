@@ -224,11 +224,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 		"Landroid/graphics/Rect;",
 		"[F",
 	}
-	_sent5 := true
-	_sent6 := true
-	_sent7 := true
-	_sent8 := true
-	_sent9 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -242,14 +238,13 @@ func (p *WindowSessionProxy) AddToDisplay(
 		_data.WriteInt32(requestedVisibleTypes)
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent5 = false
-		_sent6 = false
-		_sent7 = false
-		_sent8 = false
-		_sent9 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -266,15 +261,10 @@ func (p *WindowSessionProxy) AddToDisplay(
 			case 4:
 				_data.WriteInt32(requestedVisibleTypes)
 			case 5:
-				_sent5 = true
 			case 6:
-				_sent6 = true
 			case 7:
-				_sent7 = true
 			case 8:
-				_sent8 = true
 			case 9:
-				_sent9 = true
 				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
@@ -317,7 +307,7 @@ func (p *WindowSessionProxy) AddToDisplay(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent5 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -329,8 +319,6 @@ func (p *WindowSessionProxy) AddToDisplay(
 				}
 			}
 		}
-	}
-	if _sent6 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -342,8 +330,6 @@ func (p *WindowSessionProxy) AddToDisplay(
 				}
 			}
 		}
-	}
-	if _sent7 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -355,8 +341,6 @@ func (p *WindowSessionProxy) AddToDisplay(
 				}
 			}
 		}
-	}
-	if _sent8 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -368,8 +352,6 @@ func (p *WindowSessionProxy) AddToDisplay(
 				}
 			}
 		}
-	}
-	if _sent9 {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -387,6 +369,78 @@ func (p *WindowSessionProxy) AddToDisplay(
 			}
 		} else {
 			(*sizeCompatScale) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 5:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 6:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 7:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 8:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 9:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*sizeCompatScale) = make([]float32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*sizeCompatScale) = nil
+				}
+			}
 		}
 	}
 
@@ -448,11 +502,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		"Landroid/graphics/Rect;",
 		"[F",
 	}
-	_sent6 := true
-	_sent7 := true
-	_sent8 := true
-	_sent9 := true
-	_sent10 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -467,14 +517,13 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		_data.WriteInt32(requestedVisibleTypes)
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent6 = false
-		_sent7 = false
-		_sent8 = false
-		_sent9 = false
-		_sent10 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -493,15 +542,10 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			case 5:
 				_data.WriteInt32(requestedVisibleTypes)
 			case 6:
-				_sent6 = true
 			case 7:
-				_sent7 = true
 			case 8:
-				_sent8 = true
 			case 9:
-				_sent9 = true
 			case 10:
-				_sent10 = true
 				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
@@ -544,7 +588,7 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent6 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -556,8 +600,6 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				}
 			}
 		}
-	}
-	if _sent7 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -569,8 +611,6 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				}
 			}
 		}
-	}
-	if _sent8 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -582,8 +622,6 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				}
 			}
 		}
-	}
-	if _sent9 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -595,8 +633,6 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				}
 			}
 		}
-	}
-	if _sent10 {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -614,6 +650,78 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 			}
 		} else {
 			(*sizeCompatScale) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 6:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 7:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 8:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 9:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 10:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*sizeCompatScale) = make([]float32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*sizeCompatScale) = nil
+				}
+			}
 		}
 	}
 
@@ -661,9 +769,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		"Landroid/graphics/Rect;",
 		"[F",
 	}
-	_sent4 := true
-	_sent5 := true
-	_sent6 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -676,12 +782,13 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		_data.WriteInt32(layerStackId)
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent4 = false
-		_sent5 = false
-		_sent6 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -696,11 +803,8 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			case 3:
 				_data.WriteInt32(layerStackId)
 			case 4:
-				_sent4 = true
 			case 5:
-				_sent5 = true
 			case 6:
-				_sent6 = true
 				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
@@ -743,7 +847,7 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent4 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -755,8 +859,6 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				}
 			}
 		}
-	}
-	if _sent5 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -768,8 +870,6 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				}
 			}
 		}
-	}
-	if _sent6 {
 		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
@@ -787,6 +887,54 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 			}
 		} else {
 			(*sizeCompatScale) = nil
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 4:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 5:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 6:
+				_outCount1, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				if _outCount1 > 1000000 {
+					return _result, fmt.Errorf("array count too large: %d", _outCount1)
+				}
+				if _outCount1 >= 0 {
+					(*sizeCompatScale) = make([]float32, _outCount1)
+					for _i := int32(0); _i < _outCount1; _i++ {
+						(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+						if _err != nil {
+							return _result, _err
+						}
+					}
+				} else {
+					(*sizeCompatScale) = nil
+				}
+			}
 		}
 	}
 
@@ -813,14 +961,19 @@ func (p *WindowSessionProxy) Remove(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRemove, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -929,12 +1082,7 @@ func (p *WindowSessionProxy) Relayout(
 		"Landroid/view/InsetsSourceControl$Array;",
 		"Landroid/os/Bundle;",
 	}
-	_sent8 := true
-	_sent9 := true
-	_sent10 := true
-	_sent11 := true
-	_sent12 := true
-	_sent13 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -950,15 +1098,13 @@ func (p *WindowSessionProxy) Relayout(
 		_data.WriteInt32(seq)
 		_data.WriteInt32(lastSyncSeqId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent8 = false
-		_sent9 = false
-		_sent10 = false
-		_sent11 = false
-		_sent12 = false
-		_sent13 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -981,17 +1127,11 @@ func (p *WindowSessionProxy) Relayout(
 			case 7:
 				_data.WriteInt32(lastSyncSeqId)
 			case 8:
-				_sent8 = true
 			case 9:
-				_sent9 = true
 			case 10:
-				_sent10 = true
 			case 11:
-				_sent11 = true
 			case 12:
-				_sent12 = true
 			case 13:
-				_sent13 = true
 			}
 		}
 	}
@@ -1033,7 +1173,7 @@ func (p *WindowSessionProxy) Relayout(
 	if _err != nil {
 		return _result, _err
 	}
-	if _sent8 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1045,8 +1185,6 @@ func (p *WindowSessionProxy) Relayout(
 				}
 			}
 		}
-	}
-	if _sent9 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1058,8 +1196,6 @@ func (p *WindowSessionProxy) Relayout(
 				}
 			}
 		}
-	}
-	if _sent10 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1071,8 +1207,6 @@ func (p *WindowSessionProxy) Relayout(
 				}
 			}
 		}
-	}
-	if _sent11 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1084,8 +1218,6 @@ func (p *WindowSessionProxy) Relayout(
 				}
 			}
 		}
-	}
-	if _sent12 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1097,8 +1229,6 @@ func (p *WindowSessionProxy) Relayout(
 				}
 			}
 		}
-	}
-	if _sent13 {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1107,6 +1237,83 @@ func (p *WindowSessionProxy) Relayout(
 			if _nullInd != 0 {
 				if _err = (*bundle).UnmarshalParcel(_reply); _err != nil {
 					return _result, _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 8:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outFrames).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 9:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outMergedConfiguration).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 10:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 11:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 12:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			case 13:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _result, _err
+					}
+					if _nullInd != 0 {
+						if _err = (*bundle).UnmarshalParcel(_reply); _err != nil {
+							return _result, _err
+						}
+					}
 				}
 			}
 		}
@@ -1149,6 +1356,7 @@ func (p *WindowSessionProxy) RelayoutAsync(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1164,9 +1372,13 @@ func (p *WindowSessionProxy) RelayoutAsync(
 		_data.WriteInt32(seq)
 		_data.WriteInt32(lastSyncSeqId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayoutAsync, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1229,14 +1441,19 @@ func (p *WindowSessionProxy) OutOfMemory(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1314,6 +1531,7 @@ func (p *WindowSessionProxy) SetInsets(
 		"Landroid/graphics/Rect;",
 		"Landroid/graphics/Region;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1332,9 +1550,13 @@ func (p *WindowSessionProxy) SetInsets(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetInsets, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1401,6 +1623,7 @@ func (p *WindowSessionProxy) FinishDrawing(
 		"Landroid/view/SurfaceControl$Transaction;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1411,9 +1634,13 @@ func (p *WindowSessionProxy) FinishDrawing(
 		}
 		_data.WriteInt32(seqId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishDrawing, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1465,14 +1692,19 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(effectId)
 		_data.WriteBool(always)
 		_data.WriteBool(fromIme)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(effectId)
 			case 1:
@@ -1535,14 +1767,19 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 		"Z",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(effectId)
 		_data.WriteBool(always)
 		_data.WriteBool(fromIme)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(effectId)
 			case 1:
@@ -1610,6 +1847,7 @@ func (p *WindowSessionProxy) PerformDrag(
 		"F",
 		"Landroid/content/ClipData;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1631,9 +1869,13 @@ func (p *WindowSessionProxy) PerformDrag(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1734,6 +1976,7 @@ func (p *WindowSessionProxy) DropForAccessibility(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1741,9 +1984,13 @@ func (p *WindowSessionProxy) DropForAccessibility(
 		_data.WriteInt32(x)
 		_data.WriteInt32(y)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -1819,15 +2066,20 @@ func (p *WindowSessionProxy) ReportDropResult(
 		"Landroid/view/IWindow;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(consumed)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDropResult, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1877,15 +2129,20 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, dragToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(skipAnimation)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDragAndDrop, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, dragToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -1933,14 +2190,19 @@ func (p *WindowSessionProxy) DragRecipientEntered(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientEntered, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1986,14 +2248,19 @@ func (p *WindowSessionProxy) DragRecipientExited(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientExited, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2047,6 +2314,7 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2056,9 +2324,13 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 		_data.WriteFloat32(xstep)
 		_data.WriteFloat32(ystep)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperPosition, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2114,15 +2386,20 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 		"Landroid/os/IBinder;",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteFloat32(scale)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperZoomOut, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2172,15 +2449,20 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 		"Landroid/os/IBinder;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(shouldZoom)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetShouldZoomOutWallpaper, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2228,14 +2510,19 @@ func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperOffsetsComplete, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2285,6 +2572,7 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2292,9 +2580,13 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 		_data.WriteInt32(x)
 		_data.WriteInt32(y)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperDisplayOffset, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2356,6 +2648,7 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 		"Landroid/os/Bundle;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2370,9 +2663,13 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 		}
 		_data.WriteBool(sync)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSendWallpaperCommand, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2435,6 +2732,7 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 		"Landroid/os/IBinder;",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2444,9 +2742,13 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperCommandComplete, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2499,6 +2801,7 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 		"Landroid/os/IBinder;",
 		"Landroid/graphics/Rect;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -2508,9 +2811,13 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOnRectangleOnScreenRequested, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2561,14 +2868,19 @@ func (p *WindowSessionProxy) GetWindowId(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2641,14 +2953,19 @@ func (p *WindowSessionProxy) PokeDrawLock(
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
 					return _err
@@ -2717,6 +3034,7 @@ func (p *WindowSessionProxy) StartMovingTask(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -2724,9 +3042,13 @@ func (p *WindowSessionProxy) StartMovingTask(
 		_data.WriteFloat32(startX)
 		_data.WriteFloat32(startY)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -2800,14 +3122,19 @@ func (p *WindowSessionProxy) FinishMovingTask(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishMovingTask, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2853,14 +3180,19 @@ func (p *WindowSessionProxy) UpdatePointerIcon(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdatePointerIcon, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2908,6 +3240,7 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 		"Landroid/view/IWindow;",
 		"Landroid/graphics/Region;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -2917,9 +3250,13 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateTapExcludeRegion, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -2972,15 +3309,20 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 		"Landroid/view/IWindow;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestedVisibleTypes)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateRequestedVisibleTypes, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3030,6 +3372,7 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 		"Landroid/view/IWindow;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3046,9 +3389,13 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportSystemGestureExclusionChanged, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3108,15 +3455,20 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 		"Landroid/view/IWindow;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(intercepted)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDecorViewGestureInterceptionChanged, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3168,6 +3520,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 		"Ljava/util/List;",
 		"Ljava/util/List;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3195,9 +3548,13 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportKeepClearAreasChanged, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3292,7 +3649,7 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		"Ljava/lang/String;",
 		"Landroid/view/InputChannel;",
 	}
-	_sent11 := true
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -3323,10 +3680,13 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		}
 		_data.WriteString16(inputHandleName)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		_sent11 = false
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
@@ -3367,7 +3727,6 @@ func (p *WindowSessionProxy) GrantInputChannel(
 			case 10:
 				_data.WriteString16(inputHandleName)
 			case 11:
-				_sent11 = true
 			}
 		}
 	}
@@ -3404,7 +3763,7 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	if _sent11 {
+	if _paramMap == nil {
 		{
 			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -3413,6 +3772,23 @@ func (p *WindowSessionProxy) GrantInputChannel(
 			if _nullInd != 0 {
 				if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
 					return _err
+				}
+			}
+		}
+	} else {
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 11:
+				{
+					_nullInd, _err := _reply.ReadInt32()
+					if _err != nil {
+						return _err
+					}
+					if _nullInd != 0 {
+						if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+							return _err
+						}
+					}
 				}
 			}
 		}
@@ -3453,6 +3829,7 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 		"I",
 		"Landroid/graphics/Region;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, channelToken, p.Remote.Transport()); _err != nil {
 			return _err
@@ -3470,9 +3847,13 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateInputChannel, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, channelToken, p.Remote.Transport()); _err != nil {
 					return _err
@@ -3540,6 +3921,7 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 		"Landroid/window/InputTransferToken;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3550,9 +3932,13 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 		}
 		_data.WriteBool(grantFocus)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3630,6 +4016,7 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 		"Ljava/lang/String;",
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3644,9 +4031,13 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGenerateDisplayHash, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3706,6 +4097,7 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 		"Landroid/view/IWindow;",
 		"Landroid/window/OnBackInvokedCallbackInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
@@ -3715,9 +4107,13 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetOnBackInvokedCallbackInfo, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3768,14 +4164,19 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _err
@@ -3840,14 +4241,19 @@ func (p *WindowSessionProxy) CancelDraw(
 	_compiledDescs := []string{
 		"Landroid/view/IWindow;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -3919,15 +4325,20 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 		"Landroid/view/IWindow;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(fromWindow), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(direction)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(fromWindow), p.Remote.Transport()); _err != nil {
 					return _result, _err

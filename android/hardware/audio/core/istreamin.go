@@ -256,12 +256,17 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(direction))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(direction))
 			}
@@ -355,12 +360,17 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(zoom)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(zoom)
 			}
@@ -410,15 +420,20 @@ func (p *StreamInProxy) UpdateMetadata(
 	_compiledDescs := []string{
 		"Landroid/hardware/audio/common/SinkMetadata;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sinkMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sinkMetadata.MarshalParcel(ctx, _data); _err != nil {
@@ -528,6 +543,7 @@ func (p *StreamInProxy) SetHwGain(
 	_compiledDescs := []string{
 		"[F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(channelGains)))
@@ -536,9 +552,13 @@ func (p *StreamInProxy) SetHwGain(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(channelGains)))

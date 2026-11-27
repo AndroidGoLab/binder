@@ -16,6 +16,13 @@ type GetWalletCardsRequest struct {
 
 var _ parcel.Parcelable = (*GetWalletCardsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.quickaccesswallet.GetWalletCardsRequest decode into GetWalletCardsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetWalletCardsRequest]("android.service.quickaccesswallet.GetWalletCardsRequest")
+}
+
 func (s *GetWalletCardsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

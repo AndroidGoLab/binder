@@ -25,6 +25,11 @@ const (
 
 var _ parcel.Parcelable = (*FrameData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.FrameData decode into FrameData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FrameData]("android.hardware.media.c2.FrameData") }
+
 func (s *FrameData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

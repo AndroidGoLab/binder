@@ -20,6 +20,13 @@ type SuspendDialogInfo struct {
 
 var _ parcel.Parcelable = (*SuspendDialogInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.SuspendDialogInfo decode into SuspendDialogInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SuspendDialogInfo]("android.content.pm.SuspendDialogInfo")
+}
+
 func (s *SuspendDialogInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

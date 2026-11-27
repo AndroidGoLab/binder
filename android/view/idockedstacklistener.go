@@ -67,12 +67,17 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(visible)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(visible)
 			}
@@ -111,12 +116,17 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(exists)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(exists)
 			}
@@ -159,14 +169,19 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 		"J",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(minimized)
 		_data.WriteInt64(animDuration)
 		_data.WriteBool(isHomeStackResizable)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(minimized)
 			case 1:
@@ -211,13 +226,18 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 		"Z",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(adjustedForIme)
 		_data.WriteInt64(animDuration)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(adjustedForIme)
 			case 1:
@@ -258,12 +278,17 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newDockSide)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(newDockSide)
 			}

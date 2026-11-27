@@ -18,6 +18,11 @@ type Properties struct {
 
 var _ parcel.Parcelable = (*Properties)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.Properties decode into Properties.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Properties]("android.hardware.broadcastradio.Properties") }
+
 func (s *Properties) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

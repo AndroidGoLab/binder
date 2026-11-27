@@ -22,6 +22,11 @@ const (
 
 var _ parcel.Parcelable = (*ScaleParam)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.vibrator.ScaleParam decode into ScaleParam.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ScaleParam]("android.frameworks.vibrator.ScaleParam") }
+
 func (s *ScaleParam) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

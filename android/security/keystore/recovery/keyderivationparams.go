@@ -14,6 +14,13 @@ type KeyDerivationParams struct {
 
 var _ parcel.Parcelable = (*KeyDerivationParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.keystore.recovery.KeyDerivationParams decode into KeyDerivationParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyDerivationParams]("android.security.keystore.recovery.KeyDerivationParams")
+}
+
 func (s *KeyDerivationParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

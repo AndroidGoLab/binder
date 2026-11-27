@@ -15,6 +15,13 @@ type LceDataInfo struct {
 
 var _ parcel.Parcelable = (*LceDataInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.network.LceDataInfo decode into LceDataInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LceDataInfo]("android.hardware.radio.network.LceDataInfo")
+}
+
 func (s *LceDataInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,11 @@ type RemoteViews struct {
 
 var _ parcel.Parcelable = (*RemoteViews)(nil)
 
+// init makes Parcel.writeValue values of Java class android.widget.RemoteViews decode into RemoteViews.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[RemoteViews]("android.widget.RemoteViews") }
+
 func (s *RemoteViews) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

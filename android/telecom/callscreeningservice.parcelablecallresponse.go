@@ -12,6 +12,13 @@ type CallScreeningServiceParcelableCallResponse struct {
 
 var _ parcel.Parcelable = (*CallScreeningServiceParcelableCallResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telecom.CallScreeningService$ParcelableCallResponse decode into CallScreeningServiceParcelableCallResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CallScreeningServiceParcelableCallResponse]("android.telecom.CallScreeningService$ParcelableCallResponse")
+}
+
 func (s *CallScreeningServiceParcelableCallResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

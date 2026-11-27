@@ -18,6 +18,11 @@ type NetworkScorerAppData struct {
 
 var _ parcel.Parcelable = (*NetworkScorerAppData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.NetworkScorerAppData decode into NetworkScorerAppData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NetworkScorerAppData]("android.net.NetworkScorerAppData") }
+
 func (s *NetworkScorerAppData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -83,15 +83,20 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	_compiledDescs := []string{
 		"Landroid/media/soundtrigger/SoundModel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadModel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -149,15 +154,20 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	_compiledDescs := []string{
 		"Landroid/media/soundtrigger/PhraseSoundModel;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleLoadPhraseModel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := model.MarshalParcel(ctx, _data); _err != nil {
@@ -215,12 +225,17 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleUnloadModel, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			}
@@ -277,6 +292,7 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 		"I",
 		"Landroid/media/soundtrigger/RecognitionConfig;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(1)
@@ -284,9 +300,13 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStartRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			case 1:
@@ -355,12 +375,17 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleStopRecognition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			}
@@ -410,12 +435,17 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleForceRecognitionEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			}
@@ -469,14 +499,19 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 		_data.WriteInt32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleSetModelParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			case 1:
@@ -532,13 +567,18 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleGetModelParameter, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			case 1:
@@ -597,13 +637,18 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerModule+"."+MethodISoundTriggerModuleQueryModelParameterSupport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(modelHandle)
 			case 1:

@@ -73,6 +73,7 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 		"Landroid/app/search/SearchContext;",
 		"Landroid/app/search/SearchSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -83,9 +84,13 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
@@ -141,6 +146,7 @@ func (p *SearchUiServiceProxy) OnQuery(
 		"Landroid/app/search/Query;",
 		"Landroid/app/search/ISearchCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -154,9 +160,13 @@ func (p *SearchUiServiceProxy) OnQuery(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnQuery, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -211,6 +221,7 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 		"Landroid/app/search/Query;",
 		"Landroid/app/search/SearchTargetEvent;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -225,9 +236,13 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -286,6 +301,7 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 		"Landroid/app/search/SearchSessionId;",
 		"Landroid/app/search/ISearchCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -295,9 +311,13 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -350,6 +370,7 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 		"Landroid/app/search/SearchSessionId;",
 		"Landroid/app/search/ISearchCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -359,9 +380,13 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
@@ -407,15 +432,20 @@ func (p *SearchUiServiceProxy) OnDestroy(
 	_compiledDescs := []string{
 		"Landroid/app/search/SearchSessionId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {

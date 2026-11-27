@@ -20,6 +20,11 @@ type ApInfo struct {
 
 var _ parcel.Parcelable = (*ApInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.hostapd.ApInfo decode into ApInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ApInfo]("android.hardware.wifi.hostapd.ApInfo") }
+
 func (s *ApInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

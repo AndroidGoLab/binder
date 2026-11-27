@@ -14,6 +14,13 @@ type CasSessionRequest struct {
 
 var _ parcel.Parcelable = (*CasSessionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.tunerresourcemanager.CasSessionRequest decode into CasSessionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CasSessionRequest]("android.media.tv.tunerresourcemanager.CasSessionRequest")
+}
+
 func (s *CasSessionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

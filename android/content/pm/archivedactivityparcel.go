@@ -17,6 +17,13 @@ type ArchivedActivityParcel struct {
 
 var _ parcel.Parcelable = (*ArchivedActivityParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.ArchivedActivityParcel decode into ArchivedActivityParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ArchivedActivityParcel]("android.content.pm.ArchivedActivityParcel")
+}
+
 func (s *ArchivedActivityParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

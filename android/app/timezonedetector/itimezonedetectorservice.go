@@ -134,14 +134,19 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	_compiledDescs := []string{
 		"Landroid/app/time/ITimeZoneDetectorListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -206,14 +211,19 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	_compiledDescs := []string{
 		"Landroid/app/time/ITimeZoneDetectorListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -273,15 +283,20 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	_compiledDescs := []string{
 		"Landroid/app/time/TimeZoneConfiguration;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
@@ -388,12 +403,17 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(timeZoneId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(timeZoneId)
 			}
@@ -448,15 +468,20 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	_compiledDescs := []string{
 		"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
@@ -514,15 +539,20 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	_compiledDescs := []string{
 		"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
@@ -580,15 +610,20 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	_compiledDescs := []string{
 		"Landroid/app/timezonedetector/TelephonyTimeZoneSuggestion;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {

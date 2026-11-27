@@ -13,6 +13,11 @@ type GsmRand struct {
 
 var _ parcel.Parcelable = (*GsmRand)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.GsmRand decode into GsmRand.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GsmRand]("android.hardware.wifi.supplicant.GsmRand") }
+
 func (s *GsmRand) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

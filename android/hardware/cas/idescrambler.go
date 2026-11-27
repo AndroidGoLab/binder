@@ -74,6 +74,7 @@ func (p *DescramblerProxy) Descramble(
 		"Landroid/hardware/cas/DestinationBuffer;",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scramblingControl))
 		{
@@ -96,9 +97,13 @@ func (p *DescramblerProxy) Descramble(
 		}
 		_data.WriteInt64(dstOffset)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(int32(scramblingControl))
 			case 1:
@@ -216,12 +221,17 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(mime)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(mime)
 			}
@@ -276,6 +286,7 @@ func (p *DescramblerProxy) SetMediaCasSession(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if sessionId == nil {
 			_data.WriteInt32(0)
@@ -283,9 +294,13 @@ func (p *DescramblerProxy) SetMediaCasSession(
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _di, _err)
+				}
 			case 0:
 				if sessionId == nil {
 					_data.WriteInt32(0)

@@ -19,6 +19,13 @@ type CredentialProviderInfo struct {
 
 var _ parcel.Parcelable = (*CredentialProviderInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.CredentialProviderInfo decode into CredentialProviderInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CredentialProviderInfo]("android.credentials.CredentialProviderInfo")
+}
+
 func (s *CredentialProviderInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

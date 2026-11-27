@@ -13,6 +13,11 @@ type Ssid struct {
 
 var _ parcel.Parcelable = (*Ssid)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.Ssid decode into Ssid.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Ssid]("android.hardware.wifi.Ssid") }
+
 func (s *Ssid) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

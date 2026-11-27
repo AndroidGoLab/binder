@@ -16,6 +16,11 @@ type Worklet struct {
 
 var _ parcel.Parcelable = (*Worklet)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.Worklet decode into Worklet.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Worklet]("android.hardware.media.c2.Worklet") }
+
 func (s *Worklet) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type EnergyConsumerAttribution struct {
 
 var _ parcel.Parcelable = (*EnergyConsumerAttribution)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.stats.EnergyConsumerAttribution decode into EnergyConsumerAttribution.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EnergyConsumerAttribution]("android.hardware.power.stats.EnergyConsumerAttribution")
+}
+
 func (s *EnergyConsumerAttribution) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

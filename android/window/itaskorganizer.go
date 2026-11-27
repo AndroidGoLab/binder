@@ -86,15 +86,20 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 	_compiledDescs := []string{
 		"Landroid/window/StartingWindowInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerAddStartingWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := info.MarshalParcel(ctx, _data); _err != nil {
@@ -136,15 +141,20 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	_compiledDescs := []string{
 		"Landroid/window/StartingWindowRemovalInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := removalInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := removalInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -186,12 +196,17 @@ func (p *TaskOrganizerProxy) CopySplashScreenView(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -230,12 +245,17 @@ func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -276,6 +296,7 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 		"Landroid/app/ActivityManager$RunningTaskInfo;",
 		"Landroid/view/SurfaceControl;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -286,9 +307,13 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -335,15 +360,20 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 	_compiledDescs := []string{
 		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -385,15 +415,20 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	_compiledDescs := []string{
 		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -435,15 +470,20 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	_compiledDescs := []string{
 		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -485,12 +525,17 @@ func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}

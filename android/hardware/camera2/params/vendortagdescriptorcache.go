@@ -12,6 +12,13 @@ type VendorTagDescriptorCache struct {
 
 var _ parcel.Parcelable = (*VendorTagDescriptorCache)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera2.params.VendorTagDescriptorCache decode into VendorTagDescriptorCache.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VendorTagDescriptorCache]("android.hardware.camera2.params.VendorTagDescriptorCache")
+}
+
 func (s *VendorTagDescriptorCache) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

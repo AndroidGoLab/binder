@@ -14,6 +14,13 @@ type ExternalVibrationScale struct {
 
 var _ parcel.Parcelable = (*ExternalVibrationScale)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.ExternalVibrationScale decode into ExternalVibrationScale.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExternalVibrationScale]("android.os.ExternalVibrationScale")
+}
+
 func (s *ExternalVibrationScale) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

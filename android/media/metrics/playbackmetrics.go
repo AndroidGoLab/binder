@@ -28,6 +28,11 @@ type PlaybackMetrics struct {
 
 var _ parcel.Parcelable = (*PlaybackMetrics)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.PlaybackMetrics decode into PlaybackMetrics.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PlaybackMetrics]("android.media.metrics.PlaybackMetrics") }
+
 func (s *PlaybackMetrics) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -50,7 +55,7 @@ func (s *PlaybackMetrics) MarshalParcel(
 	p.WriteInt64(s.NetworkTransferDurationMillis)
 	p.WriteInt32(s.Length)
 	p.WriteInt32(-1) // null DrmSessionId
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil

@@ -18,6 +18,13 @@ type VerificationToken struct {
 
 var _ parcel.Parcelable = (*VerificationToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.security.attestationverification.VerificationToken decode into VerificationToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VerificationToken]("android.security.attestationverification.VerificationToken")
+}
+
 func (s *VerificationToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -31,7 +38,7 @@ func (s *VerificationToken) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.LocalBindingType)
-	if _err := os.WriteBundle(ctx, p, s.Requirements); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Requirements); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.VerificationResult)
@@ -61,7 +68,7 @@ func (s *VerificationToken) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

@@ -12,6 +12,13 @@ type TaskFragmentTransactionChange struct {
 
 var _ parcel.Parcelable = (*TaskFragmentTransactionChange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.TaskFragmentTransaction$Change decode into TaskFragmentTransactionChange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TaskFragmentTransactionChange]("android.window.TaskFragmentTransaction$Change")
+}
+
 func (s *TaskFragmentTransactionChange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

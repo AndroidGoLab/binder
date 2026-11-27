@@ -14,6 +14,13 @@ type CameraOfflineSessionInfo struct {
 
 var _ parcel.Parcelable = (*CameraOfflineSessionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.camera.device.CameraOfflineSessionInfo decode into CameraOfflineSessionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CameraOfflineSessionInfo]("android.hardware.camera.device.CameraOfflineSessionInfo")
+}
+
 func (s *CameraOfflineSessionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

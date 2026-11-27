@@ -15,6 +15,13 @@ type ReadbackBufferAttributes struct {
 
 var _ parcel.Parcelable = (*ReadbackBufferAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ReadbackBufferAttributes decode into ReadbackBufferAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ReadbackBufferAttributes]("android.hardware.graphics.composer3.ReadbackBufferAttributes")
+}
+
 func (s *ReadbackBufferAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

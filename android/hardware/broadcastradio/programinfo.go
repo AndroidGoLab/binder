@@ -32,6 +32,13 @@ const (
 
 var _ parcel.Parcelable = (*ProgramInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.ProgramInfo decode into ProgramInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProgramInfo]("android.hardware.broadcastradio.ProgramInfo")
+}
+
 func (s *ProgramInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

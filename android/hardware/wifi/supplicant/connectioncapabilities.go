@@ -20,6 +20,13 @@ type ConnectionCapabilities struct {
 
 var _ parcel.Parcelable = (*ConnectionCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.ConnectionCapabilities decode into ConnectionCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConnectionCapabilities]("android.hardware.wifi.supplicant.ConnectionCapabilities")
+}
+
 func (s *ConnectionCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -21,6 +21,11 @@ type DecryptArgs struct {
 
 var _ parcel.Parcelable = (*DecryptArgs)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.DecryptArgs decode into DecryptArgs.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DecryptArgs]("android.hardware.drm.DecryptArgs") }
+
 func (s *DecryptArgs) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

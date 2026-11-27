@@ -14,6 +14,11 @@ type InsertGesture struct {
 
 var _ parcel.Parcelable = (*InsertGesture)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InsertGesture decode into InsertGesture.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InsertGesture]("android.view.inputmethod.InsertGesture") }
+
 func (s *InsertGesture) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

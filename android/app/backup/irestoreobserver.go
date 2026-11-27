@@ -64,6 +64,7 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 	_compiledDescs := []string{
 		"[Landroid/app/backup/RestoreSet;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if result == nil {
 			_data.WriteInt32(-1)
@@ -77,9 +78,13 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _di, _err)
+				}
 			case 0:
 				if result == nil {
 					_data.WriteInt32(-1)
@@ -128,12 +133,17 @@ func (p *RestoreObserverProxy) RestoreStarting(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(numPackages)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(numPackages)
 			}
@@ -174,13 +184,18 @@ func (p *RestoreObserverProxy) OnUpdate(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nowBeingRestored)
 		_data.WriteString16(curentPackage)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(nowBeingRestored)
 			case 1:
@@ -221,12 +236,17 @@ func (p *RestoreObserverProxy) RestoreFinished(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(error_)
 			}

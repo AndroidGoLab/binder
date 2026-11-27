@@ -18,6 +18,13 @@ type PlaybackErrorEvent struct {
 
 var _ parcel.Parcelable = (*PlaybackErrorEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.metrics.PlaybackErrorEvent decode into PlaybackErrorEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PlaybackErrorEvent]("android.media.metrics.PlaybackErrorEvent")
+}
+
 func (s *PlaybackErrorEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -27,7 +34,7 @@ func (s *PlaybackErrorEvent) MarshalParcel(
 	p.WriteInt32(s.ErrorCode)
 	p.WriteInt32(s.SubErrorCode)
 	p.WriteInt64(s.TimeSinceCreatedMillis)
-	if _err := os.WriteBundle(ctx, p, s.MetricsBundle); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.MetricsBundle); _err != nil {
 		return _err
 	}
 	return nil
@@ -63,7 +70,7 @@ func (s *PlaybackErrorEvent) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

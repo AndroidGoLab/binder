@@ -63,6 +63,13 @@ const (
 
 var _ parcel.Parcelable = (*StkCcUnsolSsResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.voice.StkCcUnsolSsResult decode into StkCcUnsolSsResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[StkCcUnsolSsResult]("android.hardware.radio.voice.StkCcUnsolSsResult")
+}
+
 func (s *StkCcUnsolSsResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

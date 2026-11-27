@@ -16,6 +16,13 @@ type ProgramListChunk struct {
 
 var _ parcel.Parcelable = (*ProgramListChunk)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.broadcastradio.ProgramListChunk decode into ProgramListChunk.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProgramListChunk]("android.hardware.broadcastradio.ProgramListChunk")
+}
+
 func (s *ProgramListChunk) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

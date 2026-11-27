@@ -16,6 +16,11 @@ type NdefRecord struct {
 
 var _ parcel.Parcelable = (*NdefRecord)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.NdefRecord decode into NdefRecord.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NdefRecord]("android.nfc.NdefRecord") }
+
 func (s *NdefRecord) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type NanPairingSecurityConfig struct {
 
 var _ parcel.Parcelable = (*NanPairingSecurityConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.NanPairingSecurityConfig decode into NanPairingSecurityConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanPairingSecurityConfig]("android.hardware.wifi.NanPairingSecurityConfig")
+}
+
 func (s *NanPairingSecurityConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

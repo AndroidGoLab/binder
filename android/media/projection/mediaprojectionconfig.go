@@ -14,6 +14,13 @@ type MediaProjectionConfig struct {
 
 var _ parcel.Parcelable = (*MediaProjectionConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.projection.MediaProjectionConfig decode into MediaProjectionConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaProjectionConfig]("android.media.projection.MediaProjectionConfig")
+}
+
 func (s *MediaProjectionConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

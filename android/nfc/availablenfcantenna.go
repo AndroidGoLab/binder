@@ -14,6 +14,11 @@ type AvailableNfcAntenna struct {
 
 var _ parcel.Parcelable = (*AvailableNfcAntenna)(nil)
 
+// init makes Parcel.writeValue values of Java class android.nfc.AvailableNfcAntenna decode into AvailableNfcAntenna.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AvailableNfcAntenna]("android.nfc.AvailableNfcAntenna") }
+
 func (s *AvailableNfcAntenna) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

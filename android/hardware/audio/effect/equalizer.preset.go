@@ -14,6 +14,13 @@ type EqualizerPreset struct {
 
 var _ parcel.Parcelable = (*EqualizerPreset)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Equalizer$Preset decode into EqualizerPreset.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EqualizerPreset]("android.hardware.audio.effect.Equalizer$Preset")
+}
+
 func (s *EqualizerPreset) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

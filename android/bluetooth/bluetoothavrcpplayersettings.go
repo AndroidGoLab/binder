@@ -13,6 +13,13 @@ type BluetoothAvrcpPlayerSettings struct {
 
 var _ parcel.Parcelable = (*BluetoothAvrcpPlayerSettings)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothAvrcpPlayerSettings decode into BluetoothAvrcpPlayerSettings.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothAvrcpPlayerSettings]("android.bluetooth.BluetoothAvrcpPlayerSettings")
+}
+
 func (s *BluetoothAvrcpPlayerSettings) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,11 @@ type StaticDisplayInfo struct {
 
 var _ parcel.Parcelable = (*StaticDisplayInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.StaticDisplayInfo decode into StaticDisplayInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[StaticDisplayInfo]("android.gui.StaticDisplayInfo") }
+
 func (s *StaticDisplayInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

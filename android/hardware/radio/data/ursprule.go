@@ -15,6 +15,11 @@ type UrspRule struct {
 
 var _ parcel.Parcelable = (*UrspRule)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.data.UrspRule decode into UrspRule.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[UrspRule]("android.hardware.radio.data.UrspRule") }
+
 func (s *UrspRule) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

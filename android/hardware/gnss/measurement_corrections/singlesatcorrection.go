@@ -29,6 +29,13 @@ const (
 
 var _ parcel.Parcelable = (*SingleSatCorrection)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.gnss.measurement_corrections.SingleSatCorrection decode into SingleSatCorrection.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SingleSatCorrection]("android.hardware.gnss.measurement_corrections.SingleSatCorrection")
+}
+
 func (s *SingleSatCorrection) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

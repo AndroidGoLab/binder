@@ -20,6 +20,13 @@ type AssociationRejectionData struct {
 
 var _ parcel.Parcelable = (*AssociationRejectionData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.AssociationRejectionData decode into AssociationRejectionData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AssociationRejectionData]("android.hardware.wifi.supplicant.AssociationRejectionData")
+}
+
 func (s *AssociationRejectionData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

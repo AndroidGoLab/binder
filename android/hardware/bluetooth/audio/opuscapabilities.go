@@ -18,6 +18,13 @@ type OpusCapabilities struct {
 
 var _ parcel.Parcelable = (*OpusCapabilities)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.OpusCapabilities decode into OpusCapabilities.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OpusCapabilities]("android.hardware.bluetooth.audio.OpusCapabilities")
+}
+
 func (s *OpusCapabilities) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

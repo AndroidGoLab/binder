@@ -74,6 +74,7 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 		"Landroid/app/backup/IRestoreObserver;",
 		"Landroid/app/backup/IBackupManagerMonitor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -82,9 +83,13 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 					return _result, _err
@@ -162,6 +167,7 @@ func (p *RestoreSessionProxy) RestoreAll(
 		"Landroid/app/backup/IRestoreObserver;",
 		"Landroid/app/backup/IBackupManagerMonitor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
@@ -171,9 +177,13 @@ func (p *RestoreSessionProxy) RestoreAll(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(token)
 			case 1:
@@ -255,6 +265,7 @@ func (p *RestoreSessionProxy) RestorePackages(
 		"[Ljava/lang/String;",
 		"Landroid/app/backup/IBackupManagerMonitor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
@@ -272,9 +283,13 @@ func (p *RestoreSessionProxy) RestorePackages(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(token)
 			case 1:
@@ -363,6 +378,7 @@ func (p *RestoreSessionProxy) RestorePackage(
 		"Landroid/app/backup/IRestoreObserver;",
 		"Landroid/app/backup/IBackupManagerMonitor;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
@@ -372,9 +388,13 @@ func (p *RestoreSessionProxy) RestorePackage(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:

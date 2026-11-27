@@ -18,6 +18,13 @@ type ExternalStorageStats struct {
 
 var _ parcel.Parcelable = (*ExternalStorageStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.usage.ExternalStorageStats decode into ExternalStorageStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ExternalStorageStats]("android.app.usage.ExternalStorageStats")
+}
+
 func (s *ExternalStorageStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

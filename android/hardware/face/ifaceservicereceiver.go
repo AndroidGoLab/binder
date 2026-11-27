@@ -90,6 +90,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		"Landroid/hardware/face/Face;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -97,9 +98,13 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -145,13 +150,18 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(acquiredInfo)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(acquiredInfo)
 			case 1:
@@ -196,6 +206,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -204,9 +215,13 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -256,14 +271,19 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 		"I",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
@@ -336,13 +356,18 @@ func (p *FaceServiceReceiverProxy) OnError(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(error_)
 			case 1:
@@ -385,6 +410,7 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		"Landroid/hardware/face/Face;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -392,9 +418,13 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := face.MarshalParcel(ctx, _data); _err != nil {
@@ -440,13 +470,18 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 		"Z",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
 		_data.WriteInt32(feature)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(success)
 			case 1:
@@ -491,6 +526,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 		"[I",
 		"[Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
 		if features == nil {
@@ -510,9 +546,13 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(success)
 			case 1:
@@ -573,14 +613,19 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 		"I",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
@@ -623,15 +668,20 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	_compiledDescs := []string{
 		"Landroid/hardware/face/FaceAuthenticationFrame;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
@@ -673,15 +723,20 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	_compiledDescs := []string{
 		"Landroid/hardware/face/FaceEnrollFrame;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := frame.MarshalParcel(ctx, _data); _err != nil {

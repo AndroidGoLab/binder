@@ -14,6 +14,13 @@ type AudioHalVolumeCurve struct {
 
 var _ parcel.Parcelable = (*AudioHalVolumeCurve)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioHalVolumeCurve decode into AudioHalVolumeCurve.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioHalVolumeCurve]("android.media.audio.common.AudioHalVolumeCurve")
+}
+
 func (s *AudioHalVolumeCurve) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

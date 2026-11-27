@@ -12,6 +12,13 @@ type IncidentManagerIncidentReport struct {
 
 var _ parcel.Parcelable = (*IncidentManagerIncidentReport)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.IncidentManager$IncidentReport decode into IncidentManagerIncidentReport.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IncidentManagerIncidentReport]("android.os.IncidentManager$IncidentReport")
+}
+
 func (s *IncidentManagerIncidentReport) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

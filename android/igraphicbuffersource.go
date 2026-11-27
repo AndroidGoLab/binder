@@ -92,15 +92,20 @@ func (p *GraphicBufferSourceProxy) Configure(
 		"Landroid/IOMXNode;",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(omxNode), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(dataSpace)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(omxNode), p.Remote.Transport()); _err != nil {
 					return _err
@@ -164,13 +169,18 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 		"Z",
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(suspend)
 		_data.WriteInt64(suspendTimeUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(suspend)
 			case 1:
@@ -222,12 +232,17 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(repeatAfterUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(repeatAfterUs)
 			}
@@ -277,12 +292,17 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(maxFps)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(maxFps)
 			}
@@ -334,13 +354,18 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 		"D",
 		"D",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat64(fps)
 		_data.WriteFloat64(captureFps)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat64(fps)
 			case 1:
@@ -392,12 +417,17 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(startTimeUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(startTimeUs)
 			}
@@ -447,12 +477,17 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(stopTimeUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(stopTimeUs)
 			}
@@ -546,12 +581,17 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(aspects)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(aspects)
 			}
@@ -601,12 +641,17 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(timeOffsetsUs)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(timeOffsetsUs)
 			}

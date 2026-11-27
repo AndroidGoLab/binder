@@ -26,6 +26,11 @@ type KeyEvent struct {
 
 var _ parcel.Parcelable = (*KeyEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.KeyEvent decode into KeyEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[KeyEvent]("android.view.KeyEvent") }
+
 func (s *KeyEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

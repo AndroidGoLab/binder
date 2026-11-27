@@ -14,6 +14,13 @@ type DynamicsProcessingStageEnablement struct {
 
 var _ parcel.Parcelable = (*DynamicsProcessingStageEnablement)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.DynamicsProcessing$StageEnablement decode into DynamicsProcessingStageEnablement.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DynamicsProcessingStageEnablement]("android.hardware.audio.effect.DynamicsProcessing$StageEnablement")
+}
+
 func (s *DynamicsProcessingStageEnablement) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

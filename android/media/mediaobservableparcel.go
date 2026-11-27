@@ -14,6 +14,13 @@ type MediaObservableParcel struct {
 
 var _ parcel.Parcelable = (*MediaObservableParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.MediaObservableParcel decode into MediaObservableParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[MediaObservableParcel]("android.media.MediaObservableParcel")
+}
+
 func (s *MediaObservableParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

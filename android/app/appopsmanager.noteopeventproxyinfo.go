@@ -12,6 +12,13 @@ type AppOpsManagerNoteOpEventProxyInfo struct {
 
 var _ parcel.Parcelable = (*AppOpsManagerNoteOpEventProxyInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AppOpsManager$NoteOpEventProxyInfo decode into AppOpsManagerNoteOpEventProxyInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppOpsManagerNoteOpEventProxyInfo]("android.app.AppOpsManager$NoteOpEventProxyInfo")
+}
+
 func (s *AppOpsManagerNoteOpEventProxyInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

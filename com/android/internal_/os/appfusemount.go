@@ -13,6 +13,11 @@ type AppFuseMount struct {
 
 var _ parcel.Parcelable = (*AppFuseMount)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.os.AppFuseMount decode into AppFuseMount.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AppFuseMount]("com.android.internal.os.AppFuseMount") }
+
 func (s *AppFuseMount) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

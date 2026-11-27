@@ -16,6 +16,11 @@ type FRect struct {
 
 var _ parcel.Parcelable = (*FRect)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.FRect decode into FRect.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FRect]("android.hardware.graphics.common.FRect") }
+
 func (s *FRect) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

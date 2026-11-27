@@ -15,12 +15,19 @@ type GetCandidateCredentialsRequest struct {
 
 var _ parcel.Parcelable = (*GetCandidateCredentialsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.credentials.GetCandidateCredentialsRequest decode into GetCandidateCredentialsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetCandidateCredentialsRequest]("android.credentials.GetCandidateCredentialsRequest")
+}
+
 func (s *GetCandidateCredentialsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null CredentialOptions
-	if _err := types.WriteBundle(ctx, p, s.Data); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Data); _err != nil {
 		return _err
 	}
 	p.WriteString(s.Origin)

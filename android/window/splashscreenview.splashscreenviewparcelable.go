@@ -12,6 +12,13 @@ type SplashScreenViewSplashScreenViewParcelable struct {
 
 var _ parcel.Parcelable = (*SplashScreenViewSplashScreenViewParcelable)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.SplashScreenView$SplashScreenViewParcelable decode into SplashScreenViewSplashScreenViewParcelable.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SplashScreenViewSplashScreenViewParcelable]("android.window.SplashScreenView$SplashScreenViewParcelable")
+}
+
 func (s *SplashScreenViewSplashScreenViewParcelable) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

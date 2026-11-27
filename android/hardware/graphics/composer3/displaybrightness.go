@@ -14,6 +14,13 @@ type DisplayBrightness struct {
 
 var _ parcel.Parcelable = (*DisplayBrightness)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayBrightness decode into DisplayBrightness.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayBrightness]("android.hardware.graphics.composer3.DisplayBrightness")
+}
+
 func (s *DisplayBrightness) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

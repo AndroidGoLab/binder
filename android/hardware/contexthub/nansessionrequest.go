@@ -13,6 +13,13 @@ type NanSessionRequest struct {
 
 var _ parcel.Parcelable = (*NanSessionRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.contexthub.NanSessionRequest decode into NanSessionRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NanSessionRequest]("android.hardware.contexthub.NanSessionRequest")
+}
+
 func (s *NanSessionRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

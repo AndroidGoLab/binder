@@ -14,6 +14,13 @@ type LogicalChannelResponse struct {
 
 var _ parcel.Parcelable = (*LogicalChannelResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.secure_element.LogicalChannelResponse decode into LogicalChannelResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[LogicalChannelResponse]("android.hardware.secure_element.LogicalChannelResponse")
+}
+
 func (s *LogicalChannelResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,13 @@ type AmbientBrightnessDayStats struct {
 
 var _ parcel.Parcelable = (*AmbientBrightnessDayStats)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.display.AmbientBrightnessDayStats decode into AmbientBrightnessDayStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmbientBrightnessDayStats]("android.hardware.display.AmbientBrightnessDayStats")
+}
+
 func (s *AmbientBrightnessDayStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

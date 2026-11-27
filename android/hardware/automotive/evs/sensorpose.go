@@ -14,6 +14,11 @@ type SensorPose struct {
 
 var _ parcel.Parcelable = (*SensorPose)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.SensorPose decode into SensorPose.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SensorPose]("android.hardware.automotive.evs.SensorPose") }
+
 func (s *SensorPose) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

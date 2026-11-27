@@ -155,15 +155,20 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(touchpad)
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
 		_data.WriteFloat32(pressure)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(touchpad)
 			case 1:
@@ -221,13 +226,18 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(touchpad)
 		_data.WriteInt32(buttons)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(touchpad)
 			case 1:
@@ -283,14 +293,19 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 		"F",
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(touchpad)
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(touchpad)
 			case 1:

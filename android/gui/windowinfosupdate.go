@@ -12,6 +12,11 @@ type WindowInfosUpdate struct {
 
 var _ parcel.Parcelable = (*WindowInfosUpdate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.WindowInfosUpdate decode into WindowInfosUpdate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[WindowInfosUpdate]("android.gui.WindowInfosUpdate") }
+
 func (s *WindowInfosUpdate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

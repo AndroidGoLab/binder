@@ -72,15 +72,20 @@ func (p *JobServiceProxy) StartJob(
 	_compiledDescs := []string{
 		"Landroid/app/job/JobParameters;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -127,15 +132,20 @@ func (p *JobServiceProxy) StopJob(
 	_compiledDescs := []string{
 		"Landroid/app/job/JobParameters;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -182,15 +192,20 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	_compiledDescs := []string{
 		"Landroid/app/job/JobParameters;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -239,6 +254,7 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 		"Landroid/app/job/JobParameters;",
 		"Landroid/app/job/JobWorkItem;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -249,9 +265,13 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -305,6 +325,7 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 		"Landroid/app/job/JobParameters;",
 		"Landroid/app/job/JobWorkItem;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
@@ -315,9 +336,13 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {

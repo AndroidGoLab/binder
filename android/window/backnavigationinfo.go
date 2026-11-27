@@ -15,6 +15,11 @@ type BackNavigationInfo struct {
 
 var _ parcel.Parcelable = (*BackNavigationInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.BackNavigationInfo decode into BackNavigationInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[BackNavigationInfo]("android.window.BackNavigationInfo") }
+
 func (s *BackNavigationInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

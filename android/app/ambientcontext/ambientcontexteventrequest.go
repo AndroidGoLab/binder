@@ -12,6 +12,13 @@ type AmbientContextEventRequest struct {
 
 var _ parcel.Parcelable = (*AmbientContextEventRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ambientcontext.AmbientContextEventRequest decode into AmbientContextEventRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AmbientContextEventRequest]("android.app.ambientcontext.AmbientContextEventRequest")
+}
+
 func (s *AmbientContextEventRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

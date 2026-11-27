@@ -15,6 +15,13 @@ type EnrollmentFrame struct {
 
 var _ parcel.Parcelable = (*EnrollmentFrame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.biometrics.face.EnrollmentFrame decode into EnrollmentFrame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[EnrollmentFrame]("android.hardware.biometrics.face.EnrollmentFrame")
+}
+
 func (s *EnrollmentFrame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,13 @@ type IBluetoothAudioProviderLeAudioSubgroupBisConfiguration struct {
 
 var _ parcel.Parcelable = (*IBluetoothAudioProviderLeAudioSubgroupBisConfiguration)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.IBluetoothAudioProvider$LeAudioSubgroupBisConfiguration decode into IBluetoothAudioProviderLeAudioSubgroupBisConfiguration.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IBluetoothAudioProviderLeAudioSubgroupBisConfiguration]("android.hardware.bluetooth.audio.IBluetoothAudioProvider$LeAudioSubgroupBisConfiguration")
+}
+
 func (s *IBluetoothAudioProviderLeAudioSubgroupBisConfiguration) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

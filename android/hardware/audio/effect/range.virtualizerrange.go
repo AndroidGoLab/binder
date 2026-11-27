@@ -14,6 +14,13 @@ type RangeVirtualizerRange struct {
 
 var _ parcel.Parcelable = (*RangeVirtualizerRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$VirtualizerRange decode into RangeVirtualizerRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeVirtualizerRange]("android.hardware.audio.effect.Range$VirtualizerRange")
+}
+
 func (s *RangeVirtualizerRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

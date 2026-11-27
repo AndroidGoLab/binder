@@ -12,6 +12,11 @@ type QosSocketInfo struct {
 
 var _ parcel.Parcelable = (*QosSocketInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.net.QosSocketInfo decode into QosSocketInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[QosSocketInfo]("android.net.QosSocketInfo") }
+
 func (s *QosSocketInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

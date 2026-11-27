@@ -74,15 +74,20 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 		"Ljava/lang/String;",
 		"Lcom/android/internal/os/IParcelFileDescriptorFactory;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packagePath)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packagePath)
 			case 1:
@@ -153,14 +158,19 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packagePath)
 		_data.WriteInt32(flags)
 		_data.WriteString16(abiOverride)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packagePath)
 			case 1:
@@ -224,12 +234,17 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filename)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(filename)
 			}
@@ -291,13 +306,18 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packagePath)
 		_data.WriteString16(abiOverride)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packagePath)
 			case 1:

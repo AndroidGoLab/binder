@@ -16,6 +16,11 @@ type Config struct {
 
 var _ parcel.Parcelable = (*Config)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.ranging.Config decode into Config.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Config]("android.hardware.bluetooth.ranging.Config") }
+
 func (s *Config) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

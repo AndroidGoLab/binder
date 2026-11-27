@@ -19,6 +19,13 @@ type UltrasonicsDataFrameDesc struct {
 
 var _ parcel.Parcelable = (*UltrasonicsDataFrameDesc)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.UltrasonicsDataFrameDesc decode into UltrasonicsDataFrameDesc.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UltrasonicsDataFrameDesc]("android.hardware.automotive.evs.UltrasonicsDataFrameDesc")
+}
+
 func (s *UltrasonicsDataFrameDesc) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

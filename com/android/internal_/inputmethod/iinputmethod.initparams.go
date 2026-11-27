@@ -16,6 +16,13 @@ type IInputMethodInitParams struct {
 
 var _ parcel.Parcelable = (*IInputMethodInitParams)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.inputmethod.IInputMethod$InitParams decode into IInputMethodInitParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IInputMethodInitParams]("com.android.internal.inputmethod.IInputMethod$InitParams")
+}
+
 func (s *IInputMethodInitParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

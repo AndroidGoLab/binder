@@ -13,6 +13,11 @@ type Announcement struct {
 
 var _ parcel.Parcelable = (*Announcement)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.Announcement decode into Announcement.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Announcement]("android.hardware.radio.Announcement") }
+
 func (s *Announcement) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -26,6 +26,11 @@ type JobParameters struct {
 
 var _ parcel.Parcelable = (*JobParameters)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.job.JobParameters decode into JobParameters.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[JobParameters]("android.app.job.JobParameters") }
+
 func (s *JobParameters) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -33,7 +38,7 @@ func (s *JobParameters) MarshalParcel(
 	p.WriteInt32(s.JobId)
 	p.WriteString16(s.JobNamespace)
 	p.WriteInt32(-1) // null Extras
-	if _err := os.WriteBundle(ctx, p, s.TransientExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.TransientExtras); _err != nil {
 		return _err
 	}
 	if s.ClipData != nil {
@@ -89,7 +94,7 @@ func (s *JobParameters) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := os.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

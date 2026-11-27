@@ -15,6 +15,13 @@ type CameraStatusAndId struct {
 
 var _ parcel.Parcelable = (*CameraStatusAndId)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.cameraservice.service.CameraStatusAndId decode into CameraStatusAndId.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CameraStatusAndId]("android.frameworks.cameraservice.service.CameraStatusAndId")
+}
+
 func (s *CameraStatusAndId) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

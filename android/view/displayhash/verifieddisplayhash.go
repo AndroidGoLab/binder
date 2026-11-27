@@ -14,6 +14,13 @@ type VerifiedDisplayHash struct {
 
 var _ parcel.Parcelable = (*VerifiedDisplayHash)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.displayhash.VerifiedDisplayHash decode into VerifiedDisplayHash.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VerifiedDisplayHash]("android.view.displayhash.VerifiedDisplayHash")
+}
+
 func (s *VerifiedDisplayHash) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

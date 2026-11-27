@@ -128,12 +128,17 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(size)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(size)
 			}
@@ -227,12 +232,17 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(index)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(index)
 			}
@@ -289,13 +299,18 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(index)
 		_data.WriteInt32(value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(index)
 			case 1:
@@ -474,15 +489,20 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	_compiledDescs := []string{
 		"Landroid/util/MemoryIntArray;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := array.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := array.MarshalParcel(ctx, _data); _err != nil {

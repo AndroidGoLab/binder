@@ -13,6 +13,11 @@ type SessionConfig struct {
 
 var _ parcel.Parcelable = (*SessionConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.power.SessionConfig decode into SessionConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SessionConfig]("android.hardware.power.SessionConfig") }
+
 func (s *SessionConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

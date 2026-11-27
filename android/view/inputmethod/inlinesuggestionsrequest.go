@@ -18,6 +18,13 @@ type InlineSuggestionsRequest struct {
 
 var _ parcel.Parcelable = (*InlineSuggestionsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.InlineSuggestionsRequest decode into InlineSuggestionsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InlineSuggestionsRequest]("android.view.inputmethod.InlineSuggestionsRequest")
+}
+
 func (s *InlineSuggestionsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -27,7 +34,7 @@ func (s *InlineSuggestionsRequest) MarshalParcel(
 	p.WriteInt32(-1) // null InlinePresentationSpecs
 	p.WriteString16(s.HostPackageName)
 	p.WriteInt32(0) // null SupportedLocales
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.HostDisplayId)

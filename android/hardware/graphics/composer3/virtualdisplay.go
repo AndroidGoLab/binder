@@ -15,6 +15,13 @@ type VirtualDisplay struct {
 
 var _ parcel.Parcelable = (*VirtualDisplay)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.VirtualDisplay decode into VirtualDisplay.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualDisplay]("android.hardware.graphics.composer3.VirtualDisplay")
+}
+
 func (s *VirtualDisplay) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

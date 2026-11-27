@@ -14,6 +14,11 @@ type PageRange struct {
 
 var _ parcel.Parcelable = (*PageRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.print.PageRange decode into PageRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PageRange]("android.print.PageRange") }
+
 func (s *PageRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type ZOrder struct {
 
 var _ parcel.Parcelable = (*ZOrder)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ZOrder decode into ZOrder.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ZOrder]("android.hardware.graphics.composer3.ZOrder") }
+
 func (s *ZOrder) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

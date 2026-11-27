@@ -12,6 +12,13 @@ type VirtualTouchscreenConfig struct {
 
 var _ parcel.Parcelable = (*VirtualTouchscreenConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.input.VirtualTouchscreenConfig decode into VirtualTouchscreenConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VirtualTouchscreenConfig]("android.hardware.input.VirtualTouchscreenConfig")
+}
+
 func (s *VirtualTouchscreenConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

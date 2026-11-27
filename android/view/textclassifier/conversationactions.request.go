@@ -12,6 +12,13 @@ type ConversationActionsRequest struct {
 
 var _ parcel.Parcelable = (*ConversationActionsRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.ConversationActions$Request decode into ConversationActionsRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConversationActionsRequest]("android.view.textclassifier.ConversationActions$Request")
+}
+
 func (s *ConversationActionsRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

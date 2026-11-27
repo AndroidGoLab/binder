@@ -22,6 +22,13 @@ type AccessibilityEvent struct {
 
 var _ parcel.Parcelable = (*AccessibilityEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.accessibility.AccessibilityEvent decode into AccessibilityEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AccessibilityEvent]("android.view.accessibility.AccessibilityEvent")
+}
+
 func (s *AccessibilityEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

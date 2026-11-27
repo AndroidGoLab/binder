@@ -12,6 +12,13 @@ type ScreenCaptureScreenshotHardwareBuffer struct {
 
 var _ parcel.Parcelable = (*ScreenCaptureScreenshotHardwareBuffer)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.ScreenCapture$ScreenshotHardwareBuffer decode into ScreenCaptureScreenshotHardwareBuffer.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ScreenCaptureScreenshotHardwareBuffer]("android.window.ScreenCapture$ScreenshotHardwareBuffer")
+}
+
 func (s *ScreenCaptureScreenshotHardwareBuffer) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

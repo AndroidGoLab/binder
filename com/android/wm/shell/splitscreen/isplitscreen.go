@@ -127,14 +127,19 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	_compiledDescs := []string{
 		"Lcom/android/wm/shell/splitscreen/ISplitScreenListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -180,14 +185,19 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	_compiledDescs := []string{
 		"Lcom/android/wm/shell/splitscreen/ISplitScreenListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -233,14 +243,19 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	_compiledDescs := []string{
 		"Lcom/android/wm/shell/splitscreen/ISplitSelectListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -286,14 +301,19 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	_compiledDescs := []string{
 		"Lcom/android/wm/shell/splitscreen/ISplitSelectListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -334,12 +354,17 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			}
@@ -378,12 +403,17 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(toTopTaskId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(toTopTaskId)
 			}
@@ -422,12 +452,17 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(exitSplitScreenOnHide)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(exitSplitScreenOnHide)
 			}
@@ -475,6 +510,7 @@ func (p *SplitScreenProxy) StartTask(
 		"I",
 		"Landroid/os/Bundle;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(position)
@@ -483,9 +519,13 @@ func (p *SplitScreenProxy) StartTask(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
@@ -546,6 +586,7 @@ func (p *SplitScreenProxy) StartShortcut(
 		"Landroid/os/UserHandle;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
@@ -563,9 +604,13 @@ func (p *SplitScreenProxy) StartShortcut(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, _di, _err)
+				}
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
@@ -638,6 +683,7 @@ func (p *SplitScreenProxy) StartIntent(
 		"Landroid/os/Bundle;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -658,9 +704,13 @@ func (p *SplitScreenProxy) StartIntent(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
@@ -740,6 +790,7 @@ func (p *SplitScreenProxy) StartTasks(
 		"Landroid/window/RemoteTransition;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId1)
 		_data.WriteInt32(1)
@@ -762,9 +813,13 @@ func (p *SplitScreenProxy) StartTasks(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId1)
 			case 1:
@@ -850,6 +905,7 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 		"Landroid/window/RemoteTransition;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -876,9 +932,13 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -967,6 +1027,7 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 		"Landroid/window/RemoteTransition;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -992,9 +1053,13 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -1081,6 +1146,7 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 		"Landroid/view/RemoteAnimationAdapter;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId1)
 		_data.WriteInt32(1)
@@ -1103,9 +1169,13 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(taskId1)
 			case 1:
@@ -1191,6 +1261,7 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 		"Landroid/view/RemoteAnimationAdapter;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -1217,9 +1288,13 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -1308,6 +1383,7 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 		"Landroid/view/RemoteAnimationAdapter;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -1333,9 +1409,13 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -1430,6 +1510,7 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 		"Landroid/view/RemoteAnimationAdapter;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
@@ -1468,9 +1549,13 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
@@ -1582,6 +1667,7 @@ func (p *SplitScreenProxy) StartIntents(
 		"Landroid/window/RemoteTransition;",
 		"Lcom/android/internal/logging/InstanceId;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
@@ -1620,9 +1706,13 @@ func (p *SplitScreenProxy) StartIntents(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
@@ -1707,6 +1797,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	_compiledDescs := []string{
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if appTargets == nil {
 			_data.WriteInt32(-1)
@@ -1720,9 +1811,13 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _di, _err)
+				}
 			case 0:
 				if appTargets == nil {
 					_data.WriteInt32(-1)
@@ -1805,6 +1900,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	_compiledDescs := []string{
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if appTargets == nil {
 			_data.WriteInt32(-1)
@@ -1818,9 +1914,13 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _di, _err)
+				}
 			case 0:
 				if appTargets == nil {
 					_data.WriteInt32(-1)

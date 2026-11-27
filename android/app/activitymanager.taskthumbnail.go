@@ -12,6 +12,13 @@ type ActivityManagerTaskThumbnail struct {
 
 var _ parcel.Parcelable = (*ActivityManagerTaskThumbnail)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.ActivityManager$TaskThumbnail decode into ActivityManagerTaskThumbnail.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityManagerTaskThumbnail]("android.app.ActivityManager$TaskThumbnail")
+}
+
 func (s *ActivityManagerTaskThumbnail) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

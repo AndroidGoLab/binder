@@ -29,6 +29,11 @@ type Address struct {
 
 var _ parcel.Parcelable = (*Address)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.Address decode into Address.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Address]("android.location.Address") }
+
 func (s *Address) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -53,7 +58,7 @@ func (s *Address) MarshalParcel(
 	p.WriteInt32(0) // null Longitude
 	p.WriteString16(s.Phone)
 	p.WriteString16(s.Url)
-	if _err := types.WriteBundle(ctx, p, s.Extras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.Extras); _err != nil {
 		return _err
 	}
 	return nil
@@ -151,7 +156,7 @@ func (s *Address) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

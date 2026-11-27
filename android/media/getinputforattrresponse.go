@@ -17,6 +17,13 @@ type GetInputForAttrResponse struct {
 
 var _ parcel.Parcelable = (*GetInputForAttrResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.GetInputForAttrResponse decode into GetInputForAttrResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GetInputForAttrResponse]("android.media.GetInputForAttrResponse")
+}
+
 func (s *GetInputForAttrResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -12,6 +12,11 @@ type SharedMemory struct {
 
 var _ parcel.Parcelable = (*SharedMemory)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.SharedMemory decode into SharedMemory.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SharedMemory]("android.os.SharedMemory") }
+
 func (s *SharedMemory) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

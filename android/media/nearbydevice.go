@@ -14,6 +14,11 @@ type NearbyDevice struct {
 
 var _ parcel.Parcelable = (*NearbyDevice)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.NearbyDevice decode into NearbyDevice.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NearbyDevice]("android.media.NearbyDevice") }
+
 func (s *NearbyDevice) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

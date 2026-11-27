@@ -35,6 +35,11 @@ type NotificationChannel struct {
 
 var _ parcel.Parcelable = (*NotificationChannel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.NotificationChannel decode into NotificationChannel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[NotificationChannel]("android.app.NotificationChannel") }
+
 func (s *NotificationChannel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

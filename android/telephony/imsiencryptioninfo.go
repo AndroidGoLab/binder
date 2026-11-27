@@ -18,6 +18,13 @@ type ImsiEncryptionInfo struct {
 
 var _ parcel.Parcelable = (*ImsiEncryptionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ImsiEncryptionInfo decode into ImsiEncryptionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ImsiEncryptionInfo]("android.telephony.ImsiEncryptionInfo")
+}
+
 func (s *ImsiEncryptionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

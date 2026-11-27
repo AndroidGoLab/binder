@@ -23,13 +23,18 @@ type ImsCallProfile struct {
 
 var _ parcel.Parcelable = (*ImsCallProfile)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.ImsCallProfile decode into ImsCallProfile.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ImsCallProfile]("android.telephony.ims.ImsCallProfile") }
+
 func (s *ImsCallProfile) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ServiceType)
 	p.WriteInt32(s.CallType)
-	if _err := types.WriteBundle(ctx, p, s.FilteredExtras); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.FilteredExtras); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // null MediaProfile
@@ -57,7 +62,7 @@ func (s *ImsCallProfile) UnmarshalParcel(
 		return _err
 	}
 	{
-		_b, _bErr := types.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

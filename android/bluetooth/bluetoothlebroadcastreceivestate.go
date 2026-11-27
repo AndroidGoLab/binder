@@ -19,6 +19,13 @@ type BluetoothLeBroadcastReceiveState struct {
 
 var _ parcel.Parcelable = (*BluetoothLeBroadcastReceiveState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.bluetooth.BluetoothLeBroadcastReceiveState decode into BluetoothLeBroadcastReceiveState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[BluetoothLeBroadcastReceiveState]("android.bluetooth.BluetoothLeBroadcastReceiveState")
+}
+
 func (s *BluetoothLeBroadcastReceiveState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

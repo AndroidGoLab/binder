@@ -16,6 +16,11 @@ type GsiProgress struct {
 
 var _ parcel.Parcelable = (*GsiProgress)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gsi.GsiProgress decode into GsiProgress.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[GsiProgress]("android.gsi.GsiProgress") }
+
 func (s *GsiProgress) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

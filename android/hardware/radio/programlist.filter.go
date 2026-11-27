@@ -12,6 +12,13 @@ type ProgramListFilter struct {
 
 var _ parcel.Parcelable = (*ProgramListFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.ProgramList$Filter decode into ProgramListFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProgramListFilter]("android.hardware.radio.ProgramList$Filter")
+}
+
 func (s *ProgramListFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

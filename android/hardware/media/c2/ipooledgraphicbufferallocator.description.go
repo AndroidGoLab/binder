@@ -16,6 +16,13 @@ type IPooledGraphicBufferAllocatorDescription struct {
 
 var _ parcel.Parcelable = (*IPooledGraphicBufferAllocatorDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IPooledGraphicBufferAllocator$Description decode into IPooledGraphicBufferAllocatorDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IPooledGraphicBufferAllocatorDescription]("android.hardware.media.c2.IPooledGraphicBufferAllocator$Description")
+}
+
 func (s *IPooledGraphicBufferAllocatorDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

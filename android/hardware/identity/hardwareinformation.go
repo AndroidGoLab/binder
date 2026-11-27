@@ -18,6 +18,13 @@ type HardwareInformation struct {
 
 var _ parcel.Parcelable = (*HardwareInformation)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.identity.HardwareInformation decode into HardwareInformation.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[HardwareInformation]("android.hardware.identity.HardwareInformation")
+}
+
 func (s *HardwareInformation) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -16,6 +16,13 @@ type CompletionInfo struct {
 
 var _ parcel.Parcelable = (*CompletionInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.inputmethod.CompletionInfo decode into CompletionInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CompletionInfo]("android.view.inputmethod.CompletionInfo")
+}
+
 func (s *CompletionInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

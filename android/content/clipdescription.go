@@ -17,6 +17,11 @@ type ClipDescription struct {
 
 var _ parcel.Parcelable = (*ClipDescription)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.ClipDescription decode into ClipDescription.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[ClipDescription]("android.content.ClipDescription") }
+
 func (s *ClipDescription) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -14,6 +14,11 @@ type AppTargetEvent struct {
 
 var _ parcel.Parcelable = (*AppTargetEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.prediction.AppTargetEvent decode into AppTargetEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[AppTargetEvent]("android.app.prediction.AppTargetEvent") }
+
 func (s *AppTargetEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

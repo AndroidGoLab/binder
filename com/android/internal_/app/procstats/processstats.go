@@ -42,6 +42,13 @@ type ProcessStats struct {
 
 var _ parcel.Parcelable = (*ProcessStats)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.app.procstats.ProcessStats decode into ProcessStats.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ProcessStats]("com.android.internal.app.procstats.ProcessStats")
+}
+
 func (s *ProcessStats) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

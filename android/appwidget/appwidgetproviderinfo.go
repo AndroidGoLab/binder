@@ -35,6 +35,13 @@ type AppWidgetProviderInfo struct {
 
 var _ parcel.Parcelable = (*AppWidgetProviderInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.appwidget.AppWidgetProviderInfo decode into AppWidgetProviderInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppWidgetProviderInfo]("android.appwidget.AppWidgetProviderInfo")
+}
+
 func (s *AppWidgetProviderInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

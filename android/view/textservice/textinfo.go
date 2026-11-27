@@ -15,6 +15,11 @@ type TextInfo struct {
 
 var _ parcel.Parcelable = (*TextInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textservice.TextInfo decode into TextInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[TextInfo]("android.view.textservice.TextInfo") }
+
 func (s *TextInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

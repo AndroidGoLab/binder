@@ -18,6 +18,13 @@ type InstantAppRequestInfo struct {
 
 var _ parcel.Parcelable = (*InstantAppRequestInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.InstantAppRequestInfo decode into InstantAppRequestInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InstantAppRequestInfo]("android.content.pm.InstantAppRequestInfo")
+}
+
 func (s *InstantAppRequestInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

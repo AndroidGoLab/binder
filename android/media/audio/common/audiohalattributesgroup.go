@@ -15,6 +15,13 @@ type AudioHalAttributesGroup struct {
 
 var _ parcel.Parcelable = (*AudioHalAttributesGroup)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.audio.common.AudioHalAttributesGroup decode into AudioHalAttributesGroup.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AudioHalAttributesGroup]("android.media.audio.common.AudioHalAttributesGroup")
+}
+
 func (s *AudioHalAttributesGroup) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

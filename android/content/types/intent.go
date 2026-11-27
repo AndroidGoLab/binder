@@ -3,8 +3,6 @@ package types
 import (
 	"context"
 	"fmt"
-	netTypes "github.com/AndroidGoLab/binder/android/net/types"
-	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,11 +16,9 @@ type Intent struct {
 	ExtendedFlags   int32
 	Package         string
 	ContentUserHint int32
-	Uri             netTypes.Uri
 	ComponentName   ComponentName
 	Selector        *Intent
 	ClipData        *ClipData
-	Extras          *osTypes.Bundle
 	OriginalIntent  *Intent
 }
 
@@ -33,7 +29,7 @@ func (s *Intent) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Action)
-	if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
+	if _err := fmt.Errorf("android.net.Uri Intent.Uri: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	p.WriteString(s.Type)
@@ -67,9 +63,7 @@ func (s *Intent) MarshalParcel(
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.ContentUserHint)
-	if _err := osTypes.WriteBundle(ctx, p, s.Extras); _err != nil {
-		return _err
-	}
+	p.WriteInt32(-1) // null Extras
 	if s.OriginalIntent != nil {
 		p.WriteInt32(1)
 		if _err := s.OriginalIntent.MarshalParcel(ctx, p); _err != nil {
@@ -94,7 +88,7 @@ func (s *Intent) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
+	if _err := fmt.Errorf("android.net.Uri Intent.Uri: %w", parcel.ErrIncompleteCodec); _err != nil {
 		return _err
 	}
 	s.Type, _err = p.ReadString()

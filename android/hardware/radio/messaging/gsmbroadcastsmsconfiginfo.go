@@ -17,6 +17,13 @@ type GsmBroadcastSmsConfigInfo struct {
 
 var _ parcel.Parcelable = (*GsmBroadcastSmsConfigInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.radio.messaging.GsmBroadcastSmsConfigInfo decode into GsmBroadcastSmsConfigInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[GsmBroadcastSmsConfigInfo]("android.hardware.radio.messaging.GsmBroadcastSmsConfigInfo")
+}
+
 func (s *GsmBroadcastSmsConfigInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

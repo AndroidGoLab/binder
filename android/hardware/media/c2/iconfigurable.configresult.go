@@ -15,6 +15,13 @@ type IConfigurableConfigResult struct {
 
 var _ parcel.Parcelable = (*IConfigurableConfigResult)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IConfigurable$ConfigResult decode into IConfigurableConfigResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IConfigurableConfigResult]("android.hardware.media.c2.IConfigurable$ConfigResult")
+}
+
 func (s *IConfigurableConfigResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

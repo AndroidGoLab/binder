@@ -20,6 +20,13 @@ const (
 
 var _ parcel.Parcelable = (*CodecSpecificCapabilitiesLtvSupportedFrameDurations)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv$SupportedFrameDurations decode into CodecSpecificCapabilitiesLtvSupportedFrameDurations.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[CodecSpecificCapabilitiesLtvSupportedFrameDurations]("android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv$SupportedFrameDurations")
+}
+
 func (s *CodecSpecificCapabilitiesLtvSupportedFrameDurations) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

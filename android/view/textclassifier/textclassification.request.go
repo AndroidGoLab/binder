@@ -12,6 +12,13 @@ type TextClassificationRequest struct {
 
 var _ parcel.Parcelable = (*TextClassificationRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textclassifier.TextClassification$Request decode into TextClassificationRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[TextClassificationRequest]("android.view.textclassifier.TextClassification$Request")
+}
+
 func (s *TextClassificationRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

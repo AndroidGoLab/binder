@@ -16,6 +16,13 @@ type SuggestionsInfo struct {
 
 var _ parcel.Parcelable = (*SuggestionsInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.view.textservice.SuggestionsInfo decode into SuggestionsInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SuggestionsInfo]("android.view.textservice.SuggestionsInfo")
+}
+
 func (s *SuggestionsInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

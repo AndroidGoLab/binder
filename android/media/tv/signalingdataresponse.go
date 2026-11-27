@@ -13,6 +13,13 @@ type SignalingDataResponse struct {
 
 var _ parcel.Parcelable = (*SignalingDataResponse)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.tv.SignalingDataResponse decode into SignalingDataResponse.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SignalingDataResponse]("android.media.tv.SignalingDataResponse")
+}
+
 func (s *SignalingDataResponse) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

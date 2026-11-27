@@ -21,6 +21,11 @@ type FrontendInfo struct {
 
 var _ parcel.Parcelable = (*FrontendInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.tv.tuner.FrontendInfo decode into FrontendInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[FrontendInfo]("android.hardware.tv.tuner.FrontendInfo") }
+
 func (s *FrontendInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

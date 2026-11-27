@@ -15,6 +15,13 @@ type ClientTargetProperty struct {
 
 var _ parcel.Parcelable = (*ClientTargetProperty)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.ClientTargetProperty decode into ClientTargetProperty.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ClientTargetProperty]("android.hardware.graphics.composer3.ClientTargetProperty")
+}
+
 func (s *ClientTargetProperty) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

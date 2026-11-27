@@ -13,6 +13,13 @@ type NotificationListenerFilter struct {
 
 var _ parcel.Parcelable = (*NotificationListenerFilter)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.notification.NotificationListenerFilter decode into NotificationListenerFilter.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NotificationListenerFilter]("android.service.notification.NotificationListenerFilter")
+}
+
 func (s *NotificationListenerFilter) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

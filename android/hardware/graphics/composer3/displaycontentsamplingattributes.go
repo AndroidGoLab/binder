@@ -16,6 +16,13 @@ type DisplayContentSamplingAttributes struct {
 
 var _ parcel.Parcelable = (*DisplayContentSamplingAttributes)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.DisplayContentSamplingAttributes decode into DisplayContentSamplingAttributes.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DisplayContentSamplingAttributes]("android.hardware.graphics.composer3.DisplayContentSamplingAttributes")
+}
+
 func (s *DisplayContentSamplingAttributes) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

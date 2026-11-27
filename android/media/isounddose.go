@@ -85,12 +85,17 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	_compiledDescs := []string{
 		"F",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(rs2Value)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(rs2Value)
 			}
@@ -131,6 +136,7 @@ func (p *SoundDoseProxy) ResetCsd(
 		"F",
 		"[Landroid/media/SoundDoseRecord;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentCsd)
 		{
@@ -143,9 +149,13 @@ func (p *SoundDoseProxy) ResetCsd(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(currentCsd)
 			case 1:
@@ -196,13 +206,18 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 		"F",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(attenuationDB)
 		_data.WriteInt32(device)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _di, _err)
+				}
 			case 0:
 				_data.WriteFloat32(attenuationDB)
 			case 1:
@@ -243,12 +258,17 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(enabled)
 			}
@@ -287,6 +307,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	_compiledDescs := []string{
 		"[Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(audioDevices)))
@@ -298,9 +319,13 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(audioDevices)))
@@ -347,15 +372,20 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	_compiledDescs := []string{
 		"Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
@@ -529,12 +559,17 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(useFrameworkMel)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(useFrameworkMel)
 			}
@@ -573,12 +608,17 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 	_compiledDescs := []string{
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(computeCsdOnAllDevices)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _di, _err)
+				}
 			case 0:
 				_data.WriteBool(computeCsdOnAllDevices)
 			}

@@ -15,6 +15,13 @@ type UriRelativeFilterParcel struct {
 
 var _ parcel.Parcelable = (*UriRelativeFilterParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.UriRelativeFilterParcel decode into UriRelativeFilterParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UriRelativeFilterParcel]("android.content.UriRelativeFilterParcel")
+}
+
 func (s *UriRelativeFilterParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

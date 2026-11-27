@@ -15,6 +15,11 @@ type Country struct {
 
 var _ parcel.Parcelable = (*Country)(nil)
 
+// init makes Parcel.writeValue values of Java class android.location.Country decode into Country.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Country]("android.location.Country") }
+
 func (s *Country) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

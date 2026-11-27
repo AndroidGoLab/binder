@@ -15,6 +15,11 @@ type LeaseInfo struct {
 
 var _ parcel.Parcelable = (*LeaseInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.blob.LeaseInfo decode into LeaseInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[LeaseInfo]("android.app.blob.LeaseInfo") }
+
 func (s *LeaseInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

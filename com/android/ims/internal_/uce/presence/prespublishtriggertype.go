@@ -13,6 +13,13 @@ type PresPublishTriggerType struct {
 
 var _ parcel.Parcelable = (*PresPublishTriggerType)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.ims.internal.uce.presence.PresPublishTriggerType decode into PresPublishTriggerType.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresPublishTriggerType]("com.android.ims.internal.uce.presence.PresPublishTriggerType")
+}
+
 func (s *PresPublishTriggerType) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

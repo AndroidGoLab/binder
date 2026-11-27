@@ -19,6 +19,11 @@ type JobWorkItem struct {
 
 var _ parcel.Parcelable = (*JobWorkItem)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.job.JobWorkItem decode into JobWorkItem.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[JobWorkItem]("android.app.job.JobWorkItem") }
+
 func (s *JobWorkItem) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

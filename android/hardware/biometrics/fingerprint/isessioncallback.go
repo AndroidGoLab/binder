@@ -101,12 +101,17 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(challenge)
 			}
@@ -156,12 +161,17 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(challenge)
 			}
@@ -213,13 +223,18 @@ func (p *SessionCallbackProxy) OnAcquired(
 		"B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(info))
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAcquired, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(info))
 			case 1:
@@ -273,13 +288,18 @@ func (p *SessionCallbackProxy) OnError(
 		"B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(error_))
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnError, _di, _err)
+				}
 			case 0:
 				_data.WritePaddedByte(byte(error_))
 			case 1:
@@ -333,13 +353,18 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(enrollmentId)
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(enrollmentId)
 			case 1:
@@ -393,6 +418,7 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 		"I",
 		"Landroid/hardware/keymaster/HardwareAuthToken;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(enrollmentId)
 		_data.WriteInt32(1)
@@ -400,9 +426,13 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(enrollmentId)
 			case 1:
@@ -496,12 +526,17 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(durationMillis)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(durationMillis)
 			}
@@ -668,6 +703,7 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(enrollmentIds)))
@@ -676,9 +712,13 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(enrollmentIds)))
@@ -733,6 +773,7 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	_compiledDescs := []string{
 		"[I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(enrollmentIds)))
@@ -741,9 +782,13 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 			}
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, _di, _err)
+				}
 			case 0:
 				{
 					_data.WriteInt32(int32(len(enrollmentIds)))
@@ -798,12 +843,17 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(authenticatorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(authenticatorId)
 			}
@@ -853,12 +903,17 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	_compiledDescs := []string{
 		"J",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(newAuthenticatorId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, _di, _err)
+				}
 			case 0:
 				_data.WriteInt64(newAuthenticatorId)
 			}

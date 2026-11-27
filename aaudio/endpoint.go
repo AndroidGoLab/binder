@@ -18,6 +18,11 @@ type Endpoint struct {
 
 var _ parcel.Parcelable = (*Endpoint)(nil)
 
+// init makes Parcel.writeValue values of Java class aaudio.Endpoint decode into Endpoint.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Endpoint]("aaudio.Endpoint") }
+
 func (s *Endpoint) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

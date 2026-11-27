@@ -114,6 +114,7 @@ func (p *ImsServiceProxy) Open(
 		"Landroid/app/PendingIntent;",
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(serviceClass)
@@ -125,9 +126,13 @@ func (p *ImsServiceProxy) Open(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceOpen, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -201,12 +206,17 @@ func (p *ImsServiceProxy) Close(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceClose, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			}
@@ -260,14 +270,19 @@ func (p *ImsServiceProxy) IsConnected(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		_data.WriteInt32(serviceType)
 		_data.WriteInt32(callType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceIsConnected, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -326,12 +341,17 @@ func (p *ImsServiceProxy) IsOpened(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceIsOpened, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			}
@@ -393,15 +413,20 @@ func (p *ImsServiceProxy) SetRegistrationListener(
 		"I",
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceSetRegistrationListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -472,6 +497,7 @@ func (p *ImsServiceProxy) AddRegistrationListener(
 		"I",
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(serviceClass)
@@ -479,9 +505,13 @@ func (p *ImsServiceProxy) AddRegistrationListener(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceAddRegistrationListener, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
@@ -549,14 +579,19 @@ func (p *ImsServiceProxy) CreateCallProfile(
 		"I",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		_data.WriteInt32(serviceType)
 		_data.WriteInt32(callType)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -629,6 +664,7 @@ func (p *ImsServiceProxy) CreateCallSession(
 		"Landroid/telephony/ims/ImsCallProfile;",
 		"Lcom/android/ims/internal/IImsCallSessionListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		_data.WriteInt32(1)
@@ -639,9 +675,13 @@ func (p *ImsServiceProxy) CreateCallSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -723,13 +763,18 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 		"I",
 		"Ljava/lang/String;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		_data.WriteString16(callId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -802,12 +847,17 @@ func (p *ImsServiceProxy) GetUtInterface(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			}
@@ -878,12 +928,17 @@ func (p *ImsServiceProxy) GetConfigInterface(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			}
@@ -949,12 +1004,17 @@ func (p *ImsServiceProxy) TurnOnIms(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOnIms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			}
@@ -1004,12 +1064,17 @@ func (p *ImsServiceProxy) TurnOffIms(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOffIms, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(phoneId)
 			}
@@ -1064,12 +1129,17 @@ func (p *ImsServiceProxy) GetEcbmInterface(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			}
@@ -1139,6 +1209,7 @@ func (p *ImsServiceProxy) SetUiTTYMode(
 		"I",
 		"Landroid/os/Message;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 		_data.WriteInt32(uiTtyMode)
@@ -1147,9 +1218,13 @@ func (p *ImsServiceProxy) SetUiTTYMode(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceSetUiTTYMode, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			case 1:
@@ -1211,12 +1286,17 @@ func (p *ImsServiceProxy) GetMultiEndpointInterface(
 	_compiledDescs := []string{
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceId)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(serviceId)
 			}

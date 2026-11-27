@@ -12,6 +12,11 @@ type InputTransferToken struct {
 
 var _ parcel.Parcelable = (*InputTransferToken)(nil)
 
+// init makes Parcel.writeValue values of Java class android.window.InputTransferToken decode into InputTransferToken.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[InputTransferToken]("android.window.InputTransferToken") }
+
 func (s *InputTransferToken) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

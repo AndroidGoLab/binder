@@ -16,6 +16,13 @@ type IncrementalNewFileParams struct {
 
 var _ parcel.Parcelable = (*IncrementalNewFileParams)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.incremental.IncrementalNewFileParams decode into IncrementalNewFileParams.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IncrementalNewFileParams]("android.os.incremental.IncrementalNewFileParams")
+}
+
 func (s *IncrementalNewFileParams) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

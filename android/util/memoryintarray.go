@@ -12,6 +12,11 @@ type MemoryIntArray struct {
 
 var _ parcel.Parcelable = (*MemoryIntArray)(nil)
 
+// init makes Parcel.writeValue values of Java class android.util.MemoryIntArray decode into MemoryIntArray.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MemoryIntArray]("android.util.MemoryIntArray") }
+
 func (s *MemoryIntArray) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

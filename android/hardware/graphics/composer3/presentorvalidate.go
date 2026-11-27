@@ -14,6 +14,13 @@ type PresentOrValidate struct {
 
 var _ parcel.Parcelable = (*PresentOrValidate)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.PresentOrValidate decode into PresentOrValidate.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[PresentOrValidate]("android.hardware.graphics.composer3.PresentOrValidate")
+}
+
 func (s *PresentOrValidate) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

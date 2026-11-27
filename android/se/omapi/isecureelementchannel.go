@@ -241,6 +241,7 @@ func (p *SecureElementChannelProxy) Transmit(
 	_compiledDescs := []string{
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if command == nil {
 			_data.WriteInt32(0)
@@ -248,9 +249,13 @@ func (p *SecureElementChannelProxy) Transmit(
 			_data.WriteByteArray(command)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _di, _err)
+				}
 			case 0:
 				if command == nil {
 					_data.WriteInt32(0)

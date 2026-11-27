@@ -14,6 +14,13 @@ type NumberOfSessions struct {
 
 var _ parcel.Parcelable = (*NumberOfSessions)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.drm.NumberOfSessions decode into NumberOfSessions.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[NumberOfSessions]("android.hardware.drm.NumberOfSessions")
+}
+
 func (s *NumberOfSessions) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

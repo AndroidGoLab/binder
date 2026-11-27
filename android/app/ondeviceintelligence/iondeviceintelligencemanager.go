@@ -82,15 +82,20 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	_compiledDescs := []string{
 		"Landroid/os/RemoteCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetVersion, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
@@ -139,15 +144,20 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 		"I",
 		"Landroid/app/ondeviceintelligence/IFeatureCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(featureId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeature, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(featureId)
 			case 1:
@@ -195,14 +205,19 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 	_compiledDescs := []string{
 		"Landroid/app/ondeviceintelligence/IListFeaturesCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listFeaturesCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerListFeatures, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listFeaturesCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -250,6 +265,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 		"Landroid/app/ondeviceintelligence/Feature;",
 		"Landroid/app/ondeviceintelligence/IFeatureDetailsCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -259,9 +275,13 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerGetFeatureDetails, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -316,6 +336,7 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/IDownloadCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -328,9 +349,13 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -391,6 +416,7 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/ITokenCountCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -407,9 +433,13 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerRequestTokenCount, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -479,6 +509,7 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 		"Landroid/app/ondeviceintelligence/IProcessingSignal;",
 		"Landroid/app/ondeviceintelligence/IResponseCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -499,9 +530,13 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequest, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -577,6 +612,7 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 		"Landroid/app/ondeviceintelligence/IProcessingSignal;",
 		"Landroid/app/ondeviceintelligence/IStreamingResponseCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
@@ -597,9 +633,13 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceManager+"."+MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := feature.MarshalParcel(ctx, _data); _err != nil {

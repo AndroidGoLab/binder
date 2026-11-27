@@ -18,6 +18,13 @@ type DppConfigurationData struct {
 
 var _ parcel.Parcelable = (*DppConfigurationData)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.wifi.supplicant.DppConfigurationData decode into DppConfigurationData.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DppConfigurationData]("android.hardware.wifi.supplicant.DppConfigurationData")
+}
+
 func (s *DppConfigurationData) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

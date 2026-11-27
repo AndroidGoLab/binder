@@ -14,6 +14,13 @@ type IPreparedModelParcel struct {
 
 var _ parcel.Parcelable = (*IPreparedModelParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.IPreparedModelParcel decode into IPreparedModelParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IPreparedModelParcel]("android.hardware.neuralnetworks.IPreparedModelParcel")
+}
+
 func (s *IPreparedModelParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

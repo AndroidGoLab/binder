@@ -16,6 +16,13 @@ type DataLoaderParamsParcel struct {
 
 var _ parcel.Parcelable = (*DataLoaderParamsParcel)(nil)
 
+// init makes Parcel.writeValue values of Java class android.content.pm.DataLoaderParamsParcel decode into DataLoaderParamsParcel.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[DataLoaderParamsParcel]("android.content.pm.DataLoaderParamsParcel")
+}
+
 func (s *DataLoaderParamsParcel) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

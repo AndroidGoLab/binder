@@ -14,6 +14,13 @@ type OutputShape struct {
 
 var _ parcel.Parcelable = (*OutputShape)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.neuralnetworks.OutputShape decode into OutputShape.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OutputShape]("android.hardware.neuralnetworks.OutputShape")
+}
+
 func (s *OutputShape) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

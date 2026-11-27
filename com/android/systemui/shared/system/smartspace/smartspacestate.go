@@ -12,6 +12,13 @@ type SmartspaceState struct {
 
 var _ parcel.Parcelable = (*SmartspaceState)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.systemui.shared.system.smartspace.SmartspaceState decode into SmartspaceState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[SmartspaceState]("com.android.systemui.shared.system.smartspace.SmartspaceState")
+}
+
 func (s *SmartspaceState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

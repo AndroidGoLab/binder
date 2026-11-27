@@ -12,6 +12,13 @@ type UserManagerEnforcingUser struct {
 
 var _ parcel.Parcelable = (*UserManagerEnforcingUser)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.UserManager$EnforcingUser decode into UserManagerEnforcingUser.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UserManagerEnforcingUser]("android.os.UserManager$EnforcingUser")
+}
+
 func (s *UserManagerEnforcingUser) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

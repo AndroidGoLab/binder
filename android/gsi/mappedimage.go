@@ -13,6 +13,11 @@ type MappedImage struct {
 
 var _ parcel.Parcelable = (*MappedImage)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gsi.MappedImage decode into MappedImage.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[MappedImage]("android.gsi.MappedImage") }
+
 func (s *MappedImage) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

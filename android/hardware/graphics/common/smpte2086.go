@@ -18,6 +18,11 @@ type Smpte2086 struct {
 
 var _ parcel.Parcelable = (*Smpte2086)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.common.Smpte2086 decode into Smpte2086.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Smpte2086]("android.hardware.graphics.common.Smpte2086") }
+
 func (s *Smpte2086) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

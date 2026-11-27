@@ -13,6 +13,13 @@ type VisibleActivityInfo struct {
 
 var _ parcel.Parcelable = (*VisibleActivityInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.voice.VisibleActivityInfo decode into VisibleActivityInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[VisibleActivityInfo]("android.service.voice.VisibleActivityInfo")
+}
+
 func (s *VisibleActivityInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

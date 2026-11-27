@@ -77,6 +77,7 @@ func (p *RecognitionServiceProxy) StartListening(
 		"Landroid/speech/IRecognitionListener;",
 		"Landroid/content/AttributionSource;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -90,9 +91,13 @@ func (p *RecognitionServiceProxy) StartListening(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -148,14 +153,19 @@ func (p *RecognitionServiceProxy) StopListening(
 	_compiledDescs := []string{
 		"Landroid/speech/IRecognitionListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -203,15 +213,20 @@ func (p *RecognitionServiceProxy) Cancel(
 		"Landroid/speech/IRecognitionListener;",
 		"Z",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isShutdown)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _di, _err)
+				}
 			case 0:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
@@ -263,6 +278,7 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 		"Landroid/content/AttributionSource;",
 		"Landroid/speech/IRecognitionSupportCallback;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -276,9 +292,13 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -338,6 +358,7 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 		"Landroid/content/AttributionSource;",
 		"Landroid/speech/IModelDownloadListener;",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -351,9 +372,13 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 			return _err
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _di, _err)
+				}
 			case 0:
 				_data.WriteInt32(1)
 				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {

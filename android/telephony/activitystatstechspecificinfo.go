@@ -15,6 +15,13 @@ type ActivityStatsTechSpecificInfo struct {
 
 var _ parcel.Parcelable = (*ActivityStatsTechSpecificInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ActivityStatsTechSpecificInfo decode into ActivityStatsTechSpecificInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ActivityStatsTechSpecificInfo]("android.telephony.ActivityStatsTechSpecificInfo")
+}
+
 func (s *ActivityStatsTechSpecificInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

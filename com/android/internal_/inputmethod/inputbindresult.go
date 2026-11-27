@@ -18,6 +18,13 @@ type InputBindResult struct {
 
 var _ parcel.Parcelable = (*InputBindResult)(nil)
 
+// init makes Parcel.writeValue values of Java class com.android.internal.inputmethod.InputBindResult decode into InputBindResult.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[InputBindResult]("com.android.internal.inputmethod.InputBindResult")
+}
+
 func (s *InputBindResult) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

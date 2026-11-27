@@ -17,6 +17,13 @@ type KeyMintHardwareInfo struct {
 
 var _ parcel.Parcelable = (*KeyMintHardwareInfo)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.security.keymint.KeyMintHardwareInfo decode into KeyMintHardwareInfo.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[KeyMintHardwareInfo]("android.hardware.security.keymint.KeyMintHardwareInfo")
+}
+
 func (s *KeyMintHardwareInfo) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

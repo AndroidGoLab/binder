@@ -15,6 +15,11 @@ type PowerSaveState struct {
 
 var _ parcel.Parcelable = (*PowerSaveState)(nil)
 
+// init makes Parcel.writeValue values of Java class android.os.PowerSaveState decode into PowerSaveState.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[PowerSaveState]("android.os.PowerSaveState") }
+
 func (s *PowerSaveState) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -17,6 +17,13 @@ type OverlayPropertiesSupportedBufferCombinations struct {
 
 var _ parcel.Parcelable = (*OverlayPropertiesSupportedBufferCombinations)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.graphics.composer3.OverlayProperties$SupportedBufferCombinations decode into OverlayPropertiesSupportedBufferCombinations.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[OverlayPropertiesSupportedBufferCombinations]("android.hardware.graphics.composer3.OverlayProperties$SupportedBufferCombinations")
+}
+
 func (s *OverlayPropertiesSupportedBufferCombinations) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

@@ -13,6 +13,11 @@ type SurroundSoundConfig struct {
 
 var _ parcel.Parcelable = (*SurroundSoundConfig)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.SurroundSoundConfig decode into SurroundSoundConfig.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SurroundSoundConfig]("android.media.SurroundSoundConfig") }
+
 func (s *SurroundSoundConfig) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

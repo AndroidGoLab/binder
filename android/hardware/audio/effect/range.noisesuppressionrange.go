@@ -14,6 +14,13 @@ type RangeNoiseSuppressionRange struct {
 
 var _ parcel.Parcelable = (*RangeNoiseSuppressionRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.audio.effect.Range$NoiseSuppressionRange decode into RangeNoiseSuppressionRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[RangeNoiseSuppressionRange]("android.hardware.audio.effect.Range$NoiseSuppressionRange")
+}
+
 func (s *RangeNoiseSuppressionRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

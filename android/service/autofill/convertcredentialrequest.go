@@ -16,6 +16,13 @@ type ConvertCredentialRequest struct {
 
 var _ parcel.Parcelable = (*ConvertCredentialRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.service.autofill.ConvertCredentialRequest decode into ConvertCredentialRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ConvertCredentialRequest]("android.service.autofill.ConvertCredentialRequest")
+}
+
 func (s *ConvertCredentialRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
@@ -28,7 +35,7 @@ func (s *ConvertCredentialRequest) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _err := osTypes.WriteBundle(ctx, p, s.ClientState); _err != nil {
+	if _err := p.WriteBaseBundle(ctx, s.ClientState); _err != nil {
 		return _err
 	}
 	return nil
@@ -50,7 +57,7 @@ func (s *ConvertCredentialRequest) UnmarshalParcel(
 		}
 	}
 	{
-		_b, _bErr := osTypes.ReadBundle(p)
+		_b, _bErr := p.ReadBaseBundle()
 		if _bErr != nil {
 			return _bErr
 		}

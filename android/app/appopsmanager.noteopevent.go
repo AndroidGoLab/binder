@@ -12,6 +12,13 @@ type AppOpsManagerNoteOpEvent struct {
 
 var _ parcel.Parcelable = (*AppOpsManagerNoteOpEvent)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.AppOpsManager$NoteOpEvent decode into AppOpsManagerNoteOpEvent.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[AppOpsManagerNoteOpEvent]("android.app.AppOpsManager$NoteOpEvent")
+}
+
 func (s *AppOpsManagerNoteOpEvent) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

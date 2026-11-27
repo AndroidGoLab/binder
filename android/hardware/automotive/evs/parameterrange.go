@@ -15,6 +15,13 @@ type ParameterRange struct {
 
 var _ parcel.Parcelable = (*ParameterRange)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.evs.ParameterRange decode into ParameterRange.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ParameterRange]("android.hardware.automotive.evs.ParameterRange")
+}
+
 func (s *ParameterRange) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

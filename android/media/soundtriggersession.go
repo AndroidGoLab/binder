@@ -16,6 +16,11 @@ type SoundTriggerSession struct {
 
 var _ parcel.Parcelable = (*SoundTriggerSession)(nil)
 
+// init makes Parcel.writeValue values of Java class android.media.SoundTriggerSession decode into SoundTriggerSession.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[SoundTriggerSession]("android.media.SoundTriggerSession") }
+
 func (s *SoundTriggerSession) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

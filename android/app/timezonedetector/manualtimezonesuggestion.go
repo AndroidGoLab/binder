@@ -13,6 +13,13 @@ type ManualTimeZoneSuggestion struct {
 
 var _ parcel.Parcelable = (*ManualTimeZoneSuggestion)(nil)
 
+// init makes Parcel.writeValue values of Java class android.app.timezonedetector.ManualTimeZoneSuggestion decode into ManualTimeZoneSuggestion.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[ManualTimeZoneSuggestion]("android.app.timezonedetector.ManualTimeZoneSuggestion")
+}
+
 func (s *ManualTimeZoneSuggestion) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

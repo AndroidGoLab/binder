@@ -15,6 +15,13 @@ type IComponentListenerRenderedFrame struct {
 
 var _ parcel.Parcelable = (*IComponentListenerRenderedFrame)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.media.c2.IComponentListener$RenderedFrame decode into IComponentListenerRenderedFrame.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[IComponentListenerRenderedFrame]("android.hardware.media.c2.IComponentListener$RenderedFrame")
+}
+
 func (s *IComponentListenerRenderedFrame) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

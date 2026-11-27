@@ -71,6 +71,7 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyId == nil {
 			_data.WriteInt32(0)
@@ -88,9 +89,13 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 			_data.WriteByteArray(CKN)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _di, _err)
+				}
 			case 0:
 				if keyId == nil {
 					_data.WriteInt32(0)
@@ -158,6 +163,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyId == nil {
 			_data.WriteInt32(0)
@@ -170,9 +176,13 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _di, _err)
+				}
 			case 0:
 				if keyId == nil {
 					_data.WriteInt32(0)
@@ -241,6 +251,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		"[B",
 		"I",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyId == nil {
 			_data.WriteInt32(0)
@@ -254,9 +265,13 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}
 		_data.WriteInt32(sakLength)
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _di, _err)
+				}
 			case 0:
 				if keyId == nil {
 					_data.WriteInt32(0)
@@ -325,6 +340,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyId == nil {
 			_data.WriteInt32(0)
@@ -337,9 +353,13 @@ func (p *MacsecPskPluginProxy) WrapSak(
 			_data.WriteByteArray(sak)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _di, _err)
+				}
 			case 0:
 				if keyId == nil {
 					_data.WriteInt32(0)
@@ -406,6 +426,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 		"[B",
 		"[B",
 	}
+	var _paramMap []int
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if keyId == nil {
 			_data.WriteInt32(0)
@@ -418,9 +439,13 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 			_data.WriteByteArray(sak)
 		}
 	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
+		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _di, _pi := range _paramMap {
 			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _di, _err)
+				}
 			case 0:
 				if keyId == nil {
 					_data.WriteInt32(0)

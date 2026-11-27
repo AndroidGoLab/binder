@@ -16,6 +16,11 @@ type CellIdentityGsm struct {
 
 var _ parcel.Parcelable = (*CellIdentityGsm)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.CellIdentityGsm decode into CellIdentityGsm.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[CellIdentityGsm]("android.telephony.CellIdentityGsm") }
+
 func (s *CellIdentityGsm) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

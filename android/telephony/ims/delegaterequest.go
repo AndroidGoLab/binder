@@ -12,6 +12,11 @@ type DelegateRequest struct {
 
 var _ parcel.Parcelable = (*DelegateRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.telephony.ims.DelegateRequest decode into DelegateRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[DelegateRequest]("android.telephony.ims.DelegateRequest") }
+
 func (s *DelegateRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

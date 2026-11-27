@@ -16,6 +16,13 @@ type UserIdentificationGetRequest struct {
 
 var _ parcel.Parcelable = (*UserIdentificationGetRequest)(nil)
 
+// init makes Parcel.writeValue values of Java class android.hardware.automotive.vehicle.UserIdentificationGetRequest decode into UserIdentificationGetRequest.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() {
+	parcel.RegisterParcelableClass[UserIdentificationGetRequest]("android.hardware.automotive.vehicle.UserIdentificationGetRequest")
+}
+
 func (s *UserIdentificationGetRequest) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

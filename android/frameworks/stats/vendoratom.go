@@ -17,6 +17,11 @@ type VendorAtom struct {
 
 var _ parcel.Parcelable = (*VendorAtom)(nil)
 
+// init makes Parcel.writeValue values of Java class android.frameworks.stats.VendorAtom decode into VendorAtom.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[VendorAtom]("android.frameworks.stats.VendorAtom") }
+
 func (s *VendorAtom) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,

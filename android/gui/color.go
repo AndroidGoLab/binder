@@ -16,6 +16,11 @@ type Color struct {
 
 var _ parcel.Parcelable = (*Color)(nil)
 
+// init makes Parcel.writeValue values of Java class android.gui.Color decode into Color.
+//
+// Example: a Bundle extra holding this Parcelable.
+func init() { parcel.RegisterParcelableClass[Color]("android.gui.Color") }
+
 func (s *Color) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
