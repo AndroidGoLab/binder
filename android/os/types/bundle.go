@@ -17,7 +17,7 @@ import (
 //	int32  count
 //	count × { String16 key, int32 valueType, value }
 //
-// String, Integer, Long, Boolean, null and nested Bundle values are decoded.
+// String, Integer, Long, Boolean, String[], null and nested Bundle values are decoded.
 // Decoding stops at the first value of another type; that entry and every
 // entry after it are kept as raw bytes and re-emitted unchanged by
 // MarshalParcel, so no data is dropped.
@@ -25,7 +25,7 @@ type Bundle struct {
 	// Native records the 'BNDN' magic.
 	Native bool
 	// Entries holds the decoded entries in wire order. Values are nil,
-	// string, int32, int64, bool or *Bundle.
+	// string, int32, int64, bool, []string (nil for a null array) or *Bundle.
 	Entries []BundleEntry
 	// Raw holds the undecoded tail entries, starting at the first entry
 	// whose value type is not decoded.
@@ -48,12 +48,13 @@ const (
 	bundleMagicNative = 0x4C444E44 // 'BNDN'
 
 	// Parcel.VAL_* value type tags.
-	bundleValNull    = -1
-	bundleValString  = 0
-	bundleValInteger = 1
-	bundleValBundle  = 3
-	bundleValLong    = 6
-	bundleValBoolean = 9
+	bundleValNull        = -1
+	bundleValString      = 0
+	bundleValInteger     = 1
+	bundleValBundle      = 3
+	bundleValLong        = 6
+	bundleValBoolean     = 9
+	bundleValStringArray = 14
 
 	maxBundleEntries = 1 << 16
 	maxBundleDepth   = 32
@@ -258,6 +259,9 @@ func readBundleValue(p *parcel.Parcel, depth int) (_ any, ok bool, _ error) {
 	case bundleValBundle:
 		v, err := readBundle(p, depth+1)
 		return v, err == nil, err
+	case bundleValStringArray:
+		v, err := readStringArray(p)
+		return v, err == nil, err
 	default:
 		return nil, false, nil
 	}
@@ -286,8 +290,50 @@ func writeBundleValue(ctx context.Context, p *parcel.Parcel, value any) error {
 	case *Bundle:
 		p.WriteInt32(bundleValBundle)
 		return WriteBundle(ctx, p, v)
+	case []string:
+		p.WriteInt32(bundleValStringArray)
+		writeStringArray(p, v)
 	default:
 		return fmt.Errorf("unsupported bundle value type %T", value)
 	}
 	return nil
+}
+
+// readStringArray reads Parcel.writeStringArray: an int32 count (-1 for
+// null, decoded as a nil slice) then that many nullable String16 values; a
+// null element decodes as "".
+func readStringArray(p *parcel.Parcel) ([]string, error) {
+	n, err := p.ReadInt32()
+	if err != nil {
+		return nil, err
+	}
+	if n < 0 {
+		return nil, nil
+	}
+	if n > maxBundleEntries || int(n)*4 > p.Len()-p.Position() {
+		return nil, fmt.Errorf("bad string array length %d", n)
+	}
+	out := make([]string, n)
+	for i := range out {
+		s, err := p.ReadNullableString16()
+		if err != nil {
+			return nil, err
+		}
+		if s != nil {
+			out[i] = *s
+		}
+	}
+	return out, nil
+}
+
+// writeStringArray writes Parcel.writeStringArray; a nil slice is null (-1).
+func writeStringArray(p *parcel.Parcel, v []string) {
+	if v == nil {
+		p.WriteInt32(-1)
+		return
+	}
+	p.WriteInt32(int32(len(v)))
+	for _, s := range v {
+		p.WriteString16(s)
+	}
 }

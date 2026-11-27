@@ -194,3 +194,57 @@ func TestBundleBuildAndRead(t *testing.T) {
 		t.Fatalf("bundle = %#v", got)
 	}
 }
+
+// String[] is VAL_STRINGARRAY (14) followed by Parcel.writeStringArray.
+func TestBundleStringArray(t *testing.T) {
+	wire := javaBundle(bundleMagic, 3, func(p *parcel.Parcel) {
+		p.WriteString16("args")
+		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(2)
+		p.WriteString16("-l")
+		p.WriteString16("ünï")
+		p.WriteString16("empty")
+		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(0)
+		p.WriteString16("null")
+		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(-1)
+	})
+	b, _ := readFixture(t, wire)
+	args, _ := b.Get("args")
+	if got, ok := args.([]string); !ok || len(got) != 2 || got[0] != "-l" || got[1] != "ünï" {
+		t.Fatalf("args = %#v", args)
+	}
+	if v, _ := b.Get("empty"); v == nil || len(v.([]string)) != 0 || v.([]string) == nil {
+		t.Fatalf("empty = %#v", v)
+	}
+	if v, ok := b.Get("null"); !ok || v.([]string) != nil {
+		t.Fatalf("null = %#v", v)
+	}
+	if got := marshal(t, b); !bytes.Equal(got, wire) {
+		t.Fatalf("round trip:\n got %x\nwant %x", got, wire)
+	}
+	// A null element decodes as "".
+	nullElem := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
+		p.WriteString16("a")
+		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(1)
+		p.WriteInt32(-1)
+	})
+	b, _ = readFixture(t, nullElem)
+	if v, _ := b.Get("a"); len(v.([]string)) != 1 || v.([]string)[0] != "" {
+		t.Fatalf("null element = %#v", v)
+	}
+	// A count larger than the remaining bytes is an error, not an allocation.
+	bad := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
+		p.WriteString16("a")
+		p.WriteInt32(bundleValStringArray)
+		p.WriteInt32(1000)
+	})
+	p := parcel.New()
+	p.WriteRawBytes(bad)
+	p.SetPosition(0)
+	if _, err := ReadBundle(p); err == nil {
+		t.Fatal("oversized string array accepted")
+	}
+}
