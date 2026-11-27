@@ -1,0 +1,1991 @@
+Supported System Usages:
+  AUDIO_USAGE_CALL_ASSISTANT
+UID Policy:
+	mObserverRegistered=True
+	Assistants UIDs: 
+		No UIDs present.
+	Active Assistants UIDs: 
+		No UIDs present.
+	Accessibility UIDs: 
+		No UIDs present.
+	Input Method Service UID=10138
+	Is RTT Enabled: False
+AudioCommandThread: 0x600c25e3ef72500
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+   07      409652.192  0    0x200c19ef3e9bfc0
+OutputCommandThread: 0x400c25e3ef76b80
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+   13      409652.204  0    0x100c20a503ca5a0
+
+AudioPolicyManager Dump: 0x600c2cb4a79a600
+ Primary Output I/O handle: 13
+ Phone state: AUDIO_MODE_NORMAL
+ Force use for communications: 0
+ Force use for media: 0
+ Force use for record: 0
+ Force use for dock: 9
+ Force use for system: 0
+ Force use for HDMI system audio: 0
+ Force use for encoded surround output: 0
+ Force use for vibrate ringing: 0
+ TTS output not available
+ Master mono: off
+ Communication Strategy id: 1
+ Config source: AIDL HAL
+
+ Available output devices (4):
+  1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 100003
+   - Profiles (1):
+      1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+         sampling rates: 48000
+         channel masks: 0x0001
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 100001
+   - Profiles (1):
+      1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+         sampling rates: 48000
+         channel masks: 0x0003
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  3. Port ID: 18; "telephony-tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 102001
+   - Profiles (1):
+      1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0001
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  4. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 100002
+   - Profiles (1):
+      1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+         sampling rates: 48000
+         channel masks: 0x0001
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+ Available input devices (5):
+  1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 101001
+   - Profiles (2):
+      1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x000c, 0x0010, 0x80000007, 0x8000000f
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 27; "telephony-rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 102002
+   - Profiles (1):
+      1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 101002
+   - Profiles (2):
+      1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 48000
+         channel masks: 0x000c, 0x0010, 0x80000007, 0x8000000f
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  4. Port ID: 33; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 5
+   - Profiles (1):
+      1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 16000, 32000, 44100, 48000, 192000
+         channel masks: 0x000c
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  5. Port ID: 31; "echo-reference"; {AUDIO_DEVICE_IN_ECHO_REFERENCE, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 101009
+   - Profiles (2):
+      1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. "profile-1"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+         sampling rates: 48000
+         channel masks: 0x000c
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+ Hardware modules (3):
+  1. Handle: 10; "primary"
+   - Output MixPorts (11):
+      1. "primary-playback"; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+         Port Hal ID: 1
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 40 ms
+      2. "deep-buffer-playback"; 0x0008 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+         Port Hal ID: 2
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      3. "compress-offload-playback"; 0x20031 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_NON_BLOCKING|AUDIO_OUTPUT_FLAG_GAPLESS_OFFLOAD)
+         Port Hal ID: 3
+       - Profiles (8):
+          1. "int-16-bit-pcm"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. "int-32-bit-pcm"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. "float-32-bit-pcm"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          4. "mp3"; AUDIO_FORMAT_MP3 (0x1000000)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          5. "aac-lc"; AUDIO_FORMAT_AAC_LC (0x4000002)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          6. "aac-he-v1"; AUDIO_FORMAT_AAC_HE_V1 (0x4000010)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          7. "aac-he-v2"; AUDIO_FORMAT_AAC_HE_V2 (0x4000100)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x0001, 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          8. "opus"; AUDIO_FORMAT_OPUS (0x8000000)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      4. "haptic-playback"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 4
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x20000003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      5. "raw-playback"; 0x0104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+         Port Hal ID: 5
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (15):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        11. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        12. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        13. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        14. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        15. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      6. "voip-playback"; 0x8000 (AUDIO_OUTPUT_FLAG_VOIP_RX)
+         Port Hal ID: 6
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      7. "spatializer-offload-playback"; 0x40000 (AUDIO_OUTPUT_FLAG_SPATIALIZER)
+         Port Hal ID: 7
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 48000
+             channel masks: 0x003f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (15):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100015
+        10. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        11. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        12. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        13. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        14. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        15. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      8. "in-call-playback"; 0x10000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+         Port Hal ID: 8
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 18; "telephony-tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 102001
+       - maxOpenCount: 1; curOpenCount: 1
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      9. "mmap-playback"; 0x4001 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_MMAP_NOIRQ)
+         Port Hal ID: 9
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+             sampling rates: 48000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (16):
+        1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100003
+        2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100001
+        3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100004
+        4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100005
+        5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100006
+        6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100007
+        7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100008
+        8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+           Port Hal ID: 100009
+        9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 100016
+        10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+        11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+        12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100002
+        13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100010
+        15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100011
+        16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+            Port Hal ID: 100012
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      10. "hifi-playback"; 0x100000 (AUDIO_OUTPUT_FLAG_BIT_PERFECT)
+          Port Hal ID: 10
+        - Profiles (1):
+           1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (3):
+         1. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100015
+         2. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100013
+         3. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100014
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+        - mixerBehaviors: 0, 1
+      11. "mmap-pcm-offload-playback"; 0x4011 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_MMAP_NOIRQ)
+          Port Hal ID: 12
+        - Profiles (3):
+           1. "int-16-bit-pcm"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+              sampling rates: 44100, 48000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+           2. "int-32-bit-pcm"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+              sampling rates: 44100, 48000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+           3. "float-32-bit-pcm"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+              sampling rates: 44100, 48000
+              channel masks: 0x0001, 0x0003
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (16):
+         1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100003
+         2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100001
+         3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100004
+         4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100005
+         5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100006
+         6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+            Port Hal ID: 100007
+         7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+            Port Hal ID: 100008
+         8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+            Port Hal ID: 100009
+         9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 100016
+         10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 100015
+         11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 100013
+         12. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 100002
+         13. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Port Hal ID: 100014
+         14. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+             Port Hal ID: 100010
+         15. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+             Port Hal ID: 100011
+         16. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+             Encapsulation modes: 0, metadata types: 0
+             Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+             Port Hal ID: 100012
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+   - Input MixPorts (10):
+      1. "primary-capture"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 1001
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x000c, 0x0010, 0x80000007, 0x8000000f
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      2. "voip-capture"; 0x0020 (AUDIO_INPUT_FLAG_VOIP_TX)
+         Port Hal ID: 1002
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      3. "fast-capture"; 0x0005 (AUDIO_INPUT_FLAG_FAST|AUDIO_INPUT_FLAG_RAW)
+         Port Hal ID: 1003
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      4. "sound-trigger-capture"; 0x0002 (AUDIO_INPUT_FLAG_HW_HOTWORD)
+         Port Hal ID: 1004
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 16000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 0; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      5. "mmap-capture"; 0x0010 (AUDIO_INPUT_FLAG_MMAP_NOIRQ)
+         Port Hal ID: 1005
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      6. "in-call-capture"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 1006
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 48000
+             channel masks: 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 27; "telephony-rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 102002
+       - maxOpenCount: 3; curOpenCount: 0
+       - maxActiveCount: 3; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      7. "sound-trigger-tap-capture"; 0x0200 (AUDIO_INPUT_FLAG_HOTWORD_TAP)
+         Port Hal ID: 1007
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 16000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      8. "hotword-lookback-capture"; 0x0600 (AUDIO_INPUT_FLAG_HOTWORD_TAP|AUDIO_INPUT_FLAG_HW_LOOKBACK)
+         Port Hal ID: 1008
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 16000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (7):
+        1. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101001
+        2. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101006
+        3. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101002
+        4. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101005
+        5. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101003
+        6. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101004
+        7. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101007
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      9. "echo-reference-capture"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 1009
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 48000
+             channel masks: 0x000c
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 31; "echo-reference"; {AUDIO_DEVICE_IN_ECHO_REFERENCE, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 101009
+       - maxOpenCount: 1; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      10. "hifi-capture"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+          Port Hal ID: 1010
+        - Profiles (1):
+           1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+              AUDIO_ENCAPSULATION_TYPE_NONE
+        - Supported devices (3):
+         1. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 101005
+         2. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 101003
+         3. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+            Encapsulation modes: 0, metadata types: 0
+            Port Hal ID: 101004
+        - maxOpenCount: 1; curOpenCount: 0
+        - maxActiveCount: 1; curActiveCount: 0
+        - recommendedMuteDurationMs: 0 ms
+   - Declared devices (26):
+    1. Port ID: 2; "speaker-earpiece"; {AUDIO_DEVICE_OUT_EARPIECE, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100003
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+           sampling rates: 48000
+           channel masks: 0x0001
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. Port ID: 3; "speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100001
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+           sampling rates: 48000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    3. "bluetooth-sco-default"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100004
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    4. "bluetooth-sco-headset"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100005
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    5. "bluetooth-sco-car-kit"; {AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100006
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    6. "bluetooth-a2dp-device"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+       Port Hal ID: 100007
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    7. "bluetooth-a2dp-headphone"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+       Port Hal ID: 100008
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    8. "bluetooth-a2dp-speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Encoded formats: AUDIO_FORMAT_OPUS, AUDIO_FORMAT_AAC, AUDIO_FORMAT_SBC
+       Port Hal ID: 100009
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    9. "hdmi-device"; {AUDIO_DEVICE_OUT_HDMI, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 100016
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    10. "usb-dock"; {AUDIO_DEVICE_OUT_DGTL_DOCK_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 100015
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    11. "usb-device"; {AUDIO_DEVICE_OUT_USB_DEVICE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 100013
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    12. Port ID: 18; "telephony-tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 102001
+      - Profiles (1):
+         1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0001
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    13. Port ID: 4; "speaker-safe"; {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 100002
+      - Profiles (1):
+         1. "profile-1"; AUDIO_FORMAT_PCM_FLOAT (0x5)
+            sampling rates: 48000
+            channel masks: 0x0001
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    14. "usb-headset"; {AUDIO_DEVICE_OUT_USB_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 100014
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    15. "bluetooth-low-energy-headset"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+        Port Hal ID: 100010
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    16. "bluetooth-low-energy-speaker"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+        Port Hal ID: 100011
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    17. "bluetooth-low-energy-broadcast"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Encoded formats: AUDIO_FORMAT_LC3, AUDIO_FORMAT_OPUS
+        Port Hal ID: 100012
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    18. Port ID: 21; "microphones"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101001
+      - Profiles (2):
+         1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x000c, 0x0010, 0x80000007, 0x8000000f
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    19. "bluetooth-sco-headset-microphones"; {AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101006
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    20. Port ID: 27; "telephony-rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 102002
+      - Profiles (1):
+         1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    21. Port ID: 22; "back-microphones"; {AUDIO_DEVICE_IN_BACK_MIC, @:back}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101002
+      - Profiles (2):
+         1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x0010
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+            sampling rates: 48000
+            channel masks: 0x000c, 0x0010, 0x80000007, 0x8000000f
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    22. "usb-dock-microphones"; {AUDIO_DEVICE_IN_DGTL_DOCK_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101005
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    23. "usb-device-microphones"; {AUDIO_DEVICE_IN_USB_DEVICE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101003
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    24. "usb-headset-microphones"; {AUDIO_DEVICE_IN_USB_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101004
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    25. Port ID: 31; "echo-reference"; {AUDIO_DEVICE_IN_ECHO_REFERENCE, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101009
+      - Profiles (2):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+         2. "profile-1"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+            sampling rates: 48000
+            channel masks: 0x000c
+            AUDIO_ENCAPSULATION_TYPE_NONE
+    26. "bluetooth-low-energy-headset-microphones"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+        Encapsulation modes: 0, metadata types: 0
+        Port Hal ID: 101007
+      - Profiles (1):
+         1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+            AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (27):
+      1. Mix; Sink: "primary-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      2. Mix; Sink: "voip-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      3. Mix; Sink: "fast-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      4. Mix; Sink: "sound-trigger-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      5. Mix; Sink: "mmap-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      6. Mix; Sink: "in-call-capture"
+         Sources: "telephony-rx"
+      7. Mix; Sink: "sound-trigger-tap-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      8. Mix; Sink: "hotword-lookback-capture"
+         Sources: "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+      9. Mix; Sink: "echo-reference-capture"
+         Sources: "echo-reference"
+      10. Mix; Sink: "hifi-capture"
+          Sources: "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones"
+      11. Mix; Sink: "speaker"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      12. Mix; Sink: "speaker-safe"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      13. Mix; Sink: "speaker-earpiece"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      14. Mix; Sink: "bluetooth-sco-default"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      15. Mix; Sink: "bluetooth-sco-headset"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      16. Mix; Sink: "bluetooth-sco-car-kit"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      17. Mix; Sink: "bluetooth-a2dp-device"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback"
+      18. Mix; Sink: "bluetooth-a2dp-headphone"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback"
+      19. Mix; Sink: "bluetooth-a2dp-speaker"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback"
+      20. Mix; Sink: "bluetooth-low-energy-headset"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      21. Mix; Sink: "bluetooth-low-energy-speaker"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      22. Mix; Sink: "bluetooth-low-energy-broadcast"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      23. Mix; Sink: "usb-device"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "hifi-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      24. Mix; Sink: "usb-headset"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "hifi-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      25. Mix; Sink: "usb-dock"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "voip-playback", "spatializer-offload-playback", "mmap-playback", "hifi-playback", "mmap-pcm-offload-playback", "telephony-rx"
+      26. Mix; Sink: "hdmi-device"
+          Sources: "primary-playback", "deep-buffer-playback", "compress-offload-playback", "haptic-playback", "raw-playback", "voip-playback", "mmap-playback", "mmap-pcm-offload-playback"
+      27. Mix; Sink: "telephony-tx"
+          Sources: "in-call-playback", "microphones", "back-microphones", "usb-device-microphones", "usb-headset-microphones", "usb-dock-microphones", "bluetooth-sco-headset-microphones", "bluetooth-low-energy-headset-microphones"
+  2. Handle: 18; "r_submix"
+   - Output MixPorts (1):
+      1. "r_submix output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 3
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 16000, 32000, 44100, 48000, 192000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "Remote Submix Out"; {AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:0}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 1
+       - maxOpenCount: 10; curOpenCount: 0
+       - maxActiveCount: 10; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Input MixPorts (1):
+      1. "r_submix input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 4
+       - Profiles (1):
+          1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 11025, 16000, 32000, 44100, 48000, 192000
+             channel masks: 0x000c
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. Port ID: 33; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 5
+       - maxOpenCount: 10; curOpenCount: 0
+       - maxActiveCount: 10; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (2):
+    1. "Remote Submix Out"; {AUDIO_DEVICE_OUT_REMOTE_SUBMIX, @:0}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 1
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 8000, 11025, 16000, 32000, 44100, 48000, 192000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. Port ID: 33; "Remote Submix In"; {AUDIO_DEVICE_IN_REMOTE_SUBMIX, @:0}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 5
+     - Profiles (1):
+        1. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 8000, 11025, 16000, 32000, 44100, 48000, 192000
+           channel masks: 0x000c
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (2):
+      1. Mix; Sink: "Remote Submix Out"
+         Sources: "r_submix output"
+      2. Mix; Sink: "r_submix input"
+         Sources: "Remote Submix In"
+  3. Handle: 26; "bluetooth"
+   - Output MixPorts (4):
+      1. "a2dp output"; 0x40000 (AUDIO_OUTPUT_FLAG_SPATIALIZER)
+         Port Hal ID: 1
+       - Profiles (1):
+          1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (3):
+        1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 6
+        2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 7
+        3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 8
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+       - mixerBehaviors: 0
+      2. "hearing aid output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 2
+       - Profiles (1):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 16000, 24000
+             channel masks: 0x0003
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "BT Hearing Aid Out"; {AUDIO_DEVICE_OUT_HEARING_AID, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 9
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+      3. "le audio output"; 0x40000 (AUDIO_OUTPUT_FLAG_SPATIALIZER)
+         Port Hal ID: 3
+       - Profiles (1):
+          1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (2):
+        1. "BLE Headset Out"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 10
+        2. "BLE Speaker Out"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 11
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+       - mixerBehaviors: 0
+      4. "le audio broadcast output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+         Port Hal ID: 4
+       - Profiles (1):
+          1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "BLE Broadcast Out"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 13
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+       - mixerBehaviors: 0
+   - Input MixPorts (1):
+      1. "le audio input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+         Port Hal ID: 5
+       - Profiles (3):
+          1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          2. "profile-2"; AUDIO_FORMAT_PCM_24_BIT_PACKED (0x6)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+          3. "profile-3"; AUDIO_FORMAT_PCM_32_BIT (0x3)
+             sampling rates: 8000, 16000, 24000, 32000, 44100, 48000
+             channel masks: 0x000c, 0x0010
+             AUDIO_ENCAPSULATION_TYPE_NONE
+       - Supported devices (1):
+        1. "BLE Headset In"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+           Encapsulation modes: 0, metadata types: 0
+           Port Hal ID: 12
+       - maxOpenCount: 0; curOpenCount: 0
+       - maxActiveCount: 1; curActiveCount: 0
+       - recommendedMuteDurationMs: 0 ms
+   - Declared devices (8):
+    1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 6
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 44100, 48000, 88200, 96000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 7
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 44100, 48000, 88200, 96000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 8
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 44100, 48000, 88200, 96000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    4. "BT Hearing Aid Out"; {AUDIO_DEVICE_OUT_HEARING_AID, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 9
+     - Profiles (1):
+        1. "profile-1"; AUDIO_FORMAT_PCM_16_BIT (0x1)
+           sampling rates: 16000, 24000
+           channel masks: 0x0003
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    5. "BLE Headset Out"; {AUDIO_DEVICE_OUT_BLE_HEADSET, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 10
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    6. "BLE Speaker Out"; {AUDIO_DEVICE_OUT_BLE_SPEAKER, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 11
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    7. "BLE Broadcast Out"; {AUDIO_DEVICE_OUT_BLE_BROADCAST, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 13
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+    8. "BLE Headset In"; {AUDIO_DEVICE_IN_BLE_HEADSET, @:}
+       Encapsulation modes: 0, metadata types: 0
+       Port Hal ID: 12
+     - Profiles (1):
+        1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+           AUDIO_ENCAPSULATION_TYPE_NONE
+   - Audio Routes (8):
+      1. Mix; Sink: "BT A2DP Out"
+         Sources: "a2dp output"
+      2. Mix; Sink: "BT A2DP Headphones"
+         Sources: "a2dp output"
+      3. Mix; Sink: "BT A2DP Speaker"
+         Sources: "a2dp output"
+      4. Mix; Sink: "BT Hearing Aid Out"
+         Sources: "hearing aid output"
+      5. Mix; Sink: "BLE Headset Out"
+         Sources: "le audio output"
+      6. Mix; Sink: "le audio input"
+         Sources: "BLE Headset In"
+      7. Mix; Sink: "BLE Speaker Out"
+         Sources: "le audio output"
+      8. Mix; Sink: "BLE Broadcast Out"
+         Sources: "le audio broadcast output"
+
+ Outputs (6):
+  1. Port ID: 1; I/O handle: 13; IOProfile name:primary-playback; Latency: 90; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+     AUDIO_FORMAT_PCM_FLOAT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Product Strategies (1):
+      id 0: - ActivityCount: 0, StopTime: 368273885710497, 
+   - Volume Activities (5):
+      id 4: - ActivityCount: 0, StopTime: 368273885710497, , Volume: -35.690, MuteCount: 00
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+   - AudioTrack clients (1):
+      1. Port ID: 338; Session ID: 1633; uid 10140; State: Inactive
+         AUDIO_FORMAT_PCM_16_BIT; 44100; Channel mask: 0x3
+         Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+         Stream: 3; Flags: 00000000; Refcount: 0; InternalMute: No
+         DAP Primary Mix: 0x0
+  2. Port ID: 6; I/O handle: 21; IOProfile name:deep-buffer-playback; Latency: 90; 0x0008 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+     AUDIO_FORMAT_PCM_FLOAT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (4):
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  3. Port ID: 9; I/O handle: 37; IOProfile name:haptic-playback; Latency: 90; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x20000003
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (4):
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  4. Port ID: 11; I/O handle: 45; IOProfile name:raw-playback; Latency: 65; 0x0104 (AUDIO_OUTPUT_FLAG_FAST|AUDIO_OUTPUT_FLAG_RAW)
+     AUDIO_FORMAT_PCM_32_BIT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (4):
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  5. Port ID: 13; I/O handle: 53; IOProfile name:voip-playback; Latency: 90; 0x8000 (AUDIO_OUTPUT_FLAG_VOIP_RX)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Global active count: 0
+   - Volume Activities (4):
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+  6. Port ID: 17; I/O handle: 69; IOProfile name:in-call-playback; Latency: 70; 0x10000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+     AUDIO_FORMAT_PCM_16_BIT; 48000; Channel mask: 0x3
+     Devices: {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Global active count: 0
+   - Volume Activities (4):
+      id 10: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 01
+      id 13: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 14: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+      id 15: - ActivityCount: 0, StopTime: 0, , Volume: 0.000, MuteCount: 00
+
+ Inputs (0):
+
+ Total Effects CPU: 0.000000 MIPS, Total Effects memory: 0 KB, Max memory used: 0 KB
+
+ Audio Patches (6):
+  1. owner uid 1041; handle  5; af handle 12
+     [src  1] Mix Port ID: 1; I/O handle: 13;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  2. owner uid 1041; handle  7; af handle 20
+     [src  1] Mix Port ID: 6; I/O handle: 21;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  3. owner uid 1041; handle 10; af handle 28
+     [src  1] Mix Port ID: 9; I/O handle: 37;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  4. owner uid 1041; handle 12; af handle 36
+     [src  1] Mix Port ID: 11; I/O handle: 45;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  5. owner uid 1041; handle 14; af handle 44
+     [src  1] Mix Port ID: 13; I/O handle: 53;
+     [sink 1] Device Port ID: 3; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  6. owner uid 1041; handle 19; af handle 60
+     [src  1] Mix Port ID: 17; I/O handle: 69;
+     [sink 1] Device Port ID: 18; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+
+ Audio Policy Mix:
+
+ Audio sources (0):
+ AllowedCapturePolicies:
+ Preferred mixer audio configuration:
+
+Policy Engine dump:
+  Product Strategies dump:
+    -STRATEGY_MEDIA (id: 0)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_GAME Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 4 stream: AUDIO_STREAM_MUSIC
+        Attributes: { Any }
+       Group: 2 stream: AUDIO_STREAM_SYSTEM
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_PHONE (id: 1)
+      Selected Device: {AUDIO_DEVICE_OUT_EARPIECE, @:}
+       Group: 1 stream: AUDIO_STREAM_VOICE_CALL
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 7 stream: AUDIO_STREAM_BLUETOOTH_SCO
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x4 Tags:  }
+
+    -STRATEGY_SONIFICATION (id: 2)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER_SAFE, @:}
+       Group: 3 stream: AUDIO_STREAM_RING
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 5 stream: AUDIO_STREAM_ALARM
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ALARM Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_SONIFICATION_RESPECTFUL (id: 3)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 6 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 6 stream: AUDIO_STREAM_NOTIFICATION
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_EVENT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_DTMF (id: 4)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 9 stream: AUDIO_STREAM_DTMF
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_ENFORCED_AUDIBLE (id: 5)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 8 stream: AUDIO_STREAM_ENFORCED_AUDIBLE
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x1 Tags:  }
+
+    -STRATEGY_TRANSMITTED_THROUGH_SPEAKER (id: 6)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 10 stream: AUDIO_STREAM_TTS
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x8 Tags:  }
+       Group: 10 stream: AUDIO_STREAM_TTS
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_ULTRASOUND Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+       Group: 10 stream: AUDIO_STREAM_TTS
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_SPEAKER_CLEANUP Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_ACCESSIBILITY (id: 7)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 11 stream: AUDIO_STREAM_ACCESSIBILITY
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_REROUTING (id: 8)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 13 stream: AUDIO_STREAM_REROUTING
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VIRTUAL_SOURCE Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags: reserved_internal_strategy }
+
+    -STRATEGY_CALL_ASSISTANT (id: 9)
+      Selected Device: {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+       Group: 15 stream: AUDIO_STREAM_CALL_ASSISTANT
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_CALL_ASSISTANT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+    -STRATEGY_PATCH (id: 10)
+      Selected Device: {Empty device types, @:}
+       Group: 14 stream: AUDIO_STREAM_PATCH
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags: reserved_internal_strategy }
+
+    -STRATEGY_ASSISTANT (id: 11)
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+       Group: 12 stream: AUDIO_STREAM_ASSISTANT
+        Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_INVALID Flags: 0x0 Tags:  }
+
+  Device role per product strategy dump:
+
+  Device role per capture preset dump:
+
+  Volume Groups dump:
+    -AUDIO_STREAM_VOICE_CALL (id: 1)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_VOICE_CALL(0)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -2400),  ( 33, -1600),  ( 66,  -800),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -2400),  ( 33, -1600),  ( 66,  -800),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         07         0001 : 03, 40000000 : 03, 
+
+
+    -AUDIO_STREAM_SYSTEM (id: 2)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_SYSTEM(1)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_SONIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -5200),  ( 13, -5000),  ( 28, -4400),  ( 56, -3380),  ( 71, -3120),  ( 85, -2750),  (100, -2150) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         07         0002 : 00, 40000000 : 00, 
+
+
+    -AUDIO_STREAM_RING (id: 3)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_RING(2)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_TELEPHONY_RINGTONE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -4935),  ( 14, -3320),  ( 28, -2960),  ( 71, -1400),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         07         0002 : 00, 40000000 : 00, 
+
+
+    -AUDIO_STREAM_MUSIC (id: 4)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_MUSIC(3)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_MEDIA Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_GAME Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_NAVIGATION_GUIDANCE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Any }
+       DEVICE_CATEGORY_HEADSET : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -6920),  (  4, -6920),  (  8, -6664),  ( 12, -6374),  ( 16, -6082),  ( 20, -5759),  ( 24, -5410),  ( 28, -5038),  ( 32, -4807),  ( 36, -4577),  ( 40, -4339),  ( 44, -4132),  ( 48, -3860),  ( 52, -3569),  ( 56, -3223),  ( 60, -2823),  ( 64, -2452),  ( 68, -2078),  ( 72, -1795),  ( 76, -1561),  ( 80, -1226),  ( 84,  -956),  ( 88,  -789),  ( 92,  -635),  ( 96,  -505),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         25         0002 : 13, 40000000 : 08, 
+
+
+    -AUDIO_STREAM_ALARM (id: 5)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ALARM(4)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ALARM Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -5600),  ( 14, -4670),  ( 28, -3060),  ( 71, -1050),  (100,  -100) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         07         0002 : 06, 40000000 : 06, 
+
+
+    -AUDIO_STREAM_NOTIFICATION (id: 6)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_NOTIFICATION(5)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_NOTIFICATION_EVENT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -6350),  ( 14, -4300),  ( 28, -3710),  ( 66, -2100),  ( 85, -1550),  (100,  -780) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -4950),  ( 33, -3350),  ( 66, -1700),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         07         0002 : 00, 40000000 : 00, 
+
+
+    -AUDIO_STREAM_BLUETOOTH_SCO (id: 7)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_BLUETOOTH_SCO(6)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x4 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -2400),  ( 33, -1600),  ( 66,  -800),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -4200),  ( 33, -2800),  ( 66, -1400),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          -1         -1         40000000 : 00, 
+
+
+    -AUDIO_STREAM_ENFORCED_AUDIBLE (id: 8)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ENFORCED_AUDIBLE(7)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x1 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -5200),  ( 13, -5000),  ( 28, -4400),  ( 56, -3380),  ( 71, -3120),  ( 85, -2750),  (100, -2150) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         07         0002 : 05, 40000000 : 05, 
+
+
+    -AUDIO_STREAM_DTMF (id: 9)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_DTMF(8)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VOICE_COMMUNICATION_SIGNALLING Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -3000),  ( 33, -2600),  ( 66, -2200),  (100, -1800) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -6600),  ( 13, -6220),  ( 28, -5500),  ( 42, -4600),  ( 57, -4250),  (100, -2780) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -2400),  ( 33, -1800),  ( 66, -1200),  (100,  -600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -2100),  (100, -1000) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0002 : 11, 40000000 : 11, 
+
+
+    -AUDIO_STREAM_TTS (id: 10)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_TTS(9)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x8 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_ULTRASOUND Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+                    { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_SPEAKER_CLEANUP Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -9600),  (100, -9600) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -9600),  (100, -9600) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0002 : 08, 40000000 : 05, 
+
+
+    -AUDIO_STREAM_ACCESSIBILITY (id: 11)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ACCESSIBILITY(10)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANCE_ACCESSIBILITY Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          01         15         0002 : 08, 40000000 : 06, 
+
+
+    -AUDIO_STREAM_ASSISTANT (id: 12)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_ASSISTANT(11)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_ASSISTANT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  1, -5800),  ( 20, -4000),  ( 60, -1700),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  1, -12700),  ( 20, -8000),  ( 60, -4000),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         15         0002 : 08, 40000000 : 05, 
+
+
+    -AUDIO_STREAM_REROUTING (id: 13)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_REROUTING(12)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_VIRTUAL_SOURCE Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags: reserved_internal_strategy }
+       DEVICE_CATEGORY_HEADSET : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,     0),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         100         40000000 : 00, 
+
+
+    -AUDIO_STREAM_PATCH (id: 14)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_PATCH(13)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_UNKNOWN Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags: reserved_internal_strategy }
+       DEVICE_CATEGORY_HEADSET : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,     0),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         100         40000000 : 00, 
+
+
+    -AUDIO_STREAM_CALL_ASSISTANT (id: 15)
+      Volume Curves Streams/Attributes, Curve points Streams for device category (index, attenuation in millibel)
+       Streams: AUDIO_STREAM_CALL_ASSISTANT(14)  
+       Attributes: { Content type: AUDIO_CONTENT_TYPE_UNKNOWN Usage: AUDIO_USAGE_CALL_ASSISTANT Source: AUDIO_SOURCE_DEFAULT Flags: 0x0 Tags:  }
+       DEVICE_CATEGORY_HEADSET : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_SPEAKER : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EARPIECE : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_EXT_MEDIA : { (  0,     0),  (100,     0) }
+       DEVICE_CATEGORY_HEARING_AID : { (  0,     0),  (100,     0) }
+        Can be muted  Index Min  Index Max  Index Cur [device : index]...
+        true          00         100         0002 : 08, 40000000 : 08, 
+
+
+Absolute volume devices with driving streams:
+   - device type: 0x20000002, driving stream 4
+   - device type: 0x20000001, driving stream 4
+   - device type: 0x8000000, driving stream 4
+   - device type: 0x10, driving stream 1
+   - device type: 0x20000000, driving stream 4
+
+Mmap policy:
+ - DEFAULT: {AudioDeviceDescription{type: NONE, connection: }:NEVER AudioDeviceDescription{type: IN_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: bt-le}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: bt-sco}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: IN_MICROPHONE, connection: }:AUTO AudioDeviceDescription{type: IN_MICROPHONE_BACK, connection: }:AUTO AudioDeviceDescription{type: IN_DOCK, connection: usb}:AUTO AudioDeviceDescription{type: OUT_CARKIT, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: hdmi}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: OUT_HEADPHONE, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: bt-le}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: bt-le}:AUTO AudioDeviceDescription{type: OUT_SPEAKER_EARPIECE, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER_SAFE, connection: }:AUTO AudioDeviceDescription{type: OUT_DOCK, connection: usb}:AUTO AudioDeviceDescription{type: OUT_BROADCAST, connection: bt-le}:AUTO }
+ - EXCLUSIVE: {AudioDeviceDescription{type: NONE, connection: }:NEVER AudioDeviceDescription{type: IN_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: bt-le}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: bt-sco}:AUTO AudioDeviceDescription{type: IN_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: IN_MICROPHONE, connection: }:AUTO AudioDeviceDescription{type: IN_MICROPHONE_BACK, connection: }:AUTO AudioDeviceDescription{type: IN_DOCK, connection: usb}:AUTO AudioDeviceDescription{type: OUT_CARKIT, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: hdmi}:AUTO AudioDeviceDescription{type: OUT_DEVICE, connection: usb}:AUTO AudioDeviceDescription{type: OUT_HEADPHONE, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: bt-le}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: bt-sco}:AUTO AudioDeviceDescription{type: OUT_HEADSET, connection: usb}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: bt-a2dp}:AUTO AudioDeviceDescription{type: OUT_SPEAKER, connection: bt-le}:AUTO AudioDeviceDescription{type: OUT_SPEAKER_EARPIECE, connection: }:AUTO AudioDeviceDescription{type: OUT_SPEAKER_SAFE, connection: }:AUTO AudioDeviceDescription{type: OUT_DOCK, connection: usb}:AUTO AudioDeviceDescription{type: OUT_BROADCAST, connection: bt-le}:AUTO }
+
+Permission Controller Dump:
+Permission map: 
+RECORD_AUDIO: 1000, 1001, 2000, 10113, 10133, 10140, 10142, 10188, 10189, 10191, 10192, 10193
+MODIFY_AUDIO_ROUTING: 1000, 1002, 2000, 10142, 10185
+MODIFY_AUDIO_SETTINGS: 1000, 1001, 1002, 1013, 1047, 2000, 10067, 10113, 10121, 10137, 10142, 10188, 10189, 10191, 10192
+MODIFY_PHONE_STATE: 1000, 1001, 1002, 1027, 1073, 2000, 10077, 10101, 10112, 10113, 10114, 10117, 10142, 10146, 10147, 10149, 10157, 10158, 10186
+MODIFY_DEFAULT_AUDIO_EFFECTS: 1000, 2000, 10142
+WRITE_SECURE_SETTINGS: 1000, 1001, 1002, 1027, 2000, 10074, 10082, 10093, 10116, 10117, 10142, 10143, 10144, 10148, 10154, 10156, 10157, 10185
+CALL_AUDIO_INTERCEPTION: 1000, 2000
+ACCESS_ULTRASOUND: 1000
+CAPTURE_AUDIO_OUTPUT: 1000, 2000, 10113, 10142
+CAPTURE_MEDIA_OUTPUT: 1000, 2000
+CAPTURE_AUDIO_HOTWORD: 1000, 2000
+CAPTURE_TUNER_AUDIO_INPUT: 1000, 2000
+CAPTURE_VOICE_COMMUNICATION_OUTPUT: 1000, 2000
+BLUETOOTH_CONNECT: 1000, 1001, 1002, 1027, 1073, 2000, 10090, 10099, 10113, 10142, 10186, 10192
+BYPASS_CONCURRENT_RECORD_AUDIO_RESTRICTION: 1000
+MODIFY_AUDIO_SETTINGS_PRIVILEGED: 1000, 2000, 10142
+ Spatializer:
+  Supported levels: [ NONE MULTICHANNEL], mLevel: NONE
+  mHeadTrackingModes: [ DISABLED RELATIVE_WORLD], Desired: WORLD_RELATIVE, Actual DISABLED
+  mSpatializationModes: [ BINAURAL]
+  mChannelMasks: AUDIO_CHANNEL_OUT_5POINT1  mSpatializedChannelMasks: AUDIO_CHANNEL_OUT_5POINT1
+  mSupportsHeadTracking: true
+  Num Active Tracks: 0
+  OutputStreamHandle: 0
+  HeadSensorHandle: 0xffffffff
+  ScreenSensorHandle: 0xffffffff
+  EffectHandle: 0x0
+  DisplayOrientation: 0.000000
+  Stereo Spatialization: false
+  CommandLog:
+   11-27 04:34:45.053 setLevel with NONE
+   11-27 04:34:45.054 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 04:34:45.079 setLevel with NONE
+   11-27 04:34:45.079 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 04:43:38.955 setLevel with NONE
+   11-27 04:43:38.956 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 04:43:39.000 setLevel with NONE
+   11-27 04:43:39.001 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 04:52:32.449 setLevel with NONE
+   11-27 04:52:32.450 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 04:52:32.484 setLevel with NONE
+   11-27 04:52:32.484 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 05:01:23.261 setLevel with NONE
+   11-27 05:01:23.262 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 05:01:23.285 setLevel with NONE
+   11-27 05:01:23.286 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 05:10:31.743 setLevel with NONE
+   11-27 05:10:31.744 setDesiredHeadTrackingMode with RELATIVE_WORLD
+   11-27 05:10:31.773 setLevel with NONE
+   11-27 05:10:31.774 setDesiredHeadTrackingMode with RELATIVE_WORLD
+  SpatializerPoseController not exist
+
+IAudioPolicyService binder call profile
+6 setForceUse n=24 ave=2.17847 std=2.81171 min=0.142781 max=11.3486
+8 getOutput n=2 ave=0.463683 std=0.116673 min=0.381183 max=0.546183
+18 setDeviceAbsoluteVolumeEnabled n=5 ave=0.205337 std=0.0731896 min=0.165851 max=0.335448
+19 initStreamVolume n=11 ave=0.0439105 std=0.0203789 min=0.029702 max=0.087158
+20 setStreamVolumeIndex n=147 ave=0.558066 std=0.192761 min=0.128619 max=1.11861
+22 setVolumeIndexForAttributes n=25 ave=0.54958 std=0.211948 min=0.244261 max=1.01164
+24 getMaxVolumeIndexForAttributes n=17 ave=0.0698561 std=0.0218623 min=0.046915 max=0.121132
+25 getMinVolumeIndexForAttributes n=17 ave=0.0642387 std=0.017889 min=0.046222 max=0.105915
+33 getDevicesForAttributes n=237 ave=0.250282 std=0.188841 min=0.07263 max=1.86796
+39 isStreamActive n=87 ave=0.274006 std=0.153746 min=0.081948 max=0.76416
+47 setSupportedSystemUsages n=1 ave=0.170733 min=0.170733 max=0.170733
+49 getOffloadSupport n=2 ave=0.789488 std=0.871484 min=0.173256 max=1.40572
+51 listAudioPorts n=3804 ave=1.1062 std=2.38721 min=0.013059 max=27.8366
+56 listAudioPatches n=3758 ave=0.289488 std=1.02692 min=0.017535 max=24.6454
+58 registerClient n=283 ave=0.165664 std=0.106684 min=0.061807 max=0.559935
+59 setAudioPortCallbacksEnabled n=565 ave=0.0442174 std=0.0379097 min=0.007362 max=0.2843
+60 setAudioVolumeGroupCallbacksEnabled n=283 ave=0.0417012 std=0.0397698 min=0.007648 max=0.301513
+64 registerPolicyMixes n=2 ave=0.078531 std=0.00834386 min=0.072631 max=0.084431
+73 setMasterMono n=17 ave=0.215225 std=0.292452 min=0.011677 max=1.23511
+75 getStreamVolumeDB n=11 ave=0.09943 std=0.042613 min=0.057168 max=0.21061
+78 getHwOffloadFormatsSupportedForBluetoothMedia n=138 ave=0.453652 std=0.212435 min=0.171222 max=1.5227
+81 setActiveAssistantServicesUids n=2 ave=0.057819 std=0.0429864 min=0.027423 max=0.088215
+82 setA11yServicesUids n=1368 ave=0.178418 std=0.300238 min=0.030108 max=8.55933
+83 setCurrentImeUid n=1 ave=0.088948 min=0.088948 max=0.088948
+84 isHapticPlaybackSupported n=1 ave=0.128782 min=0.128782 max=0.128782
+87 getAttributesForStreamType n=116 ave=0.0444023 std=0.0182055 min=0.010579 max=0.148111
+88 getStreamTypeForAttributes n=1 ave=0.113605 min=0.113605 max=0.113605
+89 listAudioProductStrategies n=1 ave=0.305011 min=0.305011 max=0.305011
+91 listAudioVolumeGroups n=1 ave=0.302854 min=0.302854 max=0.302854
+93 setRttEnabled n=2 ave=0.0347485 std=0.0137539 min=0.025023 max=0.044474
+94 isCallScreenModeSupported n=1 ave=0.071085 min=0.071085 max=0.071085
+104 registerSoundTriggerCaptureStateListener n=1 ave=0.141274 min=0.141274 max=0.141274
+105 getSpatializer n=2 ave=0.071756 std=0.0174641 min=0.059407 max=0.084105
+113 getPermissionController n=1 ave=0.107542 min=0.107542 max=0.107542
+114 getMmapPolicyInfos n=328 ave=0.155415 std=0.203954 min=0.027831 max=3.08309
+116 116 n=1 ave=0.03662 min=0.03662 max=0.03662
+1598311760 dump n=6 ave=26.873 std=8.50309 min=21.0061 max=43.7497
+1598968902 getInterfaceDescriptor n=1 ave=0.098469 min=0.098469 max=0.098469
