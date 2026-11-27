@@ -2,7 +2,8 @@ package types
 
 import (
 	"context"
-	"fmt"
+	pmTypes "github.com/AndroidGoLab/binder/android/content/pm/types"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -29,6 +30,8 @@ type AccessibilityServiceInfo struct {
 	IntroResId                 int32
 	MotionEventSources         int32
 	ObservedMotionEventSources int32
+	ComponentName              *contentTypes.ComponentName
+	ResolveInfo                *pmTypes.ResolveInfo
 }
 
 var _ parcel.Parcelable = (*AccessibilityServiceInfo)(nil)
@@ -45,11 +48,21 @@ func (s *AccessibilityServiceInfo) MarshalParcel(
 	p.WriteInt32(s.InteractiveUiTimeout)
 	p.WriteInt32(s.Flags)
 	p.WriteBool(s.Crashed)
-	if _err := fmt.Errorf("android.content.ComponentName AccessibilityServiceInfo.ComponentName: %w", parcel.ErrIncompleteCodec); _err != nil {
-		return _err
+	if s.ComponentName != nil {
+		p.WriteInt32(1)
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
 	}
-	if _err := fmt.Errorf("android.content.pm.ResolveInfo AccessibilityServiceInfo.ResolveInfo: %w", parcel.ErrIncompleteCodec); _err != nil {
-		return _err
+	if s.ResolveInfo != nil {
+		p.WriteInt32(1)
+		if _err := s.ResolveInfo.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
 	}
 	p.WriteString16(s.SettingsActivityName)
 	p.WriteInt32(s.Capabilities)
@@ -111,27 +124,27 @@ func (s *AccessibilityServiceInfo) UnmarshalParcel(
 		return _err
 	}
 	{
-		if p.Len()-p.Position() < 4 {
-			return fmt.Errorf("android.content.ComponentName AccessibilityServiceInfo.ComponentName: missing marker: %w", parcel.ErrIncompleteCodec)
-		}
-		_present, _err := p.ReadInt32()
+		_flag, _err := p.ReadInt32()
 		if _err != nil {
 			return _err
 		}
-		if _present != 0 {
-			return fmt.Errorf("android.content.ComponentName AccessibilityServiceInfo.ComponentName: %w", parcel.ErrIncompleteCodec)
+		if _flag != 0 {
+			s.ComponentName = &contentTypes.ComponentName{}
+			if _err = s.ComponentName.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
 		}
 	}
 	{
-		if p.Len()-p.Position() < 4 {
-			return fmt.Errorf("android.content.pm.ResolveInfo AccessibilityServiceInfo.ResolveInfo: missing marker: %w", parcel.ErrIncompleteCodec)
-		}
-		_present, _err := p.ReadInt32()
+		_flag, _err := p.ReadInt32()
 		if _err != nil {
 			return _err
 		}
-		if _present != 0 {
-			return fmt.Errorf("android.content.pm.ResolveInfo AccessibilityServiceInfo.ResolveInfo: %w", parcel.ErrIncompleteCodec)
+		if _flag != 0 {
+			s.ResolveInfo = &pmTypes.ResolveInfo{}
+			if _err = s.ResolveInfo.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
 		}
 	}
 	s.SettingsActivityName, _err = p.ReadString16()

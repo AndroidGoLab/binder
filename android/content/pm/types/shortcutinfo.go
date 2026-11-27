@@ -2,7 +2,7 @@ package types
 
 import (
 	"context"
-	"fmt"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -30,6 +30,7 @@ type ShortcutInfo struct {
 	StartingThemeResName   string
 	ExcludedSurfaces       int32
 	Icon                   *drawable.Icon
+	LocusId                *contentTypes.LocusId
 }
 
 var _ parcel.Parcelable = (*ShortcutInfo)(nil)
@@ -73,8 +74,13 @@ func (s *ShortcutInfo) MarshalParcel(
 	p.WriteString(s.DisabledMessageResName)
 	p.WriteInt32(0)  // null N
 	p.WriteInt32(-1) // null Persons
-	if _err := fmt.Errorf("android.content.LocusId ShortcutInfo.LocusId: %w", parcel.ErrIncompleteCodec); _err != nil {
-		return _err
+	if s.LocusId != nil {
+		p.WriteInt32(1)
+		if _err := s.LocusId.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
 	}
 	p.WriteString(s.IconUri)
 	p.WriteString(s.StartingThemeResName)

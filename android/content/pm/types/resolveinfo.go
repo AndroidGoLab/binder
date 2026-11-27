@@ -2,7 +2,7 @@ package types
 
 import (
 	"context"
-	"fmt"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +24,7 @@ type ResolveInfo struct {
 	AutoResolutionAllowed bool
 	IsInstantAppAvailable bool
 	ActivityInfo          *ActivityInfo
+	Filter                *contentTypes.IntentFilter
 	NonLocalizedLabel     *string
 }
 
@@ -41,8 +42,13 @@ func (s *ResolveInfo) MarshalParcel(
 	} else {
 		p.WriteInt32(0)
 	}
-	if _err := fmt.Errorf("android.content.IntentFilter ResolveInfo.Filter: %w", parcel.ErrIncompleteCodec); _err != nil {
-		return _err
+	if s.Filter != nil {
+		p.WriteInt32(1)
+		if _err := s.Filter.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.Priority)
 	p.WriteInt32(s.PreferredOrder)
@@ -79,8 +85,17 @@ func (s *ResolveInfo) UnmarshalParcel(
 			}
 		}
 	}
-	if _err := fmt.Errorf("android.content.IntentFilter ResolveInfo.Filter: %w", parcel.ErrIncompleteCodec); _err != nil {
-		return _err
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.Filter = &contentTypes.IntentFilter{}
+			if _err = s.Filter.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		}
 	}
 	s.Priority, _err = p.ReadInt32()
 	if _err != nil {
