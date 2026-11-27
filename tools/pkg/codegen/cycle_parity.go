@@ -37,8 +37,17 @@ func cycleParityShape(
 	}
 	var result bytes.Buffer
 	for _, decl := range file.Decls {
-		if gen, ok := decl.(*ast.GenDecl); ok && gen.Tok == token.IMPORT {
-			continue
+		switch d := decl.(type) {
+		case *ast.GenDecl:
+			if d.Tok == token.IMPORT {
+				continue
+			}
+		case *ast.FuncDecl:
+			// Only the canonical emission registers the Java class, so each
+			// class has one Go type; that init is neither declaration nor codec.
+			if isClassRegistrationInit(d) {
+				continue
+			}
 		}
 		ast.Inspect(decl,
 			// Normalize only unresolved package qualifiers, not local names.
@@ -65,6 +74,30 @@ func cycleParityShape(
 		result.WriteByte('\n')
 	}
 	return result.String(), nil
+}
+
+// isClassRegistrationInit reports whether decl is an init whose whole body
+// is one parcel.RegisterParcelableClass call.
+//
+// Example: func init() { parcel.RegisterParcelableClass[Value]("a.Value") }.
+func isClassRegistrationInit(decl *ast.FuncDecl) bool {
+	if decl.Recv != nil || decl.Name.Name != "init" || decl.Body == nil || len(decl.Body.List) != 1 {
+		return false
+	}
+	stmt, ok := decl.Body.List[0].(*ast.ExprStmt)
+	if !ok {
+		return false
+	}
+	call, ok := stmt.X.(*ast.CallExpr)
+	if !ok {
+		return false
+	}
+	fun := call.Fun
+	if index, ok := fun.(*ast.IndexExpr); ok {
+		fun = index.X
+	}
+	selector, ok := fun.(*ast.SelectorExpr)
+	return ok && selector.Sel.Name == "RegisterParcelableClass"
 }
 
 // verifyCycleParity rejects every unexplained declaration or codec difference.

@@ -57,3 +57,23 @@ func TestCycleParityOnlyNormalizesResolvedSplitOwner(t *testing.T) {
 		"example.org/net/types.Uri": "example.org/net",
 	}))
 }
+
+// TestCycleParityIgnoresCanonicalClassRegistration checks that only the
+// canonical emission's Java class registration is exempt.
+//
+// Example: a cycle-split copy omits the init that registers the class.
+func TestCycleParityIgnoresCanonicalClassRegistration(t *testing.T) {
+	t.Parallel()
+	const copy = `package types
+import "example.org/parcel"
+type Value struct { N int32 }
+func (s *Value) MarshalParcel(p *parcel.Parcel) error { p.WriteInt32(s.N); return nil }
+`
+	canonical := strings.Replace(copy, "package types", "package owner", 1) +
+		"func init() { parcel.RegisterParcelableClass[Value](\"a.Value\") }\n"
+	require.NoError(t, verifyCycleParity([]byte(canonical), []byte(copy)))
+
+	other := strings.Replace(copy, "package types", "package owner", 1) +
+		"func init() { parcel.RegisterParcelableClass[Value](\"a.Value\"); setup() }\n"
+	require.Error(t, verifyCycleParity([]byte(other), []byte(copy)))
+}
