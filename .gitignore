@@ -53,3 +53,7 @@
 /.lake
 proofs/.lake
 *.out
+
+# Local module overrides; never commit (go.mod must not carry local replaces)
+go.work
+go.work.sum
