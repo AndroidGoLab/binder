@@ -62,7 +62,7 @@ func (p *ContentProviderProxy) Call(
 	data.WriteString16(authority)
 	data.WriteString16(method)
 	data.WriteNullableString16(arg)
-	if err := os.WriteBundle(ctx, data, extras); err != nil {
+	if err := data.WriteBaseBundle(ctx, extras); err != nil {
 		return nil, fmt.Errorf("writing extras: %w", err)
 	}
 
@@ -80,7 +80,7 @@ func (p *ContentProviderProxy) Call(
 	if err := binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("IContentProvider.call(%q): %w", method, err)
 	}
-	result, err := os.ReadBundle(reply)
+	result, err := reply.ReadBaseBundle()
 	if err != nil {
 		return nil, fmt.Errorf("IContentProvider.call(%q): decoding reply bundle: %w", method, err)
 	}

@@ -584,7 +584,7 @@ func (p *Parcel) readValueContent(
 		b, err := p.readBaseBundle(depth)
 		return PersistableBundleValue{Bundle: b}, err
 	case ValParcelable:
-		return p.readRawParcelable(end)
+		return p.readParcelable(end)
 	case ValParcelableArray:
 		body, err := p.readRawBody(end)
 		return RawParcelableArray{Body: body}, err
@@ -876,25 +876,6 @@ func (p *Parcel) readRawBody(end int) ([]byte, error) {
 	return body, nil
 }
 
-// readRawParcelable reads a VAL_PARCELABLE body up to end: the creator
-// class name, then the class body kept as bytes.
-//
-// Example: an Intent extra holding an unmodelled Parcelable.
-func (p *Parcel) readRawParcelable(end int) (Value, error) {
-	class, err := p.ReadNullableString16()
-	if err != nil {
-		return nil, fmt.Errorf("parcel: reading parcelable class: %w", err)
-	}
-	if class == nil {
-		return NullValue{}, p.expectEnd(end)
-	}
-	body, err := p.readRawBody(end)
-	if err != nil {
-		return nil, err
-	}
-	return RawParcelable{Class: *class, Body: body}, nil
-}
-
 // expectEnd checks that a length-prefixed body ends at end.
 //
 // Example: a null Parcelable whose prefix covers only the class name.
@@ -978,6 +959,8 @@ func (p *Parcel) writeValueBody(
 		return p.WriteBaseBundle(ctx, v.Bundle)
 	case PersistableBundleValue:
 		return p.WriteBaseBundle(ctx, v.Bundle)
+	case ParcelableValue:
+		return p.writeParcelable(ctx, v)
 	case RawParcelable:
 		p.WriteString16(v.Class)
 		p.WriteRawBytes(v.Body)

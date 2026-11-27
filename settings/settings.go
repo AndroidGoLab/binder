@@ -106,17 +106,17 @@ func (c *Client) List(
 		return nil, fmt.Errorf("listing %s: %w", table, err)
 	}
 	v, _ := reply.Get("result_settings_list")
-	lines, ok := v.(androidos.BundleList)
+	lines, ok := v.(parcel.ListValue)
 	if !ok {
 		return nil, fmt.Errorf("listing %s: reply has no settings list (got %T)", table, v)
 	}
 	settings := make([]Setting, 0, len(lines))
 	for _, line := range lines {
-		s, ok := line.(string)
+		s, ok := line.(parcel.StringValue)
 		if !ok {
 			return nil, fmt.Errorf("listing %s: non-string line %#v", table, line)
 		}
-		name, value, ok := strings.Cut(s, "=")
+		name, value, ok := strings.Cut(string(s), "=")
 		if !ok {
 			return nil, fmt.Errorf("listing %s: line %q has no '='", table, s)
 		}
@@ -136,8 +136,8 @@ func (c *Client) Get(
 		return "", false, fmt.Errorf("getting %s/%s: %w", table, name, err)
 	}
 	v, _ := reply.Get("value")
-	value, ok = v.(string)
-	return value, ok, nil
+	s, ok := v.(parcel.StringValue)
+	return string(s), ok, nil
 }
 
 // attributionSource identifies this process to the provider.

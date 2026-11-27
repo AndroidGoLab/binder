@@ -37,10 +37,10 @@ func (t *providerCallTransport) Transact(
 func TestContentProviderCallWire(t *testing.T) {
 	ctx := context.Background()
 	result := &os.Bundle{}
-	require.NoError(t, result.Put("value", "600000"))
+	result.Put("value", parcel.StringValue("600000"))
 	reply := parcel.New()
 	binder.WriteStatus(reply, nil)
-	require.NoError(t, os.WriteBundle(ctx, reply, result))
+	require.NoError(t, reply.WriteBaseBundle(ctx, result))
 
 	transport := &providerCallTransport{reply: reply}
 	proxy := NewContentProviderProxy(binder.NewProxyBinder(transport, binder.CallerIdentity{}, 1))
@@ -51,7 +51,7 @@ func TestContentProviderCallWire(t *testing.T) {
 	require.NoError(t, err)
 	value, ok := got.Get("value")
 	require.True(t, ok)
-	require.Equal(t, "600000", value)
+	require.Equal(t, parcel.StringValue("600000"), value)
 
 	require.Equal(t, binder.FirstCallTransaction+20, transport.code)
 	body := parcel.New()

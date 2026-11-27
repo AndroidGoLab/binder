@@ -225,6 +225,16 @@ func GenerateParcelable(
 	}
 	f.P("var _ parcel.Parcelable = (*%s)(nil)", structName)
 	f.P("")
+	// Register the Java class for Parcel.writeValue decoding, once per class:
+	// a cycle-split copy (package "types") is a second Go type for the same
+	// Java class, so only the canonical emission registers.
+	if pkg != "types" {
+		f.P("// init makes Parcel.writeValue values of Java class %s decode into %s.", javaParcelableClass(qualifiedName, opts.CurrentPkg), structName)
+		f.P("//")
+		f.P("// Example: a Bundle extra holding this Parcelable.")
+		f.P("func init() { parcel.RegisterParcelableClass[%s](%q) }", structName, javaParcelableClass(qualifiedName, opts.CurrentPkg))
+		f.P("")
+	}
 
 	if len(decl.JavaWireFormat) > 0 {
 		// Java wire format: generate marshal/unmarshal from the extracted
@@ -997,11 +1007,11 @@ type javaWireMethodInfo struct {
 }
 
 var javaWireMethodMap = map[string]javaWireMethodInfo{
-	"bool":                 {writeMethod: "WriteBool", readMethod: "ReadBool", zeroValue: "false"},
-	"int32":                {writeMethod: "WriteInt32", readMethod: "ReadInt32", zeroValue: "0"},
-	"int64":                {writeMethod: "WriteInt64", readMethod: "ReadInt64", zeroValue: "0"},
-	"float32":              {writeMethod: "WriteFloat32", readMethod: "ReadFloat32", zeroValue: "0"},
-	"float64":              {writeMethod: "WriteFloat64", readMethod: "ReadFloat64", zeroValue: "0"},
+	"bool":    {writeMethod: "WriteBool", readMethod: "ReadBool", zeroValue: "false"},
+	"int32":   {writeMethod: "WriteInt32", readMethod: "ReadInt32", zeroValue: "0"},
+	"int64":   {writeMethod: "WriteInt64", readMethod: "ReadInt64", zeroValue: "0"},
+	"float32": {writeMethod: "WriteFloat32", readMethod: "ReadFloat32", zeroValue: "0"},
+	"float64": {writeMethod: "WriteFloat64", readMethod: "ReadFloat64", zeroValue: "0"},
 	// TODO: a String8 field cannot tell "" from null: a nil Go string is
 	// written as "" where Java writes null.
 	"string8":              {writeMethod: "WriteString", readMethod: "ReadString", zeroValue: `""`},
@@ -1216,7 +1226,7 @@ func writeJavaWireMarshalParcel(
 
 		// bundle: Parcel.writeBundle; a nil field writes the -1 null length.
 		if isJavaWireBundleField(wf, typeRef) {
-			f.P("\tif _err := %sWriteBundle(ctx, p, s.%s); _err != nil {", bundleCodecRef(typeRef), AIDLToGoName(wf.Name))
+			f.P("\tif _err := p.WriteBaseBundle(ctx, s.%s); _err != nil {", AIDLToGoName(wf.Name))
 			f.P("\t\treturn _err")
 			f.P("\t}")
 			continue
@@ -1535,7 +1545,7 @@ fieldLoop:
 		// bundle: Parcel.readBundle; a -1 length leaves the field nil.
 		if isJavaWireBundleField(wf, typeRef) {
 			f.P("\t{")
-			f.P("\t\t_b, _bErr := %sReadBundle(p)", bundleCodecRef(typeRef))
+			f.P("\t\t_b, _bErr := p.ReadBaseBundle()")
 			f.P("\t\tif _bErr != nil {")
 			f.P("\t\t\treturn _bErr")
 			f.P("\t\t}")
@@ -1853,15 +1863,28 @@ fieldLoop:
 }
 
 // bundleCodecRef returns the package qualifier ("os.", "types." or "")
-// for Bundle, ReadBundle and WriteBundle. It resolves android.os.Bundle like
-// any typed field, so canonical and split emissions qualify it the same way;
-// android/os and android/os/types both export the three names.
+// of the Bundle type. It resolves android.os.Bundle like any typed field,
+// so canonical and split emissions qualify it the same way; the codec
+// itself is parcel's BaseBundle, which Bundle aliases.
 func bundleCodecRef(typeRef *TypeRefResolver) string {
 	goType := resolveJavaWireGoType(typeRef, "android.os.Bundle")
 	if i := strings.LastIndexByte(goType, '.'); i >= 0 {
 		return goType[:i+1]
 	}
 	return ""
+}
+
+// javaParcelableClass returns the name Parcel.writeParcelable writes for a
+// definition: the Java binary name, nested classes joined with '$'.
+//
+// Example: "android.app.AppOpsManager.PackageOps" in package android.app
+// is "android.app.AppOpsManager$PackageOps".
+func javaParcelableClass(
+	qualifiedName string,
+	pkg string,
+) string {
+	nested := strings.TrimPrefix(qualifiedName, pkg+".")
+	return pkg + "." + strings.ReplaceAll(nested, ".", "$")
 }
 
 // isJavaWireBundleField reports whether a Java-wire entry is modeled as a

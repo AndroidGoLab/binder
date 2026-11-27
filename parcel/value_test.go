@@ -2,6 +2,7 @@ package parcel
 
 import (
 	"bytes"
+	"context"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -129,4 +130,51 @@ func TestValueUnknownTag(t *testing.T) {
 	p.SetPosition(0)
 	_, err := p.ReadValue()
 	require.ErrorContains(t, err, "unknown value type 99")
+}
+
+// testPoint is a registered Parcelable used by the class-table tests.
+type testPoint struct{ X, Y int32 }
+
+// MarshalParcel writes the two coordinates.
+func (pt *testPoint) MarshalParcel(_ context.Context, p *Parcel) error {
+	p.WriteInt32(pt.X)
+	p.WriteInt32(pt.Y)
+	return nil
+}
+
+// UnmarshalParcel reads the two coordinates.
+func (pt *testPoint) UnmarshalParcel(p *Parcel) (err error) {
+	if pt.X, err = p.ReadInt32(); err != nil {
+		return err
+	}
+	pt.Y, err = p.ReadInt32()
+	return err
+}
+
+// TestRegisteredParcelableClass decodes a registered class into its Go type
+// and keeps an unregistered one raw, in the same bundle.
+func TestRegisteredParcelableClass(t *testing.T) {
+	RegisterParcelableClass[testPoint]("android.graphics.TestPoint")
+	ctx := t.Context()
+	in := &BaseBundle{Entries: []BundleEntry{
+		{Key: "pt", Value: ParcelableValue{Class: "android.graphics.TestPoint", Parcelable: &testPoint{X: 3, Y: -4}}},
+		{Key: "raw", Value: RawParcelable{Class: "com.example.Unknown", Body: []byte{1, 2, 3, 4}}},
+	}}
+	p := New()
+	require.NoError(t, p.WriteBaseBundle(ctx, in))
+	p.SetPosition(0)
+	got, err := p.ReadBaseBundle()
+	require.NoError(t, err)
+	require.Equal(t, in, got)
+}
+
+// TestRegisteredParcelableClassShortBody rejects a registered class whose
+// length prefix disagrees with what its codec read.
+func TestRegisteredParcelableClassShortBody(t *testing.T) {
+	RegisterParcelableClass[testPoint]("android.graphics.TestPoint")
+	p := New()
+	require.NoError(t, p.WriteValue(t.Context(), RawParcelable{Class: "android.graphics.TestPoint", Body: []byte{1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0}}))
+	p.SetPosition(0)
+	_, err := p.ReadValue()
+	require.Error(t, err)
 }

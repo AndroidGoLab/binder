@@ -87,8 +87,9 @@ func flaggedParcel(enabled bool) *parcel.Parcel {
 func fixtureExtras(t *testing.T) *osTypes.Bundle {
 	t.Helper()
 	b := &osTypes.Bundle{}
-	require.NoError(t, b.Put("api_method", "BatteryStatus"))
-	require.NoError(t, b.Put("args", []string{"-a", "b c"}))
+	a, bc := "-a", "b c"
+	b.Put("api_method", parcel.StringValue("BatteryStatus"))
+	b.Put("args", parcel.StringArrayValue{&a, &bc})
 	return b
 }
 

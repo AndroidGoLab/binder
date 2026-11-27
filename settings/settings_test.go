@@ -23,7 +23,7 @@ func (t *callReplyTransport) Transact(ctx context.Context, _ uint32, _ binder.Tr
 	t.request = append([]byte(nil), data.Data()...)
 	p := parcel.New()
 	binder.WriteStatus(p, nil)
-	if err := os.WriteBundle(ctx, p, t.reply); err != nil {
+	if err := p.WriteBaseBundle(ctx, t.reply); err != nil {
 		return nil, err
 	}
 	return p, nil
@@ -48,12 +48,12 @@ func TestList(t *testing.T) {
 	ctx := context.Background()
 
 	reply := &os.Bundle{}
-	require.NoError(t, reply.Put("result_settings_list", os.BundleList{
-		"screen_off_timeout=600000",
-		"empty=",
-		"unset=null",
-		"eq=a=b",
-	}))
+	reply.Put("result_settings_list", parcel.ListValue{
+		parcel.StringValue("screen_off_timeout=600000"),
+		parcel.StringValue("empty="),
+		parcel.StringValue("unset=null"),
+		parcel.StringValue("eq=a=b"),
+	})
 	client, transport := clientReplying(reply)
 	got, err := client.List(ctx, TableSystem)
 	require.NoError(t, err)
@@ -65,13 +65,13 @@ func TestList(t *testing.T) {
 	}, got)
 	require.Contains(t, string(transport.request), string(utf16("LIST_system")))
 
-	for name, bad := range map[string]any{
-		"no equals":  os.BundleList{"novalue"},
-		"non-string": os.BundleList{int32(1)},
-		"not a list": "x",
+	for name, bad := range map[string]parcel.Value{
+		"no equals":  parcel.ListValue{parcel.StringValue("novalue")},
+		"non-string": parcel.ListValue{parcel.IntValue(1)},
+		"not a list": parcel.StringValue("x"),
 	} {
 		reply := &os.Bundle{}
-		require.NoError(t, reply.Put("result_settings_list", bad))
+		reply.Put("result_settings_list", bad)
 		client, _ := clientReplying(reply)
 		_, err := client.List(ctx, TableSystem)
 		require.Error(t, err, name)
@@ -87,7 +87,7 @@ func TestGet(t *testing.T) {
 	ctx := context.Background()
 
 	set := &os.Bundle{}
-	require.NoError(t, set.Put("value", "600000"))
+	set.Put("value", parcel.StringValue("600000"))
 	client, _ := clientReplying(set)
 	value, ok, err := client.Get(ctx, TableSystem, "screen_off_timeout")
 	require.NoError(t, err)
@@ -100,7 +100,7 @@ func TestGet(t *testing.T) {
 	require.False(t, ok)
 
 	unset := &os.Bundle{}
-	require.NoError(t, unset.Put("value", nil))
+	unset.Put("value", parcel.NullValue{})
 	client, _ = clientReplying(unset)
 	_, ok, err = client.Get(ctx, TableSystem, "missing")
 	require.NoError(t, err)

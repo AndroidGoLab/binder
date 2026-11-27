@@ -56,9 +56,8 @@ import (
 func TestHolderWire(t *testing.T) {
 	ctx := context.Background()
 	extras := &types.Bundle{}
-	if err := extras.Put("k", []string{"x"}); err != nil {
-		t.Fatal(err)
-	}
+	x := "x"
+	extras.Put("k", parcel.StringArrayValue{&x})
 	for _, tc := range []struct {
 		name   string
 		extras *types.Bundle
@@ -102,7 +101,7 @@ func TestHolderWire(t *testing.T) {
 			t.Fatalf("%s: decoded %+v", tc.name, back)
 		}
 		if tc.extras != nil {
-			if v, _ := back.Extras.Get("k"); len(v.([]string)) != 1 || v.([]string)[0] != "x" {
+			if v, _ := back.Extras.Get("k"); len(v.(parcel.StringArrayValue)) != 1 || *v.(parcel.StringArrayValue)[0] != "x" {
 				t.Fatalf("%s: extras k = %#v", tc.name, v)
 			}
 		}

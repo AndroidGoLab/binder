@@ -38,6 +38,65 @@ type BundleEntry struct {
 	Value Value
 }
 
+var _ Parcelable = (*BaseBundle)(nil)
+
+// Get returns the value stored under key.
+//
+// Example: reply.Get("value") on a Settings provider reply.
+func (b *BaseBundle) Get(key string) (Value, bool) {
+	if b == nil {
+		return nil, false
+	}
+	for _, e := range b.Entries {
+		if e.Key == key {
+			return e.Value, true
+		}
+	}
+	return nil, false
+}
+
+// Put replaces the value stored under key, or appends the entry.
+//
+// Example: extras.Put("android.intent.extra.TEXT", StringValue("hi")).
+func (b *BaseBundle) Put(
+	key string,
+	value Value,
+) {
+	for i := range b.Entries {
+		if b.Entries[i].Key == key {
+			b.Entries[i].Value = value
+			return
+		}
+	}
+	b.Entries = append(b.Entries, BundleEntry{Key: key, Value: value})
+}
+
+// MarshalParcel writes the bundle body as a non-null Bundle.
+//
+// Example: an AIDL method parameter of type Bundle.
+func (b *BaseBundle) MarshalParcel(
+	ctx context.Context,
+	p *Parcel,
+) error {
+	return p.WriteBaseBundle(ctx, b)
+}
+
+// UnmarshalParcel reads a bundle body into b; a null (-1) body decodes as
+// an empty bundle, since b itself cannot become nil.
+//
+// Example: an AIDL reply value of type Bundle.
+func (b *BaseBundle) UnmarshalParcel(p *Parcel) error {
+	read, err := p.ReadBaseBundle()
+	if err != nil {
+		return err
+	}
+	if read == nil {
+		read = &BaseBundle{}
+	}
+	*b = *read
+	return nil
+}
+
 // ReadBaseBundle reads a BaseBundle as Parcel.readBundle does: a length of
 // -1 is a null bundle (nil).
 //
