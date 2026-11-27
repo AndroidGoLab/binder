@@ -10,7 +10,7 @@ type Options []Option
 
 func (opts Options) config() config {
 	cfg := config{
-		CachePath: defaultCachePath,
+		CachePath: defaultCachePath(),
 	}
 	for _, o := range opts {
 		o.apply(&cfg)
@@ -26,7 +26,8 @@ func (o optionCachePath) apply(c *config) { c.CachePath = o.path }
 // code table. The cache includes a fingerprint so it is automatically
 // invalidated when the OS is updated.
 //
-// Default: /tmp/.binder_cache/codes.gob
+// Default: $TMPDIR/.binder_cache/codes.gob (os.TempDir()). If the
+// location cannot be written, the table is kept in memory only.
 // Pass empty string to disable caching.
 func OptionCachePath(path string) Option { return optionCachePath{path: path} }
 

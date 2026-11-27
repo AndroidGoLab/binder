@@ -229,8 +229,11 @@ func NewTransport(
 	// Save to cache if configured.
 	if cfg.CachePath != "" {
 		fingerprint := resolvedTableFingerprint(targetAPI, revision)
-		saveCachedTable(ctx, cfg.CachePath, fingerprint, table, nil)
-		logger.Debugf(ctx, "versionaware: cached resolved transaction codes to %s", cfg.CachePath)
+		if saveCachedTable(ctx, cfg.CachePath, fingerprint, table, nil) {
+			logger.Debugf(ctx, "versionaware: cached resolved transaction codes to %s", cfg.CachePath)
+		} else {
+			cfg.CachePath = ""
+		}
 	}
 
 	return &Transport{
@@ -589,7 +592,10 @@ func (t *Transport) saveCache(ctx context.Context) {
 	for jar := range t.ScannedJARs {
 		scannedJARs = append(scannedJARs, jar)
 	}
-	saveCachedTable(ctx, t.cachePath, fingerprint, t.table, scannedJARs)
+	if !saveCachedTable(ctx, t.cachePath, fingerprint, t.table, scannedJARs) {
+		t.cachePath = ""
+		return
+	}
 	logger.Debugf(ctx, "versionaware: cache updated (%d interfaces, %d scanned JARs)", len(t.table), len(t.ScannedJARs))
 }
 
@@ -771,19 +777,23 @@ func loadCachedTable(
 	}
 }
 
-// saveCachedTable writes a VersionTable and scanned JAR list to the given path.
-// Uses atomic write (temp file + rename) to avoid corrupted reads.
+// saveCachedTable writes a VersionTable and scanned JAR list to the given
+// path with an atomic write (temp file + rename). It returns false, after one
+// debug log, when the location cannot be written; callers then keep the
+// table in memory only and stop trying (Android's /tmp is read-only).
 func saveCachedTable(
 	ctx context.Context,
 	cachePath string,
 	fingerprint string,
 	table VersionTable,
 	scannedJARs []string,
-) {
-	dir := filepath.Dir(cachePath)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		logger.Warnf(ctx, "versionaware: saveCachedTable: MkdirAll(%s): %v", dir, err)
-		return
+) bool {
+	unwritable := func(err error) bool {
+		logger.Debugf(ctx, "versionaware: cache %s is not writable, keeping transaction codes in memory: %v", cachePath, err)
+		return false
+	}
+	if err := os.MkdirAll(filepath.Dir(cachePath), 0o755); err != nil {
+		return unwritable(err)
 	}
 
 	raw := make(map[string]map[string]uint32)
@@ -803,17 +813,17 @@ func saveCachedTable(
 	var buf bytes.Buffer
 	if err := gob.NewEncoder(&buf).Encode(cached); err != nil {
 		logger.Warnf(ctx, "versionaware: saveCachedTable: gob encode: %v", err)
-		return
+		return true
 	}
 
 	tmpPath := cachePath + ".tmp"
 	if err := os.WriteFile(tmpPath, buf.Bytes(), 0o644); err != nil {
-		logger.Warnf(ctx, "versionaware: saveCachedTable: WriteFile(%s): %v", tmpPath, err)
-		return
+		return unwritable(err)
 	}
 	if err := os.Rename(tmpPath, cachePath); err != nil {
-		logger.Warnf(ctx, "versionaware: saveCachedTable: Rename(%s -> %s): %v", tmpPath, cachePath, err)
+		return unwritable(err)
 	}
+	return true
 }
 
 // filterRevisionsBySOMethodSet reads BpServiceManager symbols from

@@ -1,9 +1,17 @@
 package versionaware
 
-// defaultCachePath is the default location for caching resolved
-// transaction code tables. Uses tmpfs (/dev/shm on Linux,
-// /data/local/tmp on Android) for fast access without disk I/O.
-const defaultCachePath = "/tmp/.binder_cache/codes.gob"
+import (
+	"os"
+	"path/filepath"
+)
+
+// defaultCachePath returns the default location for caching resolved
+// transaction code tables: .binder_cache/codes.gob under os.TempDir(),
+// which honours $TMPDIR (Termux sets it to the app's own tmp directory).
+// A location that cannot be written falls back to an in-memory table.
+func defaultCachePath() string {
+	return filepath.Join(os.TempDir(), ".binder_cache", "codes.gob")
+}
 
 type config struct {
 	// CachePath is the file path where the resolved VersionTable
